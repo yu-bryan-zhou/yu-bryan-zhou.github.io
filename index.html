@@ -5,6 +5,16 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply a saved light/dark choice before the page paints (no flash).
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
   <meta name="description" content="">
   <meta name="author" content="">
   <script src="https://kit.fontawesome.com/641eab6a86.js" crossorigin="anonymous"></script>
@@ -21,9 +31,92 @@
   <link rel="stylesheet" href="css/academicons.css" />
 
   <style type="text/css">
+    /* Color scheme (same palette as keplerc.github.io) */
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6672;
+      --line: #e4e6ea;
+      --link: #003262;
+      --award: red;
+    }
+
+    /* Dark palette: follows the system setting unless the toggle chose light. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #15171a;
+        --text: #e6e8eb;
+        --muted: #9aa1ab;
+        --line: #2c3036;
+        --link: #8ab8ec;
+        --award: #ff6b6b;
+      }
+    }
+
+    /* Dark palette chosen with the toggle (same values as above). */
+    :root[data-theme="dark"] {
+      --bg: #15171a;
+      --text: #e6e8eb;
+      --muted: #9aa1ab;
+      --line: #2c3036;
+      --link: #8ab8ec;
+      --award: #ff6b6b;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    .theme-toggle {
+      position: absolute; /* top-right corner of the page */
+      top: 1.25rem;
+      right: 1.5rem;
+      padding: 0.35rem 0.5rem;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a,
+    a:hover {
+      color: var(--link);
+    }
+
+    hr {
+      border-top: 1px solid var(--line);
+    }
+
+    .award {
+      color: var(--award);
+    }
+
+    img[src^="https://img.shields.io/github/stars"],
+    img[src*="huggingface.co"] {
+      margin-left: 0.3em; /* one extra space before each GitHub star / Hugging Face badge */
+    }
+
     .content {
       margin-top: 0px;
       margin-bottom: 0;
+      color: var(--muted); /* author lists */
+    }
+
+    .content > strong {
+      color: var(--text); /* my name stands out in the author list */
     }
 
     .wrap {
@@ -31,7 +124,7 @@
     }
 
     h1 {
-      font-size: 2.5rem; /* Bootstrap's default h1, same as the original site */
+      font-size: 2.8rem; /* a little larger than Bootstrap's default 2.5rem */
       margin-bottom: 0;
     }
 
@@ -53,7 +146,11 @@
     }
 
     .bio-gap {
-      margin-top: 1.3rem !important; /* space between intro paragraphs; overrides .m-0 */
+      margin-top: 1.8rem !important; /* space between intro paragraphs; overrides .m-0 */
+    }
+
+    .intro-row {
+      margin-top: 4.5rem; /* space above the name (was Bootstrap's mt-5, 3rem) */
     }
 
     .contact-icons {
@@ -66,7 +163,7 @@
     }
 
     .contact-icons a i {
-      color: rgb(2, 123, 255); /* Change icon color to Blue */
+      color: var(--link);
     }
 
     .contact-icons .cv-text {
@@ -78,6 +175,10 @@
     @media (min-width: 768px) {
       .photo-col {
         padding-top: 2.375rem; /* drop the photo a little below the name */
+      }
+
+      .bio-col {
+        padding-top: 1rem; /* drop the name and bio a little; the photo stays put */
       }
     }
 
@@ -120,10 +221,14 @@
 <body>
 
   <!-- Page Content -->
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">
+    <i class="fas fa-moon"></i>
+  </button>
+
   <div class="container wrap">
 
     <!-- Heading Row -->
-    <div class="row mt-5 mb-3">
+    <div class="row intro-row mb-3">
       <div class="col-md-8 bio-col">
         <div class="name-row">
           <h1>Yu (Bryan) Zhou</h1>
@@ -139,8 +244,6 @@
         </p>
         <p class="m-0 bio-gap">
             Previously, I worked on embodied agents at Stanford SVL, with <span style="color:#4169E1"><a href="https://limanling.github.io/">Manling Li</a></span>, <span style="color:#4169E1"><a href="https://jiajunwu.com/">Jiajun Wu</a></span>, and <span style="color:#4169E1"><a href="https://profiles.stanford.edu/fei-fei-li">Fei-Fei Li</a></span>.
-        </p>
-        <p class="m-0 bio-gap">
             My research is supported by the Amazon AI PhD Fellowship.
         </p>
       </div>
@@ -159,7 +262,7 @@
 
     <!-- <div class="mb-5 text-left" style="margin-top: -2.5rem;">
       <h3> News</h3>
-      <hr style="border-top: 1px solid #CCCCCC;">
+      <hr>
       <ul class="news-list">
         <li>[01/2026] I will give a seminar talk at the <span style="color:#4169E1"><strong>
           <a href="https://nuclear.physics.ucla.edu/content/seminars">Nuclear Physics Group</a></strong></span> at UCLA on Jan. 27th.</li>
@@ -171,21 +274,21 @@
           <a href="https://www.salesforceairesearch.com/">Salesforce AI Research Future Forum</a></strong></span> at Salesforce Tower, SF on Aug. 14th.</li>
         <li>[06/2025] Glad to co-organize the <span style="color:#4169E1"><strong>
           <a href="https://foundation-models-meet-embodied-agents.github.io/cvpr2025/">Workshop on Foundation Models + Embodied Agents</a></strong></span> at CVPR 2025.</li>
-        <li>[12/2024] Our work <span style="color:#4169E1"><strong><a href="https://embodied-agent-interface.github.io/">Embodied Agent Interface</a></strong></span> won <span style="color:red"><strong> Best Paper Award 🏆 </strong></span> at SoCal NLP Symposium 2024.</li>
+        <li>[12/2024] Our work <span style="color:#4169E1"><strong><a href="https://embodied-agent-interface.github.io/">Embodied Agent Interface</a></strong></span> won <span class="award"><strong> Best Paper Award 🏆 </strong></span> at SoCal NLP Symposium 2024.</li>
       </ul>
     </div> -->
 
     <!-- Publications Section -->
     <div class="mb-5 text-left">
       <h3> Selected Works</h3>
-      <hr style="border-top: 1px solid #CCCCCC;">
+      <hr>
       <!-- <p><i>* indicates equal contribution</i></p> -->
       <ul>
 
         <li><b><a href="https://openvlharness.github.io/">OpenVLHarness: Real-World Visual Agentic Tool-Use with Multimodal Memory</a></b>
           <p class='content'><strong>Yu Zhou*</strong>, Cheng-Fu Yang*, Rui Sun*, Di Wu*, Sibo Peng, Mingyang Zhang, Zhen Yang, Ruiyi Zhang, Nanyun Peng, Zhe Gan, Kai-Wei Chang</p>
           <p class="content">
-            <span style="color:red"><strong> Hugging Face Trending Paper, Top 3 Paper of the Day </strong></span>
+            <span class="award"><strong> Hugging Face Trending Paper, Top 3 Paper of the Day </strong></span>
           </p>
           <p>
             <strong>Preprint</strong>.
@@ -235,7 +338,7 @@
         <li><b><a href="https://enact-embodied-cognition.github.io/">ENACT: Evaluating Embodied Cognition with World Modeling of Egocentric Interaction</a></b>
           <p class='content'>Qineng Wang*, Wenlong Huang*, <strong>Yu Zhou</strong>, Hang Yin, Tianwei Bao, Jianwen Lyu, Weiyu Liu, Ruohan Zhang, Jiajun Wu, Li Fei-Fei, Manling Li</p>
           <p class="content">
-            <span style="color:red"><strong> Outstanding Paper Awards at ICLR 2026 World Models Workshop and Lifelong Agents Workshop </strong></span>
+            <span class="award"><strong> Outstanding Paper Awards at ICLR 2026 World Models Workshop and Lifelong Agents Workshop </strong></span>
           </p>
           <p>
             <strong>ICLR 2026</strong>.
@@ -253,9 +356,9 @@
         </a></b>
           <p class='content'>Manling Li*, Shiyu Zhao*, Qineng Wang*, Kangrui Wang*, <strong>Yu Zhou*</strong> (equal contribution), Sanjana Srivastava, Cem Gokmen, Tony Lee, Li Erran Li, Ruohan Zhang, Weiyu Liu, Percy Liang, Li Fei-Fei, Jiayuan Mao, Jiajun Wu</p>
           <p class="content">
-            <strong>NeurIPS 2024</strong>. <span style="color:red"><strong> Oral (Top 0.4%) </strong></span>
+            <strong>NeurIPS 2024</strong>. <span class="award"><strong> Oral (Top 0.4%) </strong></span>
           </p>
-          <p> SoCal NLP 2024. <span style="color:red"><strong> Best Paper Award 🏆 </strong> </span></p>
+          <p> SoCal NLP 2024. <span class="award"><strong> Best Paper Award 🏆 </strong> </span></p>
         </li> -->
 
 
@@ -263,9 +366,9 @@
         </a></b>
           <p class='content'>Manling Li*, Shiyu Zhao*, Qineng Wang*, Kangrui Wang*, <strong>Yu Zhou*</strong> (equal contribution), Sanjana Srivastava, Cem Gokmen, Tony Lee, Li Erran Li, Ruohan Zhang, Weiyu Liu, Percy Liang, Li Fei-Fei, Jiayuan Mao, Jiajun Wu</p>
           <p class="content">
-            <span style="color:red"><strong> Best Paper Award at SoCal NLP Symposium 2024 </strong></span>
+            <span class="award"><strong> Best Paper Award at SoCal NLP Symposium 2024 </strong></span>
           </p>
-          <p> <strong>NeurIPS 2024</strong>. <span style="color:red"><strong> Oral (Top 0.4%) </strong> </span>
+          <p> <strong>NeurIPS 2024</strong>. <span class="award"><strong> Oral (Top 0.4%) </strong> </span>
             <a href="https://github.com/embodied-agent-interface/embodied-agent-interface" style="text-decoration:none; vertical-align:middle;">
               <img src="https://img.shields.io/github/stars/embodied-agent-interface/embodied-agent-interface?style=social" alt="GitHub stars" style="vertical-align:middle;">
             </a>
@@ -276,7 +379,7 @@
         </a></b>
           <p class='content'>Te-Lin Wu*, <strong>Yu Zhou*</strong> (equal contribution), Nanyun Peng</p>
           <p>
-            <strong>EMNLP 2023</strong>. <strong><span style="color:red">
+            <strong>EMNLP 2023</strong>. <strong><span class="award">
                 Oral Presentation
               </span></strong>
           </p>
@@ -295,7 +398,7 @@
     <!-- Services Section -->
     <div class="my-5 text-left">
       <h3> Services</h3>
-      <hr style="border-top: 1px solid #CCCCCC;">
+      <hr>
       <ul>
         <li>Challenge Organizer: <span style="color:#4169E1">
           <a href="https://foundation-models-meet-embodied-agents.github.io/eai_challenge/">Embodied Agent Interface Challenge @ NeurIPS 2025</a></span>
@@ -311,7 +414,7 @@
 
     <div class="mb-5 text-left">
       <h3>Talks</h3>
-      <hr style="border-top: 1px solid #CCCCCC;">
+      <hr>
       <ul class="news-list">
         <li><span style="color:#4169E1">
           <a href="https://www.sciencehub.ucla.edu/">Amazon Science Hub, California NanoSystems Institute</a></span>. (10/15/26)</li>
@@ -331,6 +434,39 @@
   <!-- Bootstrap core JavaScript -->
   <script src="vendor/jquery/jquery.min.js"></script>
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Light/dark toggle: shows a moon in light mode and a sun in dark mode -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme-toggle');
+      var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function isDark() {
+        var chosen = root.getAttribute('data-theme');
+        return chosen ? chosen === 'dark' : systemDark.matches;
+      }
+
+      function render() {
+        var dark = isDark();
+        button.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+
+      button.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        render();
+      });
+
+      if (systemDark.addEventListener) {
+        systemDark.addEventListener('change', render);
+      }
+      render();
+    })();
+  </script>
 
 </body>
 
