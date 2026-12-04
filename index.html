@@ -134,20 +134,7 @@
     }
 
     .name-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.25rem 4.25rem;
       margin-bottom: 2.5rem;
-    }
-
-    .email {
-      font-size: 1rem;
-    }
-
-    .email i {
-      font-size: 1.1rem; /* keep the icon at its earlier size */
-      margin-right: 0.4em;
     }
 
     .bio-gap {
@@ -159,27 +146,24 @@
     }
 
     .contact-icons {
-      width: 15rem; /* a little narrower than the 16rem photo */
-      max-width: 100%;
-      margin: 0.7rem auto 0;
-      font-size: 1.6em;
-      text-align: justify;
-      text-align-last: justify; /* spread the icons from edge to edge */
+      /* one row of icons, centered under the bio paragraphs */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem 2.5rem; /* space between icons (was about 1.8rem) */
+      margin: 2.5rem 0 3.5rem; /* room above and below the row */
+      font-size: 1.75rem;
+      line-height: 1;
     }
 
     .contact-icons a i {
       color: var(--link);
     }
 
-    .contact-icons .cv-text {
-      font-size: 0.8em;
-      font-weight: bold;
-      vertical-align: 0.12em; /* sit the letters level with the icons */
-    }
-
     @media (min-width: 768px) {
       .photo-col {
-        padding-top: 2.375rem; /* drop the photo a little below the name */
+        padding-top: 3rem; /* drop the photo a little below the name */
       }
 
       .bio-col {
@@ -208,8 +192,8 @@
         max-width: 240px;
       }
 
-      .photo-col .contact-icons {
-        max-width: 225px;
+      .contact-icons {
+        gap: 1rem 1.75rem; /* keep all six icons on one line on narrow screens */
       }
     }
   </style>
@@ -237,7 +221,6 @@
       <div class="col-md-8 bio-col">
         <div class="name-row">
           <h1>Yu (Bryan) Zhou</h1>
-          <a class="email" href="mailto:yuzhou@cs.ucla.edu"><i class="fas fa-envelope"></i>yuzhou@cs.ucla.edu</a>
         </div>
         <p class="m-0">
             I am a Computer Science Ph.D. student at UCLA, advised by <span style="color:#4169E1">
@@ -251,16 +234,17 @@
             Previously, I worked on embodied agents at Stanford SVL, with <span style="color:#4169E1"><a href="https://limanling.github.io/">Manling Li</a></span>, <span style="color:#4169E1"><a href="https://jiajunwu.com/">Jiajun Wu</a></span>, and <span style="color:#4169E1"><a href="https://profiles.stanford.edu/fei-fei-li">Fei-Fei Li</a></span>.
             My research is supported by the Amazon AI PhD Fellowship.
         </p>
+        <p class="contact-icons">
+          <a href="mailto:yuzhou@cs.ucla.edu" aria-label="Email" title="yuzhou@cs.ucla.edu"><i class="fas fa-envelope"></i></a>
+          <a href="files/CV.pdf" aria-label="CV" title="CV"><i class="ai ai-cv"></i></a>
+          <a href="https://github.com/bryanzhou008" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://scholar.google.com/citations?user=61rJc-YAAAAJ" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+          <a href="https://www.linkedin.com/in/yu-bryan-zhou/" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://twitter.com/yu_bryan_zhou" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </p>
       </div>
       <div class="col-md-4 text-center mb-4 photo-col">
         <img class="img-fluid rounded img-responsive" style="width:16rem" src="img/bryan.jpg" alt="Portrait of Yu (Bryan) Zhou" width="800" height="800" loading="lazy" decoding="async">
-        <p class="contact-icons">
-          <a href="files/CV.pdf" class="cv-text">CV</a>
-          <a href="https://github.com/bryanzhou008" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://scholar.google.com/citations?user=61rJc-YAAAAJ" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-          <a href="https://www.linkedin.com/in/yu-bryan-zhou/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://twitter.com/yu_bryan_zhou" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-        </p>
       </div>
     </div>
 
