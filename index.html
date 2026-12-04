@@ -109,9 +109,8 @@
       font-weight: 600;
     }
 
-    img[src^="https://img.shields.io/github/stars"],
-    img[src*="huggingface.co"] {
-      margin-left: 0.3em; /* one extra space before each GitHub star / Hugging Face badge */
+    img[src^="https://img.shields.io/"] {
+      margin-left: 0.3em; /* one extra space before each badge (GitHub stars, Hugging Face, AA score) */
     }
 
     .content {
@@ -153,7 +152,7 @@
       flex-wrap: wrap;
       gap: 1rem 2.5rem; /* space between icons (was about 1.8rem) */
       margin: 2.5rem 0 3.5rem; /* room above and below the row */
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       line-height: 1;
     }
 
@@ -193,7 +192,7 @@
       }
 
       .contact-icons {
-        gap: 1rem 1.75rem; /* keep all six icons on one line on narrow screens */
+        gap: 1rem 2rem; /* keep all six icons on one line on narrow screens */
       }
     }
   </style>
@@ -274,6 +273,25 @@
       <!-- <p><i>* indicates equal contribution</i></p> -->
       <ul>
 
+        <li><b><a href="https://research.meta.ai/blog/muse-wonder">Muse Wonder and Muse Wonder Full: Frontier Models for Agents</a></b>
+          <p class='content'>Meta MSL Team</p>
+          <p>
+            <strong>Technical Blog</strong>.
+            <a href="https://research.meta.ai/blog/muse-wonder" style="text-decoration:none; vertical-align:middle;">
+              <img src="https://img.shields.io/badge/AA%20Intelligence-%232-blue?style=social&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iNTMiIGhlaWdodD0iNTMiIHZpZXdCb3g9IjAgMCA1MyA1MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzY4NTNfMTAwOSkiPgo8cGF0aCBkPSJNNDYuMjE5NCA1Mi44MjAxSDUyLjgxOTRWMzkuNjEwMUg0Ni4yMTk0SDM5LjYwOTRWNTIuODIwMUg0Ni4yMTk0WiIgZmlsbD0iIzdGNEJGMyIvPgo8cGF0aCBkPSJNMjYuNDEgMEwxMy4yIDEzLjJIMFYyNi40MUgxOS44MUwzMy4wMSAxMy4ySDM5LjYxVjBIMjYuNDFaIiBmaWxsPSIjN0Y0QkYzIi8%2BCjxwYXRoIGQ9Ik0yNi40MSAyNi40MDk5TDEzLjIgMzkuNjA5OUgwVjUyLjgxOTlIMTkuODFMMzMuMDEgMzkuNjA5OUgzOS42MVYyNi40MDk5SDI2LjQxWiIgZmlsbD0iIzdGNEJGMyIvPgo8cGF0aCBkPSJNNTIuODE5NCAyNi40MVYxMy4ySDQ2LjIxOTRIMzkuNjA5NFYyNi40MUg0Ni4yMTk0SDUyLjgxOTRaIiBmaWxsPSIjN0Y0QkYzIi8%2BCjwvZz4KPGRlZnM%2BCjxjbGlwUGF0aCBpZD0iY2xpcDBfNjg1M18xMDA5Ij4KPHJlY3Qgd2lkdGg9IjUyLjgyIiBoZWlnaHQ9IjUyLjgyIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM%2BCjwvc3ZnPgo%3D" alt="Artificial Analysis Intelligence Index: #2" style="vertical-align:middle;">
+            </a>
+          </p>
+        </li>
+
+        <!--
+        <li><b><a href="https://ai.meta.com/blog/introducing-muse-spark-msl/">Muse Spark: Scaling Towards Personal Superintelligence</a></b>
+          <p class='content'>Meta MSL Team</p>
+          <p>
+            <strong>Research Blog</strong>.
+          </p>
+        </li>
+        -->
+
         <li><b><a href="https://openvlharness.github.io/">OpenVLHarness: Real-World Visual Agentic Tool-Use with Multimodal Memory</a></b>
           <p class='content'><strong>Yu Zhou*</strong>, Cheng-Fu Yang*, Rui Sun*, Di Wu*, Sibo Peng, Mingyang Zhang, Zhen Yang, Ruiyi Zhang, Nanyun Peng, Zhe Gan, Kai-Wei Chang</p>
           <p class="content">
@@ -290,29 +308,6 @@
           </p>
         </li>
 
-        <li><b><a href="https://research.meta.ai/blog/muse-wonder">Muse Wonder and Muse Wonder Full: Frontier Models for Agents</a></b>
-          <p class='content'>Meta MSL Team</p>
-          <p>
-            <strong>Technical Blog</strong>.
-          </p>
-        </li>
-
-        <!--
-        <li><b><a href="https://ai.meta.com/blog/introducing-muse-spark-msl/">Muse Spark: Scaling Towards Personal Superintelligence</a></b>
-          <p class='content'>Meta MSL Team</p>
-          <p>
-            <strong>Research Blog</strong>.
-          </p>
-        </li>
-        -->
-
-        <li><b><a href="https://arxiv.org/pdf/2612.04859">Does Inference-Time Reasoning Really Improve Video Understanding?</a></b>
-          <p class='content'>Zhuohao Yu, <strong>Yu Zhou</strong>, Zhecan Wang, Rui Sun, Kai-Wei Chang, Nanyun Peng</p>
-          <p>
-            <strong>NeurIPS 2026</strong>.
-          </p>
-        </li>
-
         <li><b><a href="https://ai.meta.com/research/sam3/">SAM 3: Segment Anything with Concepts</a></b>
           <p class='content'>Meta SAM3 Team</p>
           <!-- <p class='content'>Nicolas Carion*, Laura Gustafson*, ... <strong>Yu Zhou°</strong> (random ordering in groups), ... Piotr Dollar†, Nikhila Ravi†, Kate Saenko†, Pengchuan Zhang†, Christoph Feichtenhofer†</p> -->
@@ -321,6 +316,13 @@
             <a href="https://github.com/facebookresearch/sam3" style="text-decoration:none; vertical-align:middle;">
               <img src="https://img.shields.io/github/stars/facebookresearch/sam3?style=social" alt="GitHub stars" style="vertical-align:middle;">
             </a>
+          </p>
+        </li>
+
+        <li><b><a href="https://arxiv.org/pdf/2612.04859">Does Inference-Time Reasoning Really Improve Video Understanding?</a></b>
+          <p class='content'>Zhuohao Yu, <strong>Yu Zhou</strong>, Zhecan Wang, Rui Sun, Kai-Wei Chang, Nanyun Peng</p>
+          <p>
+            <strong>NeurIPS 2026</strong>.
           </p>
         </li>
 
