@@ -128,12 +128,17 @@
     }
 
     h1 {
-      font-size: 2.8rem; /* a little larger than Bootstrap's default 2.5rem */
+      font-size: 2.4rem; /* a little smaller than Bootstrap's default 2.5rem */
       margin-bottom: 0;
     }
 
     .name-row {
       margin-bottom: 2.5rem;
+    }
+
+    .name-zh {
+      font-weight: 400; /* Chinese name in regular weight, lighter than the English name */
+      font-size: 0.95em; /* and a little smaller than the English name */
     }
 
     .bio-gap {
@@ -219,7 +224,7 @@
     <div class="row intro-row mb-3">
       <div class="col-md-8 bio-col">
         <div class="name-row">
-          <h1>Yu (Bryan) Zhou</h1>
+          <h1>Yu (Bryan) Zhou<!-- <span class="name-zh" lang="zh-CN">(周宇)</span> --></h1>
         </div>
         <p class="m-0">
             I am a Computer Science Ph.D. student at UCLA, advised by <span style="color:#4169E1">
