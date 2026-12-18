@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Evidence photos: 12 featured in Ground Truth, all 178 at the end (More examples); 5 patio photos with bystanders left out | bench-src/build/gt.py, build.py, src/evx*.json, bench/img/evx/* | done |
 | 2026-12-18 | lab-server | Ground truth: size questions redrawn with dimension lines (ticked end marks) instead of circles; grid renamed "3D metrics", cut to 12 examples; captions show only the label; 18 examples with wrong marks removed | bench-src/build/gt.py, build.py, src/gtx/*, bench/img/gtx/* | done |
 | 2026-12-18 | lab-server | Night courtyard tab: Gemini 4 Carbon tile from the s11 rerun (A6000) | bench-src/build/build.py, bench/media/courtyard-gemini4carbon.* | done |
 | 2026-12-18 | lab-server | Ground Truth examples: one grid without kind headings (Bryan), order spaces out repeats of a scene and a kind; same for the end section | bench-src/build/gt.py, build.py, style.css | done |

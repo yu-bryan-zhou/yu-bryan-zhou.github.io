@@ -307,7 +307,11 @@ _gtx_sel = json.loads((ROOT / "src" / "gtx" / "selected.json").read_text())
 n_gtx, gtx_html = gt.gtx_html(_gtx, SITE, set(_gtx_sel))
 n_gtx_rest, gtx_rest_html = gt.gtx_html(_gtx, SITE, set(_gtx) - set(_gtx_sel))
 assert n_gtx == len(_gtx_sel) and n_gtx + n_gtx_rest == len(_gtx)
-gt_evidence = gt.evidence_html(IMG, ev_tiles)
+_evx = json.loads((ROOT / "src" / "evx.json").read_text())
+_evx_sel = json.loads((ROOT / "src" / "evx_selected.json").read_text())
+evx_html = gt.evx_html(_evx, _evx_sel)
+evx_all_html = gt.evx_html(_evx, list(_evx))
+n_evx = len(_evx)
 hard_html = gt.hard_html(IMG)
 fails_html = gt.fails_html(IMG)
 protocol_table = gt.protocol_html("One phone video, input.mp4: rotation applied, constant frame rate, SDR, audio and metadata removed.")
@@ -559,8 +563,10 @@ body = f"""<title>{TITLE}</title>
 {gtx_html}
 </details>
 {gt_twod}
-<h4>Evidence photos</h4>
-{gt_evidence}
+<details class="sub" open><summary>Evidence photos</summary>
+<p class="cap0">Photos taken on site while measuring. All {n_evx} are at the end of the page.</p>
+{evx_html}
+</details>
 <ul class="gt">
 <li>Every answer is measured on site and photographed.</li>
 <li>Queries stay hidden until the reconstruction is final.</li>
@@ -575,9 +581,13 @@ body = f"""<title>{TITLE}</title>
 <pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
 </details>
 
-<details class="sec" id="more-examples"><summary>More examples ({n_gtx_rest})</summary>
-<p class="cap0">The other ground-truth examples from the same 12 scenes, drawn the same way.</p>
+<details class="sec" id="more-examples"><summary>More examples</summary>
+<details class="sub"><summary>3D metrics ({n_gtx_rest})</summary>
 {gtx_rest_html}
+</details>
+<details class="sub"><summary>Evidence photos ({n_evx})</summary>
+{evx_all_html}
+</details>
 <details class="sub"><summary>Earlier slide examples</summary>
 {gt_kinds}
 </details>

@@ -267,3 +267,14 @@ def protocol_html(input_line):
     ]
     trs = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
     return f'<table class="kv"><tbody>{trs}</tbody></table>'
+
+
+# ------------------------------------------------------------------ evidence photos (Bryan, 2026-12-18: a few here, all at the end)
+def evx_html(items, keys):
+    """Plain photos, no marks; caption = what was measured and the reading."""
+    figs = []
+    for k in keys:
+        v = items[k]
+        figs.append(f'<figure style="--a:{v["w"] / v["h"]:.4f}"><img src="img/evx/{esc(v["img"])}" alt="{esc(v["caption"] or "Evidence photo")}" '
+                    f'loading="lazy"><figcaption>{esc(re.sub(r"(\d) (mm|cm|g|mL|kg)$", "\\1\u00a0\\2", v["caption"]))}</figcaption></figure>')
+    return f'<div class="xgrid">{"".join(figs)}</div>'
