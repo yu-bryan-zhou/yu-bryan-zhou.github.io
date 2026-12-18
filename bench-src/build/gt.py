@@ -89,8 +89,18 @@ def _cutout(n, img, max_w=400, follow=False):
     return dst.name
 
 
+def _photo(n, img, max_w=400):
+    """The slide's product photo as it is (its own light backdrop), the same in light and dark mode (Bryan, 2026-12-17)."""
+    im = Image.open(SRC / "deck" / f"image{n}.jpg").convert("RGB")
+    if im.width > max_w:
+        im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+    dst = img / f"tool-{n}.jpg"
+    im.save(dst, quality=86, optimize=True, progressive=True)
+    return dst.name
+
+
 def tools_html(img):
-    tiles = [f'<figure><img src="img/{_cutout(n, img, follow=n in (73, 74))}" alt="{esc(name)}" loading="lazy">'
+    tiles = [f'<figure><img src="img/{_photo(n, img)}" alt="{esc(name)}" loading="lazy">'
              f'<figcaption><b>{esc(name)}</b>{esc(use)}</figcaption></figure>' for n, name, use in TOOLS]
     return f'<div class="tools">{"".join(tiles)}</div>'
 

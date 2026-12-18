@@ -6,6 +6,61 @@ if ("IntersectionObserver" in window) {
   }), { threshold: 0.25 });
   grid.forEach(v => io.observe(v));
 } else grid.forEach(v => v.play().catch(() => {}));
+grid.forEach(v => scrubbers([v], v));
+
+// Progress bars: one under each video. Dragging (or clicking) any bar moves every video of its group to the same moment.
+function scrubbers(vids, lead) {
+  const bars = vids.map(v => {
+    const s = document.createElement("div");
+    s.className = "scrub"; s.tabIndex = 0;
+    s.setAttribute("role", "slider");
+    s.setAttribute("aria-label", vids.length > 1 ? "Position of all videos in this group" : "Video position");
+    s.setAttribute("aria-valuemin", "0"); s.setAttribute("aria-valuemax", "100"); s.setAttribute("aria-valuenow", "0");
+    s.append(document.createElement("i"), document.createElement("b"));
+    v.insertAdjacentElement("afterend", s);
+    return s;
+  });
+  const frac = () => (isFinite(lead.duration) && lead.duration > 0 ? Math.min(1, lead.currentTime / lead.duration) : 0);
+  let drag = null, raf = 0, want = null, resume = false;
+  const paint = f => bars.forEach(s => { s.style.setProperty("--p", f); s.setAttribute("aria-valuenow", String(Math.round(f * 100))); });
+  const loop = () => { paint(drag ?? frac()); raf = (!lead.paused || drag !== null) ? requestAnimationFrame(loop) : 0; };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  ["play", "pause", "seeked", "timeupdate", "loadedmetadata"].forEach(e => lead.addEventListener(e, kick));
+  // Seek all videos to the latest wanted position; while one seek is running, only the newest request is kept.
+  const apply = () => {
+    if (want === null) return;
+    if (!isFinite(lead.duration)) { lead.addEventListener("loadedmetadata", apply, { once: true }); return; }
+    if (lead.seeking) { lead.addEventListener("seeked", apply, { once: true }); return; }
+    const t = Math.min(lead.duration - 0.05, Math.max(0, want * lead.duration)); want = null;
+    vids.forEach(v => { v.currentTime = t; });
+  };
+  const seekTo = f => {
+    want = f;
+    vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } });
+    requestAnimationFrame(apply);
+  };
+  bars.forEach(s => {
+    const at = e => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+    s.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.add("on");
+      resume = !lead.paused; lead.pause();
+      drag = at(e); kick(); seekTo(drag);
+    });
+    s.addEventListener("pointermove", e => { if (drag === null) return; drag = at(e); seekTo(drag); });
+    const end = () => {
+      if (drag === null) return;
+      drag = null; s.classList.remove("on"); kick();
+      if (resume) lead.play().catch(() => {});
+    };
+    s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end);
+    s.addEventListener("keydown", e => {
+      const step = { ArrowRight: 2, ArrowLeft: -2 }[e.key];
+      if (!step || !isFinite(lead.duration)) return;
+      e.preventDefault(); seekTo(Math.min(1, Math.max(0, (lead.currentTime + step) / lead.duration))); kick();
+    });
+  });
+}
 
 // Synced players: the first video leads; the others follow it. Small drift is corrected by nudging speed.
 function syncGroup(vids) {
@@ -30,6 +85,7 @@ function syncGroup(vids) {
   lead.addEventListener("ratechange", () => rest.forEach(v => { v.playbackRate = lead.playbackRate; }));
   lead.addEventListener("timeupdate", () => { if (!lead.paused) follow(); });
   lead.addEventListener("ended", () => rest.forEach(v => v.pause()));
+  scrubbers(vids, lead);
   return lead;
 }
 
