@@ -215,7 +215,7 @@ figure.mf.mfig h4{margin-bottom:12px;white-space:normal;text-wrap:balance}
 .m15 .txt p{margin:0 0 14px}
 .m15 .pan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .m15 figure{margin:0}
-.m15 .lab{border-bottom:2px solid var(--d-teal);padding-bottom:4px;margin-bottom:8px;white-space:nowrap}
+.m15 .lab{border-bottom:2px solid var(--d-teal);padding-bottom:4px;margin-bottom:8px}
 .m15 img{display:block;width:100%;height:auto;border-radius:4px}
 .m14{display:grid;grid-template-columns:minmax(0,.8fr) 22px minmax(0,1.15fr) 34px minmax(0,1fr);gap:0 10px}
 .m14 .hd{margin:0 0 8px;color:var(--d-muted);align-self:end}
@@ -255,3 +255,23 @@ figure.mf.mfig h4{margin-bottom:12px;white-space:normal;text-wrap:balance}
 .m14 .code{padding:5px 8px}.m14 .code::before{margin-right:7px}.m14 .code code{font-size:10.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .m14 .sk{font-size:11px;padding-left:6px}.m14 .sk b{font-size:12.5px}
 }
+
+/* header without a navigation bar: one quiet theme switch */
+header.hero{position:relative}
+button.theme{position:absolute;top:22px;right:0;font:inherit;background:none;border:0;padding:4px;cursor:pointer;color:var(--text);opacity:.45;display:inline-flex}
+button.theme:hover{opacity:1}
+header.hero h1{padding-right:40px}
+/* results: error distribution */
+h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
+.errd{max-width:560px;display:grid;gap:6px}
+.er{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:14.5px}
+.er .eb{height:14px;background:transparent}
+.er .eb i{display:block;height:100%;border-radius:0 3px 3px 0;background:var(--d-dim)}
+.er.ok .eb i{background:var(--d-teal)}
+.er.bad .eb i{background:var(--d-red)}
+.er .ev{text-align:right;font-variant-numeric:tabular-nums}
+/* slide 15: both photos start at the same height when one label wraps */
+.m15 .pan{grid-template-rows:auto auto}
+.m15 .pan figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin:0}
+.m15 .lab{align-self:end}
+.er.bad{color:inherit}

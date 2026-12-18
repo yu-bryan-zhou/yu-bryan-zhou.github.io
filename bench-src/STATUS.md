@@ -4,23 +4,26 @@ From the Claude Code session on the H100 lab server. It is for Bryan's Codex and
 
 Live page: https://yu-bryan-zhou.github.io/bench/ (commit 482457f). Source: the `bench/` folder of the repo `yu-bryan-zhou/yu-bryan-zhou.github.io`, branch `master`.
 
-The Dec 17 handoff packet (the zip Bryan sent) is the primary source on the benchmark. Read its `project-brief.md` and `presentation/all-slides.md` first. This file adds what the packet lacks: the site's code and state, Bryan's instructions for it, my view of the problem, and what is still unresolved.
+The Dec 17 handoff packet (the zip Bryan sent) is the primary source on the benchmark. Read its `project-brief.md`, `presentation/all-slides.md` and `paper/paper.pdf` first. This file adds what the packet lacks: the site's code and state, Bryan's instructions for it, my view of the problem, and what is still unresolved.
 
 ## 0. Where everything is
 
 | What | Where |
 |---|---|
 | Live page | https://yu-bryan-zhou.github.io/bench/ |
-| Built page (index.html, img/, media/) | `bench/` in this repository |
-| Site builder | `bench-src/` in this repository (this file, `build/`) |
-| Builder inputs, built site with videos, notes, unjudged runs | the private handoff zip `bench-site-handoff-2026-12-17.zip` (1.37 GB) in Bryan's Drive, next to the Dec 17 handoff packet. Ask Bryan for access. It contains the full version of this guide as `HANDOFF.md`, with the private links this public copy leaves out. |
-| Benchmark background | the Dec 17 handoff packet (private): `project-brief.md`, `presentation/all-slides.md`, `presentation/proposal.pptx` |
-| Scored scenes with ground truth | Yuan Guo's round-3 folder on the project Drive (private, holds reference answers) |
+| Live page source | `git@github.com:yu-bryan-zhou/yu-bryan-zhou.github.io.git`, branch `master`: `bench/` is the built page, `bench-src/` the builder and this file |
+| Builder inputs (`src/`) | the Drive zip below |
+| Built site with all videos, my notes, unjudged runs | Bryan's Drive, the folder that holds the Dec 17 packet: `bench-site-handoff-2026-12-17.zip`, 1.37 GB, sha256 `9925280003ccc9a8bed878b86a981895e4bc2039bb53345c8bf307da6e6f66c0`. It also contains this file as `HANDOFF.md`. |
+| Benchmark background | the Dec 17 packet zip in the same Drive folder: `project-brief.md`, `presentation/all-slides.md` (deck text and speaker notes), `presentation/proposal.pptx`, `paper/paper.pdf` |
+| Scored scenes with ground truth | Drive `Round-3-Data-Collection` / `Yuan Guo`: `yuanguo-s06`, `s09`, `s10`, `s11`, each with `scene.json`, `results.json`, `evidence/`, `input/`, `recon/` |
+| Collection instructions | https://docs.google.com/document/d/1h9hMLmVN8xMtsix-oo-ytwE4E9NiBv7Z_g95LX5k95o |
 | Evaluation kit (public) | https://github.com/perception-last-exam/eval-infra-kit (Harbor guide: `harbor/README.md`; image `ghcr.io/perception-last-exam/r2s-base:0.3.2`) |
+| Paper source (private) | `bryanzhou008/real2simbench_apple_review_icml27` |
+| Pages on claude.ai (Bryan's account) | Eval Harness Guide, the source of the Protocol numbers: https://claude.ai/artifact/Kyo8rAyVPVyrZTegGcpnMH. Yuan Guo Scenes, per-question results for s06/s09/s10/s11: https://claude.ai/artifact/LEqTLB1yvP8FEL2qGMUiA5. Frontier reconstruction gallery: https://claude.ai/artifact/4LahnkMr64CQN27XPpZ2Y2. Index of every page: https://claude.ai/artifact/6eQq5gHhkSG19NKSCoX64z |
 
-Reference answers never go in a public place. This copy leaves out private links and unpublished numbers.
+Drive folder IDs are left out of this public file because those folders are shared as "anyone with the link can edit". Ask Bryan for them. To build, unpack the zip's `bench-site/` and use its `build/`, `src/` and `site/media/`.
 
-## 1. What is in the private Drive zip
+## 1. What is in the Drive zip
 
 | Path | What it is |
 |---|---|
@@ -64,9 +67,11 @@ Why it matters, as Bryan argues it in the deck:
 3. **One scene couples every answer.** Single-question benchmarks (VSI-Bench and others) let a model get one number right by recall or by tuning it, with nothing checking the answers against each other. Here, enlarging an onion to fix its size shrinks its gap to the plate. The agent commits to one scene before it knows the questions, and nothing is rescaled. Object and scene scores expose inconsistency: at 90% per measurement, independent errors would still pass an object only 59% of the time (five checks) and a scene 7% (25 checks).
 4. **Every perception skill at once.** Intrinsics, pose, detection, segmentation, counting, metric size, depth, object pose, materials, contact, tracking and state change all have to agree in one program. The weakest skill caps the score.
 
-Where it stands:
-- **The live site's Results table:** 8 judged runs on Yuan's s06, s09, s10 and s11, with Opus 5.5, Fable 5.2 and Sol 6.2. Totals: 20 of 124 measurements (16%), 0 of 38 objects, 0 of 8 scenes.
-- Larger unpublished result tables exist. Their caveats are in the private handoff.
+Where it stands (sources in the packet):
+- **Paper (ICML review draft, 20 scenes, six agents):** best GPT-6.2 Astra at 21.3% of measurements and 3.7% of objects. No agent passes a whole scene, and 34.5% of Astra's measurements are off by more than half. The packet says these rates have not been reproduced from a frozen set of trials.
+- **Deck slide 27 (25 scenes):** a GPT-6.3 Astra row whose speaker notes describe the 20-scene table. The packet says to keep the two sets apart.
+- **Collection:** 572 recorded measurements in 41 scenes, from eight contributors. Only 367 are explicitly marked measured; 175 kitchen values are tentative.
+- **The live site's Results table:** 8 judged runs on Yuan's s06, s09, s10 and s11, with Opus 5.5, Fable 5.2 and Sol 6.2. Totals: 20 of 124 measurements (16%), 0 of 38 objects, 0 of 8 scenes. I chose this small, fully traceable set over the paper's table because of the packet's caveats. Bryan has not ruled on it.
 
 ## 4. My assessment of the live page
 
@@ -82,7 +87,7 @@ A frontier-lab researcher gives the page about a minute and asks:
 How the current page answers them:
 - **No thesis or headline at the top.** The opening strip shows four good-looking kitchen videos (input, Astra 6.3, Carbon, Opus 5.5). Without a measurement next to them they suggest that agents already do this well, the opposite of the point. The "looks right, measures wrong" moment (bench depth built 460 mm, real 973 mm) is buried in Task step 4.
 - **Motivation is a slide deck pasted into a page.** It has seven figures under slide-speak headings, and the slide typos are visible ("Mujuco", "privledged", "precice", "unrecoverabel", "GPT-6 Astra"). The four arguments in §3 are all there, but the reader has to find them.
-- **The Results table is the weakest part.** Three models on four scenes, with entries like "0.0% (0/1)". GPT-6.3 Astra and Gemini 4 Carbon appear in the videos but not in the table. A lab will read this as "not a real benchmark yet".
+- **The Results table was the weakest part.** It had three models on four scenes, with entries like "0.0% (0/1)", and GPT-6.3 Astra and Gemini 4 Carbon appeared in the videos but not in the table. Since Dec 17 evening it leads with the six-agent, 20-scene study.
 - **The scenes overstate what is scored.** Ten scenes are shown, with synced reconstructions. Of these, only Garden walkway (s10) and Courtyard at night (s11) are scored scenes, and the page shows just two of their reference values: bench depth 973.1 mm and wall to trellis post 69.8 mm. The other two scored scenes, s06 and s09, are not shown at all. The two bio-lab scenes have no questions drafted. As far as I know the home kitchen (IMG_2007) and the five robotics videos have no measurements usable on the page; check before relying on this. None of the ten reconstruction sets shows a verdict, so the failures that make the benchmark interesting cannot be seen there.
 - **Ground Truth has the strongest quality evidence, at too much length.** It has 8 tools, 4 galleries of measurement kinds, 2D checks, evidence photos and 5 bullets.
 - **Protocol is in good shape.** It is a compact table with the Harbor format, input, output, 6 h on one H100 80 GB, a pinned public image, central judging, held-out answers and tolerances.
@@ -98,19 +103,25 @@ One argument, top to bottom, each part answering one of the questions in §4:
 5. **Data and ground truth.** Domains and difficulty (night, glass, clutter, objects nobody can look up), the tools, evidence photos, and the reliability numbers: uncertainty at most a quarter of the tolerance, judge agreement, two-judge filtering.
 6. **Run it.** The Harbor table, the command, what a lab returns, and that answers never leave the team.
 
-## 6. Decisions only Bryan can make
+## 6. Decisions
 
-1. **Which numbers go public?** Options: a larger unpublished six-agent table (see the private handoff for its caveats); the site's small traceable set; or the site's set extended with the overnight Astra 6.3 and Carbon runs in `runs/` once they are judged. That would give five models on the same four scenes.
-2. **Which scenes are public examples with their truth values, and which stay held out?** A public page that shows reference values turns those scenes into examples.
-3. **The benchmark's name.** The page uses the placeholder "Metric Real-to-Sim Reconstruction". The private packet lists the options.
-4. **Slide typos.** Fix them on the page ("Mujoco", "privileged", "precise", "unrecoverable", "GPT-6.2 Astra") or keep the slide wording? He has not answered.
-5. **Section structure.** Whether to keep collapsible sections at all, now that the nav banner and Expand/Collapse buttons are out.
+Made by Bryan on Dec 17, evening ("everything public on my website, fix typos yes", "quit being over cautious"):
+- **Numbers:** everything public. Results now leads with the six-agent study on 20 scenes and GPT-6.2 Astra's error distribution, followed by the four-scene table.
+- **Scenes and reference values:** everything public.
+- **Typos:** fixed on the page ("MuJoCo", "Real2Sim", "precise", "unrecoverable", "privileged"). "GPT-6 Astra" is kept: it is a real, older model (the October pilot), not a typo.
+- **Banner:** the navigation bar and the Expand all / Collapse all buttons are gone. A small theme switch sits in the header.
+
+Still open:
+1. **The benchmark's name.** The page uses the placeholder "Metric Real-to-Sim Reconstruction". The packet's `background/naming/` lists the options.
+2. **Section structure.** Whether to keep collapsible sections.
+3. **Who edits.** The laptop agents and the lab-server session both push to this repo. Agree on who owns the restructure in §5 before starting.
+4. **Judging the overnight runs.** Judge the Astra 6.3 and Carbon runs in `runs/` so the four-scene table covers five models.
 
 ## 7. What I am struggling with
 
 - **Losing the argument to the details.** See §4. Recovering it is the main job.
 - **Reading short layout requests.** Several one-line requests had more than one reading, and I guessed wrong twice: which figures share a row, and where the robotics slide goes. When a request is ambiguous, ask with a concrete layout sketch.
-- **No defensible headline number.** The larger unpublished tables carry open caveats. The defensible numbers are small. Judging the overnight Astra and Carbon runs would help most.
+- **No defensible headline number.** The strong numbers (paper, slide 27) carry caveats from the packet itself. The defensible ones are small. Judging the overnight Astra and Carbon runs would help most.
 - **Figure fidelity.** LibreOffice rendering of the deck was refused on the lab server, so the Motivation drawings come from my own pptx-to-SVG converter (`pptx2svg.py`). It supports groups, rectangles, rounded rectangles, ellipses, arcs, arrows, connectors, pictures and text, and fails on anything else. The deck uses Helvetica Neue; the page falls back to Helvetica or Arial. Re-drawing the key figures natively in the page's own style would look sharper.
 - **Repository weight.** The videos live as plain files in Bryan's personal site repo, about 100 MB so far; every replaced video adds to its history. Git LFS is not an option because Pages serves LFS pointers, not files.
 - **Quality claims I have not re-traced.** The Ground Truth bullets "126 of 127 readings matched an exact geometry script within 0.1%" and "29 of 91 queries dropped because two judges disagreed" come from earlier sessions' checks of Yuan's scenes. Re-verify them before the page leans on them.
@@ -122,7 +133,7 @@ One argument, top to bottom, each part answering one of the questions in §4:
 - On figures: "I think the visuals you generated on the webpage are of much lower quality actually than my original images in the slides. you should use those real images when you can"; his slide figures are "a lower floor"; "make it less slide like, remove boarders around figures and unify the background color so we support both dark and light versions for all figures"; "adjust the text size and figure size so everything naturally fits into the webpage, not like a slide deck".
 - Layout he asked for today: the barrel and the asymmetry-of-verification chart on the same row. The loop is not inside the barrel figure. The robotics training/test-time figure is in the same row as visual coding. The barrel heading reads "Visual coding and agentic robotics are both bottlenecked by precise perception". In the top strip, Claude Opus 5.5 replaced Gemini 4 Neon ("Claude 5.2 fable or 5.5 opus if you have"). The Fable 5.2 run on that kitchen stopped before producing a scene.
 - Reports and pages in general (`~/.claude/CLAUDE.md`): "ample examples and explicitly show all failures visually ... concise text and much more visual examples".
-- Privacy: no personal emails on pages; check photos for faces, people, location stickers and EXIF. Internal handoff media stays internal unless cleared.
+- Privacy: no personal emails on pages; check photos for faces, people, location stickers and EXIF. Internal handoff media stays internal unless cleared. Never link the HF dataset `shirman/exploitgym-answers`.
 - Commits: author `bryanzhou008` only, no AI attribution lines anywhere, including PR text.
 - Model naming in our own text: "GPT-6.2 Astra", not "GPT-6 Astra".
 

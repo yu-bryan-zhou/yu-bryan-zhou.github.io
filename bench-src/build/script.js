@@ -1,9 +1,3 @@
-// Expand / collapse all sections.
-document.querySelectorAll("nav.top button[data-all]").forEach(b => b.addEventListener("click", () => {
-  const open = b.dataset.all === "1";
-  document.querySelectorAll("details").forEach(d => { d.open = open; });
-}));
-
 // Scene grid: play a clip only while it is on screen.
 const grid = [...document.querySelectorAll(".dgrid video")];
 if ("IntersectionObserver" in window) {

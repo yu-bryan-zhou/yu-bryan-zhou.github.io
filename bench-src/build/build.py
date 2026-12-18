@@ -284,8 +284,13 @@ _mot = motfigs.build(IMG)
 _fig = lambda k, tag="h4": f'<figure class="mf wide mfig"><{tag}>{esc(_mot[k][0])}</{tag}>{_mot[k][1]}</figure>'
 # Bryan, 2026-12-17: a 2 x 2 grid. Row 1: the barrel beside the asymmetry-of-verification chart.
 # Row 2: visual coding (the loop, bullets, conclusion) beside agentic robotics (training and test time).
+TYPOS = {"Mujuco …..": "MuJoCo …", "Real2sim data": "Real2Sim data", "precice": "precise",
+         "unrecoverabel": "unrecoverable", "privledged": "privileged"}
 deck_motivation = (f'<div class="mgrid">{_fig("barrel")}{_fig("verify")}{_fig("coding")}{_fig("robotics")}</div>\n'
                    + "\n".join(_fig(k) for k in ("dims", "coupled", "skills")))
+for _a, _b in TYPOS.items():
+    assert _a in deck_motivation, _a
+    deck_motivation = deck_motivation.replace(_a, _b)
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
 gt_evidence = gt.evidence_html(IMG, ev_tiles)
@@ -363,6 +368,20 @@ rows_html = "".join(f'<tr><td>{esc(MODELS[k][0])}</td><td>{esc(AGENT[k])}</td><t
 table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
 <tbody>{rows_html}</tbody></table></div>"""
 
+# six agents on the same 20 scenes, each in its own harness (ICML 2027 submission, Table 1; deck slide 27 notes)
+STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigravity, high", 20.3, 3.1),
+         ("Claude Fable 5.2", "Claude Code, max", 17.4, 2.2), ("Gemini 4 Neon", "Antigravity, xhigh", 16.9, 2.8),
+         ("GPT-6.2 Sol", "Codex, max", 14.6, 2.0), ("Claude Opus 5.5", "Claude Code, max", 10.8, 0.5)]
+study_rows = "".join(f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>0.0%</td><td>{o:.1f}%</td><td>{x:.1f}%</td></tr>' for m, a, x, o in STUDY)
+study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
+<tbody>{study_rows}</tbody></table></div>"""
+# GPT-6.2 Astra's absolute relative error on the same 20 scenes, share of its measurements (deck slide 28)
+ERR = [("≤5%", 8.6, "ok"), ("5–10%", 12.7, "ok"), ("10–25%", 17.9, ""), ("25–50%", 26.3, ""), ("50–100%", 24.8, "bad"), (">100%", 9.7, "bad")]
+assert abs(sum(v for _, v, _ in ERR) - 100) < 0.05 and abs(ERR[0][1] + ERR[1][1] - 21.3) < 0.05 and abs(ERR[4][1] + ERR[5][1] - 34.5) < 0.05
+err_html = '<div class="errd">' + "".join(
+    f'<div class="er {c}"><span class="el">{esc(l)}</span><span class="eb"><i style="width:{v / 26.3 * 100:.1f}%"></i></span><span class="ev">{v:.1f}%</span></div>'
+    for l, v, c in ERR) + "</div>"
+
 grid = "".join(f"""<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption><b>{esc(t)}</b><span>{esc(kind)}, {dur(fr)}</span></figcaption></figure>""" for k, t, kind, fr, _ in SCENES)
 
@@ -409,9 +428,9 @@ body = f"""<title>{TITLE}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>{STYLE}</style>
 <div class="wrap">
-<nav class="top"><a href="#task">Task</a><a href="#motivation">Motivation</a><a href="#scenes">Scenes</a><a href="#results">Results</a><a href="#ground-truth">Ground Truth</a><a href="#protocol">Protocol</a><span class="sp"></span><button class="tx" data-all="1">Expand all</button><button class="tx" data-all="0">Collapse all</button><button class="tx theme" aria-label="Toggle light/dark mode">{MOON}</button></nav>
 
 <header class="hero">
+<button class="theme" aria-label="Toggle light/dark mode">{MOON}</button>
 <h1>{TITLE}</h1>
 <p class="sub">Coding agents rebuild a real scene from one phone video as a metric 3D scene. Hidden on-site measurements score it.</p>
 <div class="herov" id="hero">{hero}</div>
@@ -437,6 +456,12 @@ body = f"""<title>{TITLE}</title>
 </details>
 
 <details class="sec" id="results" open><summary>Results</summary>
+{study_table}
+<p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (counts exactly); an object needs all its measurements, a scene all of them.</p>
+<h4 class="rh">How far off GPT-6.2 Astra's measurements are</h4>
+{err_html}
+<p class="cap1">Share of its measurements on the same 20 scenes, by relative error. 21.3% are within 10%; 34.5% are off by more than half.</p>
+<h4 class="rh">The four scenes on this page</h4>
 {table}
 <p class="cap1">{n_scene} runs on 4 scenes, {N} measurements. Correct within ±5% or ±10%; an object needs all its measurements, a scene all its objects.</p>
 <details class="sub" open><summary>Where agents fail</summary>
