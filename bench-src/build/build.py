@@ -351,25 +351,6 @@ def dur(frames):
     return f"{round(frames / 30)} s"
 
 
-# results: one row per model, three levels (as in the deck's results slide)
-AGENT = {"opus55": "Claude Code, max", "fable52": "Claude Code, max", "sol62": "Codex, xhigh"}
-by_model = {}
-for r in runs:
-    m = by_model.setdefault(r["model"], dict(ok=0, n=0, obj=0, nobj=0, sc=0, nsc=0))
-    m["ok"] += r["ok"]; m["n"] += r["n"]; m["obj"] += r["obj"]; m["nobj"] += r["nobj"]
-    m["sc"] += r["obj"] == r["nobj"]; m["nsc"] += 1
-assert sum(m["n"] for m in by_model.values()) == N
-
-
-def frac(a, b):
-    return f'{pct(a / b, 1)} <span class="fr">({a}/{b})</span>'
-
-
-rows_html = "".join(f'<tr><td>{esc(MODELS[k][0])}</td><td>{esc(AGENT[k])}</td><td>{frac(m["sc"], m["nsc"])}</td><td>{frac(m["obj"], m["nobj"])}</td><td>{frac(m["ok"], m["n"])}</td></tr>'
-                    for k, m in sorted(by_model.items(), key=lambda kv: -kv[1]["ok"] / kv[1]["n"]))
-table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
-<tbody>{rows_html}</tbody></table></div>"""
-
 # six agents on the same 20 scenes, each in its own harness (ICML 2027 submission, Table 1; deck slide 27 notes)
 STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigravity, high", 20.3, 3.1),
          ("Claude Fable 5.2", "Claude Code, max", 17.4, 2.2), ("Gemini 4 Neon", "Antigravity, xhigh", 16.9, 2.8),
@@ -468,9 +449,6 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="results" open><summary>Results</summary>
 {study_table}
 <p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (counts exactly); an object needs all its measurements, a scene all of them.</p>
-<h4 class="rh">The four scenes on this page</h4>
-{table}
-<p class="cap1">{n_scene} runs on 4 scenes, {N} measurements. Correct within ±5% or ±10%; an object needs all its measurements, a scene all its objects.</p>
 <details class="sub" open><summary>Where agents fail</summary>
 {fails_html}
 </details>
