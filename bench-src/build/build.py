@@ -404,6 +404,7 @@ replays = "".join(replay(*sc_, open_=i < 2) for i, sc_ in enumerate(SCENES[:2]))
 AC = ["astra63", "gemini4carbon"]
 HERO_SETS = [("sink", "Home kitchen", AC + ["opus55"], False), ("s06", "Apartment", AC + ["fable52"], False),
              ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Cooking", AC + ["fable52"], False),
+             ("r6995", "Parts cabinet", AC + ["gemini4neon"], False),            # IMG_6995; Astra = GPU rerun (Bryan 2026-12-17)
              ("lab1172", "Biology lab bench", AC + ["sol62"], False),    # IMG_1172; Opus 5.5 run pending (2026-12-17)
              ("bbq", "Courtyard barbecue", ["opus55", "sol62"], True),   # xiaoliang-s07; Astra + Carbon runs pending
              ("garage", "Parking garage", ["opus55", "sol62"], True)]    # xiaoliang-s03; plates pre-blurred by the collector

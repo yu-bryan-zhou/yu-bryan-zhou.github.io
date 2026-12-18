@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-17 | lab-server | Top strip: Parts cabinet tab (IMG_6995: input, GPT-6.3 Astra GPU run, Gemini 4 Carbon, Gemini 4 Neon); no people | bench-src/build/build.py, bench/media | done, this commit |
 | 2026-12-17 | lab-server | Top strip: two more tabs, Courtyard barbecue (xiaoliang-s07) and Parking garage (xiaoliang-s03): input, Opus 5.5, GPT-6.2 Sol, 16:9 three across (stacked on phones); no people, other cars' plates pre-blurred in the source; Astra + Carbon runs pending on the A6000 | bench-src/build/build.py, style.css, bench/media | done, this commit |
 | 2026-12-17 | lab-server | Results: per-model table for the four scenes on this page removed | bench-src/build/build.py | done, this commit |
 | 2026-12-17 | lab-server | Results: average cost per run for the six models, from our own 71 finished runs (bench-src/src/costs/runs.csv); top strip: fifth tab Biology lab bench (IMG_1172: Astra, Carbon, Sol; Opus 5.5 run in progress) | bench-src/build/build.py, bench-src/src/costs/ | done, this commit |
