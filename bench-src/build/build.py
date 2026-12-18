@@ -368,7 +368,7 @@ study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><t
 # Average cost per finished run for the same six agents, from our own runs (bench-src/src/costs/runs.csv: every finished,
 # fully counted run on this server at the study's settings; list prices from the kit's harbor/prices.json, 2026-12-17)
 COSTRUNS = list(csv.DictReader(open(ROOT / "src" / "costs" / "runs.csv")))
-COST_EFFORT = {"GPT-6.2 Astra": "max", "GPT-6.3 Astra": "max", "Gemini 4 Carbon": "high", "Claude Fable 5.2": "max", "Gemini 4 Neon": "xhigh", "GPT-6.2 Sol": "max", "Claude Opus 5.5": "max"}
+COST_EFFORT = {"GPT-6.2 Astra": "max", "Gemini 4 Carbon": "high", "Claude Fable 5.2": "max", "Gemini 4 Neon": "xhigh", "GPT-6.2 Sol": "max", "Claude Opus 5.5": "max"}
 
 
 def cost_row(m, a):
@@ -379,7 +379,6 @@ def cost_row(m, a):
 
 
 COST_AGENTS = [(m, a) for m, a, _, _ in STUDY]
-COST_AGENTS.insert([m for m, _ in COST_AGENTS].index("GPT-6.2 Astra") + 1, ("GPT-6.3 Astra", "Codex, max"))   # not in the study; Bryan 2026-12-18
 cost_rows = "".join(cost_row(m, a) for m, a in COST_AGENTS)
 assert len(COSTRUNS) == sum(1 for r in COSTRUNS if r["model"] in COST_EFFORT and r["effort"] == COST_EFFORT[r["model"]])
 n_cost_runs, n_cost_scenes = len(COSTRUNS), len({r["scene"] for r in COSTRUNS})
@@ -531,7 +530,7 @@ body = f"""<title>{TITLE}</title>
 <p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (counts exactly); an object needs all its measurements, a scene all of them.</p>
 <h4 class="rh">Average cost per run</h4>
 {cost_table}
-<p class="cap1">Our own finished runs of the same agents, plus GPT-6.3 Astra: {n_cost_runs} runs on {n_cost_scenes} of our own scenes, a different set from the study above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
+<p class="cap1">Our own finished runs of the same agents: {n_cost_runs} runs on {n_cost_scenes} of our own scenes, a different set from the study above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
 <details class="sub" open><summary>Where agents fail</summary>
 {fails_html}
 </details>
