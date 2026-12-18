@@ -421,7 +421,7 @@ HERO_SETS = [("sink", "Meal prep", AC + ["opus55"], False), ("s06", "Studio apar
              ("courtyard", "Courtyard at night", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
-             ("cat", "Cat corner", soon("astra63", "gemini4carbon", "opus55"), False),   # Bryan's video; Astra + Carbon running
+             ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
              ("ym04", "Bathroom vanity", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
              ("xl08", "Living room", soon("opus55", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
