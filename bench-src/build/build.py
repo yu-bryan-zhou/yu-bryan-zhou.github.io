@@ -426,7 +426,7 @@ HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Mea
              ("ym04", "Bathroom", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
              ("xl08", "Living room", soon("opus55", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", soon("opus55", "sol62"), True),            # xiaoliang-s06
-             ("xl04", "Office cubicle", soon("opus55", "sol62"), True),           # xiaoliang-s04
+             ("xl04", "Office", soon("opus55", "sol62"), True),           # xiaoliang-s04
              ("xl02", "Dorm room", soon("opus55", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
 
 
