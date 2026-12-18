@@ -444,19 +444,19 @@ def soon(*models):
 HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Meal prep) tab removed, Bryan 2026-12-18
              ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
              ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
-             ("lab1172", "Biology lab", AC + ["sol62"] + soon("opus55"), False),   # IMG_1172; Opus 5.5 running on the A6000 since 2026-12-18 (unbounded prompt)
-             ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
+             ("lab1172", "Biology lab", AC + soon("opus55"), False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 run lost to a harness pause, rerun undecided
+             ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus55"], True),  # xiaoliang-s07; Sol removed (Bryan 2026-12-18)
              ("garage", "Parking garage", ["astra63", "gemini4carbon"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
-             ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus55", "sol62"], False),  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
+             ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus55"], False),  # Sol removed (Bryan 2026-12-18)  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
-             ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token
+             ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon and Opus runs lost to harness failures, rerun undecided
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
-             ("ym04", "Bathroom", ["astra63"] + soon("gemini4carbon"), False),  # yiminwang-s04; Astra from the A6000 batch 2026-12-18, Carbon queued
-             ("xl08", "Living room", ["astra63"] + soon("gemini4carbon", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
-             ("xl06", "Gym studio", ["astra63"] + soon("gemini4carbon", "sol62"), True),            # xiaoliang-s06
-             ("xl04", "Cubicle office", ["astra63"] + soon("gemini4carbon", "sol62"), True),           # xiaoliang-s04
-             ("xl02", "Dorm room", ["astra63"] + soon("gemini4carbon", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
+             ("ym04", "Bathroom", AC, False),  # yiminwang-s04; A6000 batch 2026-12-18
+             ("xl08", "Living room", AC, True),           # xiaoliang-s08 (runs on the collector's GitHub only)
+             ("xl06", "Gym studio", AC, True),            # xiaoliang-s06
+             ("xl04", "Cubicle office", AC, True),           # xiaoliang-s04
+             ("xl02", "Dorm room", AC, True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
 
 
 # runs not directly comparable with the rest of their tab: the note goes in the tile caption
@@ -471,7 +471,7 @@ def hero_set(i, key, models, land):
         (f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{pre}"></video>' if ph is None else
          f'<figure><div class="hph" style="background-image:url(media/{key}-input.jpg)" role="img" aria-label="{esc(c)}: {esc(ph)}"><span>{esc(ph)}</span></div>')
         + f'<figcaption>{esc(c)}</figcaption></figure>' for k, c, ph in cols)
-    cls = "herov land" if land else ("herov n5" if len(cols) == 5 else "herov")   # five portrait tiles: one row of five
+    cls = ("herov land n4" if len(cols) == 4 else "herov land") if land else ("herov n5" if len(cols) == 5 else "herov")   # five portrait tiles: one row of five
     return f'<div class="{cls}" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
 
 

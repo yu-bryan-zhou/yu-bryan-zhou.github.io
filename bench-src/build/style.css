@@ -110,8 +110,9 @@ p.sub{font-size:18px;margin:0 0 18px;max-width:48em}
 .herov video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:var(--panel)}
 .herov figcaption{font-size:14.5px;margin-top:4px;font-weight:600}
 .herov.land{grid-template-columns:repeat(3,minmax(0,1fr))}
+.herov.land.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .herov.land video{aspect-ratio:16/9}
-@media (max-width:640px){.herov.land{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.herov.land,.herov.land.n4{grid-template-columns:minmax(0,1fr)}}
 .pipe{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.35fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:start;gap:0 6px;margin:4px 0 18px}
 .pipe figure{margin:0;min-width:0}
 .pipe .pl{font-weight:600;font-size:15px;margin-bottom:6px;white-space:nowrap}

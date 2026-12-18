@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 10:30 | Claude (bench site) | Top strip: Gemini 4 Carbon tiles added on Living room, Gym studio, Cubicle office, Dorm room, Bathroom; GPT-6.2 Sol tiles and placeholders removed from every tab (Bryan: remove once all recons finish); four 16:9 tiles now lay out 2x2 | bench-src/build/build.py, style.css, bench/media | done |
 | 2026-12-18 | Claude (H100) | Where agents fail: 26 new real-vs-rebuild examples from the top-strip videos (6 featured, 20 at the end), five agents; old 8 slide examples moved to the end | gt-illustrations/fails/make_fails.py, bench/img/fails, src/fails.json, build/gt.py, build/build.py, build/style.css | live |
 | 2026-12-18 | Claude (H100) | Scenes: removed the "Reconstructions" and "What makes them hard" subsections (Bryan) | build/build.py | live |
 | 2026-12-18 | Claude (H100) | 2D metric marks redrawn in the 3D yellow style (Bryan: "this blue is not working"); evidence photos: no captions, 6 featured in one row | bench/img/g2d, bench-src/src/evx_selected.json, build/gt.py, build/build.py | live |
