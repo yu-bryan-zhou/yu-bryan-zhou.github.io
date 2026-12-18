@@ -302,6 +302,12 @@ for _a, _b in TYPOS.items():
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
 gt_twod = gt.twod_html(IMG)
+_g2d = json.loads((ROOT / "src" / "g2d" / "index.json").read_text())
+_g2d_sel = json.loads((ROOT / "src" / "g2d" / "selected.json").read_text())
+g2d_html = gt.g2d_html(_g2d, SITE, _g2d_sel)
+g2d_rest = [k for k in _g2d if k not in set(_g2d_sel)]
+g2d_rest_html = gt.g2d_html(_g2d, SITE, g2d_rest)
+n_g2d_rest = len(g2d_rest)
 _gtx = json.loads((ROOT / "src" / "gtx" / "index.json").read_text())
 _gtx_sel = json.loads((ROOT / "src" / "gtx" / "selected.json").read_text())
 n_gtx, gtx_html = gt.gtx_html(_gtx, SITE, set(_gtx_sel))
@@ -562,7 +568,10 @@ body = f"""<title>{TITLE}</title>
 <p class="cap0">Labelled questions, each drawn on a frame of its input video: yellow marks what is measured, the label is the measured value. {n_gtx_rest} more are at the end of the page.</p>
 {gtx_html}
 </details>
-{gt_twod}
+<details class="sub" open><summary>2D metrics</summary>
+<p class="cap0">Measured on one frame of the input video, in pixels or colour: cyan marks what is measured, the label is the value on the real frame. {n_g2d_rest} more are at the end of the page.</p>
+{g2d_html}
+</details>
 <details class="sub" open><summary>Evidence photos</summary>
 <p class="cap0">Photos taken on site while measuring. All {n_evx} are at the end of the page.</p>
 {evx_html}
@@ -585,11 +594,15 @@ body = f"""<title>{TITLE}</title>
 <details class="sub"><summary>3D metrics ({n_gtx_rest})</summary>
 {gtx_rest_html}
 </details>
+<details class="sub"><summary>2D metrics ({n_g2d_rest})</summary>
+{g2d_rest_html}
+</details>
 <details class="sub"><summary>Evidence photos ({n_evx})</summary>
 {evx_all_html}
 </details>
 <details class="sub"><summary>Earlier slide examples</summary>
 {gt_kinds}
+{gt_twod}
 </details>
 </details>
 </div>

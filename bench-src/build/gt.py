@@ -279,3 +279,14 @@ def evx_html(items, keys):
         figs.append(f'<figure style="--a:{v["w"] / v["h"]:.4f}"><img src="img/evx/{esc(v["img"])}" alt="{esc(v["caption"] or "Evidence photo")}" '
                     f'loading="lazy"><figcaption>{esc(re.sub(r"(\d) (mm|cm|g|mL|kg)$", "\\1\u00a0\\2", v["caption"]))}</figcaption></figure>')
     return f'<div class="xgrid">{"".join(figs)}</div>'
+
+
+# ------------------------------------------------------------------ 2D metrics (3d/gt-illustrations/draw2d.py; Bryan, 2026-12-18)
+def g2d_html(index, site, keys):
+    """One frame of the input video, measured in pixels or colour; cyan marks. Caption = what is measured."""
+    figs = []
+    for k in keys:
+        v = index[k]; w, h = Image.open(site / "img" / "g2d" / v["img"]).size
+        figs.append(f'<figure style="--a:{w / h:.4f}"><img src="img/g2d/{esc(v["img"])}" alt="{esc(v["label"])}" loading="lazy">'
+                    f'<figcaption>{esc(v["label"])}</figcaption></figure>')
+    return f'<div class="xgrid">{"".join(figs)}</div>'

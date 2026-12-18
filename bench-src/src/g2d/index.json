@@ -1,0 +1,1333 @@
+{
+ "xiaoliang-s02-area-2": {
+  "scene": "xiaoliang-s02",
+  "kind": "area",
+  "label": "Toilet paper holder area",
+  "value": 10464,
+  "unit": "px2",
+  "frame": 145,
+  "img": "xiaoliang-s02-area-2.jpg"
+ },
+ "xiaoliang-s02-area-3": {
+  "scene": "xiaoliang-s02",
+  "kind": "area",
+  "label": "Toilet paper roll area",
+  "value": 25600,
+  "unit": "px2",
+  "frame": 145,
+  "img": "xiaoliang-s02-area-3.jpg"
+ },
+ "xiaoliang-s02-area-4": {
+  "scene": "xiaoliang-s02",
+  "kind": "area",
+  "label": "Mirror area",
+  "value": 35264,
+  "unit": "px2",
+  "frame": 20,
+  "img": "xiaoliang-s02-area-4.jpg"
+ },
+ "xiaoliang-s02-gap-2": {
+  "scene": "xiaoliang-s02",
+  "kind": "gap",
+  "label": "Bottle to mirror gap",
+  "value": 160,
+  "unit": "px",
+  "frame": 30,
+  "img": "xiaoliang-s02-gap-2.jpg"
+ },
+ "xiaoliang-s02-gap-3": {
+  "scene": "xiaoliang-s02",
+  "kind": "gap",
+  "label": "Mirror to white paper towel roll gap",
+  "value": 336,
+  "unit": "px",
+  "frame": 20,
+  "img": "xiaoliang-s02-gap-3.jpg"
+ },
+ "xiaoliang-s02-gap-4": {
+  "scene": "xiaoliang-s02",
+  "kind": "gap",
+  "label": "Bottle to white paper towel roll gap",
+  "value": 261,
+  "unit": "px",
+  "frame": 14,
+  "img": "xiaoliang-s02-gap-4.jpg"
+ },
+ "xiaoliang-s02-edge-1": {
+  "scene": "xiaoliang-s02",
+  "kind": "edge",
+  "label": "Toilet to top edge",
+  "value": 36,
+  "unit": "px",
+  "frame": 103,
+  "img": "xiaoliang-s02-edge-1.jpg"
+ },
+ "xiaoliang-s02-edge-2": {
+  "scene": "xiaoliang-s02",
+  "kind": "edge",
+  "label": "White towel to top edge",
+  "value": 52,
+  "unit": "px",
+  "frame": 138,
+  "img": "xiaoliang-s02-edge-2.jpg"
+ },
+ "xiaoliang-s02-corner-1": {
+  "scene": "xiaoliang-s02",
+  "kind": "corner",
+  "label": "White towel to top left corner",
+  "value": 468,
+  "unit": "px",
+  "frame": 138,
+  "img": "xiaoliang-s02-corner-1.jpg"
+ },
+ "xiaoliang-s02-colour-2": {
+  "scene": "xiaoliang-s02",
+  "kind": "colour",
+  "label": "Mirror colour",
+  "value": [
+   64,
+   1,
+   5
+  ],
+  "unit": "Lab",
+  "frame": 25,
+  "img": "xiaoliang-s02-colour-2.jpg"
+ },
+ "xiaoliang-s02-patch-1": {
+  "scene": "xiaoliang-s02",
+  "kind": "patch",
+  "label": "Floor colour patch",
+  "value": [
+   46,
+   4,
+   7
+  ],
+  "unit": "Lab",
+  "frame": 12,
+  "img": "xiaoliang-s02-patch-1.jpg"
+ },
+ "xiaoliang-s03-area-1": {
+  "scene": "xiaoliang-s03",
+  "kind": "area",
+  "label": "Paper towel roll area",
+  "value": 83936,
+  "unit": "px2",
+  "frame": 113,
+  "img": "xiaoliang-s03-area-1.jpg"
+ },
+ "xiaoliang-s03-area-2": {
+  "scene": "xiaoliang-s03",
+  "kind": "area",
+  "label": "Cardboard box area",
+  "value": 55792,
+  "unit": "px2",
+  "frame": 141,
+  "img": "xiaoliang-s03-area-2.jpg"
+ },
+ "xiaoliang-s03-area-4": {
+  "scene": "xiaoliang-s03",
+  "kind": "area",
+  "label": "Bottle area",
+  "value": 178288,
+  "unit": "px2",
+  "frame": 91,
+  "img": "xiaoliang-s03-area-4.jpg"
+ },
+ "xiaoliang-s03-gap-1": {
+  "scene": "xiaoliang-s03",
+  "kind": "gap",
+  "label": "Cardboard box to paper towel roll gap",
+  "value": 164,
+  "unit": "px",
+  "frame": 141,
+  "img": "xiaoliang-s03-gap-1.jpg"
+ },
+ "xiaoliang-s03-gap-2": {
+  "scene": "xiaoliang-s03",
+  "kind": "gap",
+  "label": "Water bottle to bottle gap",
+  "value": 375,
+  "unit": "px",
+  "frame": 84,
+  "img": "xiaoliang-s03-gap-2.jpg"
+ },
+ "xiaoliang-s03-gap-3": {
+  "scene": "xiaoliang-s03",
+  "kind": "gap",
+  "label": "Paper towel roll to water bottle gap",
+  "value": 257,
+  "unit": "px",
+  "frame": 113,
+  "img": "xiaoliang-s03-gap-3.jpg"
+ },
+ "xiaoliang-s03-gap-4": {
+  "scene": "xiaoliang-s03",
+  "kind": "gap",
+  "label": "Cardboard box to water bottle gap",
+  "value": 149,
+  "unit": "px",
+  "frame": 80,
+  "img": "xiaoliang-s03-gap-4.jpg"
+ },
+ "xiaoliang-s03-edge-1": {
+  "scene": "xiaoliang-s03",
+  "kind": "edge",
+  "label": "Paper towel roll to bottom edge",
+  "value": 72,
+  "unit": "px",
+  "frame": 137,
+  "img": "xiaoliang-s03-edge-1.jpg"
+ },
+ "xiaoliang-s03-edge-2": {
+  "scene": "xiaoliang-s03",
+  "kind": "edge",
+  "label": "Cardboard box to right edge",
+  "value": 168,
+  "unit": "px",
+  "frame": 134,
+  "img": "xiaoliang-s03-edge-2.jpg"
+ },
+ "xiaoliang-s03-corner-1": {
+  "scene": "xiaoliang-s03",
+  "kind": "corner",
+  "label": "Cardboard box to top right corner",
+  "value": 438,
+  "unit": "px",
+  "frame": 134,
+  "img": "xiaoliang-s03-corner-1.jpg"
+ },
+ "xiaoliang-s03-colour-1": {
+  "scene": "xiaoliang-s03",
+  "kind": "colour",
+  "label": "Paper towel roll colour",
+  "value": [
+   76,
+   -1,
+   5
+  ],
+  "unit": "Lab",
+  "frame": 137,
+  "img": "xiaoliang-s03-colour-1.jpg"
+ },
+ "xiaoliang-s03-colour-3": {
+  "scene": "xiaoliang-s03",
+  "kind": "colour",
+  "label": "Bottle colour",
+  "value": [
+   11,
+   1,
+   7
+  ],
+  "unit": "Lab",
+  "frame": 91,
+  "img": "xiaoliang-s03-colour-3.jpg"
+ },
+ "xiaoliang-s03-patch-1": {
+  "scene": "xiaoliang-s03",
+  "kind": "patch",
+  "label": "Garage floor colour patch",
+  "value": [
+   81,
+   -2,
+   8
+  ],
+  "unit": "Lab",
+  "frame": 62,
+  "img": "xiaoliang-s03-patch-1.jpg"
+ },
+ "xiaoliang-s04-area-2": {
+  "scene": "xiaoliang-s04",
+  "kind": "area",
+  "label": "Clear water bottle area",
+  "value": 48000,
+  "unit": "px2",
+  "frame": 93,
+  "img": "xiaoliang-s04-area-2.jpg"
+ },
+ "xiaoliang-s04-area-3": {
+  "scene": "xiaoliang-s04",
+  "kind": "area",
+  "label": "Purple marker area",
+  "value": 10720,
+  "unit": "px2",
+  "frame": 32,
+  "img": "xiaoliang-s04-area-3.jpg"
+ },
+ "xiaoliang-s04-area-4": {
+  "scene": "xiaoliang-s04",
+  "kind": "area",
+  "label": "White cup area",
+  "value": 31568,
+  "unit": "px2",
+  "frame": 18,
+  "img": "xiaoliang-s04-area-4.jpg"
+ },
+ "xiaoliang-s04-gap-1": {
+  "scene": "xiaoliang-s04",
+  "kind": "gap",
+  "label": "Purple marker to red sticky note gap",
+  "value": 324,
+  "unit": "px",
+  "frame": 32,
+  "img": "xiaoliang-s04-gap-1.jpg"
+ },
+ "xiaoliang-s04-gap-2": {
+  "scene": "xiaoliang-s04",
+  "kind": "gap",
+  "label": "Red sticky note to white power strip gap",
+  "value": 230,
+  "unit": "px",
+  "frame": 67,
+  "img": "xiaoliang-s04-gap-2.jpg"
+ },
+ "xiaoliang-s04-gap-3": {
+  "scene": "xiaoliang-s04",
+  "kind": "gap",
+  "label": "Pen to red sticky note gap",
+  "value": 157,
+  "unit": "px",
+  "frame": 40,
+  "img": "xiaoliang-s04-gap-3.jpg"
+ },
+ "xiaoliang-s04-gap-4": {
+  "scene": "xiaoliang-s04",
+  "kind": "gap",
+  "label": "Purple marker to white power strip gap",
+  "value": 331,
+  "unit": "px",
+  "frame": 68,
+  "img": "xiaoliang-s04-gap-4.jpg"
+ },
+ "xiaoliang-s04-edge-2": {
+  "scene": "xiaoliang-s04",
+  "kind": "edge",
+  "label": "Clear water bottle to top edge",
+  "value": 64,
+  "unit": "px",
+  "frame": 93,
+  "img": "xiaoliang-s04-edge-2.jpg"
+ },
+ "xiaoliang-s04-corner-1": {
+  "scene": "xiaoliang-s04",
+  "kind": "corner",
+  "label": "Clear water bottle to top right corner",
+  "value": 446,
+  "unit": "px",
+  "frame": 94,
+  "img": "xiaoliang-s04-corner-1.jpg"
+ },
+ "xiaoliang-s04-colour-2": {
+  "scene": "xiaoliang-s04",
+  "kind": "colour",
+  "label": "Red sticky note colour",
+  "value": [
+   65,
+   47,
+   19
+  ],
+  "unit": "Lab",
+  "frame": 33,
+  "img": "xiaoliang-s04-colour-2.jpg"
+ },
+ "xiaoliang-s04-colour-3": {
+  "scene": "xiaoliang-s04",
+  "kind": "colour",
+  "label": "Purple marker colour",
+  "value": [
+   37,
+   20,
+   -31
+  ],
+  "unit": "Lab",
+  "frame": 34,
+  "img": "xiaoliang-s04-colour-3.jpg"
+ },
+ "xiaoliang-s04-patch-1": {
+  "scene": "xiaoliang-s04",
+  "kind": "patch",
+  "label": "Desk colour patch",
+  "value": [
+   82,
+   7,
+   22
+  ],
+  "unit": "Lab",
+  "frame": 27,
+  "img": "xiaoliang-s04-patch-1.jpg"
+ },
+ "xiaoliang-s06-area-1": {
+  "scene": "xiaoliang-s06",
+  "kind": "area",
+  "label": "Black weight area",
+  "value": 76864,
+  "unit": "px2",
+  "frame": 46,
+  "img": "xiaoliang-s06-area-1.jpg"
+ },
+ "xiaoliang-s06-area-2": {
+  "scene": "xiaoliang-s06",
+  "kind": "area",
+  "label": "Wooden box area",
+  "value": 134384,
+  "unit": "px2",
+  "frame": 29,
+  "img": "xiaoliang-s06-area-2.jpg"
+ },
+ "xiaoliang-s06-area-3": {
+  "scene": "xiaoliang-s06",
+  "kind": "area",
+  "label": "Wooden roller box area",
+  "value": 145728,
+  "unit": "px2",
+  "frame": 28,
+  "img": "xiaoliang-s06-area-3.jpg"
+ },
+ "xiaoliang-s06-area-4": {
+  "scene": "xiaoliang-s06",
+  "kind": "area",
+  "label": "Navy backpack area",
+  "value": 39248,
+  "unit": "px2",
+  "frame": 5,
+  "img": "xiaoliang-s06-area-4.jpg"
+ },
+ "xiaoliang-s06-gap-1": {
+  "scene": "xiaoliang-s06",
+  "kind": "gap",
+  "label": "Navy backpack to wooden box gap",
+  "value": 113,
+  "unit": "px",
+  "frame": 31,
+  "img": "xiaoliang-s06-gap-1.jpg"
+ },
+ "xiaoliang-s06-gap-2": {
+  "scene": "xiaoliang-s06",
+  "kind": "gap",
+  "label": "Navy backpack to silver trash bin gap",
+  "value": 370,
+  "unit": "px",
+  "frame": 1,
+  "img": "xiaoliang-s06-gap-2.jpg"
+ },
+ "xiaoliang-s06-gap-3": {
+  "scene": "xiaoliang-s06",
+  "kind": "gap",
+  "label": "Navy backpack to wooden roller box gap",
+  "value": 118,
+  "unit": "px",
+  "frame": 30,
+  "img": "xiaoliang-s06-gap-3.jpg"
+ },
+ "xiaoliang-s06-gap-4": {
+  "scene": "xiaoliang-s06",
+  "kind": "gap",
+  "label": "Black weight to wooden box gap",
+  "value": 343,
+  "unit": "px",
+  "frame": 23,
+  "img": "xiaoliang-s06-gap-4.jpg"
+ },
+ "xiaoliang-s06-edge-1": {
+  "scene": "xiaoliang-s06",
+  "kind": "edge",
+  "label": "Black weight to left edge",
+  "value": 152,
+  "unit": "px",
+  "frame": 33,
+  "img": "xiaoliang-s06-edge-1.jpg"
+ },
+ "xiaoliang-s06-edge-2": {
+  "scene": "xiaoliang-s06",
+  "kind": "edge",
+  "label": "Wooden box to bottom edge",
+  "value": 48,
+  "unit": "px",
+  "frame": 23,
+  "img": "xiaoliang-s06-edge-2.jpg"
+ },
+ "xiaoliang-s06-corner-1": {
+  "scene": "xiaoliang-s06",
+  "kind": "corner",
+  "label": "Black weight to bottom left corner",
+  "value": 392,
+  "unit": "px",
+  "frame": 33,
+  "img": "xiaoliang-s06-corner-1.jpg"
+ },
+ "xiaoliang-s06-colour-1": {
+  "scene": "xiaoliang-s06",
+  "kind": "colour",
+  "label": "Black weight colour",
+  "value": [
+   27,
+   1,
+   -15
+  ],
+  "unit": "Lab",
+  "frame": 46,
+  "img": "xiaoliang-s06-colour-1.jpg"
+ },
+ "xiaoliang-s06-colour-2": {
+  "scene": "xiaoliang-s06",
+  "kind": "colour",
+  "label": "Wooden box colour",
+  "value": [
+   78,
+   10,
+   36
+  ],
+  "unit": "Lab",
+  "frame": 29,
+  "img": "xiaoliang-s06-colour-2.jpg"
+ },
+ "xiaoliang-s06-colour-3": {
+  "scene": "xiaoliang-s06",
+  "kind": "colour",
+  "label": "Wooden roller box colour",
+  "value": [
+   78,
+   11,
+   36
+  ],
+  "unit": "Lab",
+  "frame": 28,
+  "img": "xiaoliang-s06-colour-3.jpg"
+ },
+ "xiaoliang-s06-patch-1": {
+  "scene": "xiaoliang-s06",
+  "kind": "patch",
+  "label": "Floor colour patch",
+  "value": [
+   87,
+   2,
+   -7
+  ],
+  "unit": "Lab",
+  "frame": 1,
+  "img": "xiaoliang-s06-patch-1.jpg"
+ },
+ "xiaoliang-s07-area-1": {
+  "scene": "xiaoliang-s07",
+  "kind": "area",
+  "label": "Wooden cutting board area",
+  "value": 234096,
+  "unit": "px2",
+  "frame": 94,
+  "img": "xiaoliang-s07-area-1.jpg"
+ },
+ "xiaoliang-s07-area-2": {
+  "scene": "xiaoliang-s07",
+  "kind": "area",
+  "label": "Water bottle area",
+  "value": 41024,
+  "unit": "px2",
+  "frame": 42,
+  "img": "xiaoliang-s07-area-2.jpg"
+ },
+ "xiaoliang-s07-area-3": {
+  "scene": "xiaoliang-s07",
+  "kind": "area",
+  "label": "Juice bottle area",
+  "value": 110576,
+  "unit": "px2",
+  "frame": 104,
+  "img": "xiaoliang-s07-area-3.jpg"
+ },
+ "xiaoliang-s07-area-4": {
+  "scene": "xiaoliang-s07",
+  "kind": "area",
+  "label": "Banana bunch area",
+  "value": 246832,
+  "unit": "px2",
+  "frame": 83,
+  "img": "xiaoliang-s07-area-4.jpg"
+ },
+ "xiaoliang-s07-gap-1": {
+  "scene": "xiaoliang-s07",
+  "kind": "gap",
+  "label": "Juice bottle to wooden cutting board gap",
+  "value": 85,
+  "unit": "px",
+  "frame": 108,
+  "img": "xiaoliang-s07-gap-1.jpg"
+ },
+ "xiaoliang-s07-gap-2": {
+  "scene": "xiaoliang-s07",
+  "kind": "gap",
+  "label": "Banana bunch to wooden cutting board gap",
+  "value": 67,
+  "unit": "px",
+  "frame": 86,
+  "img": "xiaoliang-s07-gap-2.jpg"
+ },
+ "xiaoliang-s07-gap-3": {
+  "scene": "xiaoliang-s07",
+  "kind": "gap",
+  "label": "Romanesco to wooden cutting board gap",
+  "value": 144,
+  "unit": "px",
+  "frame": 101,
+  "img": "xiaoliang-s07-gap-3.jpg"
+ },
+ "xiaoliang-s07-gap-4": {
+  "scene": "xiaoliang-s07",
+  "kind": "gap",
+  "label": "Sweet potato to wooden cutting board gap",
+  "value": 316,
+  "unit": "px",
+  "frame": 112,
+  "img": "xiaoliang-s07-gap-4.jpg"
+ },
+ "xiaoliang-s07-edge-1": {
+  "scene": "xiaoliang-s07",
+  "kind": "edge",
+  "label": "Wooden cutting board to bottom edge",
+  "value": 108,
+  "unit": "px",
+  "frame": 94,
+  "img": "xiaoliang-s07-edge-1.jpg"
+ },
+ "xiaoliang-s07-edge-2": {
+  "scene": "xiaoliang-s07",
+  "kind": "edge",
+  "label": "Water bottle to bottom edge",
+  "value": 192,
+  "unit": "px",
+  "frame": 43,
+  "img": "xiaoliang-s07-edge-2.jpg"
+ },
+ "xiaoliang-s07-corner-1": {
+  "scene": "xiaoliang-s07",
+  "kind": "corner",
+  "label": "Water bottle to top left corner",
+  "value": 413,
+  "unit": "px",
+  "frame": 34,
+  "img": "xiaoliang-s07-corner-1.jpg"
+ },
+ "xiaoliang-s07-colour-1": {
+  "scene": "xiaoliang-s07",
+  "kind": "colour",
+  "label": "Water bottle colour",
+  "value": [
+   75,
+   -3,
+   -13
+  ],
+  "unit": "Lab",
+  "frame": 42,
+  "img": "xiaoliang-s07-colour-1.jpg"
+ },
+ "xiaoliang-s07-colour-2": {
+  "scene": "xiaoliang-s07",
+  "kind": "colour",
+  "label": "Wooden cutting board colour",
+  "value": [
+   84,
+   4,
+   19
+  ],
+  "unit": "Lab",
+  "frame": 87,
+  "img": "xiaoliang-s07-colour-2.jpg"
+ },
+ "xiaoliang-s07-colour-3": {
+  "scene": "xiaoliang-s07",
+  "kind": "colour",
+  "label": "Juice bottle colour",
+  "value": [
+   46,
+   32,
+   10
+  ],
+  "unit": "Lab",
+  "frame": 104,
+  "img": "xiaoliang-s07-colour-3.jpg"
+ },
+ "xiaoliang-s07-patch-1": {
+  "scene": "xiaoliang-s07",
+  "kind": "patch",
+  "label": "Picnic table colour patch",
+  "value": [
+   33,
+   1,
+   3
+  ],
+  "unit": "Lab",
+  "frame": 90,
+  "img": "xiaoliang-s07-patch-1.jpg"
+ },
+ "xiaoliang-s08-area-1": {
+  "scene": "xiaoliang-s08",
+  "kind": "area",
+  "label": "Black air fryer area",
+  "value": 299328,
+  "unit": "px2",
+  "frame": 55,
+  "img": "xiaoliang-s08-area-1.jpg"
+ },
+ "xiaoliang-s08-area-2": {
+  "scene": "xiaoliang-s08",
+  "kind": "area",
+  "label": "White sneaker area",
+  "value": 67232,
+  "unit": "px2",
+  "frame": 64,
+  "img": "xiaoliang-s08-area-2.jpg"
+ },
+ "xiaoliang-s08-area-3": {
+  "scene": "xiaoliang-s08",
+  "kind": "area",
+  "label": "Light-blue bowl area",
+  "value": 43808,
+  "unit": "px2",
+  "frame": 59,
+  "img": "xiaoliang-s08-area-3.jpg"
+ },
+ "xiaoliang-s08-area-4": {
+  "scene": "xiaoliang-s08",
+  "kind": "area",
+  "label": "Shoe area",
+  "value": 81600,
+  "unit": "px2",
+  "frame": 66,
+  "img": "xiaoliang-s08-area-4.jpg"
+ },
+ "xiaoliang-s08-gap-3": {
+  "scene": "xiaoliang-s08",
+  "kind": "gap",
+  "label": "Black air fryer to suitcase gap",
+  "value": 222,
+  "unit": "px",
+  "frame": 2,
+  "img": "xiaoliang-s08-gap-3.jpg"
+ },
+ "xiaoliang-s08-gap-4": {
+  "scene": "xiaoliang-s08",
+  "kind": "gap",
+  "label": "Light-blue bowl to umbrella gap",
+  "value": 225,
+  "unit": "px",
+  "frame": 59,
+  "img": "xiaoliang-s08-gap-4.jpg"
+ },
+ "xiaoliang-s08-edge-1": {
+  "scene": "xiaoliang-s08",
+  "kind": "edge",
+  "label": "Black air fryer to top edge",
+  "value": 204,
+  "unit": "px",
+  "frame": 55,
+  "img": "xiaoliang-s08-edge-1.jpg"
+ },
+ "xiaoliang-s08-edge-2": {
+  "scene": "xiaoliang-s08",
+  "kind": "edge",
+  "label": "Shoe to bottom edge",
+  "value": 76,
+  "unit": "px",
+  "frame": 66,
+  "img": "xiaoliang-s08-edge-2.jpg"
+ },
+ "xiaoliang-s08-corner-1": {
+  "scene": "xiaoliang-s08",
+  "kind": "corner",
+  "label": "Black air fryer to bottom right corner",
+  "value": 307,
+  "unit": "px",
+  "frame": 54,
+  "img": "xiaoliang-s08-corner-1.jpg"
+ },
+ "xiaoliang-s08-colour-1": {
+  "scene": "xiaoliang-s08",
+  "kind": "colour",
+  "label": "Black air fryer colour",
+  "value": [
+   7,
+   2,
+   3
+  ],
+  "unit": "Lab",
+  "frame": 54,
+  "img": "xiaoliang-s08-colour-1.jpg"
+ },
+ "xiaoliang-s08-colour-2": {
+  "scene": "xiaoliang-s08",
+  "kind": "colour",
+  "label": "Light-blue bowl colour",
+  "value": [
+   50,
+   -3,
+   -5
+  ],
+  "unit": "Lab",
+  "frame": 88,
+  "img": "xiaoliang-s08-colour-2.jpg"
+ },
+ "xiaoliang-s08-colour-3": {
+  "scene": "xiaoliang-s08",
+  "kind": "colour",
+  "label": "Shoe colour",
+  "value": [
+   38,
+   1,
+   12
+  ],
+  "unit": "Lab",
+  "frame": 65,
+  "img": "xiaoliang-s08-colour-3.jpg"
+ },
+ "xiaoliang-s08-patch-1": {
+  "scene": "xiaoliang-s08",
+  "kind": "patch",
+  "label": "Wooden coffee table colour patch",
+  "value": [
+   22,
+   18,
+   18
+  ],
+  "unit": "Lab",
+  "frame": 39,
+  "img": "xiaoliang-s08-patch-1.jpg"
+ },
+ "yiminwang-s04-area-1": {
+  "scene": "yiminwang-s04",
+  "kind": "area",
+  "label": "Beige hairbrush area",
+  "value": 101856,
+  "unit": "px2",
+  "frame": 3,
+  "img": "yiminwang-s04-area-1.jpg"
+ },
+ "yiminwang-s04-edge-1": {
+  "scene": "yiminwang-s04",
+  "kind": "edge",
+  "label": "Beige hairbrush to left edge",
+  "value": 120,
+  "unit": "px",
+  "frame": 3,
+  "img": "yiminwang-s04-edge-1.jpg"
+ },
+ "yiminwang-s04-corner-1": {
+  "scene": "yiminwang-s04",
+  "kind": "corner",
+  "label": "Beige hairbrush to bottom left corner",
+  "value": 176,
+  "unit": "px",
+  "frame": 43,
+  "img": "yiminwang-s04-corner-1.jpg"
+ },
+ "yiminwang-s04-colour-1": {
+  "scene": "yiminwang-s04",
+  "kind": "colour",
+  "label": "Beige hairbrush colour",
+  "value": [
+   66,
+   12,
+   15
+  ],
+  "unit": "Lab",
+  "frame": 20,
+  "img": "yiminwang-s04-colour-1.jpg"
+ },
+ "yiminwang-s04-patch-1": {
+  "scene": "yiminwang-s04",
+  "kind": "patch",
+  "label": "Countertop colour patch",
+  "value": [
+   69,
+   3,
+   2
+  ],
+  "unit": "Lab",
+  "frame": 77,
+  "img": "yiminwang-s04-patch-1.jpg"
+ },
+ "yuanguo-s06-area-1": {
+  "scene": "yuanguo-s06",
+  "kind": "area",
+  "label": "Package area",
+  "value": 194928,
+  "unit": "px2",
+  "frame": 1,
+  "img": "yuanguo-s06-area-1.jpg"
+ },
+ "yuanguo-s06-area-2": {
+  "scene": "yuanguo-s06",
+  "kind": "area",
+  "label": "Bottle area",
+  "value": 30240,
+  "unit": "px2",
+  "frame": 19,
+  "img": "yuanguo-s06-area-2.jpg"
+ },
+ "yuanguo-s06-area-3": {
+  "scene": "yuanguo-s06",
+  "kind": "area",
+  "label": "Can area",
+  "value": 59104,
+  "unit": "px2",
+  "frame": 36,
+  "img": "yuanguo-s06-area-3.jpg"
+ },
+ "yuanguo-s06-area-4": {
+  "scene": "yuanguo-s06",
+  "kind": "area",
+  "label": "Seasoning jar area",
+  "value": 29808,
+  "unit": "px2",
+  "frame": 51,
+  "img": "yuanguo-s06-area-4.jpg"
+ },
+ "yuanguo-s06-gap-1": {
+  "scene": "yuanguo-s06",
+  "kind": "gap",
+  "label": "Bottle to spaghetti package gap",
+  "value": 93,
+  "unit": "px",
+  "frame": 19,
+  "img": "yuanguo-s06-gap-1.jpg"
+ },
+ "yuanguo-s06-gap-2": {
+  "scene": "yuanguo-s06",
+  "kind": "gap",
+  "label": "Bottle to seasoning jar gap",
+  "value": 213,
+  "unit": "px",
+  "frame": 37,
+  "img": "yuanguo-s06-gap-2.jpg"
+ },
+ "yuanguo-s06-gap-3": {
+  "scene": "yuanguo-s06",
+  "kind": "gap",
+  "label": "Seasoning jar to package gap",
+  "value": 33,
+  "unit": "px",
+  "frame": 30,
+  "img": "yuanguo-s06-gap-3.jpg"
+ },
+ "yuanguo-s06-edge-1": {
+  "scene": "yuanguo-s06",
+  "kind": "edge",
+  "label": "Package to right edge",
+  "value": 136,
+  "unit": "px",
+  "frame": 1,
+  "img": "yuanguo-s06-edge-1.jpg"
+ },
+ "yuanguo-s06-edge-2": {
+  "scene": "yuanguo-s06",
+  "kind": "edge",
+  "label": "Can to right edge",
+  "value": 156,
+  "unit": "px",
+  "frame": 36,
+  "img": "yuanguo-s06-edge-2.jpg"
+ },
+ "yuanguo-s06-colour-1": {
+  "scene": "yuanguo-s06",
+  "kind": "colour",
+  "label": "Seasoning jar colour",
+  "value": [
+   47,
+   15,
+   27
+  ],
+  "unit": "Lab",
+  "frame": 51,
+  "img": "yuanguo-s06-colour-1.jpg"
+ },
+ "yuanguo-s06-colour-2": {
+  "scene": "yuanguo-s06",
+  "kind": "colour",
+  "label": "Can colour",
+  "value": [
+   65,
+   1,
+   -9
+  ],
+  "unit": "Lab",
+  "frame": 33,
+  "img": "yuanguo-s06-colour-2.jpg"
+ },
+ "yuanguo-s06-colour-3": {
+  "scene": "yuanguo-s06",
+  "kind": "colour",
+  "label": "Bottle colour",
+  "value": [
+   60,
+   -2,
+   -17
+  ],
+  "unit": "Lab",
+  "frame": 25,
+  "img": "yuanguo-s06-colour-3.jpg"
+ },
+ "yuanguo-s06-patch-1": {
+  "scene": "yuanguo-s06",
+  "kind": "patch",
+  "label": "Table colour patch",
+  "value": [
+   44,
+   16,
+   34
+  ],
+  "unit": "Lab",
+  "frame": 6,
+  "img": "yuanguo-s06-patch-1.jpg"
+ },
+ "yuanguo-s09-area-1": {
+  "scene": "yuanguo-s09",
+  "kind": "area",
+  "label": "Bamboo cutting board area",
+  "value": 69008,
+  "unit": "px2",
+  "frame": 37,
+  "img": "yuanguo-s09-area-1.jpg"
+ },
+ "yuanguo-s09-area-2": {
+  "scene": "yuanguo-s09",
+  "kind": "area",
+  "label": "Black saucepan handle area",
+  "value": 26272,
+  "unit": "px2",
+  "frame": 68,
+  "img": "yuanguo-s09-area-2.jpg"
+ },
+ "yuanguo-s09-gap-3": {
+  "scene": "yuanguo-s09",
+  "kind": "gap",
+  "label": "Box to jar gap",
+  "value": 75,
+  "unit": "px",
+  "frame": 26,
+  "img": "yuanguo-s09-gap-3.jpg"
+ },
+ "yuanguo-s09-gap-4": {
+  "scene": "yuanguo-s09",
+  "kind": "gap",
+  "label": "Bamboo cutting board to white bowl gap",
+  "value": 339,
+  "unit": "px",
+  "frame": 35,
+  "img": "yuanguo-s09-gap-4.jpg"
+ },
+ "yuanguo-s09-edge-1": {
+  "scene": "yuanguo-s09",
+  "kind": "edge",
+  "label": "Bamboo cutting board to left edge",
+  "value": 124,
+  "unit": "px",
+  "frame": 37,
+  "img": "yuanguo-s09-edge-1.jpg"
+ },
+ "yuanguo-s09-edge-2": {
+  "scene": "yuanguo-s09",
+  "kind": "edge",
+  "label": "Red pot to left edge",
+  "value": 152,
+  "unit": "px",
+  "frame": 9,
+  "img": "yuanguo-s09-edge-2.jpg"
+ },
+ "yuanguo-s09-corner-1": {
+  "scene": "yuanguo-s09",
+  "kind": "corner",
+  "label": "Bamboo cutting board to top right corner",
+  "value": 420,
+  "unit": "px",
+  "frame": 35,
+  "img": "yuanguo-s09-corner-1.jpg"
+ },
+ "yuanguo-s09-colour-1": {
+  "scene": "yuanguo-s09",
+  "kind": "colour",
+  "label": "Bamboo cutting board colour",
+  "value": [
+   60,
+   3,
+   20
+  ],
+  "unit": "Lab",
+  "frame": 36,
+  "img": "yuanguo-s09-colour-1.jpg"
+ },
+ "yuanguo-s09-colour-2": {
+  "scene": "yuanguo-s09",
+  "kind": "colour",
+  "label": "Red pot colour",
+  "value": [
+   47,
+   11,
+   3
+  ],
+  "unit": "Lab",
+  "frame": 8,
+  "img": "yuanguo-s09-colour-2.jpg"
+ },
+ "yuanguo-s09-patch-1": {
+  "scene": "yuanguo-s09",
+  "kind": "patch",
+  "label": "Kitchen floor colour patch",
+  "value": [
+   81,
+   2,
+   13
+  ],
+  "unit": "Lab",
+  "frame": 2,
+  "img": "yuanguo-s09-patch-1.jpg"
+ },
+ "yuanguo-s10-area-1": {
+  "scene": "yuanguo-s10",
+  "kind": "area",
+  "label": "Chair area",
+  "value": 90464,
+  "unit": "px2",
+  "frame": 48,
+  "img": "yuanguo-s10-area-1.jpg"
+ },
+ "yuanguo-s10-area-3": {
+  "scene": "yuanguo-s10",
+  "kind": "area",
+  "label": "White bowl planter area",
+  "value": 18464,
+  "unit": "px2",
+  "frame": 35,
+  "img": "yuanguo-s10-area-3.jpg"
+ },
+ "yuanguo-s10-area-4": {
+  "scene": "yuanguo-s10",
+  "kind": "area",
+  "label": "Black plastic pot area",
+  "value": 55120,
+  "unit": "px2",
+  "frame": 26,
+  "img": "yuanguo-s10-area-4.jpg"
+ },
+ "yuanguo-s10-gap-1": {
+  "scene": "yuanguo-s10",
+  "kind": "gap",
+  "label": "Orange plywood chair to chair gap",
+  "value": 133,
+  "unit": "px",
+  "frame": 61,
+  "img": "yuanguo-s10-gap-1.jpg"
+ },
+ "yuanguo-s10-gap-3": {
+  "scene": "yuanguo-s10",
+  "kind": "gap",
+  "label": "Black iron chair to chair gap",
+  "value": 41,
+  "unit": "px",
+  "frame": 38,
+  "img": "yuanguo-s10-gap-3.jpg"
+ },
+ "yuanguo-s10-gap-4": {
+  "scene": "yuanguo-s10",
+  "kind": "gap",
+  "label": "White bowl planter to pot gap",
+  "value": 157,
+  "unit": "px",
+  "frame": 29,
+  "img": "yuanguo-s10-gap-4.jpg"
+ },
+ "yuanguo-s10-edge-1": {
+  "scene": "yuanguo-s10",
+  "kind": "edge",
+  "label": "Chair to left edge",
+  "value": 112,
+  "unit": "px",
+  "frame": 64,
+  "img": "yuanguo-s10-edge-1.jpg"
+ },
+ "yuanguo-s10-edge-2": {
+  "scene": "yuanguo-s10",
+  "kind": "edge",
+  "label": "White bowl planter to right edge",
+  "value": 200,
+  "unit": "px",
+  "frame": 29,
+  "img": "yuanguo-s10-edge-2.jpg"
+ },
+ "yuanguo-s10-corner-1": {
+  "scene": "yuanguo-s10",
+  "kind": "corner",
+  "label": "Chair to top right corner",
+  "value": 430,
+  "unit": "px",
+  "frame": 39,
+  "img": "yuanguo-s10-corner-1.jpg"
+ },
+ "yuanguo-s10-colour-1": {
+  "scene": "yuanguo-s10",
+  "kind": "colour",
+  "label": "Chair colour",
+  "value": [
+   57,
+   4,
+   -11
+  ],
+  "unit": "Lab",
+  "frame": 66,
+  "img": "yuanguo-s10-colour-1.jpg"
+ },
+ "yuanguo-s10-colour-2": {
+  "scene": "yuanguo-s10",
+  "kind": "colour",
+  "label": "White bowl planter colour",
+  "value": [
+   73,
+   -5,
+   -3
+  ],
+  "unit": "Lab",
+  "frame": 35,
+  "img": "yuanguo-s10-colour-2.jpg"
+ },
+ "yuanguo-s10-colour-3": {
+  "scene": "yuanguo-s10",
+  "kind": "colour",
+  "label": "Black plastic pot colour",
+  "value": [
+   24,
+   0,
+   -4
+  ],
+  "unit": "Lab",
+  "frame": 26,
+  "img": "yuanguo-s10-colour-3.jpg"
+ },
+ "yuanguo-s10-patch-1": {
+  "scene": "yuanguo-s10",
+  "kind": "patch",
+  "label": "White stucco wall colour patch",
+  "value": [
+   76,
+   0,
+   -1
+  ],
+  "unit": "Lab",
+  "frame": 60,
+  "img": "yuanguo-s10-patch-1.jpg"
+ },
+ "yuanguo-s11-area-1": {
+  "scene": "yuanguo-s11",
+  "kind": "area",
+  "label": "Terracotta pot area",
+  "value": 27696,
+  "unit": "px2",
+  "frame": 10,
+  "img": "yuanguo-s11-area-1.jpg"
+ },
+ "yuanguo-s11-area-2": {
+  "scene": "yuanguo-s11",
+  "kind": "area",
+  "label": "White window sill area",
+  "value": 17792,
+  "unit": "px2",
+  "frame": 89,
+  "img": "yuanguo-s11-area-2.jpg"
+ },
+ "yuanguo-s11-edge-1": {
+  "scene": "yuanguo-s11",
+  "kind": "edge",
+  "label": "Terracotta pot to right edge",
+  "value": 152,
+  "unit": "px",
+  "frame": 10,
+  "img": "yuanguo-s11-edge-1.jpg"
+ },
+ "yuanguo-s11-edge-2": {
+  "scene": "yuanguo-s11",
+  "kind": "edge",
+  "label": "White window sill to left edge",
+  "value": 100,
+  "unit": "px",
+  "frame": 89,
+  "img": "yuanguo-s11-edge-2.jpg"
+ },
+ "yuanguo-s11-colour-1": {
+  "scene": "yuanguo-s11",
+  "kind": "colour",
+  "label": "Terracotta pot colour",
+  "value": [
+   16,
+   5,
+   8
+  ],
+  "unit": "Lab",
+  "frame": 25,
+  "img": "yuanguo-s11-colour-1.jpg"
+ },
+ "yuanguo-s11-colour-2": {
+  "scene": "yuanguo-s11",
+  "kind": "colour",
+  "label": "White window sill colour",
+  "value": [
+   68,
+   4,
+   12
+  ],
+  "unit": "Lab",
+  "frame": 88,
+  "img": "yuanguo-s11-colour-2.jpg"
+ },
+ "yuanguo-s11-patch-1": {
+  "scene": "yuanguo-s11",
+  "kind": "patch",
+  "label": "White wall colour patch",
+  "value": [
+   65,
+   2,
+   4
+  ],
+  "unit": "Lab",
+  "frame": 79,
+  "img": "yuanguo-s11-patch-1.jpg"
+ },
+ "yuanyuan-s05-area-2": {
+  "scene": "yuanyuan-s05",
+  "kind": "area",
+  "label": "Cup area",
+  "value": 16816,
+  "unit": "px2",
+  "frame": 11,
+  "img": "yuanyuan-s05-area-2.jpg"
+ },
+ "yuanyuan-s05-edge-1": {
+  "scene": "yuanyuan-s05",
+  "kind": "edge",
+  "label": "Silver order stand to left edge",
+  "value": 128,
+  "unit": "px",
+  "frame": 5,
+  "img": "yuanyuan-s05-edge-1.jpg"
+ },
+ "yuanyuan-s05-colour-2": {
+  "scene": "yuanyuan-s05",
+  "kind": "colour",
+  "label": "Cup colour",
+  "value": [
+   46,
+   3,
+   5
+  ],
+  "unit": "Lab",
+  "frame": 11,
+  "img": "yuanyuan-s05-colour-2.jpg"
+ },
+ "yuanyuan-s05-patch-1": {
+  "scene": "yuanyuan-s05",
+  "kind": "patch",
+  "label": "Black patio table colour patch",
+  "value": [
+   40,
+   4,
+   7
+  ],
+  "unit": "Lab",
+  "frame": 4,
+  "img": "yuanyuan-s05-patch-1.jpg"
+ }
+}
