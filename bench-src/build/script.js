@@ -121,6 +121,8 @@ if (heroBox) {
     leads.get(cur).pause();
     cur.hidden = true; next.hidden = false; cur = next;
     heroBox.querySelectorAll(".hsw button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const strip = b.parentElement;   // on phones the tabs scroll sideways: bring the chosen one into view
+    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});
     const vids = [...next.querySelectorAll("video")];
     vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.currentTime = 0; });
     if (seen) playCur();

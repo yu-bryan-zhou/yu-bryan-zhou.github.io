@@ -400,20 +400,41 @@ replays = "".join(replay(*sc_, open_=i < 2) for i, sc_ in enumerate(SCENES[:2]))
 # column is Opus 5.5 on the home kitchen (the Fable 5.2 run on IMG_2007 left no scene) and Fable 5.2 elsewhere.
 # Media: s06 = yuanguo-s06 (Yuan Guo), cook = IMG_2008 (faces at 42.6-43.9 s and 76.4-77.8 s blurred in cook-input).
 # Top strip: one tab per scene. Each tab shows the input video and the listed agents' renders, all synced.
-# "land" marks 16:9 scenes (shown three across instead of four portrait columns).
+# "land" marks 16:9 scenes (three across instead of four portrait columns). A (model, text) pair is a placeholder
+# tile for a run that is not on the page yet: the scene's own input still, blurred, with the text on it.
 AC = ["astra63", "gemini4carbon"]
+SOON = "Coming soon"
+
+
+def soon(*models):
+    return [(m, SOON) for m in models]
+
+
 HERO_SETS = [("sink", "Home kitchen", AC + ["opus55"], False), ("s06", "Apartment", AC + ["fable52"], False),
              ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Cooking", AC + ["fable52"], False),
-             ("r6995", "Parts cabinet", AC + ["gemini4neon"], False),            # IMG_6995; Astra = GPU rerun (Bryan 2026-12-17)
-             ("lab1172", "Biology lab bench", AC + ["sol62"], False),    # IMG_1172; Opus 5.5 run pending (2026-12-17)
-             ("bbq", "Courtyard barbecue", ["opus55", "sol62"], True),   # xiaoliang-s07; Astra + Carbon runs pending
-             ("garage", "Parking garage", ["opus55", "sol62"], True)]    # xiaoliang-s03; plates pre-blurred by the collector
+             ("r6995", "Electronics bench", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
+             ("lab1172", "Biology lab bench", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
+             ("bbq", "Courtyard barbecue", ["opus55", "sol62"], True),         # xiaoliang-s07; Astra + Carbon running
+             ("garage", "Parking garage", ["opus55", "sol62"], True),          # xiaoliang-s03; plates pre-blurred by the collector
+             ("courtyard", "Courtyard at night", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
+             ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
+             ("r6996", "Bimanual robot arms", AC + ["gemini4neon"], False),
+             ("cat", "Cat corner", soon("astra63", "gemini4carbon", "opus55"), False),   # Bryan's video; Astra + Carbon running
+             ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
+             ("ym04", "Bathroom vanity", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
+             ("xl08", "Living room", soon("opus55", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
+             ("xl06", "Gym studio", soon("opus55", "sol62"), True),            # xiaoliang-s06
+             ("xl04", "Office desk", soon("opus55", "sol62"), True),           # xiaoliang-s04
+             ("xl02", "Dorm walk-through", soon("opus55", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
 
 
 def hero_set(i, key, models, land):
-    cols = [("input", "Input video")] + [(m, MODELS[m][0]) for m in models]
-    figs_ = "".join(f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{"auto" if i == 0 else "none"}"></video>'
-                    f'<figcaption>{esc(c)}</figcaption></figure>' for k, c in cols)
+    cols = [("input", "Input video", None)] + [(m, MODELS[m][0], None) if isinstance(m, str) else (m[0], MODELS[m[0]][0], m[1]) for m in models]
+    pre = "auto" if i == 0 else "none"
+    figs_ = "".join(
+        (f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{pre}"></video>' if ph is None else
+         f'<figure><div class="hph" style="background-image:url(media/{key}-input.jpg)" role="img" aria-label="{esc(c)}: {esc(ph)}"><span>{esc(ph)}</span></div>')
+        + f'<figcaption>{esc(c)}</figcaption></figure>' for k, c, ph in cols)
     cls = "herov land" if land else "herov"
     return f'<div class="{cls}" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
 
