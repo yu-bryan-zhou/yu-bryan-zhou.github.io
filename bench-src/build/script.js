@@ -1,12 +1,35 @@
+const ICON = {
+  pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
+  play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
 // Scene grid: play a clip only while it is on screen.
 const grid = [...document.querySelectorAll(".dgrid video")];
+grid.forEach(v => scrubbers([v], v));
+const gridState = new Map(grid.map(v => [v, pauseControl([v], v, true)]));
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    if (e.isIntersecting) { if (!gridState.get(e.target).user) e.target.play().catch(() => {}); } else e.target.pause();
   }), { threshold: 0.25 });
   grid.forEach(v => io.observe(v));
 } else grid.forEach(v => v.play().catch(() => {}));
-grid.forEach(v => scrubbers([v], v));
+
+// Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.
+// A pause made by the viewer sticks: scrolling away and back does not restart those videos.
+function pauseControl(vids, lead, single) {
+  const st = { user: false };
+  const w = document.createElement("div"); w.className = single ? "vw one" : "vw";
+  vids[0].before(w); w.append(vids[0]);
+  const b = document.createElement("button"); b.type = "button"; b.className = "vt"; w.append(b);
+  let raf = 0;
+  const paint = () => { raf = 0; const p = lead.paused;
+    b.innerHTML = p ? ICON.play : ICON.pause; b.classList.toggle("off", p);
+    b.setAttribute("aria-label", p ? (single ? "Play video" : "Play these videos") : (single ? "Pause video" : "Pause these videos")); };
+  ["play", "pause"].forEach(e => lead.addEventListener(e, () => { if (!raf) raf = requestAnimationFrame(paint); }));
+  paint();
+  const toggle = () => { if (lead.paused) { st.user = false; lead.play().catch(() => {}); } else { st.user = true; lead.pause(); } };
+  b.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+  vids.forEach(v => { v.classList.add("tap"); v.addEventListener("click", toggle); });
+  return st;
+}
 
 // Progress bars: one under each video. Dragging (or clicking) any bar moves every video of its group to the same moment.
 function scrubbers(vids, lead) {
@@ -105,21 +128,25 @@ function whileOnScreen(box, play, pause) {
 
 // Pipeline: loop in sync while on screen.
 const pipe = document.querySelector(".pipe");
-if (pipe) { const lead = loopGroup(pipe); whileOnScreen(pipe, () => lead.play().catch(() => {}), () => lead.pause()); }
+if (pipe) {
+  const lead = loopGroup(pipe), st = pauseControl([...pipe.querySelectorAll("video")], lead);
+  whileOnScreen(pipe, () => { if (!st.user) lead.play().catch(() => {}); }, () => lead.pause());
+}
 
 // Opening strip: one scene at a time; the tabs switch all four videos together.
 const heroBox = document.getElementById("hero");
 if (heroBox) {
   const sets = [...heroBox.querySelectorAll(".herov")];
   const leads = new Map(sets.map(s => [s, loopGroup(s)]));
+  const states = new Map(sets.map(s => [s, pauseControl([...s.querySelectorAll("video")], leads.get(s))]));
   let cur = sets.find(s => !s.hidden) || sets[0], seen = false;
-  const playCur = () => { seen = true; leads.get(cur).play().catch(() => {}); };
+  const playCur = () => { seen = true; if (!states.get(cur).user) leads.get(cur).play().catch(() => {}); };
   whileOnScreen(heroBox, playCur, () => { seen = false; leads.get(cur).pause(); });
   heroBox.querySelectorAll(".hsw button").forEach(b => b.addEventListener("click", () => {
     const next = sets.find(s => s.dataset.k === b.dataset.k);
     if (!next || next === cur) return;
     leads.get(cur).pause();
-    cur.hidden = true; next.hidden = false; cur = next;
+    cur.hidden = true; next.hidden = false; cur = next; states.get(cur).user = false;
     heroBox.querySelectorAll(".hsw button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     const strip = b.parentElement;   // on phones the tabs scroll sideways: bring the chosen one into view
     if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});

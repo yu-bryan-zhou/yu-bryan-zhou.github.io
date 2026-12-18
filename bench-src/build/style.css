@@ -307,3 +307,11 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 .pipe pre.tree{white-space:pre;word-break:normal;overflow-x:auto}.pipe pre.narrow{display:none}
 @media (max-width:560px){.pipe pre.wide{display:none}.pipe pre.narrow{display:block}}
 @media (max-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
+.vw{position:relative}
+.vw video.tap,video.tap{cursor:pointer}
+.vt{position:absolute;left:8px;top:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,24,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s}
+.vt svg{width:14px;height:14px;fill:currentColor}
+.vt:hover{background:rgba(18,20,24,.8)}
+.vt:focus{outline:none}.vt:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vw.one .vt{opacity:0}.vw.one:hover .vt,.vw.one .vt:focus-visible,.vw.one .vt.off{opacity:1}
+@media (hover:none){.vw.one .vt{opacity:1}}
