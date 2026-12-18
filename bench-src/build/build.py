@@ -6,6 +6,7 @@ Inside the site repo it writes the page straight into ../bench (index.html, img/
 no longer references. Videos and posters in bench/media are inputs: the builder never re-encodes them.
 Every number on the page is computed here from the source files in bench-src/src.
 """
+import csv
 import html
 import json
 import os
@@ -358,6 +359,25 @@ STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigr
 study_rows = "".join(f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>0.0%</td><td>{o:.1f}%</td><td>{x:.1f}%</td></tr>' for m, a, x, o in STUDY)
 study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
 <tbody>{study_rows}</tbody></table></div>"""
+
+# Average cost per finished run for the same six agents, from our own runs (bench-src/src/costs/runs.csv: every finished,
+# fully counted run on this server at the study's settings; list prices from the kit's harbor/prices.json, 2026-12-17)
+COSTRUNS = list(csv.DictReader(open(ROOT / "src" / "costs" / "runs.csv")))
+COST_EFFORT = {"GPT-6.2 Astra": "max", "Gemini 4 Carbon": "high", "Claude Fable 5.2": "max", "Gemini 4 Neon": "xhigh", "GPT-6.2 Sol": "max", "Claude Opus 5.5": "max"}
+
+
+def cost_row(m, a):
+    v = [r for r in COSTRUNS if r["model"] == m and r["effort"] == COST_EFFORT[m]]
+    assert v, m
+    c = sum(float(r["cost_usd"]) for r in v) / len(v); t = sum(float(r["total_tokens"]) for r in v) / len(v); h = sum(float(r["active_h"]) for r in v) / len(v)
+    return f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>{len(v)}</td><td>${c:,.2f}</td><td>{t / 1e6:,.1f}M</td><td>{h:.1f} h</td></tr>'
+
+
+cost_rows = "".join(cost_row(m, a) for m, a, _, _ in STUDY)
+assert len(COSTRUNS) == sum(1 for r in COSTRUNS if r["model"] in COST_EFFORT and r["effort"] == COST_EFFORT[r["model"]])
+n_cost_runs, n_cost_scenes = len(COSTRUNS), len({r["scene"] for r in COSTRUNS})
+cost_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Runs</th><th>Cost per run</th><th>Tokens per run</th><th>Time per run</th></tr></thead>
+<tbody>{cost_rows}</tbody></table></div>"""
 grid = "".join(f"""<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption><b>{esc(t)}</b><span>{esc(kind)}, {dur(fr)}</span></figcaption></figure>""" for k, t, kind, fr, _ in SCENES)
 
@@ -380,12 +400,13 @@ replays = "".join(replay(*sc_, open_=i < 2) for i, sc_ in enumerate(SCENES[:2]))
 # column is Opus 5.5 on the home kitchen (the Fable 5.2 run on IMG_2007 left no scene) and Fable 5.2 elsewhere.
 # Media: s06 = yuanguo-s06 (Yuan Guo), cook = IMG_2008 (faces at 42.6-43.9 s and 76.4-77.8 s blurred in cook-input).
 HERO_SETS = [("sink", "Home kitchen", "opus55"), ("s06", "Apartment", "fable52"),
-             ("r6989", "Lab automation cell", "fable52"), ("cook", "Cooking", "fable52")]
+             ("r6989", "Lab automation cell", "fable52"), ("cook", "Cooking", "fable52"),
+             ("lab1172", "Biology lab bench", "sol62")]   # IMG_1172: Astra, Carbon, Sol so far (Bryan 2026-12-17)
 HERO_COLS = [("input", "Input video"), ("astra63", "GPT-6.3 Astra"), ("gemini4carbon", "Gemini 4 Carbon")]
 
 
-def hero_set(i, key, claude):
-    cols = HERO_COLS + [(claude, MODELS[claude][0])]
+def hero_set(i, key, last):
+    cols = HERO_COLS + [(last, MODELS[last][0])]
     figs_ = "".join(f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{"auto" if i == 0 else "none"}"></video>'
                     f'<figcaption>{esc(c)}</figcaption></figure>' for k, c in cols)
     return f'<div class="herov" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
@@ -449,6 +470,9 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="results" open><summary>Results</summary>
 {study_table}
 <p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (counts exactly); an object needs all its measurements, a scene all of them.</p>
+<h4 class="rh">Average cost per run</h4>
+{cost_table}
+<p class="cap1">Our own finished runs of the same agents: {n_cost_runs} runs on {n_cost_scenes} of our scenes, not the 20 above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
 <details class="sub" open><summary>Where agents fail</summary>
 {fails_html}
 </details>
