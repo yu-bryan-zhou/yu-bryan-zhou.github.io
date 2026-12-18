@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Ground Truth examples: one grid without kind headings (Bryan), order spaces out repeats of a scene and a kind; same for the end section | bench-src/build/gt.py, build.py, style.css | done |
 | 2026-12-18 | lab-server | Biology lab tab: Opus 5.5 'Coming soon' tile captioned 'unbounded prompt' (CAPTION_NOTE); other IMG_1172 runs used the bench-top prompt | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Bathroom tab: GPT-6.3 Astra tile (A6000 batch, yiminwang-s04-astra63.tar); Carbon placeholder only | bench-src/build/build.py, bench/media/ym04-astra63.* | done |
 | 2026-12-18 | lab-server | Ground Truth examples: 44 selected (every scene and kind) in mixed equal-height rows, portrait frames cropped 3:4 around the marks (3d/gt-illustrations/to_site.py); other 173 + old slide examples moved to a collapsed 'More examples' section at the end of the page | bench-src/build/gt.py, build.py, style.css, src/gtx/selected.json, bench/img/gtx/ | done |

@@ -148,28 +148,34 @@ GTX_NAMES = {"xiaoliang-s02": "Dorm room", "xiaoliang-s03": "Parking garage", "x
 GTX_SHORT = {"xiaoliang": "xl", "yuanguo": "yg", "yuanyuan": "yy", "yiminwang": "ym"}
 
 
-def gtx_html(index, site, keep=None, counts=False):
+def gtx_html(index, site, keep=None):
+    """One grid, no headings. Neighbours differ: a greedy order that keeps repeats of a scene, and of a kind
+    (GTX_GROUPS), far apart; portrait frames are then spread evenly among the landscape ones."""
     from PIL import Image as _I
     def short(q):
         a, s, n = q.split("-"); return f"{GTX_SHORT.get(a, a)}{s[1:]}-{n}"
-    out, total = [], 0
-    for title, kinds in GTX_GROUPS:
-        items = sorted((k for k, v in index.items() if v["kind"] in kinds and (keep is None or k in keep)), key=lambda k: (index[k]["scene"], int(k.rsplit("q", 1)[1])))
-        if not items: continue
-        total += len(items)
-        port, land = [], []
-        for k in items:
-            v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
-            fig = (f'<figure style="--a:{w / h:.4f}"><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
-                   f'title="{esc(v["definition"])}" loading="lazy"><figcaption><b>{esc(v["label"])}</b>'
-                   f'{esc(GTX_NAMES.get(v["scene"], v["scene"]))} ({short(k)})</figcaption></figure>')
-            (port if h > w else land).append(fig)
-        keyed = [((n + .5) / len(land), f) for n, f in enumerate(land)] + [((n + .5) / len(port), f) for n, f in enumerate(port)]
-        figs = [f for _, f in sorted(keyed, key=lambda x: x[0])]      # spread portrait frames evenly among landscape ones
-        grids = f'<div class="xgrid">{"".join(figs)}</div>'
-        n = f' <span class="xn">{len(items)}</span>' if counts else ""
-        out.append(f'<h4>{esc(title)}{n}</h4>{grids}')
-    return total, "".join(out)
+    group = {kd: g for g, (_, kinds) in enumerate(GTX_GROUPS) for kd in kinds}
+    def spaced(ks):
+        ks = sorted(ks, key=lambda k: (group[index[k]["kind"]], index[k]["scene"], int(k.rsplit("q", 1)[1])))
+        out, last_s, last_g = [], {}, {}
+        while ks:
+            p = len(out)
+            k = max(ks, key=lambda k: (min(p - last_s.get(index[k]["scene"], -99), 8) + min(p - last_g.get(group[index[k]["kind"]], -99), 4), -ks.index(k)))
+            ks.remove(k); out.append(k); last_s[index[k]["scene"]] = p; last_g[group[index[k]["kind"]]] = p
+        return out
+    keys = [k for k in index if keep is None or k in keep]
+    tall = {k for k in keys if (lambda w, h: h > w)(*_I.open(site / "img" / "gtx" / index[k]["img"]).size)}
+    items = spaced([k for k in keys if k not in tall]) + spaced([k for k in keys if k in tall])
+    port, land = [], []
+    for k in items:
+        v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
+        fig = (f'<figure style="--a:{w / h:.4f}"><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
+               f'title="{esc(v["definition"])}" loading="lazy"><figcaption><b>{esc(v["label"])}</b>'
+               f'{esc(GTX_NAMES.get(v["scene"], v["scene"]))} ({short(k)})</figcaption></figure>')
+        (port if h > w else land).append(fig)
+    keyed = [((n + .5) / len(land), f) for n, f in enumerate(land)] + [((n + .5) / len(port), f) for n, f in enumerate(port)]
+    figs = [f for _, f in sorted(keyed, key=lambda x: x[0])]
+    return len(items), f'<div class="xgrid">{"".join(figs)}</div>'
 
 
 def kinds_html(img):
