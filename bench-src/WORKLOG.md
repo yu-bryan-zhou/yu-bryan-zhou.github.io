@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-17 | lab-server | Top strip: 10 more tabs (s11 Courtyard at night, IMG_6990, IMG_6996, cat corner, yuanyuan-s05, yiminwang-s04, xiaoliang-s08/s06/s04/s02), placeholder tiles for runs not done; IMG_6995 tab renamed Electronics bench and its grid media restored | bench-src/build/build.py, style.css, bench/media | in progress |
 | 2026-12-17 | lab-server | Drag-to-seek progress bar under every video; in a synced group (top strip, pipeline, reconstruction rows) dragging any bar moves all its videos (mouse, touch, arrow keys). Ground Truth tools: the original product photos in both themes (no cut-outs, no dark-mode outline) | bench-src/build/script.js, style.css, gt.py | done, this commit |
 | 2026-12-17 | lab-server | Top strip: Parts cabinet tab (IMG_6995: input, GPT-6.3 Astra GPU run, Gemini 4 Carbon, Gemini 4 Neon); no people | bench-src/build/build.py, bench/media | done, this commit |
 | 2026-12-17 | lab-server | Top strip: two more tabs, Courtyard barbecue (xiaoliang-s07) and Parking garage (xiaoliang-s03): input, Opus 5.5, GPT-6.2 Sol, 16:9 three across (stacked on phones); no people, other cars' plates pre-blurred in the source; Astra + Carbon runs pending on the A6000 | bench-src/build/build.py, style.css, bench/media | done, this commit |
