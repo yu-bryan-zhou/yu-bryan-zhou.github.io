@@ -2,7 +2,7 @@ const ICON = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
 // Scene grid: play a clip only while it is on screen.
-const grid = [...document.querySelectorAll(".dgrid video")];
+const grid = [...document.querySelectorAll(".dgrid video, .mvids video")];
 grid.forEach(v => scrubbers([v], v));
 const gridState = new Map(grid.map(v => [v, pauseControl([v], v, true)]));
 if ("IntersectionObserver" in window) {
@@ -184,7 +184,7 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
 
 // Click a photo to see it large.
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
-document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
+document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img, .pg2 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
 lb.addEventListener("click", () => { lb.hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
 // light/dark toggle, remembered per browser (same behaviour as the personal site)

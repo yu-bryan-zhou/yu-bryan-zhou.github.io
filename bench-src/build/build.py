@@ -288,17 +288,7 @@ for s, qid, lab in EVID:
 
 import gt
 import motfigs  # noqa: E402
-_mot = motfigs.build(IMG)
-_fig = lambda k, tag="h4": f'<figure class="mf wide mfig"><{tag}>{esc(_mot[k][0])}</{tag}>{_mot[k][1]}</figure>'
-# Bryan, 2026-12-17: a 2 x 2 grid. Row 1: the barrel beside the asymmetry-of-verification chart.
-# Row 2: visual coding (the loop, bullets, conclusion) beside agentic robotics (training and test time).
-TYPOS = {"Mujuco …..": "MuJoCo …", "Real2sim data": "Real2Sim data", "precice": "precise",
-         "unrecoverabel": "unrecoverable", "privledged": "privileged"}
-deck_motivation = (f'<div class="mgrid">{_fig("barrel")}{_fig("verify")}{_fig("coding")}{_fig("robotics")}</div>\n'
-                   + "\n".join(_fig(k) for k in ("dims", "coupled", "skills")))
-for _a, _b in TYPOS.items():
-    if _a in deck_motivation:
-        deck_motivation = deck_motivation.replace(_a, _b)
+deck_motivation = motfigs.build_html(IMG)
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
 gt_twod = gt.twod_html(IMG)
@@ -386,29 +376,40 @@ STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigr
 _fam = lambda m: m.split()[0]
 _best = {f: max(x for m, _, x, _ in STUDY if _fam(m) == f) for f in {_fam(m) for m, *_ in STUDY}}
 STUDY.sort(key=lambda r: (-_best[_fam(r[0])], -r[2]))
-study_rows = "".join(f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>0.0%</td><td>{o:.1f}%</td><td>{x:.1f}%</td></tr>' for m, a, x, o in STUDY)
-study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
-<tbody>{study_rows}</tbody></table></div>"""
+
+
+def _fam_cls(idx, items):
+    return ' class="fam-sep"' if idx > 0 and _fam(items[idx][0]) != _fam(items[idx - 1][0]) else ""
+
 
 # Average cost per finished run for the same six agents, from our own runs (bench-src/src/costs/runs.csv: every finished,
 # fully counted run on this server at the study's settings; list prices from the kit's harbor/prices.json, 2026-12-17)
 COSTRUNS = list(csv.DictReader(open(ROOT / "src" / "costs" / "runs.csv")))
 COST_EFFORT = {"GPT-6.2 Astra": "max", "Gemini 4 Carbon": "high", "Claude Fable 5.2": "max", "Gemini 4 Neon": "xhigh", "GPT-6.2 Sol": "max", "Claude Opus 5.5": "max"}
-
-
-def cost_row(m, a):
-    v = [r for r in COSTRUNS if r["model"] == m and r["effort"] == COST_EFFORT[m]]
-    assert v, m
-    c = sum(float(r["cost_usd"]) for r in v) / len(v); t = sum(float(r["total_tokens"]) for r in v) / len(v); h = sum(float(r["active_h"]) for r in v) / len(v)
-    return f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>{len(v)}</td><td>${c:,.2f}</td><td>{t / 1e6:,.1f}M</td><td>{h:.1f} h</td></tr>'
-
-
-COST_AGENTS = [(m, a) for m, a, _, _ in STUDY]
-cost_rows = "".join(cost_row(m, a) for m, a in COST_AGENTS)
 assert len(COSTRUNS) == sum(1 for r in COSTRUNS if r["model"] in COST_EFFORT and r["effort"] == COST_EFFORT[r["model"]])
 n_cost_runs, n_cost_scenes = len(COSTRUNS), len({r["scene"] for r in COSTRUNS})
-cost_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Runs</th><th>Cost per run</th><th>Tokens per run</th><th>Time per run</th></tr></thead>
-<tbody>{cost_rows}</tbody></table></div>"""
+
+
+def _cost_stats(m):
+    v = [r for r in COSTRUNS if r["model"] == m and r["effort"] == COST_EFFORT[m]]
+    assert v, m
+    return (
+        sum(float(r["cost_usd"]) for r in v) / len(v),
+        sum(float(r["total_tokens"]) for r in v) / len(v),
+        sum(float(r["active_h"]) for r in v) / len(v),
+    )
+
+
+unified_rows = []
+for idx, (m, a, x, o) in enumerate(STUDY):
+    c, t, h = _cost_stats(m)
+    unified_rows.append(
+        f'<tr{_fam_cls(idx, STUDY)}><td>{esc(m)}</td><td>{esc(a)}</td><td class="num">0.0%</td><td class="num">{o:.1f}%</td>'
+        f'<td><span class="cb"><span class="trk"><span class="fill" style="width:{x:.1f}%"></span></span><span class="mv">{x:.1f}%</span></span></td>'
+        f'<td class="num sep">${c:,.2f}</td><td class="num">{t / 1e6:,.1f}M</td><td class="num">{h:.1f} h</td></tr>'
+    )
+study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th class="num">Scene</th><th class="num">Object</th><th>Measurement</th><th class="num sep">Cost / run*</th><th class="num">Tokens*</th><th class="num">Time*</th></tr></thead>
+<tbody>{"".join(unified_rows)}</tbody></table></div>"""
 grid = "".join(f"""<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption><b>{esc(t)}</b><span>{esc(kind)}, {dur(fr)}</span></figcaption></figure>""" for k, t, kind, fr, _ in SCENES)
 
@@ -551,10 +552,7 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="results" open><summary>Results</summary>
 {study_table}
-<p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (with a minimum floor on small gaps; counts exactly); an object needs all its measurements, a scene all of them.</p>
-<h4 class="rh">Average cost per run</h4>
-{cost_table}
-<p class="cap1">Our own finished runs of the same agents: {n_cost_runs} runs on {n_cost_scenes} of our own scenes, a different set from the study above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
+<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
 <details class="sub" open><summary>Where agents fail</summary>
 <p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
 {fails_html}

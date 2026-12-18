@@ -50,14 +50,19 @@ details.rp>summary,details.wk>summary{font-size:16px;font-weight:600;white-space
 .dgrid figcaption b,.row figcaption b,.egrid figcaption b{display:block;font-weight:600}
 .dgrid figcaption span,.row figcaption span{display:block}
 .tw{overflow-x:auto}
-table.res{border-collapse:collapse;font-size:15px;min-width:560px}
-table.res th,table.res td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-table.res th{font-weight:600}
+table.res{border-collapse:collapse;font-size:15px;min-width:560px;font-variant-numeric:tabular-nums}
+table.res th,table.res td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+table.res th.num,table.res td.num{text-align:right;padding-right:24px}
+table.res th.sep,table.res td.sep{border-left:1px solid var(--line);padding-left:20px}
+table.res th:last-child,table.res td:last-child{padding-right:0}
+table.res th{font-weight:600;color:var(--d-muted);font-size:13.5px}
+table.res tr.fam-sep td{border-top:2px solid var(--line)}
 table.res td[rowspan]{vertical-align:top}
 table.res tfoot td{font-weight:600;border-bottom:0}
 .cb{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.trk{display:inline-block;width:140px;height:10px;background:var(--track);border-radius:2px;overflow:hidden}
-.fill{display:block;height:100%;background:var(--link);min-width:2px}
+.cb .mv{min-width:44px;text-align:right;font-weight:600}
+.trk{display:inline-block;width:108px;height:7px;background:var(--track);border-radius:3px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--d-teal);min-width:2px;border-radius:3px}
 .vbars{display:grid;gap:10px;height:200px;max-width:640px;margin:8px 0 34px;border-bottom:1px solid var(--axis)}
 .vbars.n6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .vbars.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:340px}
@@ -123,7 +128,11 @@ p.sub{font-size:18px;margin:0 0 18px;max-width:48em}
 .pipe figcaption{font-size:14px;margin-top:6px;line-height:1.35}
 .pa{align-self:center;text-align:center;font-size:22px;color:var(--axis);padding-top:20px}
 svg.fig{display:block;width:100%;height:auto}
-svg.fig.lv{max-width:720px;margin:4px 0}
+.lv-wrap{display:grid;grid-template-columns:minmax(0,510px) minmax(0,1fr);gap:14px 28px;align-items:center;margin:6px 0 2px}
+svg.fig.lv{max-width:510px;margin:0}
+.lv-defs{display:grid;gap:6px;font-size:14.5px;line-height:1.4;color:var(--d-muted)}
+.lv-defs b{color:var(--text)}
+@media (max-width:860px){.lv-wrap{grid-template-columns:minmax(0,1fr)}}
 svg .ft{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;fill:var(--text)}
 svg .ft.b,svg tspan.b{font-weight:600}
 svg .ft.acc{fill:var(--facc)}
@@ -328,6 +337,36 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 .xgrid figcaption b{display:block;font-weight:600}
 .fgrid figure{flex-basis:calc(var(--a) * 280px);max-width:calc(var(--a) * 420px)}
 @media (max-width:640px){.xgrid figure,.g3f figure{flex-basis:calc(var(--a) * 150px)}.fgrid figure{flex-basis:calc(var(--a) * 300px)}}
+
+/* Non-slide editorial Motivation subsections */
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px;margin-bottom:10px}
+.pg2 figure{margin:0;min-width:0}
+.pg2 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in;background:var(--panel)}
+.pg2 figcaption{font-size:12px;color:var(--d-muted);margin-top:3px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg2 figcaption.gate{color:var(--d-red);font-weight:700}
+.mbeat{padding:18px 0 22px;border-bottom:1px solid var(--line)}
+.mbeat:first-child{padding-top:4px}
+.mbeat:last-child{border-bottom:0;padding-bottom:4px}
+h3.mh{font-size:17.5px;font-weight:600;line-height:1.3;margin:0 0 6px;color:var(--text)}
+p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--d-muted)}
+.b4grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:18px 20px;align-items:start;margin-top:14px}
+.bcol{min-width:0}
+.blab{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
+.b4grid .pg2{margin-bottom:0}
+.mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
+.vtxt p.mp:last-child{margin-bottom:0}
+.vfig{min-width:0}
+.tpills{display:flex;flex-wrap:wrap;gap:7px 9px;margin:2px 0 16px}
+.tpills span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.tpills i{width:7px;height:7px;border-radius:50%;flex:none}
+.mvids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.mvids figure{margin:0;min-width:0}
+.mvids video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--panel)}
+.mvids .vt{left:auto;top:auto;right:8px;bottom:8px}
+.mvids figcaption{font-size:14px;line-height:1.42;color:var(--d-muted);margin-top:6px}
+.mvids figcaption b{color:var(--text);font-weight:600}
+@media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap">
 
@@ -375,11 +414,93 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real 973.1 mm<br>built 642 mm, <span class="bad">−34%</span></figcaption></figure>
 </div>
-<svg viewBox="0 0 744 116" class="fig lv" role="img" aria-label="Scoring at three levels: measurement, object, scene"><rect x="6" y="6" width="452" height="104" rx="10" class="f-scene"/><text x="16" y="24" class="ft b">scene: correct only if every object is</text><rect x="18" y="34" width="120" height="62" rx="8" class="f-objbad"/><text x="78.0" y="54" class="ft" text-anchor="middle">bench</text><circle cx="44" cy="76" r="10" class="f-mok"/><text x="44" y="81" class="fmark" text-anchor="middle">✓</text><circle cx="78" cy="76" r="10" class="f-mbad"/><text x="78" y="81" class="fmark" text-anchor="middle">✗</text><circle cx="112" cy="76" r="10" class="f-mok"/><text x="112" y="81" class="fmark" text-anchor="middle">✓</text><rect x="152" y="34" width="120" height="62" rx="8" class="f-objok"/><text x="212.0" y="54" class="ft" text-anchor="middle">pot</text><circle cx="178" cy="76" r="10" class="f-mok"/><text x="178" y="81" class="fmark" text-anchor="middle">✓</text><circle cx="212" cy="76" r="10" class="f-mok"/><text x="212" y="81" class="fmark" text-anchor="middle">✓</text><circle cx="246" cy="76" r="10" class="f-mok"/><text x="246" y="81" class="fmark" text-anchor="middle">✓</text><rect x="286" y="34" width="154" height="62" rx="8" class="f-objbad"/><text x="363.0" y="54" class="ft" text-anchor="middle">railing</text><circle cx="312" cy="76" r="10" class="f-mbad"/><text x="312" y="81" class="fmark" text-anchor="middle">✗</text><circle cx="346" cy="76" r="10" class="f-mok"/><text x="346" y="81" class="fmark" text-anchor="middle">✓</text><circle cx="380" cy="76" r="10" class="f-mbad"/><text x="380" y="81" class="fmark" text-anchor="middle">✗</text><circle cx="414" cy="76" r="10" class="f-mok"/><text x="414" y="81" class="fmark" text-anchor="middle">✓</text><text x="470" y="40" class="ft"><tspan class="b">measurement</tspan> within ±5% or ±10%</text><text x="470" y="66" class="ft"><tspan class="b">object</tspan> all its measurements</text><text x="470" y="92" class="ft"><tspan class="b">scene</tspan> all its objects</text></svg>
+<div class="lv-wrap"><svg viewBox="0 0 532 110" class="fig lv native-svg" role="img" aria-label="Three-level scoring hierarchy: Pot passes 3 of 3 checks, Bench fails 1 of 3, Railing fails 2 of 4, so Scene scores 0 of 1">
+  <rect x="2" y="3" width="528" height="104" rx="10" class="f-scene"/>
+  <text x="16" y="23" fill="var(--d-ink)" font-size="13" font-weight="700">Scene: FAIL (0 / 1)</text>
+  <text x="152" y="23" fill="var(--d-muted)" font-size="12.5">— requires all objects &amp; relations to pass</text>
+
+  <rect x="16" y="35" width="150" height="60" rx="7" class="f-objok"/>
+  <text x="28" y="54" fill="var(--d-ink)" font-size="13" font-weight="600">Pot</text>
+  <text x="154" y="54" fill="var(--good)" font-size="12" font-weight="700" text-anchor="end">PASS</text>
+  <circle cx="48" cy="76" r="9.5" class="f-mok"/><text x="48" y="80" class="fmark" text-anchor="middle">✓</text>
+  <circle cx="82" cy="76" r="9.5" class="f-mok"/><text x="82" y="80" class="fmark" text-anchor="middle">✓</text>
+  <circle cx="116" cy="76" r="9.5" class="f-mok"/><text x="116" y="80" class="fmark" text-anchor="middle">✓</text>
+
+  <rect x="178" y="35" width="150" height="60" rx="7" class="f-objbad"/>
+  <text x="190" y="54" fill="var(--d-ink)" font-size="13" font-weight="600">Bench</text>
+  <text x="316" y="54" fill="var(--bad)" font-size="12" font-weight="700" text-anchor="end">FAIL</text>
+  <circle cx="210" cy="76" r="9.5" class="f-mok"/><text x="210" y="80" class="fmark" text-anchor="middle">✓</text>
+  <circle cx="244" cy="76" r="9.5" class="f-mbad"/><text x="244" y="80" class="fmark" text-anchor="middle">✗</text>
+  <circle cx="278" cy="76" r="9.5" class="f-mok"/><text x="278" y="80" class="fmark" text-anchor="middle">✓</text>
+
+  <rect x="340" y="35" width="176" height="60" rx="7" class="f-objbad"/>
+  <text x="352" y="54" fill="var(--d-ink)" font-size="13" font-weight="600">Railing</text>
+  <text x="504" y="54" fill="var(--bad)" font-size="12" font-weight="700" text-anchor="end">FAIL</text>
+  <circle cx="368" cy="76" r="9.5" class="f-mbad"/><text x="368" y="80" class="fmark" text-anchor="middle">✗</text>
+  <circle cx="400" cy="76" r="9.5" class="f-mok"/><text x="400" y="80" class="fmark" text-anchor="middle">✓</text>
+  <circle cx="432" cy="76" r="9.5" class="f-mbad"/><text x="432" y="80" class="fmark" text-anchor="middle">✗</text>
+  <circle cx="464" cy="76" r="9.5" class="f-mok"/><text x="464" y="80" class="fmark" text-anchor="middle">✓</text>
+</svg><div class="lv-defs"><div><b>Measurement</b> — within ±10% of physical truth (minimum floor on tiny gaps; exact for counts).</div><div><b>Object</b> — passes only when every measurement on that object passes.</div><div><b>Scene</b> — passes only when every measurement across the scene passes.</div></div></div>
 </details>
 
 <details class="sec" id="motivation" open><summary>Motivation</summary>
-<div class="mgrid"><figure class="mf wide mfig"><h4>Visual coding and agentic robotics are both bottlenecked by precise perception</h4><div class="m7l"><svg viewBox="0 0 460 340" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability"><rect x="68" y="107.8" width="34" height="204.2" rx="6" fill="var(--d-stave)"/><rect x="108" y="85.7" width="34" height="226.3" rx="6" fill="var(--d-stave)"/><rect x="148" y="47.0" width="34" height="265.0" rx="6" fill="var(--d-tealf)"/><rect x="188" y="96.7" width="34" height="215.3" rx="6" fill="var(--d-stave)"/><rect x="228" y="74.6" width="34" height="237.4" rx="6" fill="var(--d-stave)"/><rect x="268" y="116.0" width="34" height="196.0" rx="6" fill="var(--d-stave)"/><rect x="308" y="91.2" width="34" height="220.8" rx="6" fill="var(--d-stave)"/><rect x="348" y="110.5" width="34" height="201.5" rx="6" fill="var(--d-stave)"/><rect x="388" y="198.8" width="34" height="113.2" rx="6" fill="var(--d-redf)"/><rect x="68" y="198.8" width="317.0" height="113.2" fill="var(--fwater)"/><line x1="68" x2="385.0" y1="237.3" y2="237.3" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="3.5"/><line x1="68" x2="385.0" y1="275.8" y2="275.8" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="3.5"/><line x1="68" x2="428" y1="198.8" y2="198.8" stroke="var(--d-blue)" stroke-width="2.2" stroke-dasharray="5 3"/><circle cx="435" cy="214.8" r="3.3" fill="var(--d-blue)"/><circle cx="440" cy="236.8" r="3.8" fill="var(--d-blue)"/><circle cx="437" cy="262.8" r="3.2" fill="var(--d-blue)"/><rect x="62" y="309" width="366" height="7" rx="3" fill="var(--d-ink)"/><text x="165.0" y="91.0" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle" transform="rotate(-90 165.0 91.0)">Coding</text><text x="405.0" y="259.4" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 405.0 255.4)">Perception</text><text x="78" y="220.8" fill="var(--d-ink)" font-size="13.5" font-weight="600" font-style="italic">What the agent can actually do</text><path d="M54,49.0 h-8 V196.8 h8" fill="none" stroke="var(--d-faint)" stroke-width="1.6"/><text x="38" y="122.9" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle" transform="rotate(-90 38 122.9)">Unused coding skill</text></svg></div></figure><figure class="mf wide mfig"><h4>Privileged physical access enables asymmetric verification for perception</h4><div class="m13"><svg viewBox="0 0 644 348" class="mdraw native-svg" role="img" aria-label="Asymmetry of verification chart showing existing perception and reconstruction benchmarks (Blueprint-Bench, BenchCAD) on the diagonal, contrasted with TerminalBench, Lean verification, and 3D reconstruction from video verified via on-site physical measurements">
+<div class="mbeat">
+  <h3 class="mh">Perception bottleneck</h3>
+  <p class="mp">Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.</p>
+  <div class="b4grid">
+    <div class="bcol"><div class="blab">Capability ceiling</div><svg viewBox="0 0 276 286" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability"><rect x="42.0" y="91.0" width="21" height="185.0" rx="4.5" fill="var(--d-stave)"/><rect x="67.5" y="71.0" width="21" height="205.0" rx="4.5" fill="var(--d-stave)"/><rect x="93.0" y="36.0" width="21" height="240.0" rx="4.5" fill="var(--d-tealf)"/><rect x="118.5" y="81.0" width="21" height="195.0" rx="4.5" fill="var(--d-stave)"/><rect x="144.0" y="61.0" width="21" height="215.0" rx="4.5" fill="var(--d-stave)"/><rect x="169.5" y="98.5" width="21" height="177.5" rx="4.5" fill="var(--d-stave)"/><rect x="195.0" y="76.0" width="21" height="200.0" rx="4.5" fill="var(--d-stave)"/><rect x="220.5" y="93.5" width="21" height="182.5" rx="4.5" fill="var(--d-stave)"/><rect x="246.0" y="173.5" width="21" height="102.5" rx="4.5" fill="var(--d-redf)"/><rect x="42" y="173.5" width="201.8" height="102.5" fill="var(--fwater)"/><line x1="42" x2="243.8" y1="209.4" y2="209.4" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="243.8" y1="244.2" y2="244.2" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="272.0" y1="173.5" y2="173.5" stroke="var(--d-blue)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="277.0" cy="187.5" r="2.8" fill="var(--d-blue)"/><circle cx="281.0" cy="207.5" r="3.1" fill="var(--d-blue)"/><circle cx="278.0" cy="229.5" r="2.6" fill="var(--d-blue)"/><rect x="38" y="274" width="233.0" height="6" rx="3" fill="var(--d-ink)"/><text x="103.5" y="78.0" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 103.5 78.0)">Coding</text><text x="256.5" y="228.8" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle" transform="rotate(-90 256.5 224.8)">Perception</text><text x="49" y="195.5" fill="var(--d-ink)" font-size="13.5" font-weight="600" font-style="italic">Achievable capability</text><path d="M33,38.0 h-6 V171.5 h6" fill="none" stroke="var(--d-faint)" stroke-width="1.4"/><text x="21" y="104.8" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle" transform="rotate(-90 21 104.8)">Unused coding skill</text></svg></div>
+    <div class="bcol"><div class="blab">Visual coding loop</div><svg viewBox="0 0 280 284" class="mdraw native-svg" role="img" aria-label="Visual coding loop: perceiving the input video and verifying renders against the video are the two perception bottlenecks">
+  <defs>
+    <marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/>
+    </marker>
+    <marker id="pl-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-red)"/>
+    </marker>
+  </defs>
+  <rect x="74" y="6" width="132" height="34" rx="7" fill="var(--panel)" stroke="var(--d-faint)" stroke-width="1.3"/>
+  <text x="140" y="28" fill="var(--d-ink)" font-size="14" font-weight="700" text-anchor="middle">Input video</text>
+
+  <line x1="106" y1="40" x2="106" y2="82" stroke="var(--d-red)" stroke-width="1.9" marker-end="url(#pl-red)"/>
+  <text x="115" y="59" fill="var(--d-red)" font-size="13" font-weight="700">1. Perceive scene</text>
+  <text x="115" y="74" fill="var(--d-muted)" font-size="12">scale, counts, poses</text>
+
+  <path d="M74,23 H12 V216 H26" fill="none" stroke="var(--d-faint)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#pl-gray)"/>
+
+  <rect x="24" y="88" width="152" height="52" rx="9" fill="var(--d-tealf)"/>
+  <text x="100" y="111" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Write scene code</text>
+  <text x="100" y="128" fill="#e2f5f3" font-size="11.5" text-anchor="middle">3,000+ parts (strong)</text>
+
+  <line x1="178" y1="114" x2="196" y2="114" stroke="var(--d-muted)" stroke-width="1.7" marker-end="url(#pl-gray)"/>
+
+  <rect x="200" y="88" width="74" height="52" rx="9" fill="var(--d-stave)"/>
+  <text x="237" y="119" fill="var(--d-ink)" font-size="14" font-weight="700" text-anchor="middle">Render</text>
+
+  <path d="M237,140 V216 H228" fill="none" stroke="var(--d-muted)" stroke-width="1.7" marker-end="url(#pl-gray)"/>
+
+  <rect x="28" y="190" width="198" height="52" rx="9" fill="var(--d-redf)"/>
+  <text x="127" y="213" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">2. Verify by perception</text>
+  <text x="127" y="230" fill="#fde8e6" font-size="11.8" text-anchor="middle">compare render vs. video</text>
+
+  <line x1="100" y1="190" x2="100" y2="144" stroke="var(--d-red)" stroke-width="1.9" marker-end="url(#pl-red)"/>
+  <text x="109" y="171" fill="var(--d-muted)" font-size="12.2" font-style="italic">fix code &amp; repeat</text>
+
+  <circle cx="34" cy="268" r="4.8" fill="var(--d-tealf)"/>
+  <text x="45" y="272" fill="var(--d-muted)" font-size="12.2">Coding: strong</text>
+  <circle cx="146" cy="268" r="4.8" fill="var(--d-redf)"/>
+  <text x="157" y="272" fill="var(--d-muted)" font-size="12.2">Perception: gate</text>
+</svg></div>
+    <div class="bcol"><div class="blab">Robot training (Real2Sim2Real)</div><div class="pg2"><figure><img src="img/m8-975-0.jpg" alt="Real TV bench" loading="lazy"><figcaption>1. Real capture</figcaption></figure><figure><img src="img/m8-975-1.jpg" alt="Reconstructed TV bench" loading="lazy"><figcaption class="gate">2. Metric Real2Sim</figcaption></figure><figure><img src="img/m8-975-2.jpg" alt="Training in simulation" loading="lazy"><figcaption>3. Parallel sim</figcaption></figure><figure><img src="img/m8-975-3.jpg" alt="Deployment on real robots" loading="lazy"><figcaption>4. Real deployment</figcaption></figure></div></div>
+    <div class="bcol"><div class="blab">Robot test time (world models)</div><div class="pg2"><figure><img src="img/m8-125-0.jpg" alt="Robot reaching near a vase" loading="lazy"><figcaption>1. Fragile workspace</figcaption></figure><figure><img src="img/m8-125-1.jpg" alt="Reconstruction of the drawer, vase and gripper" loading="lazy"><figcaption class="gate">2. Test-time sim</figcaption></figure><figure><img src="img/m8-125-2.jpg" alt="Robot holding the pan" loading="lazy"><figcaption>3. High-stakes act</figcaption></figure><figure><img src="img/m8-125-3.jpg" alt="Dropped pan" loading="lazy"><figcaption class="gate">4. Irreversible drop</figcaption></figure></div></div>
+  </div>
+</div>
+<div class="mbeat vsplit">
+  <div class="vtxt">
+    <h3 class="mh">Asymmetric verification</h3>
+    <p class="mp">Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.</p>
+    <p class="mp">Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.</p>
+  </div>
+  <div class="vfig"><svg viewBox="0 0 660 340" class="mdraw native-svg" role="img" aria-label="Asymmetry of verification chart: Existing perception sits on the diagonal; Reconstruction from text drops to Existing reconstruction benchmarks (Blueprint-Bench, BenchCAD) at lower difficulty; Software &amp; systems, Research mathematics, and Real-scene reconstruction from video drop into the hard-to-generate, easy-to-verify frontier zone">
   <defs>
     <marker id="v-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/>
@@ -389,102 +510,87 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
     </marker>
   </defs>
 
-  <!-- Frontier sweet-spot lower-right quadrant tint (hard to generate, easy to verify) -->
-  <rect x="286" y="170" width="340" height="128" rx="4" fill="var(--fzone)" opacity="0.78"/>
+  <rect x="312" y="168" width="326" height="126" rx="5" fill="var(--fzone)" opacity="0.82"/>
 
-  <!-- Axes -->
-  <line x1="74" y1="18" x2="74" y2="298" stroke="var(--d-ink)" stroke-width="1.5"/>
-  <line x1="74" y1="298" x2="628" y2="298" stroke="var(--d-ink)" stroke-width="1.5"/>
+  <line x1="74" y1="16" x2="74" y2="294" stroke="var(--d-ink)" stroke-width="1.5"/>
+  <line x1="74" y1="294" x2="642" y2="294" stroke="var(--d-ink)" stroke-width="1.5"/>
+  <line x1="74" y1="294" x2="530" y2="39.4" stroke="var(--d-magenta)" stroke-width="2" stroke-dasharray="6 5"/>
 
-  <!-- Diagonal: generation cost = verification cost (y = 298 - 0.5909 * (x - 74)) -->
-  <line x1="74" y1="298" x2="508" y2="41.5" stroke="var(--d-magenta)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="64" y="31" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Hard to</text>
+  <text x="64" y="46" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">verify</text>
+  <text x="64" y="272" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Easy to</text>
+  <text x="64" y="287" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">verify</text>
+  <text x="82" y="316" fill="var(--d-ink)" font-size="13" font-weight="600">Easy to generate</text>
+  <text x="640" y="316" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Hard to generate</text>
 
-  <!-- Axis labels -->
-  <text x="64" y="34" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Hard to</text>
-  <text x="64" y="49" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">verify</text>
-  <text x="64" y="276" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Easy to</text>
-  <text x="64" y="291" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">verify</text>
-  <text x="82" y="320" fill="var(--d-ink)" font-size="13" font-weight="600">Easy to generate</text>
-  <text x="626" y="320" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Hard to generate</text>
+  <circle cx="114" cy="46" r="4.5" fill="var(--d-dim)"/>
+  <text x="114" y="32" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">Best diet</text>
 
-  <!-- Upper-left: easy/moderate to generate, hard to verify -->
-  <circle cx="114" cy="50" r="4.5" fill="var(--d-dim)"/>
-  <text x="114" y="36" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">Best diet</text>
+  <circle cx="188" cy="76" r="4.5" fill="var(--d-dim)"/>
+  <text x="188" y="62" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">Factual essay</text>
 
-  <circle cx="186" cy="82" r="4.5" fill="var(--d-dim)"/>
-  <text x="186" y="55" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">Writing a</text>
-  <text x="186" y="69" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">factual essay</text>
+  <circle cx="122" cy="267.2" r="5" fill="var(--d-ink)"/>
+  <line x1="122" y1="242" x2="122" y2="260" stroke="var(--d-ink)" stroke-width="1.2"/>
+  <text x="82" y="223" fill="var(--d-ink)" font-size="11" font-weight="700">Existing perception</text>
+  <text x="82" y="236" fill="var(--d-muted)" font-size="10.5">VQA, grounding</text>
 
-  <!-- Point 1 on the diagonal: Existing perception benchmarks -->
-  <circle cx="130" cy="264.9" r="5" fill="var(--d-ink)"/>
-  <line x1="130" y1="231" x2="130" y2="257" stroke="var(--d-ink)" stroke-width="1.2"/>
-  <text x="84" y="198" fill="var(--d-ink)" font-size="11.5" font-weight="700">Existing perception</text>
-  <text x="84" y="211" fill="var(--d-ink)" font-size="11.5" font-weight="700">benchmarks:</text>
-  <text x="84" y="224" fill="var(--d-muted)" font-size="11">grounding, VQA</text>
+  <circle cx="154" cy="282" r="3.8" fill="var(--d-dim)"/>
+  <text x="146" y="286" fill="var(--d-dimtext)" font-size="11" text-anchor="end">Sudoku</text>
 
-  <!-- Point 2 on the diagonal: Existing reconstruction benchmarks (2D plans / single CAD parts) -->
-  <circle cx="234" cy="203.5" r="5" fill="var(--d-ink)"/>
-  <line x1="234" y1="168" x2="234" y2="196" stroke="var(--d-ink)" stroke-width="1.2"/>
-  <text x="216" y="135" fill="var(--d-ink)" font-size="11.5" font-weight="700" text-anchor="middle">Existing reconstruction</text>
-  <text x="216" y="148" fill="var(--d-ink)" font-size="11.5" font-weight="700" text-anchor="middle">benchmarks:</text>
-  <text x="216" y="161" fill="var(--d-muted)" font-size="11" text-anchor="middle">Blueprint-Bench, BenchCAD</text>
+  <circle cx="236" cy="203.5" r="4.5" fill="var(--d-dim)"/>
+  <text x="228" y="185" fill="var(--d-dimtext)" font-size="11" text-anchor="end">Reconstruction</text>
+  <text x="228" y="198" fill="var(--d-dimtext)" font-size="11" text-anchor="end">from text</text>
+  <line x1="236" y1="211" x2="236" y2="232" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
+  <circle cx="236" cy="242" r="4.8" fill="var(--d-ink)"/>
+  <text x="236" y="259" fill="var(--d-ink)" font-size="10.8" font-weight="700" text-anchor="middle">Existing reconstruction</text>
+  <text x="236" y="272" fill="var(--d-muted)" font-size="10.3" text-anchor="middle">Blueprint-Bench, BenchCAD</text>
 
-  <!-- Simple asymmetric puzzle -->
-  <circle cx="192" cy="284" r="4" fill="var(--d-dim)"/>
-  <text x="201" y="288" fill="var(--d-dimtext)" font-size="11.5">Sudoku</text>
+  <circle cx="360" cy="134.3" r="4.5" fill="var(--d-dim)"/>
+  <text x="352" y="116" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">Software &amp;</text>
+  <text x="352" y="129" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">systems</text>
+  <line x1="360" y1="142" x2="360" y2="232" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
+  <circle cx="360" cy="242" r="4.5" fill="var(--d-dim)"/>
+  <text x="360" y="259" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">Container tests</text>
+  <text x="360" y="272" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">(TerminalBench)</text>
 
-  <!-- Pillar 1: Systems & software engineering -> Container tests (TerminalBench) -->
-  <circle cx="338" cy="118" r="4.5" fill="var(--d-dim)"/>
-  <text x="338" y="91" fill="var(--d-dimtext)" font-size="11.5" text-anchor="middle">Systems &amp; software</text>
-  <text x="338" y="104" fill="var(--d-dimtext)" font-size="11.5" text-anchor="middle">engineering</text>
-  <line x1="338" y1="126" x2="338" y2="236" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
-  <circle cx="338" cy="246" r="4.5" fill="var(--d-dim)"/>
-  <text x="338" y="264" fill="var(--d-dimtext)" font-size="11" text-anchor="middle">Container tests</text>
-  <text x="338" y="277" fill="var(--d-dimtext)" font-size="11" text-anchor="middle">(TerminalBench)</text>
+  <circle cx="446" cy="86.3" r="4.5" fill="var(--d-dim)"/>
+  <text x="438" y="68" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">Research</text>
+  <text x="438" y="81" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">mathematics</text>
+  <line x1="446" y1="94" x2="446" y2="232" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
+  <circle cx="446" cy="242" r="4.5" fill="var(--d-dim)"/>
+  <text x="446" y="259" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">Lean</text>
+  <text x="446" y="272" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">verification</text>
 
-  <!-- Pillar 2: Research mathematics -> Lean verification -->
-  <circle cx="424" cy="72" r="4.5" fill="var(--d-dim)"/>
-  <text x="424" y="45" fill="var(--d-dimtext)" font-size="11.5" text-anchor="middle">Research</text>
-  <text x="424" y="58" fill="var(--d-dimtext)" font-size="11.5" text-anchor="middle">mathematics</text>
-  <line x1="424" y1="80" x2="424" y2="236" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
-  <circle cx="424" cy="246" r="4.5" fill="var(--d-dim)"/>
-  <text x="424" y="264" fill="var(--d-dimtext)" font-size="11" text-anchor="middle">Lean</text>
-  <text x="424" y="277" fill="var(--d-dimtext)" font-size="11" text-anchor="middle">verification</text>
+  <circle cx="536" cy="36" r="5.5" fill="var(--d-ink)"/>
+  <text x="547" y="28" fill="var(--d-ink)" font-size="11.8" font-weight="700">Real-scene</text>
+  <text x="547" y="42" fill="var(--d-ink)" font-size="11.8" font-weight="700">reconstruction</text>
+  <text x="547" y="56" fill="var(--d-ink)" font-size="11.8" font-weight="700">from video</text>
 
-  <!-- Pillar 3 (Ours): 3D scene reconstruction from video -> On-site physical measurements -->
-  <circle cx="514" cy="38" r="5.5" fill="var(--d-ink)"/>
-  <text x="525" y="33" fill="var(--d-ink)" font-size="12" font-weight="700">3D reconstruction</text>
-  <text x="525" y="47" fill="var(--d-ink)" font-size="12" font-weight="700">of real scenes</text>
-  <text x="525" y="61" fill="var(--d-ink)" font-size="12" font-weight="700">from video</text>
+  <line x1="536" y1="45" x2="536" y2="232" stroke="var(--d-green2)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#v-green)"/>
+  <circle cx="536" cy="242" r="5.5" fill="var(--d-green2)"/>
 
-  <line x1="514" y1="47" x2="514" y2="236" stroke="var(--d-green2)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#v-green)"/>
-  <circle cx="514" cy="246" r="5.5" fill="var(--d-green2)"/>
+  <text x="547" y="138" fill="var(--d-muted)" font-size="11" font-style="italic">Privileged</text>
+  <text x="547" y="151" fill="var(--d-muted)" font-size="11" font-style="italic">physical access</text>
 
-  <text x="525" y="142" fill="var(--d-muted)" font-size="11" font-style="italic">Privileged</text>
-  <text x="525" y="155" fill="var(--d-muted)" font-size="11" font-style="italic">real-world access</text>
-
-  <text x="514" y="264" fill="var(--d-green2)" font-size="11.5" font-weight="700" text-anchor="middle">On-site physical</text>
-  <text x="514" y="277" fill="var(--d-green2)" font-size="11.5" font-weight="700" text-anchor="middle">measurements</text>
-</svg></div></figure><figure class="mf wide mfig"><h4>Visual coding agents iterate in a perception-gated loop</h4><div class="m7r"><svg viewBox="0 0 460 86" class="mdraw native-svg loop-svg" role="img" aria-label="Generate code, render, verify by perception, fix the code and repeat">
-  <defs>
-    <marker id="loop-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/>
-    </marker>
-  </defs>
-  <rect x="4" y="8" width="128" height="36" rx="18" fill="var(--d-tealf)"/>
-  <text x="68" y="31" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">Generate code</text>
-  <line x1="136" y1="26" x2="158" y2="26" stroke="var(--d-muted)" stroke-width="1.6" marker-end="url(#loop-ah)"/>
-  <rect x="164" y="8" width="90" height="36" rx="18" fill="var(--d-stave)"/>
-  <text x="209" y="31" fill="var(--d-ink)" font-size="13.5" font-weight="700" text-anchor="middle">Render</text>
-  <line x1="258" y1="26" x2="280" y2="26" stroke="var(--d-muted)" stroke-width="1.6" marker-end="url(#loop-ah)"/>
-  <rect x="286" y="8" width="170" height="36" rx="18" fill="var(--d-redf)"/>
-  <text x="371" y="31" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle">Verify by perception</text>
-  <path d="M371,46 V64 H68 V48" fill="none" stroke="var(--d-muted)" stroke-width="1.5" marker-end="url(#loop-ah)"/>
-  <text x="220" y="79" fill="var(--d-muted)" font-size="12.5" font-style="italic" text-anchor="middle">fix the code and repeat</text>
-</svg><div class="m7b"><p><b>Coding is the longest stave:</b> agents already write, run, and debug 3,000+-part 3D programs in Blender, OpenUSD, and MuJoCo.</p><p><b>Perception is the shortest:</b> models still misjudge metric scale, object counts, clearances, and contact from video — both when writing code and when inspecting their own renders.</p></div><p class="m7c"><b>Perception sets the ceiling.</b> <span style="color:var(--d-teal)"><b>A visual-coding task is a perception test in disguise.</b></span></p></div></figure><figure class="mf wide mfig"><h4>Scaling agentic robotics requires physically faithful perception</h4><div class="m8"><div class="h8"><b><span style="color:var(--d-teal)">Training time</span></b><b><span style="color:var(--d-teal)"> Real2Sim data scaling</span></b></div><div class="g8"><img src="img/m8-975-0.jpg" alt="Real TV bench" style="aspect-ratio:1.4148" loading="lazy"><img src="img/m8-975-1.jpg" alt="Reconstructed TV bench" style="aspect-ratio:1.4148" loading="lazy"><img src="img/m8-975-2.jpg" alt="Training in simulation" style="aspect-ratio:1.4148" loading="lazy"><img src="img/m8-975-3.jpg" alt="Deployment on real robots" style="aspect-ratio:1.4148" loading="lazy"></div><p>Scaling Real2Sim2Real training data, <b>Rea</b><b>l2Sim</b> must preserve precise <b>object dimensions, clearances and contacts</b>.</p><div class="h8"><b><span style="color:var(--d-teal)">Test time</span></b><b><span style="color:var(--d-teal)"> catastrophic failure avoidance</span></b></div><div class="g8"><img src="img/m8-125-0.jpg" alt="Robot reaching near a vase" style="aspect-ratio:1.4148" loading="lazy"><img src="img/m8-125-1.jpg" alt="Reconstruction of the drawer, vase and gripper" style="aspect-ratio:1.4148" loading="lazy"><img src="img/m8-125-2.jpg" alt="Robot holding the pan" style="aspect-ratio:1.4148" loading="lazy"><img src="img/m8-125-3.jpg" alt="Dropped pan" style="aspect-ratio:1.4148" loading="lazy"></div><p>Precise perception at test time helps prevent <b>catastrophic failures</b><b> </b>that are <b>unrecoverable even with infinite retries</b>.</p></div></figure></div>
-<figure class="mf wide mfig"><h4>10% dimensional errors break downstream robot plans</h4><div class="m44"><div class="c"><div class="h"><b><span style="color:var(--d-teal)">Oak TV bench</span></b></div><div class="ims"><img src="img/m44-0a.jpg" alt="Oak TV bench, photo" style="aspect-ratio:0.8833" loading="lazy"><img src="img/m44-0b.jpg" alt="Oak TV bench, rebuilt model" style="aspect-ratio:0.8900" loading="lazy"></div><div class="mod"><b>Claude Opus 5.5</b></div><div class="rws"><div class="r"><span>Width 162 vs 178 cm</span><span><b><span style="color:var(--d-red)">–9%</span></b></span></div><div class="r"><span>Depth 40 vs 37 cm</span><span><b><span style="color:var(--d-red)">+8%</span></b></span></div><div class="r"><span>Height 55 vs 55 cm</span><span><b><span style="color:var(--d-green)">✓</span></b></span></div></div><div class="t"><b><span style="color:var(--d-teal)">Sim collision checks miss the real bench.</span></b></div></div><div class="c"><div class="h"><b><span style="color:var(--d-teal)">Round coffee table</span></b></div><div class="ims"><img src="img/m44-1a.jpg" alt="Round coffee table, photo" style="aspect-ratio:0.8833" loading="lazy"><img src="img/m44-1b.jpg" alt="Round coffee table, rebuilt model" style="aspect-ratio:0.8900" loading="lazy"></div><div class="mod"><b>GPT-6 Astra</b></div><div class="rws"><div class="r"><span>Diameter 88 vs 88 cm</span><span><b><span style="color:var(--d-green)">✓</span></b></span></div><div class="r"><span>Height 48 vs 35 cm</span><span><b><span style="color:var(--d-red)">+37%</span></b></span></div></div><div class="t"><b><span style="color:var(--d-teal)">Placed objects float 13 cm above the real top.</span></b></div></div><div class="c"><div class="h"><b><span style="color:var(--d-teal)">Toy yogurt cup</span></b></div><div class="ims"><img src="img/m44-2a.jpg" alt="Toy yogurt cup, photo" style="aspect-ratio:0.8833" loading="lazy"><img src="img/m44-2b.jpg" alt="Toy yogurt cup, rebuilt model" style="aspect-ratio:0.8900" loading="lazy"></div><div class="mod"><b>Claude Opus 5.5</b></div><div class="rws"><div class="r"><span>Diameter 9.8 vs 6.8 cm</span><span><b><span style="color:var(--d-red)">+44%</span></b></span></div><div class="r"><span>Height 7.2 vs 5.4 cm</span><span><b><span style="color:var(--d-red)">+34%</span></b></span></div></div><div class="t"><b><span style="color:var(--d-teal)">Grasps open to the wrong width.</span></b></div></div></div></figure>
-<figure class="mf wide mfig"><h4>One scene couples every answer, preventing single-query shortcuts</h4><div class="m15"><div class="txt"><p>Single-query spatial benchmarks (VSI-Bench, PerceptionBench) ask one isolated question at a time. A model can guess or tune one distance without anything checking whether its answers can physically coexist.</p><p>Here the agent commits to <b>one 3D scene</b> before seeing any query. Enlarging the onion to fix its diameter shrinks its clearance to the plate; shifting it alters its height below the ledge. <span style="color:var(--d-teal)"><b>Even at 90% accuracy per check, independent errors pass a 5-check object only 59% of the time and a 25-check scene only 7%.</b></span></p><div class="decay-box"><div class="decay-leg"><span><i style="background:var(--d-teal)"></i>90% per check</span><span><i style="background:var(--d-indigo)"></i>50% per check</span><span><i style="background:var(--d-red)"></i>21.3% (current frontier)</span></div><svg viewBox="0 0 420 178" class="mdraw native-svg decay-svg" role="img" aria-label="Joint pass probability p^k decays rapidly from 1 measurement to 5 per object and 25 per scene"><line x1="42" x2="402" y1="138" y2="138" stroke="var(--axis)" stroke-width="1.2"/><line x1="42" x2="42" y1="16" y2="138" stroke="var(--axis)" stroke-width="1.2"/><text x="36" y="142.0" fill="var(--d-muted)" font-size="11.5" text-anchor="end">0%</text><text x="36" y="81.0" fill="var(--d-muted)" font-size="11.5" text-anchor="end">50%</text><text x="36" y="20.0" fill="var(--d-muted)" font-size="11.5" text-anchor="end">100%</text><text x="40.0" y="155" fill="var(--d-muted)" font-size="11.5" text-anchor="start">1</text><line x1="102.0" x2="102.0" y1="16" y2="138" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="102.0" y="155" fill="var(--d-muted)" font-size="11.5" text-anchor="middle">5 (object)</text><text x="252.0" y="155" fill="var(--d-muted)" font-size="11.5" text-anchor="middle">15</text><line x1="402.0" x2="402.0" y1="16" y2="138" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="406.0" y="155" fill="var(--d-muted)" font-size="11.5" text-anchor="end">25 (scene)</text><text x="222" y="172" fill="var(--d-muted)" font-size="11.5" text-anchor="middle">coupled measurements required to pass together (k)</text><polyline points="42.0,28.2 57.0,39.2 72.0,49.1 87.0,58.0 102.0,66.0 117.0,73.2 132.0,79.6 147.0,85.5 162.0,90.7 177.0,95.5 192.0,99.7 207.0,103.5 222.0,107.0 237.0,110.1 252.0,112.9 267.0,115.4 282.0,117.7 297.0,119.7 312.0,121.5 327.0,123.2 342.0,124.7 357.0,126.0 372.0,127.2 387.0,128.3 402.0,129.2" fill="none" stroke="var(--d-teal)" stroke-width="2.2"/><polyline points="42.0,77.0 57.0,107.5 72.0,122.8 87.0,130.4 102.0,134.2 117.0,136.1 132.0,137.0 147.0,137.5 162.0,137.8 177.0,137.9 192.0,137.9 207.0,138.0 222.0,138.0 237.0,138.0 252.0,138.0 267.0,138.0 282.0,138.0 297.0,138.0 312.0,138.0 327.0,138.0 342.0,138.0 357.0,138.0 372.0,138.0 387.0,138.0 402.0,138.0" fill="none" stroke="var(--d-indigo)" stroke-width="1.8"/><polyline points="42.0,112.0 57.0,132.5 72.0,136.8 87.0,137.7 102.0,137.9 117.0,138.0 132.0,138.0 147.0,138.0 162.0,138.0 177.0,138.0 192.0,138.0 207.0,138.0 222.0,138.0 237.0,138.0 252.0,138.0 267.0,138.0 282.0,138.0 297.0,138.0 312.0,138.0 327.0,138.0 342.0,138.0 357.0,138.0 372.0,138.0 387.0,138.0 402.0,138.0" fill="none" stroke="var(--d-red)" stroke-width="2.2"/><circle cx="102.0" cy="66.0" r="3.8" fill="var(--d-teal)"/><text x="102.0" y="58.0" fill="var(--d-teal)" font-size="12" font-weight="700" text-anchor="start">59%</text><circle cx="402.0" cy="129.2" r="3.8" fill="var(--d-teal)"/><text x="398.0" y="121.2" fill="var(--d-teal)" font-size="12" font-weight="700" text-anchor="end">7%</text><circle cx="102.0" cy="137.9" r="3.8" fill="var(--d-red)"/><text x="108.0" y="132.9" fill="var(--d-red)" font-size="11.5" font-weight="700">0.04%</text></svg></div></div><div class="pan"><figure><div class="lab"><b><span style="color:var(--d-teal)">Existing Perception Benchmarks</span></b></div><img src="img/m15-1.jpg" alt="Existing Perception Benchmarks" style="aspect-ratio:0.5623" loading="lazy"></figure><figure><div class="lab"><b><span style="color:var(--d-teal)">Ours</span></b></div><img src="img/m15-2.jpg" alt="Ours" style="aspect-ratio:0.5623" loading="lazy"></figure></div></div></figure>
-<figure class="mf wide mfig"><h4>One scene program jointly evaluates all perception skills</h4><div class="m14"><div class="hd m14-in"><b><span style="color:var(--d-muted)">Input: a video</span></b></div><div class="m14-x"></div><div class="hd m14-out"><b><span style="color:var(--d-muted)">Output: one scene program</span></b></div><div class="m14-x"></div><div class="hd m14-skh"><b><span style="color:var(--d-muted)">Perception skill it tests</span></b><span style="color:var(--d-faint)">  —  benchmark that tests it alone</span></div><div class="m14-frames" style="grid-row:2/span 12"><svg class="mframe" viewBox="48.24 205.2 288 162" role="img" aria-label="Video frame 1 with object boxes" style="font-family:'Helvetica Neue',Helvetica,Arial,'Nimbus Sans','Liberation Sans',sans-serif"><defs></defs><g transform="translate(48.24 205.20)"><clipPath id="d145c0"><rect width="288.00" height="162.00"/></clipPath><image href="img/slide-image25.jpg" x="-0.00" y="-45.00" width="360.00" height="270.00" preserveAspectRatio="none" clip-path="url(#d145c0)"/></g><path transform="translate(49.68 224.64)" d="M0 0H97.25V141.12H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(49.68 224.64)" d="M0 0H46.70V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(49.68 224.64)" width="46.70" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:46.70px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">sofa #3</span></div></div></foreignObject><path transform="translate(206.73 257.27)" d="M0 0H98.82V108.49H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(206.73 257.27)" d="M0 0H49.78V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(206.73 257.27)" width="49.78" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:49.78px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">table #1</span></div></div></foreignObject><path transform="translate(234.18 270.77)" d="M0 0H35.37V27.95H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(234.18 301.59)" d="M0 0H49.12V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(234.18 301.59)" width="49.12" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:49.12px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">bowl #2</span></div></div></foreignObject><path transform="translate(280.08 341.28)" d="M5.62 0H43.34A5.62 5.62 0 0 1 48.96 5.62V13.10A5.62 5.62 0 0 1 43.34 18.72H5.62A5.62 5.62 0 0 1 0 13.10V5.62A5.62 5.62 0 0 1 5.62 0Z" style="fill:#1D2937"/><foreignObject transform="translate(280.08 341.28)" width="48.96" height="18.72" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:48.96px;height:18.72px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:12.00px">t = 0 s</span></div></div></foreignObject></svg><svg class="mframe" viewBox="48.24 375.12 288 162" role="img" aria-label="Video frame 2 with object boxes" style="font-family:'Helvetica Neue',Helvetica,Arial,'Nimbus Sans','Liberation Sans',sans-serif"><defs></defs><g transform="translate(48.24 375.12)"><clipPath id="d14961c0"><rect width="288.00" height="162.00"/></clipPath><image href="img/slide-image25.jpg" x="-36.00" y="-67.50" width="360.00" height="270.00" preserveAspectRatio="none" clip-path="url(#d14961c0)"/></g><path transform="translate(170.73 404.69)" d="M0 0H98.82V130.99H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(170.73 404.69)" d="M0 0H49.78V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(170.73 404.69)" width="49.78" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:49.78px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">table #1</span></div></div></foreignObject><path transform="translate(198.18 418.19)" d="M0 0H35.37V27.95H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(198.18 449.01)" d="M0 0H49.12V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(198.18 449.01)" width="49.12" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:49.12px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">bowl #2</span></div></div></foreignObject><path transform="translate(280.08 511.20)" d="M5.62 0H43.34A5.62 5.62 0 0 1 48.96 5.62V13.10A5.62 5.62 0 0 1 43.34 18.72H5.62A5.62 5.62 0 0 1 0 13.10V5.62A5.62 5.62 0 0 1 5.62 0Z" style="fill:#1D2937"/><foreignObject transform="translate(280.08 511.20)" width="48.96" height="18.72" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:48.96px;height:18.72px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:12.00px">t = 1 s</span></div></div></foreignObject></svg><svg class="mframe" viewBox="48.24 545.04 288 162" role="img" aria-label="Video frame 3 with object boxes" style="font-family:'Helvetica Neue',Helvetica,Arial,'Nimbus Sans','Liberation Sans',sans-serif"><defs></defs><g transform="translate(48.24 545.04)"><clipPath id="d14626c0"><rect width="288.00" height="162.00"/></clipPath><image href="img/slide-image25.jpg" x="-72.00" y="-90.00" width="360.00" height="270.00" preserveAspectRatio="none" clip-path="url(#d14626c0)"/></g><path transform="translate(134.73 552.11)" d="M0 0H98.82V151.69H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(134.73 552.11)" d="M0 0H49.78V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(134.73 552.11)" width="49.78" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:49.78px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">table #1</span></div></div></foreignObject><path transform="translate(162.18 565.61)" d="M0 0H35.37V27.95H0Z" style="fill:none;stroke:#237F78;stroke-width:2.00px"/><path transform="translate(162.18 596.43)" d="M0 0H49.12V17.28H0Z" style="fill:#237F78"/><foreignObject transform="translate(162.18 596.43)" width="49.12" height="17.28" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:49.12px;height:17.28px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:11.00px">bowl #2</span></div></div></foreignObject><path transform="translate(280.08 681.12)" d="M5.62 0H43.34A5.62 5.62 0 0 1 48.96 5.62V13.10A5.62 5.62 0 0 1 43.34 18.72H5.62A5.62 5.62 0 0 1 0 13.10V5.62A5.62 5.62 0 0 1 5.62 0Z" style="fill:#1D2937"/><foreignObject transform="translate(280.08 681.12)" width="48.96" height="18.72" overflow="visible"><div xmlns="http://www.w3.org/1999/xhtml" class="ppt-t" style="box-sizing:border-box;width:48.96px;height:18.72px;padding:0.00px 0.00px 0.00px 0.00px;display:flex;flex-direction:column;justify-content:center"><div style="text-align:center;line-height:1.2;white-space:nowrap;width:max-content;align-self:center"><span style="font-weight:700;color:#FFFFFF;font-size:12.00px">t = 2 s</span></div></div></foreignObject></svg></div><div class="m14-arr m14-x" style="grid-row:2/span 12" aria-hidden="true">&#8594;</div><div class="code first" style="--bar:var(--d-indigo)"><code>cam.data.lens = 26.0</code></div><div class="link m14-x" style="--bar:var(--d-indigo)"></div><div class="sk"><b><span style="color:var(--d-indigo)">Camera intrinsics</span></b><span style="color:var(--d-muted)">   rarely benchmarked</span></div><div class="code" style="--bar:var(--d-indigo)"><code>cam.matrix_world = pose[t]</code></div><div class="link m14-x" style="--bar:var(--d-indigo)"></div><div class="sk"><b><span style="color:var(--d-indigo)">Camera pose</span></b><span style="color:var(--d-muted)">   KITTI odometry</span></div><div class="code" style="--bar:var(--d-teal)"><code>table = add(&quot;side_table&quot;)</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Object detection</span></b><span style="color:var(--d-muted)">   COCO</span></div><div class="code" style="--bar:var(--d-teal)"><code>table.mesh = top + shelf + 4 legs</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Segmentation and shape</span></b><span style="color:var(--d-muted)">   ADE20K</span></div><div class="code" style="--bar:var(--d-teal)"><code>plates = add(&quot;plate&quot;, count=4)</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Counting</span></b><span style="color:var(--d-muted)">   TallyQA</span></div><div class="code" style="--bar:var(--d-teal)"><code>table.dimensions = (0.90, 0.26, 0.45)</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Metric size</span></b><span style="color:var(--d-muted)">   Omni3D</span></div><div class="code" style="--bar:var(--d-teal)"><code>table.location = (0.4, 1.9, 0.0)</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Depth</span></b><span style="color:var(--d-muted)">   NYUv2, KITTI</span></div><div class="code" style="--bar:var(--d-teal)"><code>table.rotation_euler.z = 0.31</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Object pose</span></b><span style="color:var(--d-muted)">   BOP</span></div><div class="code" style="--bar:var(--d-teal)"><code>table.material = &quot;black wood&quot;</code></div><div class="link m14-x" style="--bar:var(--d-teal)"></div><div class="sk"><b><span style="color:var(--d-teal)">Materials and attributes</span></b><span style="color:var(--d-muted)">   MINC</span></div><div class="code" style="--bar:var(--d-orange)"><code>bowl.parent = table</code></div><div class="link m14-x" style="--bar:var(--d-orange)"></div><div class="sk"><b><span style="color:var(--d-orange)">Contact and support</span></b><span style="color:var(--d-muted)">   NYUv2 support</span></div><div class="code" style="--bar:var(--d-orange)"><code>bowl.frames = range(0, 120)</code></div><div class="link m14-x" style="--bar:var(--d-orange)"></div><div class="sk"><b><span style="color:var(--d-orange)">Object tracking</span></b><span style="color:var(--d-muted)">   MOT17, TAO</span></div><div class="code last" style="--bar:var(--d-orange)"><code>blinds.slat_angle[t] = 75</code></div><div class="link m14-x" style="--bar:var(--d-orange)"></div><div class="sk"><b><span style="color:var(--d-orange)">State over time</span></b><span style="color:var(--d-muted)">   Ego4D state change</span></div></div><p class="m14t"><b>Existing benchmarks each grade one of these lines in isolation. </b><b><span style="color:var(--d-teal)">Recreating the scene grades all of them jointly: every line must agree with every frame.</span></b></p></figure>
+  <text x="536" y="259" fill="var(--d-green2)" font-size="11.2" font-weight="700" text-anchor="middle">On-site physical</text>
+  <text x="536" y="272" fill="var(--d-green2)" font-size="11.2" font-weight="700" text-anchor="middle">measurements</text>
+</svg></div>
+</div>
+<div class="mbeat">
+  <h3 class="mh">Holistic world reconstruction</h3>
+  <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
+  <div class="tpills" aria-label="Unified perception tasks"><span><i style="background:var(--d-indigo)"></i>Camera intrinsics & 6-DoF SLAM</span><span><i style="background:var(--d-teal)"></i>Object detection & segmentation</span><span><i style="background:var(--d-teal)"></i>Exact instance counting</span><span><i style="background:var(--d-teal)"></i>3D shape & metric depth</span><span><i style="background:var(--d-teal)"></i>6-DoF pose & clearances</span><span><i style="background:var(--d-teal)"></i>Materials, mass & volume</span><span><i style="background:var(--d-orange)"></i>Physical contact & 4D tracking</span></div>
+  <div class="mvids">
+    <figure>
+      <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
+      <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
+    </figure>
+    <figure>
+      <video src="media/mot-skills.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="metadata"></video>
+      <figcaption><b>All perception tasks on one video.</b> Camera odometry, 4D articulated motion, counting, materials, and metric clearances must all agree in one scene program.</figcaption>
+    </figure>
+  </div>
+</div>
 </details>
 
 <details class="sec" id="scenes" open><summary>Scenes</summary>
@@ -502,13 +608,9 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 </details>
 
 <details class="sec" id="results" open><summary>Results</summary>
-<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
-<tbody><tr><td>GPT-6.2 Astra</td><td>Codex, max</td><td>0.0%</td><td>3.7%</td><td>21.3%</td></tr><tr><td>GPT-6.2 Sol</td><td>Codex, max</td><td>0.0%</td><td>2.0%</td><td>14.6%</td></tr><tr><td>Gemini 4 Carbon</td><td>Antigravity, high</td><td>0.0%</td><td>3.1%</td><td>20.3%</td></tr><tr><td>Gemini 4 Neon</td><td>Antigravity, xhigh</td><td>0.0%</td><td>2.8%</td><td>16.9%</td></tr><tr><td>Claude Fable 5.2</td><td>Claude Code, max</td><td>0.0%</td><td>2.2%</td><td>17.4%</td></tr><tr><td>Claude Opus 5.5</td><td>Claude Code, max</td><td>0.0%</td><td>0.5%</td><td>10.8%</td></tr></tbody></table></div>
-<p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (with a minimum floor on small gaps; counts exactly); an object needs all its measurements, a scene all of them.</p>
-<h4 class="rh">Average cost per run</h4>
-<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Runs</th><th>Cost per run</th><th>Tokens per run</th><th>Time per run</th></tr></thead>
-<tbody><tr><td>GPT-6.2 Astra</td><td>Codex, max</td><td>24</td><td>$19.14</td><td>25.5M</td><td>1.6 h</td></tr><tr><td>GPT-6.2 Sol</td><td>Codex, max</td><td>2</td><td>$6.74</td><td>28.4M</td><td>1.1 h</td></tr><tr><td>Gemini 4 Carbon</td><td>Antigravity, high</td><td>17</td><td>$15.65</td><td>26.1M</td><td>2.1 h</td></tr><tr><td>Gemini 4 Neon</td><td>Antigravity, xhigh</td><td>13</td><td>$14.29</td><td>32.9M</td><td>2.1 h</td></tr><tr><td>Claude Fable 5.2</td><td>Claude Code, max</td><td>2</td><td>$142.74</td><td>277.8M</td><td>5.3 h</td></tr><tr><td>Claude Opus 5.5</td><td>Claude Code, max</td><td>13</td><td>$47.54</td><td>127.1M</td><td>2.6 h</td></tr></tbody></table></div>
-<p class="cap1">Our own finished runs of the same agents: 71 runs on 20 of our own scenes, a different set from the study above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
+<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th class="num">Scene</th><th class="num">Object</th><th>Measurement</th><th class="num sep">Cost / run*</th><th class="num">Tokens*</th><th class="num">Time*</th></tr></thead>
+<tbody><tr><td>GPT-6.2 Astra</td><td>Codex, max</td><td class="num">0.0%</td><td class="num">3.7%</td><td><span class="cb"><span class="trk"><span class="fill" style="width:21.3%"></span></span><span class="mv">21.3%</span></span></td><td class="num sep">$19.14</td><td class="num">25.5M</td><td class="num">1.6 h</td></tr><tr><td>GPT-6.2 Sol</td><td>Codex, max</td><td class="num">0.0%</td><td class="num">2.0%</td><td><span class="cb"><span class="trk"><span class="fill" style="width:14.6%"></span></span><span class="mv">14.6%</span></span></td><td class="num sep">$6.74</td><td class="num">28.4M</td><td class="num">1.1 h</td></tr><tr class="fam-sep"><td>Gemini 4 Carbon</td><td>Antigravity, high</td><td class="num">0.0%</td><td class="num">3.1%</td><td><span class="cb"><span class="trk"><span class="fill" style="width:20.3%"></span></span><span class="mv">20.3%</span></span></td><td class="num sep">$15.65</td><td class="num">26.1M</td><td class="num">2.1 h</td></tr><tr><td>Gemini 4 Neon</td><td>Antigravity, xhigh</td><td class="num">0.0%</td><td class="num">2.8%</td><td><span class="cb"><span class="trk"><span class="fill" style="width:16.9%"></span></span><span class="mv">16.9%</span></span></td><td class="num sep">$14.29</td><td class="num">32.9M</td><td class="num">2.1 h</td></tr><tr class="fam-sep"><td>Claude Fable 5.2</td><td>Claude Code, max</td><td class="num">0.0%</td><td class="num">2.2%</td><td><span class="cb"><span class="trk"><span class="fill" style="width:17.4%"></span></span><span class="mv">17.4%</span></span></td><td class="num sep">$142.74</td><td class="num">277.8M</td><td class="num">5.3 h</td></tr><tr><td>Claude Opus 5.5</td><td>Claude Code, max</td><td class="num">0.0%</td><td class="num">0.5%</td><td><span class="cb"><span class="trk"><span class="fill" style="width:10.8%"></span></span><span class="mv">10.8%</span></span></td><td class="num sep">$47.54</td><td class="num">127.1M</td><td class="num">2.6 h</td></tr></tbody></table></div>
+<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over 71 completed runs across 20 scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
 <details class="sub" open><summary>Where agents fail</summary>
 <p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. 17 more are at the end of the page.</p>
 <div class="xgrid fgrid full"><figure style="--a:0.8824"><img src="img/fails/garage-car.jpg" alt="Gemini 4 Carbon: Car built from boxes" loading="lazy"><figcaption><b>Car built from boxes</b>The sedan&#x27;s curved body comes back as flat slabs; the wheels are plain cylinders.</figcaption></figure><figure style="--a:1.1333"><img src="img/fails/court-tree.jpg" alt="Claude Opus 5.5: Tree becomes two capsules" loading="lazy"><figcaption><b>Tree becomes two capsules</b>A leafy courtyard tree comes back as two smooth green blobs on a stick.</figcaption></figure><figure style="--a:1.1333"><img src="img/fails/r6995-drawers.jpg" alt="Gemini 4 Carbon: Clear drawers turn solid" loading="lazy"><figcaption><b>Clear drawers turn solid</b>Translucent parts drawers become opaque grey boxes.</figcaption></figure><figure style="--a:1.1333"><img src="img/fails/cook-toast.jpg" alt="Claude Fable 5.2: Toppings become discs" loading="lazy"><figcaption><b>Toppings become discs</b>Sliced tomatoes become flat red discs; avocado halves become green balls.</figcaption></figure><figure style="--a:1.1333"><img src="img/fails/r6990-frame.jpg" alt="Gemini 4 Neon: Yellow turns orange" loading="lazy"><figcaption><b>Yellow turns orange</b>The yellow gantry and armchair come back orange.</figcaption></figure><figure style="--a:0.8824"><img src="img/fails/bbq-hedge.jpg" alt="Claude Opus 5.5: Hedge smeared flat" loading="lazy"><figcaption><b>Hedge smeared flat</b>The hedge in front becomes a blurry green smear on the ground.</figcaption></figure></div>
@@ -569,7 +671,7 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
 // Scene grid: play a clip only while it is on screen.
-const grid = [...document.querySelectorAll(".dgrid video")];
+const grid = [...document.querySelectorAll(".dgrid video, .mvids video")];
 grid.forEach(v => scrubbers([v], v));
 const gridState = new Map(grid.map(v => [v, pauseControl([v], v, true)]));
 if ("IntersectionObserver" in window) {
@@ -751,7 +853,7 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
 
 // Click a photo to see it large.
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
-document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
+document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img, .pg2 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
 lb.addEventListener("click", () => { lb.hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
 // light/dark toggle, remembered per browser (same behaviour as the personal site)
