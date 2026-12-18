@@ -251,13 +251,13 @@ def fails_old_html(img):
 
 
 # ------------------------------------------------------------------ where agents fail, from the top-strip videos (3d/gt-illustrations/fails; Bryan, 2026-12-18)
-def fails_html(data, keys):
+def fails_html(data, keys, cls="xgrid fgrid"):
     """Real frame and one agent's rebuild at the same moment, from the same camera; caption = what is wrong."""
     ex = data["examples"]
     figs = "".join(f'<figure style="--a:{ex[k]["w"] / ex[k]["h"]:.4f}"><img src="img/fails/{esc(ex[k]["img"])}" '
                    f'alt="{esc(ex[k]["agent"])}: {esc(ex[k]["title"])}" loading="lazy">'
                    f'<figcaption><b>{esc(ex[k]["title"])}</b>{esc(ex[k]["desc"])}</figcaption></figure>' for k in keys)
-    return f'<div class="xgrid fgrid">{figs}</div>'
+    return f'<div class="{cls}">{figs}</div>'
 
 
 # ------------------------------------------------------------------ protocol: key numbers (Eval Harness Guide, section 0)
@@ -284,22 +284,22 @@ def protocol_html(input_line):
 
 
 # ------------------------------------------------------------------ evidence photos (Bryan, 2026-12-18: a few here, all at the end)
-def evx_html(items, keys):
+def evx_html(items, keys, cls="xgrid"):
     """Plain photos, no marks, no captions (Bryan, 2026-12-18); the reading stays in the alt text."""
     figs = []
     for k in keys:
         v = items[k]
         figs.append(f'<figure style="--a:{v["w"] / v["h"]:.4f}"><img src="img/evx/{esc(v["img"])}" alt="{esc(v["caption"] or "Evidence photo")}" '
                     f'loading="lazy"></figure>')
-    return f'<div class="xgrid">{"".join(figs)}</div>'
+    return f'<div class="{cls}">{"".join(figs)}</div>'
 
 
 # ------------------------------------------------------------------ 2D metrics (3d/gt-illustrations/draw2d.py; Bryan, 2026-12-18)
-def g2d_html(index, site, keys):
+def g2d_html(index, site, keys, cls="xgrid"):
     """One frame of the input video, measured in pixels or colour; yellow marks. Caption = what is measured."""
     figs = []
     for k in keys:
         v = index[k]; w, h = Image.open(site / "img" / "g2d" / v["img"]).size
         figs.append(f'<figure style="--a:{w / h:.4f}"><img src="img/g2d/{esc(v["img"])}" alt="{esc(v["label"])}" loading="lazy">'
                     f'<figcaption>{esc(v["label"])}</figcaption></figure>')
-    return f'<div class="xgrid">{"".join(figs)}</div>'
+    return f'<div class="{cls}">{"".join(figs)}</div>'

@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 12:15 | Claude (bench site) | Featured grids (3D, 2D, Evidence, Where agents fail): last row stretches on desktop so all row ends line up (class "full"); 2D wooden box crop eased from 4:3 to 3:2 | bench-src/build/gt.py, build.py, style.css, bench/img/g2d | done |
 | 2026-12-18 12:00 | Claude (bench site) | Ground Truth: featured 3D metrics 6 to 8 (added 2 tall: can above sink, box to box; fixed order, grid class g3f with 166 px basis so row 2 = 2 wide + 3 tall); 2D 8 to 9 (wooden box area cropped 16:9 to 4:3, added chair to top-right corner); still two rows each | bench-src/build/gt.py, build.py, style.css, src/gtx/selected.json, src/g2d/selected.json, bench/img/g2d | done |
 | 2026-12-18 11:40 | Claude (bench site) | Ground Truth: featured 3D metrics cut 12 to 6 and 2D metrics 12 to 8, two rows each on desktop (Bryan); the rest moved to the end of the page (3D 191, 2D 123) | bench-src/src/gtx/selected.json, src/g2d/selected.json | done |
 | 2026-12-18 11:20 | Claude (bench site) | Studio apartment Carbon tile switched to the 2026-12-18 rerun (Bryan); the 3 "Where agents fail" examples from the old s06 Carbon run (fridge, sink, bottles) removed since the rerun gets them right; Engineering lab drawers featured instead | bench-src/build/build.py, src/fails.json, bench/media, bench/img/fails | done |

@@ -318,6 +318,7 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 @media (hover:none){.vw.one .vt{opacity:1}}
 .xgrid{display:flex;flex-wrap:wrap;gap:12px 10px;margin-bottom:12px}
 .xgrid::after{content:"";flex:999 1 0}
+@media (min-width:641px){.xgrid.full::after{display:none}}   /* featured grids: last row stretches, so row ends line up */
 .xgrid figure{margin:0;min-width:0;flex:var(--a) 1 calc(var(--a) * 170px);max-width:calc(var(--a) * 235px)}
 .g3f figure{flex-basis:calc(var(--a) * 166px)}   /* featured 3D: two rows (3 wide; 2 wide + 3 tall) at full width */
 .xgrid img{display:block;width:100%;aspect-ratio:var(--a);object-fit:cover;border-radius:4px;cursor:zoom-in}
