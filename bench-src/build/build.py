@@ -414,7 +414,7 @@ HERO_SETS = [("sink", "Home kitchen", AC + ["opus55"], False), ("s06", "Apartmen
              ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Cooking", AC + ["fable52"], False),
              ("r6995", "Electronics bench", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
              ("lab1172", "Biology lab bench", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
-             ("bbq", "Courtyard barbecue", soon("astra63", "gemini4carbon") + ["opus55", "sol62"], True),   # xiaoliang-s07; Astra + Carbon running on the A6000
+             ("bbq", "Courtyard barbecue", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
              ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Courtyard at night", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),

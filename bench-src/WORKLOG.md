@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Top strip: barbecue tab gets GPT-6.3 Astra (xiaoliang-s07, A6000 run) | bench-src/build/build.py, bench/media | done |
 | 2026-12-18 | lab-server | Top strip: garage tab gets GPT-6.3 Astra (xiaoliang-s03, A6000 run); Carbon / barbecue Astra+Carbon as Coming soon tiles | bench-src/build/build.py, bench/media | done |
 | 2026-12-17 | lab-server | Top strip: 10 more tabs (s11 Courtyard at night, IMG_6990, IMG_6996, cat corner, yuanyuan-s05, yiminwang-s04, xiaoliang-s08/s06/s04/s02), placeholder tiles for runs not done; IMG_6995 tab renamed Electronics bench and its grid media restored; phone tabs scroll sideways | bench-src/build/build.py, style.css, script.js, bench/media | done |
 | 2026-12-17 | lab-server | Drag-to-seek progress bar under every video; in a synced group (top strip, pipeline, reconstruction rows) dragging any bar moves all its videos (mouse, touch, arrow keys). Ground Truth tools: the original product photos in both themes (no cut-outs, no dark-mode outline) | bench-src/build/script.js, style.css, gt.py | done, this commit |
