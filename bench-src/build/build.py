@@ -432,7 +432,7 @@ HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Mea
              ("lab1172", "Biology lab", AC + ["sol62"] + soon("opus55"), False),   # IMG_1172; Opus 5.5 running on the A6000 since 2026-12-18 (unbounded prompt)
              ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
              ("garage", "Parking garage", ["astra63", "gemini4carbon"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
-             ("courtyard", "Night courtyard", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], False),  # yuanguo-s11; first Carbon run hit the Gemini weekly limit, rerun 2026-12-18
+             ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus55", "sol62"], False),  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token
