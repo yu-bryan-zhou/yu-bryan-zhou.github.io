@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | Claude (H100) | 2D metric marks redrawn in the 3D yellow style (Bryan: "this blue is not working"); evidence photos: no captions, 6 featured in one row | bench/img/g2d, bench-src/src/evx_selected.json, build/gt.py, build/build.py | live |
 | 2026-12-18 | lab-server | 2D metrics: 131 new examples from 12 scenes (area, gap, edge, corner, colour, colour patch; cyan marks, draw2d.py), 12 featured, rest at the end; old 2D slide tiles moved to Earlier slide examples | bench-src/build/gt.py, build.py, src/g2d/*, bench/img/g2d/* | done |
 | 2026-12-18 | lab-server | Evidence photos: 12 featured in Ground Truth, all 178 at the end (More examples); 5 patio photos with bystanders left out | bench-src/build/gt.py, build.py, src/evx*.json, bench/img/evx/* | done |
 | 2026-12-18 | lab-server | Ground truth: size questions redrawn with dimension lines (ticked end marks) instead of circles; grid renamed "3D metrics", cut to 12 examples; captions show only the label; 18 examples with wrong marks removed | bench-src/build/gt.py, build.py, src/gtx/*, bench/img/gtx/* | done |

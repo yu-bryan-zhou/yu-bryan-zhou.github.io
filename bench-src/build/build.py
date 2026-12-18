@@ -569,7 +569,7 @@ body = f"""<title>{TITLE}</title>
 {gtx_html}
 </details>
 <details class="sub" open><summary>2D metrics</summary>
-<p class="cap0">Measured on one frame of the input video, in pixels or colour: cyan marks what is measured, the label is the value on the real frame. {n_g2d_rest} more are at the end of the page.</p>
+<p class="cap0">Measured on one frame of the input video, in pixels or colour: yellow marks what is measured, the label is the value on the real frame. {n_g2d_rest} more are at the end of the page.</p>
 {g2d_html}
 </details>
 <details class="sub" open><summary>Evidence photos</summary>
