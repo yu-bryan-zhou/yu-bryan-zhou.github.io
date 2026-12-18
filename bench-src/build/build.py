@@ -34,7 +34,7 @@ MODELS = {
 # (key, title, kind, frames, [(model, settings line)])
 SCENES = [
     ("walkway", "Garden walkway", "Outdoor", 1014, [("opus55", "max, Blender, 289 parts"), ("sol62", "xhigh, OpenUSD, 1,654 parts")]),
-    ("courtyard", "Courtyard at night", "Outdoor, night", 1352, [("opus55", "max, Blender, 286 parts"), ("sol62", "xhigh, OpenUSD, 1,442 parts")]),
+    ("courtyard", "Night courtyard", "Outdoor, night", 1352, [("opus55", "max, Blender, 286 parts"), ("sol62", "xhigh, OpenUSD, 1,442 parts")]),
     ("lab1141", "Bio lab: weighing bench", "Science lab", 2368, [("astra63", "max, Blender, 4,323 parts"), ("gemini4carbon", "high, Blender, 371 parts"), ("sol62", "max, Blender, 2,538 parts")]),
     ("lab1172", "Bio lab: pipetting bench", "Science lab", 1585, [("astra63", "max, Blender, 3,408 parts"), ("gemini4carbon", "high, Blender, 547 parts"), ("sol62", "max, Blender, 3,678 parts")]),
     ("sink", "Meal prep", "Home", 1087, [("astra63", "max, Blender, 2,771 parts"), ("gemini4carbon", "high, Blender, 294 parts"), ("gemini4neon", "xhigh, Blender, 277 parts"), ("opus55", "max, Blender, 213 parts")]),
@@ -44,7 +44,7 @@ SCENES = [
     ("r6995", "Electronics bench", "Robotics", 1048, [("astra63", "max, Blender, 1,478 parts"), ("gemini4carbon", "high, Blender, 314 parts"), ("gemini4neon", "xhigh, Blender, 249 parts")]),
     ("r6981", "Parts cabinet", "Robotics", 768, [("astra63", "max, Blender, 1,540 parts"), ("gemini4carbon", "high, Blender, 224 parts"), ("gemini4neon", "xhigh, Blender, 310 parts")]),
 ]
-SCORED = {"s06": "Apartment living room", "s09": "Apartment kitchen", "s10": "Garden walkway", "s11": "Courtyard at night"}
+SCORED = {"s06": "Apartment living room", "s09": "Apartment kitchen", "s10": "Garden walkway", "s11": "Night courtyard"}
 WORKED = {"s10": "walkway", "s11": "courtyard"}
 LEAVE_OUT = {"s10": {"q3", "q11"}}   # wording / truth still under review: not shown as worked examples
 RUNMODEL = {"claude-opus-5-5": "opus55", "claude-fable-5-2": "fable52", "gpt-6.2-sol": "sol62"}
@@ -418,7 +418,7 @@ HERO_SETS = [("sink", "Meal prep", AC + ["opus55"], False), ("s06", "Studio apar
              ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
              ("bbq", "Barbecue area", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
              ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
-             ("courtyard", "Courtyard at night", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
+             ("courtyard", "Night courtyard", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token

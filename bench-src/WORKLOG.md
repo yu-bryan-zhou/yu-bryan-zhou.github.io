@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Rename Courtyard at night -> Night courtyard (Bryan), in the top strip, scene grid and scored-scene names | bench-src/build/build.py, STATUS.md | done |
 | 2026-12-18 | lab-server | Tab rename: Dorm walk-through -> Dorm room (Bryan) | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Top strip: Cat corner tab gets GPT-6.3 Astra (A6000 run) | bench-src/build/build.py, bench/media | done |
 | 2026-12-18 | lab-server | Cost-per-run table: GPT-6.3 Astra row (24 runs, same rule and pricing as the other rows) | bench-src/build/build.py, bench-src/src/costs/runs.csv | done |
