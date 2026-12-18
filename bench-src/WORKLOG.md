@@ -4,6 +4,8 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Rename Electronics bench -> Engineering lab (Bryan), top strip and scene grid | bench-src/build/build.py | done |
+| 2026-12-18 | lab-server | Night courtyard tab: Carbon Coming soon tile (rerun on the A6000); portrait tabs with five tiles use five columns | bench-src/build/build.py, style.css | done |
 | 2026-12-18 | lab-server | Tab rename: Office cubicle -> Office (Bryan) | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Top strip: Meal prep (sink) tab removed; Stovetop cooking -> Kitchen; Bathroom vanity -> Bathroom (Bryan). Scene grid's sink entry unchanged | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Rename Courtyard at night -> Night courtyard (Bryan), in the top strip, scene grid and scored-scene names | bench-src/build/build.py, STATUS.md | done |

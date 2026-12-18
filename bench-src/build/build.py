@@ -41,7 +41,7 @@ SCENES = [
     ("r6990", "Humanoid robot", "Robotics", 527, [("astra63", "max, Blender, 1,156 parts"), ("gemini4carbon", "high, Blender, 237 parts"), ("gemini4neon", "xhigh, Blender, 132 parts")]),
     ("r6996", "Robot arms", "Robotics", 575, [("astra63", "max, Blender, 2,258 parts"), ("gemini4carbon", "high, Blender, 204 parts"), ("gemini4neon", "xhigh, Blender, 185 parts")]),
     ("r6989", "Lab automation cell", "Robotics", 764, [("astra63", "max, Blender, 3,248 parts"), ("gemini4carbon", "high, Blender, 345 parts"), ("gemini4neon", "xhigh, Blender, 406 parts"), ("fable52", "max, Blender, 470 parts")]),
-    ("r6995", "Electronics bench", "Robotics", 1048, [("astra63", "max, Blender, 1,478 parts"), ("gemini4carbon", "high, Blender, 314 parts"), ("gemini4neon", "xhigh, Blender, 249 parts")]),
+    ("r6995", "Engineering lab", "Robotics", 1048, [("astra63", "max, Blender, 1,478 parts"), ("gemini4carbon", "high, Blender, 314 parts"), ("gemini4neon", "xhigh, Blender, 249 parts")]),
     ("r6981", "Parts cabinet", "Robotics", 768, [("astra63", "max, Blender, 1,540 parts"), ("gemini4carbon", "high, Blender, 224 parts"), ("gemini4neon", "xhigh, Blender, 310 parts")]),
 ]
 SCORED = {"s06": "Apartment living room", "s09": "Apartment kitchen", "s10": "Garden walkway", "s11": "Night courtyard"}
@@ -414,11 +414,11 @@ def soon(*models):
 
 HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Meal prep) tab removed, Bryan 2026-12-18
              ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
-             ("r6995", "Electronics bench", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
+             ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
              ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
              ("bbq", "Barbecue area", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
              ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
-             ("courtyard", "Night courtyard", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
+             ("courtyard", "Night courtyard", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], False),  # yuanguo-s11; first Carbon run hit the Gemini weekly limit, rerun 2026-12-18
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token
@@ -437,7 +437,7 @@ def hero_set(i, key, models, land):
         (f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{pre}"></video>' if ph is None else
          f'<figure><div class="hph" style="background-image:url(media/{key}-input.jpg)" role="img" aria-label="{esc(c)}: {esc(ph)}"><span>{esc(ph)}</span></div>')
         + f'<figcaption>{esc(c)}</figcaption></figure>' for k, c, ph in cols)
-    cls = "herov land" if land else "herov"
+    cls = "herov land" if land else ("herov n5" if len(cols) == 5 else "herov")   # five portrait tiles: one row of five
     return f'<div class="{cls}" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
 
 
