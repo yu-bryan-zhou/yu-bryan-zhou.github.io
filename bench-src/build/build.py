@@ -429,7 +429,7 @@ def soon(*models):
 HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Meal prep) tab removed, Bryan 2026-12-18
              ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
              ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
-             ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
+             ("lab1172", "Biology lab", AC + ["sol62"] + soon("opus55"), False),   # IMG_1172; Opus 5.5 running on the A6000 since 2026-12-18 (unbounded prompt)
              ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
              ("garage", "Parking garage", ["astra63", "gemini4carbon"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Night courtyard", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], False),  # yuanguo-s11; first Carbon run hit the Gemini weekly limit, rerun 2026-12-18
@@ -444,8 +444,13 @@ HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Mea
              ("xl02", "Dorm room", ["astra63"] + soon("gemini4carbon", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
 
 
+# runs not directly comparable with the rest of their tab: the note goes in the tile caption
+CAPTION_NOTE = {("lab1172", "opus55"): "unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
+
+
 def hero_set(i, key, models, land):
     cols = [("input", "Input video", None)] + [(m, MODELS[m][0], None) if isinstance(m, str) else (m[0], MODELS[m[0]][0], m[1]) for m in models]
+    cols = [(k, f"{c} ({CAPTION_NOTE[key, k]})" if (key, k) in CAPTION_NOTE else c, ph) for k, c, ph in cols]
     pre = "auto" if i == 0 else "none"
     figs_ = "".join(
         (f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{pre}"></video>' if ph is None else
