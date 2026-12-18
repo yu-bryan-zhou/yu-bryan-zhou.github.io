@@ -37,9 +37,9 @@ SCENES = [
     ("courtyard", "Courtyard at night", "Outdoor, night", 1352, [("opus55", "max, Blender, 286 parts"), ("sol62", "xhigh, OpenUSD, 1,442 parts")]),
     ("lab1141", "Bio lab: weighing bench", "Science lab", 2368, [("astra63", "max, Blender, 4,323 parts"), ("gemini4carbon", "high, Blender, 371 parts"), ("sol62", "max, Blender, 2,538 parts")]),
     ("lab1172", "Bio lab: pipetting bench", "Science lab", 1585, [("astra63", "max, Blender, 3,408 parts"), ("gemini4carbon", "high, Blender, 547 parts"), ("sol62", "max, Blender, 3,678 parts")]),
-    ("sink", "Home kitchen", "Home", 1087, [("astra63", "max, Blender, 2,771 parts"), ("gemini4carbon", "high, Blender, 294 parts"), ("gemini4neon", "xhigh, Blender, 277 parts"), ("opus55", "max, Blender, 213 parts")]),
+    ("sink", "Meal prep", "Home", 1087, [("astra63", "max, Blender, 2,771 parts"), ("gemini4carbon", "high, Blender, 294 parts"), ("gemini4neon", "xhigh, Blender, 277 parts"), ("opus55", "max, Blender, 213 parts")]),
     ("r6990", "Humanoid robot", "Robotics", 527, [("astra63", "max, Blender, 1,156 parts"), ("gemini4carbon", "high, Blender, 237 parts"), ("gemini4neon", "xhigh, Blender, 132 parts")]),
-    ("r6996", "Bimanual robot arms", "Robotics", 575, [("astra63", "max, Blender, 2,258 parts"), ("gemini4carbon", "high, Blender, 204 parts"), ("gemini4neon", "xhigh, Blender, 185 parts")]),
+    ("r6996", "Robot arms", "Robotics", 575, [("astra63", "max, Blender, 2,258 parts"), ("gemini4carbon", "high, Blender, 204 parts"), ("gemini4neon", "xhigh, Blender, 185 parts")]),
     ("r6989", "Lab automation cell", "Robotics", 764, [("astra63", "max, Blender, 3,248 parts"), ("gemini4carbon", "high, Blender, 345 parts"), ("gemini4neon", "xhigh, Blender, 406 parts"), ("fable52", "max, Blender, 470 parts")]),
     ("r6995", "Electronics bench", "Robotics", 1048, [("astra63", "max, Blender, 1,478 parts"), ("gemini4carbon", "high, Blender, 314 parts"), ("gemini4neon", "xhigh, Blender, 249 parts")]),
     ("r6981", "Parts cabinet", "Robotics", 768, [("astra63", "max, Blender, 1,540 parts"), ("gemini4carbon", "high, Blender, 224 parts"), ("gemini4neon", "xhigh, Blender, 310 parts")]),
@@ -410,21 +410,21 @@ def soon(*models):
     return [(m, SOON) for m in models]
 
 
-HERO_SETS = [("sink", "Home kitchen", AC + ["opus55"], False), ("s06", "Apartment", AC + ["fable52"], False),
-             ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Cooking", AC + ["fable52"], False),
+HERO_SETS = [("sink", "Meal prep", AC + ["opus55"], False), ("s06", "Studio apartment", AC + ["fable52"], False),
+             ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Stovetop cooking", AC + ["fable52"], False),
              ("r6995", "Electronics bench", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
-             ("lab1172", "Biology lab bench", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
-             ("bbq", "Courtyard barbecue", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
+             ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
+             ("bbq", "Barbecue area", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
              ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Courtyard at night", ["astra63", "opus55", "sol62"], False),  # yuanguo-s11; Carbon hit the 6 h limit
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
-             ("r6996", "Bimanual robot arms", AC + ["gemini4neon"], False),
+             ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("cat", "Cat corner", soon("astra63", "gemini4carbon", "opus55"), False),   # Bryan's video; Astra + Carbon running
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
              ("ym04", "Bathroom vanity", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
              ("xl08", "Living room", soon("opus55", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", soon("opus55", "sol62"), True),            # xiaoliang-s06
-             ("xl04", "Office desk", soon("opus55", "sol62"), True),           # xiaoliang-s04
+             ("xl04", "Office cubicle", soon("opus55", "sol62"), True),           # xiaoliang-s04
              ("xl02", "Dorm walk-through", soon("opus55", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
 
 

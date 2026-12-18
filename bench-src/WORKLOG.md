@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Top-strip tab names made distinct (Meal prep, Studio apartment, Stovetop cooking, Biology lab, Barbecue area, Robot arms, Office cubicle); scene grid sink/r6996 names kept in step | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Top strip: barbecue tab gets GPT-6.3 Astra (xiaoliang-s07, A6000 run) | bench-src/build/build.py, bench/media | done |
 | 2026-12-18 | lab-server | Top strip: garage tab gets GPT-6.3 Astra (xiaoliang-s03, A6000 run); Carbon / barbecue Astra+Carbon as Coming soon tiles | bench-src/build/build.py, bench/media | done |
 | 2026-12-17 | lab-server | Top strip: 10 more tabs (s11 Courtyard at night, IMG_6990, IMG_6996, cat corner, yuanyuan-s05, yiminwang-s04, xiaoliang-s08/s06/s04/s02), placeholder tiles for runs not done; IMG_6995 tab renamed Electronics bench and its grid media restored; phone tabs scroll sideways | bench-src/build/build.py, style.css, script.js, bench/media | done |
