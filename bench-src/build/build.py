@@ -399,21 +399,26 @@ replays = "".join(replay(*sc_, open_=i < 2) for i, sc_ in enumerate(SCENES[:2]))
 # Opening strip: four scenes to switch between (Bryan 2026-12-17). Each shows the input and three agents; the Claude
 # column is Opus 5.5 on the home kitchen (the Fable 5.2 run on IMG_2007 left no scene) and Fable 5.2 elsewhere.
 # Media: s06 = yuanguo-s06 (Yuan Guo), cook = IMG_2008 (faces at 42.6-43.9 s and 76.4-77.8 s blurred in cook-input).
-HERO_SETS = [("sink", "Home kitchen", "opus55"), ("s06", "Apartment", "fable52"),
-             ("r6989", "Lab automation cell", "fable52"), ("cook", "Cooking", "fable52"),
-             ("lab1172", "Biology lab bench", "sol62")]   # IMG_1172: Astra, Carbon, Sol so far (Bryan 2026-12-17)
-HERO_COLS = [("input", "Input video"), ("astra63", "GPT-6.3 Astra"), ("gemini4carbon", "Gemini 4 Carbon")]
+# Top strip: one tab per scene. Each tab shows the input video and the listed agents' renders, all synced.
+# "land" marks 16:9 scenes (shown three across instead of four portrait columns).
+AC = ["astra63", "gemini4carbon"]
+HERO_SETS = [("sink", "Home kitchen", AC + ["opus55"], False), ("s06", "Apartment", AC + ["fable52"], False),
+             ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Cooking", AC + ["fable52"], False),
+             ("lab1172", "Biology lab bench", AC + ["sol62"], False),    # IMG_1172; Opus 5.5 run pending (2026-12-17)
+             ("bbq", "Courtyard barbecue", ["opus55", "sol62"], True),   # xiaoliang-s07; Astra + Carbon runs pending
+             ("garage", "Parking garage", ["opus55", "sol62"], True)]    # xiaoliang-s03; plates pre-blurred by the collector
 
 
-def hero_set(i, key, last):
-    cols = HERO_COLS + [(last, MODELS[last][0])]
+def hero_set(i, key, models, land):
+    cols = [("input", "Input video")] + [(m, MODELS[m][0]) for m in models]
     figs_ = "".join(f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{"auto" if i == 0 else "none"}"></video>'
                     f'<figcaption>{esc(c)}</figcaption></figure>' for k, c in cols)
-    return f'<div class="herov" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
+    cls = "herov land" if land else "herov"
+    return f'<div class="{cls}" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
 
 
-hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _) in enumerate(HERO_SETS))
-hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, c) for i, (k, _, c) in enumerate(HERO_SETS))
+hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))
+hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, m, land) for i, (k, _, m, land) in enumerate(HERO_SETS))
 
 code = esc("""O.bench(
   "wooden_bench_a",
