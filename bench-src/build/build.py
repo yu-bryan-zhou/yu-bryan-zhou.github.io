@@ -377,13 +377,6 @@ STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigr
 study_rows = "".join(f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>0.0%</td><td>{o:.1f}%</td><td>{x:.1f}%</td></tr>' for m, a, x, o in STUDY)
 study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
 <tbody>{study_rows}</tbody></table></div>"""
-# GPT-6.2 Astra's absolute relative error on the same 20 scenes, share of its measurements (deck slide 28)
-ERR = [("≤5%", 8.6, "ok"), ("5–10%", 12.7, "ok"), ("10–25%", 17.9, ""), ("25–50%", 26.3, ""), ("50–100%", 24.8, "bad"), (">100%", 9.7, "bad")]
-assert abs(sum(v for _, v, _ in ERR) - 100) < 0.05 and abs(ERR[0][1] + ERR[1][1] - 21.3) < 0.05 and abs(ERR[4][1] + ERR[5][1] - 34.5) < 0.05
-err_html = '<div class="errd">' + "".join(
-    f'<div class="er {c}"><span class="el">{esc(l)}</span><span class="eb"><i style="width:{v / 26.3 * 100:.1f}%"></i></span><span class="ev">{v:.1f}%</span></div>'
-    for l, v, c in ERR) + "</div>"
-
 grid = "".join(f"""<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption><b>{esc(t)}</b><span>{esc(kind)}, {dur(fr)}</span></figcaption></figure>""" for k, t, kind, fr, _ in SCENES)
 
@@ -402,8 +395,23 @@ def replay(k, t, kind, fr, mods, open_):
 
 replays = "".join(replay(*sc_, open_=i < 2) for i, sc_ in enumerate(SCENES[:2])) + "".join(replay(*sc_, open_=False) for sc_ in SCENES[2:])
 
-HERO = [("input", "Input video"), ("astra63", "GPT-6.3 Astra"), ("gemini4carbon", "Gemini 4 Carbon"), ("opus55", "Claude Opus 5.5")]   # Bryan 2026-12-17: Claude instead of Neon; the Fable 5.2 run on this scene (IMG_2007) left no scene
-hero = "".join(f'<figure><video src="media/sink-{k}.mp4" poster="media/sink-{k}.jpg" muted playsinline preload="auto"></video><figcaption>{esc(c)}</figcaption></figure>' for k, c in HERO)
+# Opening strip: four scenes to switch between (Bryan 2026-12-17). Each shows the input and three agents; the Claude
+# column is Opus 5.5 on the home kitchen (the Fable 5.2 run on IMG_2007 left no scene) and Fable 5.2 elsewhere.
+# Media: s06 = yuanguo-s06 (Yuan Guo), cook = IMG_2008 (faces at 42.6-43.9 s and 76.4-77.8 s blurred in cook-input).
+HERO_SETS = [("sink", "Home kitchen", "opus55"), ("s06", "Apartment", "fable52"),
+             ("r6989", "Lab automation cell", "fable52"), ("cook", "Cooking", "fable52")]
+HERO_COLS = [("input", "Input video"), ("astra63", "GPT-6.3 Astra"), ("gemini4carbon", "Gemini 4 Carbon")]
+
+
+def hero_set(i, key, claude):
+    cols = HERO_COLS + [(claude, MODELS[claude][0])]
+    figs_ = "".join(f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{"auto" if i == 0 else "none"}"></video>'
+                    f'<figcaption>{esc(c)}</figcaption></figure>' for k, c in cols)
+    return f'<div class="herov" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
+
+
+hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _) in enumerate(HERO_SETS))
+hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, c) for i, (k, _, c) in enumerate(HERO_SETS))
 
 code = esc("""O.bench(
   "wooden_bench_a",
@@ -435,7 +443,7 @@ body = f"""<title>{TITLE}</title>
 <button class="theme" aria-label="Toggle light/dark mode">{MOON}</button>
 <h1>{TITLE}</h1>
 <p class="sub">Coding agents rebuild a real scene from one phone video as a metric 3D scene. Hidden on-site measurements score it.</p>
-<div class="herov" id="hero">{hero}</div>
+<div id="hero">{hero}</div>
 </header>
 
 <details class="sec" id="task" open><summary>Task</summary>
@@ -460,9 +468,6 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="results" open><summary>Results</summary>
 {study_table}
 <p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (counts exactly); an object needs all its measurements, a scene all of them.</p>
-<h4 class="rh">How far off GPT-6.2 Astra's measurements are</h4>
-{err_html}
-<p class="cap1">Share of its measurements on the same 20 scenes, by relative error. 21.3% are within 10%; 34.5% are off by more than half.</p>
 <h4 class="rh">The four scenes on this page</h4>
 {table}
 <p class="cap1">{n_scene} runs on 4 scenes, {N} measurements. Correct within ±5% or ±10%; an object needs all its measurements, a scene all its objects.</p>

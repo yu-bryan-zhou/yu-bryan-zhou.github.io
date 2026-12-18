@@ -33,17 +33,43 @@ function syncGroup(vids) {
   return lead;
 }
 
-// Opening and pipeline: loop in sync while on screen.
-[document.getElementById("hero"), document.querySelector(".pipe")].forEach(box => {
-  if (!box) return;
+// A synced group that loops: returns its lead video.
+function loopGroup(box) {
   const vids = [...box.querySelectorAll("video")];
   vids.forEach(v => { v.loop = false; });
   const lead = syncGroup(vids);
   lead.addEventListener("ended", () => { lead.currentTime = 0; lead.play().catch(() => {}); });
+  return lead;
+}
+function whileOnScreen(box, play, pause) {
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) lead.play().catch(() => {}); else lead.pause(); }), { threshold: 0.2 }).observe(box);
-  } else lead.play().catch(() => {});
-});
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(); else pause(); }), { threshold: 0.2 }).observe(box);
+  } else play();
+}
+
+// Pipeline: loop in sync while on screen.
+const pipe = document.querySelector(".pipe");
+if (pipe) { const lead = loopGroup(pipe); whileOnScreen(pipe, () => lead.play().catch(() => {}), () => lead.pause()); }
+
+// Opening strip: one scene at a time; the tabs switch all four videos together.
+const heroBox = document.getElementById("hero");
+if (heroBox) {
+  const sets = [...heroBox.querySelectorAll(".herov")];
+  const leads = new Map(sets.map(s => [s, loopGroup(s)]));
+  let cur = sets.find(s => !s.hidden) || sets[0], seen = false;
+  const playCur = () => { seen = true; leads.get(cur).play().catch(() => {}); };
+  whileOnScreen(heroBox, playCur, () => { seen = false; leads.get(cur).pause(); });
+  heroBox.querySelectorAll(".hsw button").forEach(b => b.addEventListener("click", () => {
+    const next = sets.find(s => s.dataset.k === b.dataset.k);
+    if (!next || next === cur) return;
+    leads.get(cur).pause();
+    cur.hidden = true; next.hidden = false; cur = next;
+    heroBox.querySelectorAll(".hsw button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const vids = [...next.querySelectorAll("video")];
+    vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.currentTime = 0; });
+    if (seen) playCur();
+  }));
+}
 
 // Reconstructions: play with buttons; load only when opened.
 document.querySelectorAll("details.rp").forEach(sec => {

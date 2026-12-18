@@ -102,6 +102,10 @@ details.sec>summary{font-size:20px}.trk{width:70px}}
 .hero h1{margin:0 0 6px}
 p.sub{font-size:18px;margin:0 0 18px;max-width:48em}
 .herov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hsw{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.hsw button{font:inherit;font-size:15px;color:var(--d-muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:4px 0 7px;cursor:pointer}
+.hsw button:hover{color:var(--text)}
+.hsw button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--text);font-weight:600}
 .herov figure{margin:0;min-width:0}
 .herov video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:var(--panel)}
 .herov figcaption{font-size:14.5px;margin-top:4px;font-weight:600}
@@ -263,15 +267,7 @@ button.theme:hover{opacity:1}
 header.hero h1{padding-right:40px}
 /* results: error distribution */
 h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
-.errd{max-width:560px;display:grid;gap:6px}
-.er{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:14.5px}
-.er .eb{height:14px;background:transparent}
-.er .eb i{display:block;height:100%;border-radius:0 3px 3px 0;background:var(--d-dim)}
-.er.ok .eb i{background:var(--d-teal)}
-.er.bad .eb i{background:var(--d-red)}
-.er .ev{text-align:right;font-variant-numeric:tabular-nums}
 /* slide 15: both photos start at the same height when one label wraps */
 .m15 .pan{grid-template-rows:auto auto}
 .m15 .pan figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin:0}
 .m15 .lab{align-self:end}
-.er.bad{color:inherit}
