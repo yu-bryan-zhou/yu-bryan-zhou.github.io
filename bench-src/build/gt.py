@@ -3,6 +3,7 @@
 Pictures come from the Dec 14 deck (slides 18-25 and 31-34, copied to src/deck/) and from on-site evidence photos
 (src/evidence/).
 """
+import re
 from html import escape as esc
 from pathlib import Path
 
