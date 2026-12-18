@@ -361,6 +361,10 @@ def dur(frames):
 STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigravity, high", 20.3, 3.1),
          ("Claude Fable 5.2", "Claude Code, max", 17.4, 2.2), ("Gemini 4 Neon", "Antigravity, xhigh", 16.9, 2.8),
          ("GPT-6.2 Sol", "Codex, max", 14.6, 2.0), ("Claude Opus 5.5", "Claude Code, max", 10.8, 0.5)]
+# Same model family together (Bryan, 2026-12-18): families in order of their best measurement score, then by score
+_fam = lambda m: m.split()[0]
+_best = {f: max(x for m, _, x, _ in STUDY if _fam(m) == f) for f in {_fam(m) for m, *_ in STUDY}}
+STUDY.sort(key=lambda r: (-_best[_fam(r[0])], -r[2]))
 study_rows = "".join(f'<tr><td>{esc(m)}</td><td>{esc(a)}</td><td>0.0%</td><td>{o:.1f}%</td><td>{x:.1f}%</td></tr>' for m, a, x, o in STUDY)
 study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
 <tbody>{study_rows}</tbody></table></div>"""
