@@ -109,13 +109,13 @@ Made by Bryan on Dec 17, evening ("everything public on my website, fix typos ye
 - **Numbers:** everything public. Results now leads with the six-agent study on 20 scenes and GPT-6.2 Astra's error distribution, followed by the four-scene table.
 - **Scenes and reference values:** everything public.
 - **Typos:** fixed on the page ("MuJoCo", "Real2Sim", "precise", "unrecoverable", "privileged"). "GPT-6 Astra" is kept: it is a real, older model (the October pilot), not a typo.
+- **Sections:** keep the collapsible sections for now ("yes for now").
 - **Banner:** the navigation bar and the Expand all / Collapse all buttons are gone. A small theme switch sits in the header.
 
 Still open:
 1. **The benchmark's name.** The page uses the placeholder "Metric Real-to-Sim Reconstruction". The packet's `background/naming/` lists the options.
-2. **Section structure.** Whether to keep collapsible sections.
-3. **Who edits.** The laptop agents and the lab-server session both push to this repo. Agree on who owns the restructure in §5 before starting.
-4. **Judging the overnight runs.** Judge the Astra 6.3 and Carbon runs in `runs/` so the four-scene table covers five models.
+2. **Who edits.** The laptop agents and the lab-server session both push to this repo. Agree on who owns the restructure in §5 before starting.
+3. **Judging the overnight runs.** Judge the Astra 6.3 and Carbon runs in `runs/` so the four-scene table covers five models.
 
 ## 7. What I am struggling with
 
