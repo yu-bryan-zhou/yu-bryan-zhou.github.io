@@ -136,6 +136,39 @@ TWOD = [
 ]
 
 
+# Every labelled question of the round-3 scenes, drawn from its input video (3d/gt-illustrations/draw.py: SAM 3 finds the
+# objects; yellow marks them, the label is the measured value). Images in bench/img/gtx/, index in src/gtx/index.json.
+GTX_GROUPS = [("Mass and volume", {"mass", "volume"}), ("Counts", {"count"}),
+              ("Sizes", {"extent", "height", "width", "length", "diameter", "perimeter", "area"}),
+              ("Distances and gaps", {"distance", "gap"}), ("Heights above a surface", {"height_above"})]
+GTX_NAMES = {"xiaoliang-s02": "Dorm room", "xiaoliang-s03": "Parking garage", "xiaoliang-s04": "Cubicle office",
+             "xiaoliang-s06": "Gym studio", "xiaoliang-s07": "Barbecue area", "xiaoliang-s08": "Living room",
+             "yiminwang-s04": "Bathroom", "yuanyuan-s05": "Sidewalk café", "yuanguo-s06": "Studio apartment",
+             "yuanguo-s09": "Apartment kitchen", "yuanguo-s10": "Garden walkway", "yuanguo-s11": "Night courtyard"}
+GTX_SHORT = {"xiaoliang": "xl", "yuanguo": "yg", "yuanyuan": "yy", "yiminwang": "ym"}
+
+
+def gtx_html(index, site):
+    from PIL import Image as _I
+    def short(q):
+        a, s, n = q.split("-"); return f"{GTX_SHORT.get(a, a)}{s[1:]}-{n}"
+    out, total = [], 0
+    for title, kinds in GTX_GROUPS:
+        items = sorted((k for k, v in index.items() if v["kind"] in kinds), key=lambda k: (index[k]["scene"], int(k.rsplit("q", 1)[1])))
+        if not items: continue
+        total += len(items)
+        port, land = [], []
+        for k in items:
+            v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
+            fig = (f'<figure><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
+                   f'title="{esc(v["definition"])}" loading="lazy"><figcaption><b>{esc(v["label"])}</b>'
+                   f'{esc(GTX_NAMES.get(v["scene"], v["scene"]))} ({short(k)})</figcaption></figure>')
+            (port if h > w else land).append(fig)
+        grids = "".join(f'<div class="xgrid {c}">{"".join(f)}</div>' for c, f in (("p", port), ("l", land)) if f)
+        out.append(f'<h4>{esc(title)} <span class="xn">{len(items)}</span></h4>{grids}')
+    return total, "".join(out)
+
+
 def kinds_html(img):
     out = []
     for title, tiles in KINDS:

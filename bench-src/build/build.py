@@ -301,6 +301,7 @@ for _a, _b in TYPOS.items():
         deck_motivation = deck_motivation.replace(_a, _b)
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
+n_gtx, gtx_html = gt.gtx_html(json.loads((ROOT / "src" / "gtx" / "index.json").read_text()), SITE)
 gt_evidence = gt.evidence_html(IMG, ev_tiles)
 hard_html = gt.hard_html(IMG)
 fails_html = gt.fails_html(IMG)
@@ -543,6 +544,10 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="ground-truth" open><summary>Ground Truth</summary>
 <p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
 {gt_tools}
+<details class="sub" open><summary>Examples from our scenes ({n_gtx})</summary>
+<p class="cap0">Every labelled question of 12 scenes, drawn on a frame of its input video: yellow marks what is measured, the label is the measured value.</p>
+{gtx_html}
+</details>
 {gt_kinds}
 <h4>Evidence photos</h4>
 {gt_evidence}

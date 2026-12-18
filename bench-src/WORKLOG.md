@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Ground Truth: 'Examples from our scenes' (217 illustrations, one per labelled question of 12 round-3 scenes, SAM 3 + yellow slide style; built by 3d/gt-illustrations/draw.py) for Bryan to subselect | bench-src/build/gt.py, build.py, style.css, script.js, src/gtx/index.json, bench/img/gtx/ | done |
 | 2026-12-18 | lab-server | Pause/resume button on each video group (and click a video to toggle its group); viewer pauses stick when scrolling. Dorm room: GPT-6.3 Astra tile | bench-src/build/script.js, style.css, build.py, bench/media/xl02-astra63.* | done |
 | 2026-12-18 | lab-server | Gym studio + Cubicle office: GPT-6.3 Astra tiles (A6000 batch runs) | bench-src/build/build.py, bench/media/xl06-astra63.*, xl04-astra63.* | done |
 | 2026-12-18 | laptop-antigravity | Motivation: clearer titles and native SVG figures (barrel, loop, joint-consistency decay, and updated verification-asymmetry chart with Blueprint-Bench/BenchCAD, TerminalBench, and Lean verification); subtle minimum-floor tolerance note | bench-src/build/motfigs.py, build.py, gt.py, style.css | done |

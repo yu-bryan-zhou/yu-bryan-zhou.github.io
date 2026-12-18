@@ -184,7 +184,7 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
 
 // Click a photo to see it large.
 const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
-document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .wgrid img, .tools img, .m8 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
+document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
 lb.addEventListener("click", () => { lb.hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
 // light/dark toggle, remembered per browser (same behaviour as the personal site)
