@@ -427,7 +427,7 @@ HERO_SETS = [("sink", "Meal prep", AC + ["opus55"], False), ("s06", "Studio apar
              ("xl08", "Living room", soon("opus55", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", soon("opus55", "sol62"), True),            # xiaoliang-s06
              ("xl04", "Office cubicle", soon("opus55", "sol62"), True),           # xiaoliang-s04
-             ("xl02", "Dorm walk-through", soon("opus55", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
+             ("xl02", "Dorm room", soon("opus55", "sol62"), True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
 
 
 def hero_set(i, key, models, land):
