@@ -542,12 +542,6 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="scenes" open><summary>Scenes</summary>
 <div class="dgrid">{grid}</div>
-<details class="sub" open><summary>Reconstructions</summary>
-{replays}
-</details>
-<details class="sub" open><summary>What makes them hard</summary>
-{hard_html}
-</details>
 </details>
 
 <details class="sec" id="results" open><summary>Results</summary>
