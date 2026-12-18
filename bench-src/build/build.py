@@ -437,7 +437,7 @@ HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Mea
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
-             ("ym04", "Bathroom", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
+             ("ym04", "Bathroom", ["astra63"] + soon("gemini4carbon"), False),  # yiminwang-s04; Astra from the A6000 batch 2026-12-18, Carbon queued
              ("xl08", "Living room", ["astra63"] + soon("gemini4carbon", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", ["astra63"] + soon("gemini4carbon", "sol62"), True),            # xiaoliang-s06
              ("xl04", "Cubicle office", ["astra63"] + soon("gemini4carbon", "sol62"), True),           # xiaoliang-s04
