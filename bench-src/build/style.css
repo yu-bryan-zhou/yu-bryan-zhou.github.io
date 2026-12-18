@@ -315,12 +315,11 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 .vt:focus{outline:none}.vt:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .vw.one .vt{opacity:0}.vw.one:hover .vt,.vw.one .vt:focus-visible,.vw.one .vt.off{opacity:1}
 @media (hover:none){.vw.one .vt{opacity:1}}
-.xgrid{display:grid;gap:10px;margin-bottom:12px}
-.xgrid.p{grid-template-columns:repeat(6,minmax(0,1fr))}.xgrid.l{grid-template-columns:repeat(4,minmax(0,1fr))}
-.xgrid figure{margin:0;min-width:0}
-.xgrid img{display:block;width:100%;border-radius:4px;cursor:zoom-in}
-.xgrid.p img{aspect-ratio:9/16;object-fit:cover}.xgrid.l img{aspect-ratio:16/9;object-fit:cover}
+.xgrid{display:flex;flex-wrap:wrap;gap:12px 10px;margin-bottom:12px}
+.xgrid::after{content:"";flex:999 1 0}
+.xgrid figure{margin:0;min-width:0;flex:var(--a) 1 calc(var(--a) * 170px);max-width:calc(var(--a) * 235px)}
+.xgrid img{display:block;width:100%;aspect-ratio:var(--a);object-fit:cover;border-radius:4px;cursor:zoom-in}
 .xgrid figcaption{font-size:13.5px;margin-top:4px;line-height:1.3}
 .xgrid figcaption b{display:block;font-weight:600}
 h4 .xn{font-weight:400;color:var(--muted,inherit);font-size:.85em;margin-left:4px}
-@media (max-width:860px){.xgrid.p{grid-template-columns:repeat(3,minmax(0,1fr))}.xgrid.l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.xgrid figure{flex-basis:calc(var(--a) * 150px)}}

@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Ground Truth examples: 44 selected (every scene and kind) in mixed equal-height rows, portrait frames cropped 3:4 around the marks (3d/gt-illustrations/to_site.py); other 173 + old slide examples moved to a collapsed 'More examples' section at the end of the page | bench-src/build/gt.py, build.py, style.css, src/gtx/selected.json, bench/img/gtx/ | done |
 | 2026-12-18 | lab-server | Ground Truth: 'Examples from our scenes' (217 illustrations, one per labelled question of 12 round-3 scenes, SAM 3 + yellow slide style; built by 3d/gt-illustrations/draw.py) for Bryan to subselect | bench-src/build/gt.py, build.py, style.css, script.js, src/gtx/index.json, bench/img/gtx/ | done |
 | 2026-12-18 | lab-server | Pause/resume button on each video group (and click a video to toggle its group); viewer pauses stick when scrolling. Dorm room: GPT-6.3 Astra tile | bench-src/build/script.js, style.css, build.py, bench/media/xl02-astra63.* | done |
 | 2026-12-18 | lab-server | Gym studio + Cubicle office: GPT-6.3 Astra tiles (A6000 batch runs) | bench-src/build/build.py, bench/media/xl06-astra63.*, xl04-astra63.* | done |

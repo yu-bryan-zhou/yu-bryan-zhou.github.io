@@ -148,24 +148,27 @@ GTX_NAMES = {"xiaoliang-s02": "Dorm room", "xiaoliang-s03": "Parking garage", "x
 GTX_SHORT = {"xiaoliang": "xl", "yuanguo": "yg", "yuanyuan": "yy", "yiminwang": "ym"}
 
 
-def gtx_html(index, site):
+def gtx_html(index, site, keep=None, counts=False):
     from PIL import Image as _I
     def short(q):
         a, s, n = q.split("-"); return f"{GTX_SHORT.get(a, a)}{s[1:]}-{n}"
     out, total = [], 0
     for title, kinds in GTX_GROUPS:
-        items = sorted((k for k, v in index.items() if v["kind"] in kinds), key=lambda k: (index[k]["scene"], int(k.rsplit("q", 1)[1])))
+        items = sorted((k for k, v in index.items() if v["kind"] in kinds and (keep is None or k in keep)), key=lambda k: (index[k]["scene"], int(k.rsplit("q", 1)[1])))
         if not items: continue
         total += len(items)
         port, land = [], []
         for k in items:
             v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
-            fig = (f'<figure><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
+            fig = (f'<figure style="--a:{w / h:.4f}"><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
                    f'title="{esc(v["definition"])}" loading="lazy"><figcaption><b>{esc(v["label"])}</b>'
                    f'{esc(GTX_NAMES.get(v["scene"], v["scene"]))} ({short(k)})</figcaption></figure>')
             (port if h > w else land).append(fig)
-        grids = "".join(f'<div class="xgrid {c}">{"".join(f)}</div>' for c, f in (("p", port), ("l", land)) if f)
-        out.append(f'<h4>{esc(title)} <span class="xn">{len(items)}</span></h4>{grids}')
+        keyed = [((n + .5) / len(land), f) for n, f in enumerate(land)] + [((n + .5) / len(port), f) for n, f in enumerate(port)]
+        figs = [f for _, f in sorted(keyed, key=lambda x: x[0])]      # spread portrait frames evenly among landscape ones
+        grids = f'<div class="xgrid">{"".join(figs)}</div>'
+        n = f' <span class="xn">{len(items)}</span>' if counts else ""
+        out.append(f'<h4>{esc(title)}{n}</h4>{grids}')
     return total, "".join(out)
 
 
@@ -175,6 +178,11 @@ def kinds_html(img):
         figs = "".join(f'<figure><img src="img/{_deck(n, img, 540)}" alt="{esc(k)}: {esc(d)}" loading="lazy">'
                        f'<figcaption><b>{esc(k)}</b>{esc(d)}</figcaption></figure>' for n, k, d in tiles)
         out.append(f'<h4>{esc(title)}</h4><div class="kgrid">{figs}</div>')
+    return "".join(out)
+
+
+def twod_html(img):
+    out = []
     figs = "".join(f'<figure><img src="img/{_deck(n, img, 1400)}" alt="{esc(k)}" loading="lazy">'
                    f'<figcaption><b>{esc(k)}</b>{esc(d)}</figcaption></figure>' for n, k, d in TWOD)
     out.append(f'<h4>2D: the same frame, real and rebuilt</h4><div class="wgrid">{figs}</div>')

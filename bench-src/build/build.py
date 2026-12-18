@@ -301,7 +301,12 @@ for _a, _b in TYPOS.items():
         deck_motivation = deck_motivation.replace(_a, _b)
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
-n_gtx, gtx_html = gt.gtx_html(json.loads((ROOT / "src" / "gtx" / "index.json").read_text()), SITE)
+gt_twod = gt.twod_html(IMG)
+_gtx = json.loads((ROOT / "src" / "gtx" / "index.json").read_text())
+_gtx_sel = json.loads((ROOT / "src" / "gtx" / "selected.json").read_text())
+n_gtx, gtx_html = gt.gtx_html(_gtx, SITE, set(_gtx_sel))
+n_gtx_rest, gtx_rest_html = gt.gtx_html(_gtx, SITE, set(_gtx) - set(_gtx_sel), counts=True)
+assert n_gtx == len(_gtx_sel) and n_gtx + n_gtx_rest == len(_gtx)
 gt_evidence = gt.evidence_html(IMG, ev_tiles)
 hard_html = gt.hard_html(IMG)
 fails_html = gt.fails_html(IMG)
@@ -544,11 +549,11 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="ground-truth" open><summary>Ground Truth</summary>
 <p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
 {gt_tools}
-<details class="sub" open><summary>Examples from our scenes ({n_gtx})</summary>
-<p class="cap0">Every labelled question of 12 scenes, drawn on a frame of its input video: yellow marks what is measured, the label is the measured value.</p>
+<details class="sub" open><summary>Examples from our scenes</summary>
+<p class="cap0">Labelled questions from 12 scenes, each drawn on a frame of its input video: yellow marks what is measured, the label is the measured value. {n_gtx_rest} more are at the end of the page.</p>
 {gtx_html}
 </details>
-{gt_kinds}
+{gt_twod}
 <h4>Evidence photos</h4>
 {gt_evidence}
 <ul class="gt">
@@ -563,6 +568,14 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="protocol" open><summary>Protocol</summary>
 {protocol_table}
 <pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
+</details>
+
+<details class="sec" id="more-examples"><summary>More examples ({n_gtx_rest})</summary>
+<p class="cap0">The other ground-truth examples from the same 12 scenes, drawn the same way.</p>
+{gtx_rest_html}
+<details class="sub"><summary>Earlier slide examples</summary>
+{gt_kinds}
+</details>
 </details>
 </div>
 <div id="lb" hidden><img alt=""></div>
