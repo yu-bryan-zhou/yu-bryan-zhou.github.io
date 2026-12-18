@@ -319,7 +319,12 @@ evx_html = gt.evx_html(_evx, _evx_sel)
 evx_all_html = gt.evx_html(_evx, list(_evx))
 n_evx = len(_evx)
 hard_html = gt.hard_html(IMG)
-fails_html = gt.fails_html(IMG)
+_fails = json.loads((ROOT / "src" / "fails.json").read_text())
+fails_html = gt.fails_html(_fails, _fails["featured"])
+fails_rest = [k for k in _fails["examples"] if k not in _fails["featured"]]
+fails_rest_html = gt.fails_html(_fails, fails_rest)
+fails_old_html = gt.fails_old_html(IMG)
+n_fails_rest = len(fails_rest)
 protocol_table = gt.protocol_html("One phone video, input.mp4: rotation applied, constant frame rate, SDR, audio and metadata removed.")
 
 # one full measurement record
@@ -551,6 +556,7 @@ body = f"""<title>{TITLE}</title>
 {cost_table}
 <p class="cap1">Our own finished runs of the same agents: {n_cost_runs} runs on {n_cost_scenes} of our own scenes, a different set from the study above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
 <details class="sub" open><summary>Where agents fail</summary>
+<p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
 {fails_html}
 </details>
 </details>
@@ -594,9 +600,13 @@ body = f"""<title>{TITLE}</title>
 <details class="sub"><summary>Evidence photos ({n_evx})</summary>
 {evx_all_html}
 </details>
+<details class="sub"><summary>Where agents fail ({n_fails_rest})</summary>
+{fails_rest_html}
+</details>
 <details class="sub"><summary>Earlier slide examples</summary>
 {gt_kinds}
 {gt_twod}
+{fails_old_html}
 </details>
 </details>
 </div>

@@ -1,0 +1,272 @@
+{
+ "examples": {
+  "garage-car": {
+   "img": "garage-car.jpg",
+   "tab": "garage",
+   "t": 4.47,
+   "agent": "Gemini 4 Carbon",
+   "title": "Car built from boxes",
+   "desc": "The sedan's curved body comes back as flat slabs; the wheels are plain cylinders.",
+   "w": 960,
+   "h": 1088
+  },
+  "court-tree": {
+   "img": "court-tree.jpg",
+   "tab": "courtyard",
+   "t": 36.62,
+   "agent": "Claude Opus 5.5",
+   "title": "Tree becomes two capsules",
+   "desc": "A leafy courtyard tree comes back as two smooth green blobs on a stick.",
+   "w": 1088,
+   "h": 960
+  },
+  "s06-fridge": {
+   "img": "s06-fridge.jpg",
+   "tab": "s06",
+   "t": 25.5,
+   "agent": "Gemini 4 Carbon",
+   "title": "Fridge emptied",
+   "desc": "A packed fridge comes back with a few plain boxes.",
+   "w": 1088,
+   "h": 960
+  },
+  "cook-toast": {
+   "img": "cook-toast.jpg",
+   "tab": "cook",
+   "t": 194.69,
+   "agent": "Claude Fable 5.2",
+   "title": "Toppings become discs",
+   "desc": "Sliced tomatoes become flat red discs; avocado halves become green balls.",
+   "w": 1088,
+   "h": 960
+  },
+  "r6990-frame": {
+   "img": "r6990-frame.jpg",
+   "tab": "r6990",
+   "t": 3.29,
+   "agent": "Gemini 4 Neon",
+   "title": "Yellow turns orange",
+   "desc": "The yellow gantry and armchair come back orange.",
+   "w": 1088,
+   "h": 960
+  },
+  "bbq-hedge": {
+   "img": "bbq-hedge.jpg",
+   "tab": "bbq",
+   "t": 4.12,
+   "agent": "Claude Opus 5.5",
+   "title": "Hedge smeared flat",
+   "desc": "The hedge in front becomes a blurry green smear on the ground.",
+   "w": 960,
+   "h": 1088
+  },
+  "s06-sofa": {
+   "img": "s06-sofa.jpg",
+   "tab": "s06",
+   "t": 1.7,
+   "agent": "Claude Fable 5.2",
+   "title": "Cushions become lumps",
+   "desc": "The sofa's back cushions become black lumps; the carpet breaks into patches.",
+   "w": 1088,
+   "h": 960
+  },
+  "cook-egg": {
+   "img": "cook-egg.jpg",
+   "tab": "cook",
+   "t": 90.85,
+   "agent": "Gemini 4 Carbon",
+   "title": "Egg becomes a pancake",
+   "desc": "Scrambled egg becomes a flat beige disc; the steel cooker turns plain black.",
+   "w": 1088,
+   "h": 960
+  },
+  "bbq-bread": {
+   "img": "bbq-bread.jpg",
+   "tab": "bbq",
+   "t": 37.05,
+   "agent": "Gemini 4 Carbon",
+   "title": "Bread becomes a can",
+   "desc": "The bagged loaf comes back as a striped cylinder.",
+   "w": 960,
+   "h": 1088
+  },
+  "r6996-tripod": {
+   "img": "r6996-tripod.jpg",
+   "tab": "r6996",
+   "t": 1.2,
+   "agent": "Gemini 4 Carbon",
+   "title": "Colours wrong",
+   "desc": "The yellow tripod turns pale wood; the red arms turn salmon.",
+   "w": 1088,
+   "h": 960
+  },
+  "r6995-drawers": {
+   "img": "r6995-drawers.jpg",
+   "tab": "r6995",
+   "t": 6.55,
+   "agent": "Gemini 4 Carbon",
+   "title": "Clear drawers turn solid",
+   "desc": "Translucent parts drawers become opaque grey boxes.",
+   "w": 1088,
+   "h": 960
+  },
+  "court-shrub": {
+   "img": "court-shrub.jpg",
+   "tab": "courtyard",
+   "t": 14.08,
+   "agent": "Gemini 4 Carbon",
+   "title": "Plant becomes balls",
+   "desc": "A potted plant's trailing leaves become a cluster of grey spheres.",
+   "w": 1088,
+   "h": 960
+  },
+  "court-tree-g": {
+   "img": "court-tree-g.jpg",
+   "tab": "courtyard",
+   "t": 36.62,
+   "agent": "Gemini 4 Carbon",
+   "title": "Tree becomes sticks",
+   "desc": "The bushy tree becomes bare sticks topped with green discs.",
+   "w": 1088,
+   "h": 960
+  },
+  "court-tree-s": {
+   "img": "court-tree-s.jpg",
+   "tab": "courtyard",
+   "t": 34.74,
+   "agent": "GPT-6.2 Sol",
+   "title": "Shrub thinned out",
+   "desc": "The many-stemmed bush becomes a thin tree with one trunk and sparse leaves.",
+   "w": 1088,
+   "h": 960
+  },
+  "court-void": {
+   "img": "court-void.jpg",
+   "tab": "courtyard",
+   "t": 19.72,
+   "agent": "Claude Opus 5.5",
+   "title": "Planting bed missing",
+   "desc": "Where the camera sees plants and a wall, the rebuild is empty.",
+   "w": 1088,
+   "h": 960
+  },
+  "court-lawn": {
+   "img": "court-lawn.jpg",
+   "tab": "courtyard",
+   "t": 30.98,
+   "agent": "Claude Opus 5.5",
+   "title": "Plants become turf",
+   "desc": "A bed of leafy ground cover becomes flat green turf.",
+   "w": 1088,
+   "h": 960
+  },
+  "s06-sink": {
+   "img": "s06-sink.jpg",
+   "tab": "s06",
+   "t": 11.9,
+   "agent": "Gemini 4 Carbon",
+   "title": "Steel sink turns white",
+   "desc": "The steel sink becomes a white basin; the steel scrubber becomes a grey block.",
+   "w": 1088,
+   "h": 960
+  },
+  "s06-bottles": {
+   "img": "s06-bottles.jpg",
+   "tab": "s06",
+   "t": 18.7,
+   "agent": "Gemini 4 Carbon",
+   "title": "Bottles emptied",
+   "desc": "Dark sauces and oils become clear, empty bottles.",
+   "w": 1088,
+   "h": 960
+  },
+  "cook-egg-f": {
+   "img": "cook-egg-f.jpg",
+   "tab": "cook",
+   "t": 90.85,
+   "agent": "Claude Fable 5.2",
+   "title": "Egg becomes liquid",
+   "desc": "The scrambled egg becomes a smooth yellow pool.",
+   "w": 1088,
+   "h": 960
+  },
+  "cook-sink": {
+   "img": "cook-sink.jpg",
+   "tab": "cook",
+   "t": 38.94,
+   "agent": "Claude Fable 5.2",
+   "title": "Dishes missing",
+   "desc": "Most dishes in the sink are gone, and so are the chopsticks.",
+   "w": 1088,
+   "h": 960
+  },
+  "bbq-oranges": {
+   "img": "bbq-oranges.jpg",
+   "tab": "bbq",
+   "t": 20.58,
+   "agent": "Claude Opus 5.5",
+   "title": "Net bag becomes a smear",
+   "desc": "The net bag of oranges becomes a red blur; the bag of grapes a flat square.",
+   "w": 960,
+   "h": 1088
+  },
+  "bbq-juice": {
+   "img": "bbq-juice.jpg",
+   "tab": "bbq",
+   "t": 45.28,
+   "agent": "Claude Opus 5.5",
+   "title": "Label smeared",
+   "desc": "The juice bottle's label becomes a red and purple smear.",
+   "w": 960,
+   "h": 1088
+  },
+  "garage-rear": {
+   "img": "garage-rear.jpg",
+   "tab": "garage",
+   "t": 31.28,
+   "agent": "Gemini 4 Carbon",
+   "title": "Boxy rear end",
+   "desc": "The car's rear becomes a flat box with block tail lights.",
+   "w": 960,
+   "h": 1088
+  },
+  "garage-clothes": {
+   "img": "garage-clothes.jpg",
+   "tab": "garage",
+   "t": 49.16,
+   "agent": "Gemini 4 Carbon",
+   "title": "Clothes flattened",
+   "desc": "Folded clothes in the box become flat sheets.",
+   "w": 960,
+   "h": 1088
+  },
+  "r6990-torso": {
+   "img": "r6990-torso.jpg",
+   "tab": "r6990",
+   "t": 5.49,
+   "agent": "Gemini 4 Carbon",
+   "title": "Robot recoloured",
+   "desc": "The robot's grey chest turns black; the gantry turns orange.",
+   "w": 1088,
+   "h": 960
+  },
+  "r6989-pumps": {
+   "img": "r6989-pumps.jpg",
+   "tab": "r6989",
+   "t": 1.59,
+   "agent": "Gemini 4 Carbon",
+   "title": "Pumps become boxes",
+   "desc": "The four pumps become blue boxes; most of the red wiring is gone.",
+   "w": 1088,
+   "h": 960
+  }
+ },
+ "featured": [
+  "garage-car",
+  "court-tree",
+  "s06-fridge",
+  "cook-toast",
+  "r6990-frame",
+  "bbq-hedge"
+ ]
+}

@@ -240,11 +240,22 @@ FAILS = [
 ]
 
 
-def fails_html(img):
+def fails_old_html(img):
+    """The eight slide examples (GPT-6.2 Astra), now at the end of the page."""
     figs = "".join(f'<figure><img src="img/{_deck(n, img, 1400)}" alt="{esc(t)}" loading="lazy">'
                    f'<figcaption><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for n, t, d in FAILS)
-    return (f'<p class="cap0">Real frame, then GPT-6.2 Astra in Blender, then in OpenUSD.</p>'
+    return (f'<p class="cap0">From the slides: real frame, then GPT-6.2 Astra in Blender, then in OpenUSD.</p>'
             f'<div class="wgrid">{figs}</div>')
+
+
+# ------------------------------------------------------------------ where agents fail, from the top-strip videos (3d/gt-illustrations/fails; Bryan, 2026-12-18)
+def fails_html(data, keys):
+    """Real frame and one agent's rebuild at the same moment, from the same camera; caption = what is wrong."""
+    ex = data["examples"]
+    figs = "".join(f'<figure style="--a:{ex[k]["w"] / ex[k]["h"]:.4f}"><img src="img/fails/{esc(ex[k]["img"])}" '
+                   f'alt="{esc(ex[k]["agent"])}: {esc(ex[k]["title"])}" loading="lazy">'
+                   f'<figcaption><b>{esc(ex[k]["title"])}</b>{esc(ex[k]["desc"])}</figcaption></figure>' for k in keys)
+    return f'<div class="xgrid fgrid">{figs}</div>'
 
 
 # ------------------------------------------------------------------ protocol: key numbers (Eval Harness Guide, section 0)
