@@ -149,7 +149,7 @@ GTX_NAMES = {"xiaoliang-s02": "Dorm room", "xiaoliang-s03": "Parking garage", "x
 GTX_SHORT = {"xiaoliang": "xl", "yuanguo": "yg", "yuanyuan": "yy", "yiminwang": "ym"}
 
 
-def gtx_html(index, site, keep=None):
+def gtx_html(index, site, keep=None, order=None, cls="xgrid"):
     """One grid, no headings. Neighbours differ: a greedy order that keeps repeats of a scene, and of a kind
     (GTX_GROUPS), far apart; portrait frames are then spread evenly among the landscape ones."""
     from PIL import Image as _I
@@ -167,16 +167,18 @@ def gtx_html(index, site, keep=None):
     keys = [k for k in index if keep is None or k in keep]
     tall = {k for k in keys if (lambda w, h: h > w)(*_I.open(site / "img" / "gtx" / index[k]["img"]).size)}
     items = spaced([k for k in keys if k not in tall]) + spaced([k for k in keys if k in tall])
-    port, land = [], []
+    if order:   # featured grid: keep the hand-picked order, so the rows come out as planned
+        items = [k for k in order if k in keys]
+    port, land, built = [], [], []
     for k in items:
         v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
         fig = (f'<figure style="--a:{w / h:.4f}"><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
                f'title="{esc(v["definition"])}" loading="lazy"><figcaption>{esc(v["label"][:1].upper() + v["label"][1:])}'
                f'</figcaption></figure>')
-        (port if h > w else land).append(fig)
+        (port if h > w else land).append(fig); built.append(fig)
     keyed = [((n + .5) / len(land), f) for n, f in enumerate(land)] + [((n + .5) / len(port), f) for n, f in enumerate(port)]
-    figs = [f for _, f in sorted(keyed, key=lambda x: x[0])]
-    return len(items), f'<div class="xgrid">{"".join(figs)}</div>'
+    figs = built if order else [f for _, f in sorted(keyed, key=lambda x: x[0])]
+    return len(items), f'<div class="{cls}">{"".join(figs)}</div>'
 
 
 def kinds_html(img):

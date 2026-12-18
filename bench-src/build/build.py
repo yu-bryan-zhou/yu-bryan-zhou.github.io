@@ -310,7 +310,7 @@ g2d_rest_html = gt.g2d_html(_g2d, SITE, g2d_rest)
 n_g2d_rest = len(g2d_rest)
 _gtx = json.loads((ROOT / "src" / "gtx" / "index.json").read_text())
 _gtx_sel = json.loads((ROOT / "src" / "gtx" / "selected.json").read_text())
-n_gtx, gtx_html = gt.gtx_html(_gtx, SITE, set(_gtx_sel))
+n_gtx, gtx_html = gt.gtx_html(_gtx, SITE, set(_gtx_sel), order=_gtx_sel, cls="xgrid g3f")   # 3 wide / 2 wide + 3 tall
 n_gtx_rest, gtx_rest_html = gt.gtx_html(_gtx, SITE, set(_gtx) - set(_gtx_sel))
 assert n_gtx == len(_gtx_sel) and n_gtx + n_gtx_rest == len(_gtx)
 _evx = json.loads((ROOT / "src" / "evx.json").read_text())
