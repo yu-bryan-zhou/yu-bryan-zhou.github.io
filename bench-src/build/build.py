@@ -412,8 +412,8 @@ def soon(*models):
     return [(m, SOON) for m in models]
 
 
-HERO_SETS = [("sink", "Meal prep", AC + ["opus55"], False), ("s06", "Studio apartment", AC + ["fable52"], False),
-             ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Stovetop cooking", AC + ["fable52"], False),
+HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Meal prep) tab removed, Bryan 2026-12-18
+             ("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
              ("r6995", "Electronics bench", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
              ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
              ("bbq", "Barbecue area", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
@@ -423,7 +423,7 @@ HERO_SETS = [("sink", "Meal prep", AC + ["opus55"], False), ("s06", "Studio apar
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon running, Opus waits on a token
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
-             ("ym04", "Bathroom vanity", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
+             ("ym04", "Bathroom", soon("astra63", "gemini4carbon", "opus55"), False),  # yiminwang-s04
              ("xl08", "Living room", soon("opus55", "sol62"), True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", soon("opus55", "sol62"), True),            # xiaoliang-s06
              ("xl04", "Office cubicle", soon("opus55", "sol62"), True),           # xiaoliang-s04
