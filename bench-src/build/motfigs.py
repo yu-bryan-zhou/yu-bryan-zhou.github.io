@@ -13,9 +13,8 @@ from PIL import Image
 
 import pptx2svg as P
 
-# the Dec 14 deck from the Dec 17 handoff packet; set R2S_PPTX on another machine
-PPTX = Path(os.environ.get("R2S_PPTX", "/local1/bryanzhou008/3d/all-data/real2simbench-handoff-2026-12-17/extracted/"
-                                       "Real2SimBench-agent-handoff-expanded/presentation/proposal.pptx"))
+# slides 7, 8, 13, 14, 15 and 44 of the Dec 14 deck (trimmed copy); set R2S_PPTX to use the full deck
+PPTX = Path(os.environ.get("R2S_PPTX", Path(__file__).resolve().parent.parent / "src" / "deck-slides.pptx"))
 
 # slide colour -> theme variable, for text in HTML and for drawings on the page background
 INK = {"30363D": "var(--d-ink)", "63717C": "var(--d-muted)", "9AA5AD": "var(--d-faint)", "237F78": "var(--d-teal)",

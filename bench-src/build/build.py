@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the lab-facing benchmark page.
 
-Writes site/index.html (full document, for GitHub Pages) and preview/index.html (body only, for a claude.ai preview).
-Every number on the page is computed here from the source files.
+Run from anywhere: python3 bench-src/build/build.py
+Inside the site repo it writes the page straight into ../bench (index.html, img/) and deletes img/ and media/ files the page
+no longer references. Videos and posters in bench/media are inputs: the builder never re-encodes them.
+Every number on the page is computed here from the source files in bench-src/src.
 """
 import html
 import json
@@ -11,12 +13,13 @@ import re
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
-PREV = ROOT / "preview"
+ROOT = Path(__file__).resolve().parent.parent      # bench-src/
+IN_REPO = ROOT.name == "bench-src" and (ROOT.parent / "bench").is_dir()
+SITE = Path(os.environ.get("R2S_SITE", ROOT.parent / "bench" if IN_REPO else ROOT / "site"))
+PREV = Path(os.environ["R2S_PREVIEW"]) if os.environ.get("R2S_PREVIEW") else None   # optional body-only copy
 IMG = SITE / "img"
-# Yuan Guo's round-3 scenes (Drive: Round-3-Data-Collection/Yuan Guo); set R2S_YG on another machine
-YG = Path(os.environ.get("R2S_YG", "/local1/bryanzhou008/3d/all-data/round3-data/Yuan Guo"))
+# the files the page reads from Yuan Guo's round-3 scenes (scene.json, results.json, judge run.json); full folder on Drive
+YG = Path(os.environ.get("R2S_YG", ROOT / "src" / "yg-data"))
 YGPAGE = ROOT / "src" / "yg"                   # times.json + img/ (tri frames, evidence crops) from the Yuan Guo review page builder
 EXPORT = ROOT / "src" / "export-walkway"        # task.toml + instruction.md of one exported Harbor task
 FF = "/local1/bryanzhou008/3d/round2-runs/_bin/ffmpeg"
@@ -278,7 +281,6 @@ for s, qid, lab in EVID:
     ev_tiles.append(f'<figure><img src="img/{dst.name}" alt="{esc(lab)}" loading="lazy"><figcaption><b>{esc(lab)}</b> {esc(fmt_val(r["gt"], r["unit"]))}</figcaption></figure>')
 
 import gt
-import deckfigs
 import motfigs  # noqa: E402
 _mot = motfigs.build(IMG)
 _fig = lambda k, tag="h4": f'<figure class="mf wide mfig"><{tag}>{esc(_mot[k][0])}</{tag}>{_mot[k][1]}</figure>'
@@ -495,8 +497,9 @@ body = f"""<title>{TITLE}</title>
 _nodeck = re.sub(r'<details class="sec" id="motivation".*?</details>', "", body, flags=re.S)   # the slides keep the deck's own wording
 assert "·" not in _nodeck, [l for l in body.splitlines() if "·" in l][:5]
 
-PREV.mkdir(parents=True, exist_ok=True)
-(PREV / "index.html").write_text(body)
+if PREV:
+    PREV.mkdir(parents=True, exist_ok=True)
+    (PREV / "index.html").write_text(body)
 full = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">"
         "<meta name=\"robots\" content=\"noindex,nofollow\">"
@@ -504,5 +507,13 @@ full = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
         "body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>"
         "</head><body>" + body + "</body></html>")
 (SITE / "index.html").write_text(full)
-(SITE / ".nojekyll").write_text("")
-print("wrote", PREV / "index.html", SITE / "index.html", len(body))
+if not IN_REPO:
+    (SITE / ".nojekyll").write_text("")
+else:   # keep bench/ to what the page uses
+    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?]+)"', full))
+    _missing = [r for r in _refs if not (SITE / r).exists()]
+    assert not _missing, _missing
+    for _p in [p for d in ("img", "media") for p in (SITE / d).rglob("*") if p.is_file()]:
+        if str(_p.relative_to(SITE)) not in _refs:
+            _p.unlink()
+print("wrote", SITE / "index.html", len(body))

@@ -1,0 +1,787 @@
+{
+  "scene_id": "yuanguo-s06",
+  "reconstructions": [
+    "recon/claude-fable-5-2__claude-code__max__blender__1",
+    "recon/claude-opus-5-5__claude-code__max__blender__1"
+  ],
+  "judges": [
+    "claude-opus-5-5__claude-code__medium__1",
+    "gpt-6.2-sol__codex__medium__1"
+  ],
+  "measurements": [
+    {
+      "query_id": "yuanguo-s06-q1",
+      "gt_value": 223.84,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            185.6,
+            185.5878
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 185.5939,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            180.2,
+            180.1881
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 180.1941,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q3",
+      "gt_value": 69.85,
+      "gt_unit": "mm",
+      "error_bound": "10%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            65.0,
+            65.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 65.0,
+          "correct": true
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            68.0,
+            68.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ambiguous"
+          ],
+          "judges_agree": true,
+          "value": 68.0,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q7",
+      "gt_value": 177.8,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            133.9,
+            133.8995
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 133.8997,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            210.9,
+            210.8524
+          ],
+          "judge_statuses": [
+            "ok",
+            "ambiguous"
+          ],
+          "judges_agree": true,
+          "value": 210.8762,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q8",
+      "gt_value": 22,
+      "gt_unit": "count",
+      "error_bound": "exact match",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            18.0,
+            18.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 18.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            16.0,
+            16.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 16.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q9",
+      "gt_value": 331.79,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            354.0,
+            354.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 354.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            null,
+            null
+          ],
+          "judge_statuses": [
+            "not_found",
+            "not_found"
+          ],
+          "judges_agree": true,
+          "value": null,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q10",
+      "gt_value": 269.9,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            222.4,
+            222.4
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 222.4,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            276.4,
+            276.359
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 276.3795,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q11",
+      "gt_value": 325.4,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            270.0,
+            270.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 270.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            300.0,
+            300.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 300.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q12",
+      "gt_value": 244.48,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            260.0,
+            260.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 260.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            180.0,
+            180.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 180.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q13",
+      "gt_value": 106.36,
+      "gt_unit": "mm",
+      "error_bound": "10%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            95.0,
+            95.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 95.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            116.5,
+            116.4618
+          ],
+          "judge_statuses": [
+            "ok",
+            "ambiguous"
+          ],
+          "judges_agree": true,
+          "value": 116.4809,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q15",
+      "gt_value": 258.8,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            213.0,
+            212.9912
+          ],
+          "judge_statuses": [
+            "ok",
+            "ambiguous"
+          ],
+          "judges_agree": true,
+          "value": 212.9956,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            291.5,
+            291.5
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 291.5,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q16",
+      "gt_value": 195.26,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            170.0,
+            170.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 170.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            194.0,
+            194.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 194.0,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q17",
+      "gt_value": 266.7,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            220.0,
+            220.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 220.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            69.0,
+            69.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 69.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q18",
+      "gt_value": 673.1,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            621.0,
+            621.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 621.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            619.0,
+            619.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 619.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q19",
+      "gt_value": 155.58,
+      "gt_unit": "mm",
+      "error_bound": "10%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            73.5,
+            73.5
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 73.5,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            80.8,
+            80.804
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 80.802,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q20",
+      "gt_value": 30.96,
+      "gt_unit": "mm",
+      "error_bound": "10%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            28.65,
+            28.6472
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 28.6486,
+          "correct": true
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            40.52,
+            40.5237
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 40.5219,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q21",
+      "gt_value": 287.3,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            284.0,
+            284.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 284.0,
+          "correct": true
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            258.0,
+            258.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 258.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q22",
+      "gt_value": 587.4,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            540.0,
+            540.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 540.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            493.0,
+            493.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 493.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q23",
+      "gt_value": 765.2,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            809.4,
+            809.3746
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 809.3873,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            750.0,
+            750.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 750.0,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q24",
+      "gt_value": 1214.4,
+      "gt_unit": "mm",
+      "error_bound": "5%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            1240.0,
+            1240.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 1240.0,
+          "correct": true
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            1353.0,
+            1353.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 1353.0,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query_id": "yuanguo-s06-q25",
+      "gt_value": 123.83,
+      "gt_unit": "mm",
+      "error_bound": "10%",
+      "readings": [
+        {
+          "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
+          "judge_values": [
+            68.0,
+            68.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ambiguous"
+          ],
+          "judges_agree": true,
+          "value": 68.0,
+          "correct": false
+        },
+        {
+          "reconstruction": "recon/claude-opus-5-5__claude-code__max__blender__1",
+          "judge_values": [
+            55.0,
+            55.0
+          ],
+          "judge_statuses": [
+            "ok",
+            "ok"
+          ],
+          "judges_agree": true,
+          "value": 55.0,
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "group_id": "yuanguo-s06-g1",
+      "correct_by_reconstruction": [
+        false,
+        false
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g2",
+      "correct_by_reconstruction": [
+        false,
+        false
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g3",
+      "correct_by_reconstruction": [
+        false,
+        false
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g4",
+      "correct_by_reconstruction": [
+        false,
+        false
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g5",
+      "correct_by_reconstruction": [
+        false,
+        false
+      ]
+    }
+  ],
+  "accuracy": {
+    "measurement": {
+      "correct": 9,
+      "total": 40,
+      "share": 0.225
+    },
+    "object": {
+      "correct": 0,
+      "total": 10,
+      "share": 0.0
+    },
+    "scene": {
+      "correct": 0,
+      "total": 2,
+      "share": 0.0
+    }
+  }
+}

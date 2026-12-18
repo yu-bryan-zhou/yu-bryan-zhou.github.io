@@ -1,0 +1,17 @@
+{
+  "kind": "judge",
+  "scene_id": "yuanguo-s06",
+  "model": "gpt-6.2-sol",
+  "harness": "codex",
+  "effort": "medium",
+  "harness_version": "codex-cli 0.167.0",
+  "prompt": "prompts/round2/judge.md",
+  "started": "2026-12-16T01:50:52-08:00",
+  "ended": "2026-12-16T02:01:35-08:00",
+  "sessions": 23,
+  "finished": true,
+  "notes": "One fresh restricted Codex session per measurement. Read-only reconstruction copy and measurement prompt only. This run measured every query of the scene at the time (23 sessions). yuanguo-s06-q5, yuanguo-s06-q6, yuanguo-s06-q14 were later removed from scene.json because the two judges did not agree on them; their values and logs are left out of this folder.",
+  "prompt_commit": "e03f621",
+  "reconstruction_output": "Yuan Guo/yuanguo-s06/recon/claude-opus-5-5__claude-code__max__blender__1/output",
+  "reconstruction_finalized": true
+}

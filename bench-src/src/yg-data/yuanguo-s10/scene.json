@@ -1,0 +1,438 @@
+{
+  "schema": "r2s-scene/0.1",
+  "scene_id": "yuanguo-s10",
+  "collector": "Yuan Guo",
+  "status": "draft",
+  "environment": "outdoor walkway, patio and yard of a residential building",
+  "summary": "Outdoor walk along a residential building: a concrete walkway with steps and handrails past planting beds and many potted plants, a fenced patio with a fire-pit table and chairs, and a side lawn with several chairs.",
+  "scope": "The walkway, steps and planting beds along the building, the fenced patio and the side lawn, including every plant pot and planter, the plants with their stems and trunks, rocks, logs and pieces of wood, garden lights, the garden hose, the outdoor furniture, chairs, tables and grill and everything on them, and everything else on the ground, plus the handrails, fences, porch columns with their bases, and the building's exterior walls (with their vents) next to these areas.",
+  "input_video": "input/IMG_5577.MOV",
+  "device": "Apple iPhone 16 Pro Max",
+  "resolution": "1080x1920",
+  "fps": 29.999,
+  "duration_s": 33.8,
+  "n_frames": 1014,
+  "calibration_video": null,
+  "evidence_dir": "evidence/",
+  "notes": "Round-2 scene. Ground truth was read from tape-measure photos in evidence/ (inch tape, 25.4 mm/in; gt_uncertainty is the reading uncertainty in mm). Photos were taken walking through the scene, mostly in the same order as the video. There are only 18 measurements, so this scene has 4 object groups (g3 and g4 have 4 queries each). Objects are identified by description and, in group titles, by roughly when they appear in the video.",
+  "scoring": {
+    "query": "correct if within its error_bound of gt_value (relative); counts must match exactly",
+    "group": "an object group is correctly reconstructed only if all 5 of its queries are correct",
+    "scene": "the scene is correctly reconstructed only if all 25 queries are correct"
+  },
+  "groups": [
+    {
+      "group_id": "yuanguo-s10-g1",
+      "title": "The planting bed beside the front steps and porch (seen at about 8-15 s): the low brick pillar and black metal handrail at the foot of the steps, the glass solar globe lights on stakes, the kumquat in a large black pot, the black aeonium in a grey ribbed pot, and the white bowl planter on a black wrought-iron plant stand by the white porch column",
+      "robotics": "Reaching into a crowded planting bed past pots, stakes and fragile glass lights, and placing a pot on a raised plant stand.",
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "query_ids": [
+        "yuanguo-s10-q2",
+        "yuanguo-s10-q3",
+        "yuanguo-s10-q5"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s10-g2",
+      "title": "The side walkway and the patio (seen at about 15-20 s): the painted square planter with an aloe next to a glazed Talavera-style pot, the coiled black garden hose on the concrete, the black and tan pots at the patio entrance, and the square fire-pit table with a grey slate top among black wrought-iron chairs",
+      "robotics": "Navigating a narrow walkway past pots and a loose hose, and placing items on a low fire-pit table between chairs.",
+      "challenges": [
+        "deformable",
+        "clutter_stacking",
+        "occlusion",
+        "textureless"
+      ],
+      "query_ids": [
+        "yuanguo-s10-q7",
+        "yuanguo-s10-q9",
+        "yuanguo-s10-q10"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s10-g3",
+      "title": "The black gas grill by the white fence (seen at about 20 s) and three planted pots around the side lawn and walkway: the terracotta pot on a white block at the corner of the walkway (about 24 s), the dark-grey pot by a weathered log at the back of the lawn (about 25 s), and the small teal pot in the bed by the palm trunks (about 5 s and again at the end)",
+      "robotics": "Approaching pots and a grill that stand on uneven ground, logs and blocks, to pick them up, water them or move past them.",
+      "challenges": [
+        "irregular_shape",
+        "occlusion",
+        "textureless",
+        "clutter_stacking"
+      ],
+      "query_ids": [
+        "yuanguo-s10-q11",
+        "yuanguo-s10-q13",
+        "yuanguo-s10-q14"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s10-g4",
+      "title": "The chairs on the side lawn along the white building wall with low mesh vents (seen at about 28-32 s): an orange plywood chair on metal legs, a wooden ladder-back chair, and a pale-yellow upholstered armchair with a white pillow with black dots",
+      "robotics": "Navigating between loosely placed chairs and pulling a chair away from a wall.",
+      "challenges": [
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "query_ids": [
+        "yuanguo-s10-q15",
+        "yuanguo-s10-q16",
+        "yuanguo-s10-q17",
+        "yuanguo-s10-q18"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "yuanguo-s10-q2",
+      "group_id": "yuanguo-s10-g1",
+      "group": 1,
+      "page_id": "IMG_5577-g1-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "In the bed next to the teal-painted pot with a golden cactus, two solar garden lights with clear crackled-glass globes stand on stakes in front of the large black pots; straight distance between the centres of the two globes, in millimetres (mm).",
+      "what_to_measure": "In the bed next to the teal-painted pot with a golden cactus, two solar garden lights with clear crackled-glass globes stand on stakes in front of the large black pots; straight distance between the centres of the two globes, in millimetres (mm).",
+      "gt_value": 412.8,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the far edge of the globe beside the teal cactus pot and laid over the second globe (next to a flat dark-grey stepping stone). The second globe spans about 16 3/16-18 15/16 in on the tape (centre about 17 9/16 in) and the first globe's centre is about 1 3/8 in from the hook, giving about 16 1/4 in centre to centre.",
+      "evidence": [
+        "evidence/yuanguo-s10-q2.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "spacing of fragile objects to avoid when stepping or reaching into the bed",
+      "why_hard": "The globes are transparent, crackled and reflective, and stand among leaves and pots."
+    },
+    {
+      "query_id": "yuanguo-s10-q3",
+      "group_id": "yuanguo-s10-g1",
+      "group": 1,
+      "page_id": "IMG_5577-g1-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Between the black metal handrail of the walkway steps and the three white vertical posts beside it stand three plant pots in a row; in the middle one of these three (a large black plastic pot with rocks on its soil), height of the cut top of the straight brown tree trunk (wrapped with green tape near its top) above the soil surface in that pot, in millimetres (mm).",
+      "what_to_measure": "Between the black metal handrail of the walkway steps and the three white vertical posts beside it stand three plant pots in a row; in the middle one of these three (a large black plastic pot with rocks on its soil), height of the cut top of the straight brown tree trunk (wrapped with green tape near its top) above the soil surface in that pot, in millimetres (mm).",
+      "gt_value": 755.6,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the soil in the pot, held vertically beside the trunk; the trunk's cut top is at about 29 3/4 in (the tape case was held higher, at about 32 7/8 in).",
+      "evidence": [
+        "evidence/yuanguo-s10-q3.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "height of a thin tree to clear or grasp when moving its pot",
+      "why_hard": "The trunk is thin and dark against a busy background of leaves, branches and a white wall."
+    },
+    {
+      "query_id": "yuanguo-s10-q5",
+      "group_id": "yuanguo-s10-g1",
+      "group": 1,
+      "page_id": "IMG_5577-g1-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the highest point of the white plastic bowl planter of succulents that sits on the black wrought-iron plant stand beside the white square porch column, above the top of the brown-painted concrete ledge at the column's base, in millimetres (mm).",
+      "what_to_measure": "Height of the highest point of the white plastic bowl planter of succulents that sits on the black wrought-iron plant stand beside the white square porch column, above the top of the brown-painted concrete ledge at the column's base, in millimetres (mm).",
+      "gt_value": 309.56,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the brown ledge at the column's base, held up beside the bowl planter; read about 12 3/16 in at the top of the planter.",
+      "evidence": [
+        "evidence/yuanguo-s10-q5.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "lift height to take the bowl off its stand",
+      "why_hard": "The white bowl blends with the white column and wall, and the open wire stand is thin."
+    },
+    {
+      "query_id": "yuanguo-s10-q7",
+      "group_id": "yuanguo-s10-g2",
+      "group": 2,
+      "page_id": "IMG_5577-g2-m2",
+      "metric_domain": "deformable_distance",
+      "kind": "distance",
+      "definition": "On the concrete walkway, perpendicular distance from the walkway's edge where it meets the planting soil to the nearest side of the coiled black fabric garden hose lying on the concrete, in millimetres (mm).",
+      "what_to_measure": "On the concrete walkway, perpendicular distance from the walkway's edge where it meets the planting soil to the nearest side of the coiled black fabric garden hose lying on the concrete, in millimetres (mm).",
+      "gt_value": 323.8,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the concrete edge by the soil and laid flat across the slab; the near side of the hose is at about 12 3/4 in.",
+      "evidence": [
+        "evidence/yuanguo-s10-q7.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "clutter_stacking",
+        "occlusion",
+        "textureless"
+      ],
+      "robotics_link": "free walking width before stepping on a loose hose",
+      "why_hard": "The hose is soft, coiled into loops and changes shape; its black fabric has little texture."
+    },
+    {
+      "query_id": "yuanguo-s10-q9",
+      "group_id": "yuanguo-s10-g2",
+      "group": 2,
+      "page_id": "IMG_5577-g2-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the patio, at the square table with a grey slate top that stands beside the black gas grill, take the black wrought-iron chair nearest the entrance door (the chair nearest the white vertical post): horizontal distance from the farthest point of that chair's armrest nearest the table (the curled front end of that arm) to the nearest edge of the table, in millimetres (mm).",
+      "what_to_measure": "On the patio, at the square table with a grey slate top that stands beside the black gas grill, take the black wrought-iron chair nearest the entrance door (the chair nearest the white vertical post): horizontal distance from the farthest point of that chair's armrest nearest the table (the curled front end of that arm) to the nearest edge of the table, in millimetres (mm).",
+      "gt_value": 101.6,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the curled front end of the chair's armrest and laid toward the table; the nearest table edge (the outer edge of its dark metal frame) is at about 4 in.",
+      "evidence": [
+        "evidence/yuanguo-s10-q9.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "clutter_stacking",
+        "occlusion",
+        "textureless"
+      ],
+      "robotics_link": "clearance between a chair arm and the table when pulling the chair out",
+      "why_hard": "The chair's ornate black ironwork and the dark table frame sit over dark mulch."
+    },
+    {
+      "query_id": "yuanguo-s10-q10",
+      "group_id": "yuanguo-s10-g2",
+      "group": 2,
+      "page_id": "IMG_5577-g2-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the square table with a grey slate top that stands beside the black gas grill, shortest distance from the edge of the small round, scalloped cast-stone dish with raised lettering around its rim, lying on the table top, to the nearest edge of the table, in millimetres (mm).",
+      "what_to_measure": "On the square table with a grey slate top that stands beside the black gas grill, shortest distance from the edge of the small round, scalloped cast-stone dish with raised lettering around its rim, lying on the table top, to the nearest edge of the table, in millimetres (mm).",
+      "gt_value": 117.48,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.79,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the dish's rim and laid on the table top to the nearest table edge; read about 4 5/8 in.",
+      "evidence": [
+        "evidence/yuanguo-s10-q10.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "clutter_stacking",
+        "occlusion",
+        "textureless"
+      ],
+      "robotics_link": "how far an object sits from a table edge before it could fall",
+      "why_hard": "The grey dish lies on grey slate with very little contrast."
+    },
+    {
+      "query_id": "yuanguo-s10-q11",
+      "group_id": "yuanguo-s10-g3",
+      "group": 3,
+      "page_id": "IMG_5577-g3-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Shortest horizontal distance, measured perpendicular to the white fence (top rail with X-shaped diagonal braces and wire mesh), from the plane of the fence to the edge of the black side shelf of the black gas grill that is closest to the fence (the nearest point of the shelf to the fence, not its far edge), in millimetres (mm).",
+      "what_to_measure": "Shortest horizontal distance, measured perpendicular to the white fence (top rail with X-shaped diagonal braces and wire mesh), from the plane of the fence to the edge of the black side shelf of the black gas grill that is closest to the fence (the nearest point of the shelf to the fence, not its far edge), in millimetres (mm).",
+      "gt_value": 287.3,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the fence and held horizontally, perpendicular to the fence, toward the grill; read about 11 5/16 in at the shelf's edge closest to the fence.",
+      "evidence": [
+        "evidence/yuanguo-s10-q11.jpg"
+      ],
+      "challenges": [
+        "irregular_shape",
+        "occlusion",
+        "textureless",
+        "clutter_stacking"
+      ],
+      "robotics_link": "clearance between the grill and the fence for reaching behind the grill",
+      "why_hard": "Looking down past the fence, the white braces, wire mesh and the stairwell beyond overlap each other."
+    },
+    {
+      "query_id": "yuanguo-s10-q13",
+      "group_id": "yuanguo-s10-g3",
+      "group": 3,
+      "page_id": "IMG_5577-g3-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "At the back edge of the side lawn among ferns, height of the top of the rim of the dark-grey plastic pot holding a small broad-leaved tree, taken at the point of the rim directly above the weathered grey log lying against the pot's base, above the top of that log, in millimetres (mm).",
+      "what_to_measure": "At the back edge of the side lawn among ferns, height of the top of the rim of the dark-grey plastic pot holding a small broad-leaved tree, taken at the point of the rim directly above the weathered grey log lying against the pot's base, above the top of that log, in millimetres (mm).",
+      "gt_value": 273.1,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the top of the log at the pot's base, held vertically against the pot; read about 10 3/4 in at the top of the rim at the front.",
+      "evidence": [
+        "evidence/yuanguo-s10-q13.jpg"
+      ],
+      "challenges": [
+        "irregular_shape",
+        "occlusion",
+        "textureless",
+        "clutter_stacking"
+      ],
+      "robotics_link": "height of a pot rim above an uneven support for grasping it",
+      "why_hard": "The grey pot and the grey log have little texture and ferns hide the pot's base."
+    },
+    {
+      "query_id": "yuanguo-s10-q14",
+      "group_id": "yuanguo-s10-g3",
+      "group": 3,
+      "page_id": "IMG_5577-g3-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "In the planting bed of dark soil and white perlite between the palm trunks and the concrete walkway, distance from the base of the small plain teal ceramic pot standing on its own in the bed (no other pot next to it), straight across the bed to the edge of the walkway, in millimetres (mm).",
+      "what_to_measure": "In the planting bed of dark soil and white perlite between the palm trunks and the concrete walkway, distance from the base of the small plain teal ceramic pot standing on its own in the bed (no other pot next to it), straight across the bed to the edge of the walkway, in millimetres (mm).",
+      "gt_value": 438.1,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the base of the teal pot and laid flat across the bed; read about 17 1/4 in at the walkway's edge.",
+      "evidence": [
+        "evidence/yuanguo-s10-q14.jpg"
+      ],
+      "challenges": [
+        "irregular_shape",
+        "occlusion",
+        "textureless",
+        "clutter_stacking"
+      ],
+      "robotics_link": "reach distance from the walkway into the bed to pick up a pot",
+      "why_hard": "The small pot sits low among leaves and grass, and the bed edge is uneven."
+    },
+    {
+      "query_id": "yuanguo-s10-q15",
+      "group_id": "yuanguo-s10-g4",
+      "group": 4,
+      "page_id": "IMG_5577-g4-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the side lawn by the white wall: straight-line distance between two seat corners — the front corner of the orange chair's plywood seat that is nearest the wooden ladder-back chair, and the front corner of the wooden ladder-back chair's seat that is nearest the orange chair (the front of a seat is the edge where a sitter's knees are), in millimetres (mm).",
+      "what_to_measure": "On the side lawn by the white wall: straight-line distance between two seat corners — the front corner of the orange chair's plywood seat that is nearest the wooden ladder-back chair, and the front corner of the wooden ladder-back chair's seat that is nearest the orange chair (the front of a seat is the edge where a sitter's knees are), in millimetres (mm).",
+      "gt_value": 381.0,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the front corner of the orange seat nearest the wooden chair and held across to the wooden chair; read about 15 in at the wooden chair seat's nearest front corner.",
+      "evidence": [
+        "evidence/yuanguo-s10-q15.jpg"
+      ],
+      "challenges": [
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "space between two chairs for a robot to pass or grasp one",
+      "why_hard": "Both chairs have thin legs and plain surfaces on a patchy lawn."
+    },
+    {
+      "query_id": "yuanguo-s10-q16",
+      "group_id": "yuanguo-s10-g4",
+      "group": 4,
+      "page_id": "IMG_5577-g4-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the side lawn by the white wall: straight-line distance between the front corner of the wooden ladder-back chair's seat that is nearest the pale-yellow upholstered armchair (a small sofa chair with a white pillow with black dots), and the front corner of that armchair that is nearest the wooden chair (the front is the side a sitter faces), in millimetres (mm).",
+      "what_to_measure": "On the side lawn by the white wall: straight-line distance between the front corner of the wooden ladder-back chair's seat that is nearest the pale-yellow upholstered armchair (a small sofa chair with a white pillow with black dots), and the front corner of that armchair that is nearest the wooden chair (the front is the side a sitter faces), in millimetres (mm).",
+      "gt_value": 1498.6,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 12.7,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the wooden chair seat's front corner nearest the armchair and run out over the lawn; read about 59 in at the armchair's nearest front corner.",
+      "evidence": [
+        "evidence/yuanguo-s10-q16.jpg"
+      ],
+      "challenges": [
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "path length between two pieces of furniture on the lawn",
+      "why_hard": "A long span over grass; the armchair's pale fabric has little texture."
+    },
+    {
+      "query_id": "yuanguo-s10-q17",
+      "group_id": "yuanguo-s10-g4",
+      "group": 4,
+      "page_id": "IMG_5577-g4-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Horizontal distance from the white stucco wall (at one of the low rectangular mesh vents near the ground) straight out to the nearest edge of the orange plywood chair in front of it, in millimetres (mm).",
+      "what_to_measure": "Horizontal distance from the white stucco wall (at one of the low rectangular mesh vents near the ground) straight out to the nearest edge of the orange plywood chair in front of it, in millimetres (mm).",
+      "gt_value": 827.1,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hook pressed against the wall just above the mesh vent and held out horizontally over the chair; read about 32 9/16 in at the near edge of the orange plywood.",
+      "evidence": [
+        "evidence/yuanguo-s10-q17.jpg"
+      ],
+      "challenges": [
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "how far a chair stands from a wall",
+      "why_hard": "The white stucco wall is almost textureless, and the chair is seen from above."
+    },
+    {
+      "query_id": "yuanguo-s10-q18",
+      "group_id": "yuanguo-s10-g4",
+      "group": 4,
+      "page_id": "IMG_5577-g4-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Horizontal distance from the white stucco wall to the near (wall-side) edge of the top rail of the backrest of the wooden ladder-back chair standing with its back toward the wall, in millimetres (mm).",
+      "what_to_measure": "Horizontal distance from the white stucco wall to the near (wall-side) edge of the top rail of the backrest of the wooden ladder-back chair standing with its back toward the wall, in millimetres (mm).",
+      "gt_value": 358.8,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hook pressed against the wall and held out horizontally over the chair's back; read about 14 1/8 in at the near edge of the top rail.",
+      "evidence": [
+        "evidence/yuanguo-s10-q18.jpg"
+      ],
+      "challenges": [
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "clearance behind a chair for pulling it back",
+      "why_hard": "The white stucco wall is almost textureless and the chair's rails are thin."
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "schema": "r2s-scene/0.1",
+  "scene_id": "yuanguo-s09",
+  "collector": "Yuan Guo",
+  "status": "draft",
+  "environment": "kitchen",
+  "summary": "Walk-through of an older kitchen with tiled countertops: a gas range with pots and pans, the refrigerator, open shelves of groceries and spices, counters around the sink with bottles, a dish rack and small appliances, and lower cabinets and a drawer that are opened at the end.",
+  "scope": "The kitchen: the range and everything on it, the countertops, sink and open shelves and everything on them, the inside of the cabinets and drawers, the outside of the refrigerator, and all surrounding floors, walls and surfaces.",
+  "input_video": "input/IMG_5539.MOV",
+  "device": "Apple iPhone 16 Pro Max",
+  "resolution": "1080x1920",
+  "fps": 29.999,
+  "duration_s": 34.167,
+  "n_frames": 1025,
+  "calibration_video": null,
+  "evidence_dir": "evidence/",
+  "notes": "Round-2 scene. Ground truth was read from tape-measure photos in evidence/ (inch tape, 25.4 mm/in; gt_uncertainty is the reading uncertainty in mm). Photos were taken walking through the kitchen in the same order as the video; IMG_5569 and IMG_5570 show the two ends of one measurement. There are 27 measurements, so the 5 object groups are not all of size 5: groups 1 and 3 have 6 queries each. Objects are identified by description and by roughly when they appear in the video.",
+  "scoring": {
+    "query": "correct if within its error_bound of gt_value (relative); counts must match exactly",
+    "group": "an object group is correctly reconstructed only if all 5 of its queries are correct",
+    "scene": "the scene is correctly reconstructed only if all 25 queries are correct"
+  },
+  "groups": [
+    {
+      "group_id": "yuanguo-s09-g1",
+      "title": "The gas range (seen at about 1-5 s) with a red pot with a grey interior and black handles, a small dark saucepan with a black handle, and a large stainless skillet with a long steel handle; the side of the refrigerator next to it; and the tall narrow white wall niche with shelves beside the refrigerator (seen at about 6-8 s) holding a yellow cooking-oil bottle and a dark soy-sauce bottle",
+      "robotics": "Moving pots between burners and grasping pan handles on a crowded stovetop next to the refrigerator, and picking a bottle off a narrow niche shelf.",
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "query_ids": [
+        "yuanguo-s09-q1",
+        "yuanguo-s09-q4",
+        "yuanguo-s09-q5"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s09-g2",
+      "title": "The crowded counter left of the sink (seen at about 11-14 s): spice jars with black and green caps, a white-capped Parmesan shaker, a tall dark shaker with a white cap, a jar of sun-dried tomatoes with a gold lid, a carton of organic chicken stock and a square green-glass bottle of avocado oil with a black cap",
+      "robotics": "Picking one item out of a dense cluster of jars and bottles and reaching across the tiled counter to its front edge.",
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "transparency"
+      ],
+      "query_ids": [
+        "yuanguo-s09-q7",
+        "yuanguo-s09-q8",
+        "yuanguo-s09-q9",
+        "yuanguo-s09-q10"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s09-g3",
+      "title": "The sink and the white plastic dish rack beside it (seen at about 14-17 s): knives lying across the front of the rack, a wooden-handled knife standing upright in it, long black utensil handles and a utensil caddy with cream-handled scissors over the sink, and the large white bowl next to the rack",
+      "robotics": "Pulling a knife or utensil out of a packed dish rack and reaching down into a deep sink basin.",
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "reflection_mirror"
+      ],
+      "query_ids": [
+        "yuanguo-s09-q16",
+        "yuanguo-s09-q17"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s09-g4",
+      "title": "The counter to the right of the dish rack (seen at about 16-20 s): the pressure cooker and black microwave with a bamboo cutting board laid across them, two white bowls on a dark grey mat, a clear plastic food container, a pale-green lid with a spoon and knife by the paper-towel roll; and the open white upper cabinet above the microwave (seen at about 20-23 s) with a box of sandwich bags and a box of plastic wrap on its lowest shelf",
+      "robotics": "Lifting a board off two appliances, grasping cutlery and bowls on an open counter, and placing or taking boxes on a cabinet shelf.",
+      "challenges": [
+        "transparency",
+        "reflection_mirror",
+        "occlusion",
+        "textureless"
+      ],
+      "query_ids": [
+        "yuanguo-s09-q18",
+        "yuanguo-s09-q21",
+        "yuanguo-s09-q22"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s09-g5",
+      "title": "The white lower cabinets opened at the end of the walk-through (seen at about 25-34 s): a shelf holding a black bowl and a bronze-colored frying pan, pans on the cabinet bottoms (a dark pan with a copper-colored band and a large dark pan lying upside down with a long black handle and a steel loop handle), and the cabinet doors above the tiled floor",
+      "robotics": "Reaching into a low cabinet to pull out pans by their handles and opening cabinet doors close to the floor.",
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "reflection_mirror",
+        "dynamic_scene"
+      ],
+      "query_ids": [
+        "yuanguo-s09-q25",
+        "yuanguo-s09-q27"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "yuanguo-s09-q1",
+      "group_id": "yuanguo-s09-g1",
+      "group": 1,
+      "page_id": "IMG_5539-g1-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the gas range, straight-line distance between the tip of the black handle (with a round hanging hole) of the small dark saucepan and the tip of the hanging loop at the end of the long steel handle of the large stainless skillet, in millimetres (mm).",
+      "what_to_measure": "On the gas range, straight-line distance between the tip of the black handle (with a round hanging hole) of the small dark saucepan and the tip of the hanging loop at the end of the long steel handle of the large stainless skillet, in millimetres (mm).",
+      "gt_value": 263.5,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the tip of the saucepan's black handle and held level toward the front of the stove; read about 10 3/8 in at the end of the skillet handle's loop.",
+      "evidence": [
+        "evidence/yuanguo-s09-q1.jpg"
+      ],
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "spacing between two handle tips that a gripper may need to grasp",
+      "why_hard": "The steel handle is shiny and rises above the tape, and the two pans sit on different burners."
+    },
+    {
+      "query_id": "yuanguo-s09-q4",
+      "group_id": "yuanguo-s09-g1",
+      "group": 1,
+      "page_id": "IMG_5539-g1-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "On the gas range, horizontal gap between the red pot with a grey interior and the large stainless skillet in front of it, from the base of the red pot's outer wall to the nearest point of the skillet's rim, in millimetres (mm).",
+      "what_to_measure": "On the gas range, horizontal gap between the red pot with a grey interior and the large stainless skillet in front of it, from the base of the red pot's outer wall to the nearest point of the skillet's rim, in millimetres (mm).",
+      "gt_value": 88.9,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.79,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the base of the red pot and laid over the grate toward the skillet; read about 3 1/2 in at the skillet's rim.",
+      "evidence": [
+        "evidence/yuanguo-s09-q4.jpg"
+      ],
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "free space between two pots for a gripper or for moving a pot",
+      "why_hard": "The black grates, the dark gap and the shiny skillet rim make the edges hard to localise."
+    },
+    {
+      "query_id": "yuanguo-s09-q5",
+      "group_id": "yuanguo-s09-g1",
+      "group": 1,
+      "page_id": "IMG_5539-g1-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the side panel of the refrigerator next to the range to the nearest point of the rim of the large stainless skillet on the stove, in millimetres (mm).",
+      "what_to_measure": "Distance from the side panel of the refrigerator next to the range to the nearest point of the rim of the large stainless skillet on the stove, in millimetres (mm).",
+      "gt_value": 257.18,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the refrigerator's side panel and laid down over the stove to the skillet; read about 10 1/8 in at the skillet's rim.",
+      "evidence": [
+        "evidence/yuanguo-s09-q5.jpg"
+      ],
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "clearance between the stove's cookware and the refrigerator",
+      "why_hard": "The tape runs at a slant across the gap between two appliances, and the steel rim reflects light."
+    },
+    {
+      "query_id": "yuanguo-s09-q7",
+      "group_id": "yuanguo-s09-g2",
+      "group": 2,
+      "page_id": "IMG_5539-g2-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the kitchen counter, two small spice jars with black shaker caps (the only two black-capped jars on the counter) stand side by side: distance between the corresponding edges of their two black caps (the same side of each cap), i.e. the centre-to-centre spacing of the two jars, in millimetres (mm).",
+      "what_to_measure": "On the kitchen counter, two small spice jars with black shaker caps (the only two black-capped jars on the counter) stand side by side: distance between the corresponding edges of their two black caps (the same side of each cap), i.e. the centre-to-centre spacing of the two jars, in millimetres (mm).",
+      "gt_value": 93.66,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure laid over both black caps; the same-side edges of the two caps are at about 13/16 in and 4 1/2 in, a spacing of about 3 11/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s09-q7.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "transparency"
+      ],
+      "robotics_link": "spacing between two neighbouring grasp targets",
+      "why_hard": "The jars are small, dark and surrounded by taller containers."
+    },
+    {
+      "query_id": "yuanguo-s09-q8",
+      "group_id": "yuanguo-s09-g2",
+      "group": 2,
+      "page_id": "IMG_5539-g2-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the base of the square green-glass bottle of avocado oil with a black cap, straight across the white counter tiles to where the light-blue trim tiles along the front edge of the counter begin, in millimetres (mm).",
+      "what_to_measure": "Distance from the base of the square green-glass bottle of avocado oil with a black cap, straight across the white counter tiles to where the light-blue trim tiles along the front edge of the counter begin, in millimetres (mm).",
+      "gt_value": 163.51,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the base of the bottle and laid on the counter toward the front edge; read about 6 7/16 in at the inner edge of the light-blue trim (the trim's outer edge is outside the photo).",
+      "evidence": [
+        "evidence/yuanguo-s09-q8.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "transparency"
+      ],
+      "robotics_link": "reach distance from the counter edge to a bottle",
+      "why_hard": "The white tiles repeat and the bottle is dark glass full of oil."
+    },
+    {
+      "query_id": "yuanguo-s09-q9",
+      "group_id": "yuanguo-s09-g2",
+      "group": 2,
+      "page_id": "IMG_5539-g2-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the front of the jar of sun-dried tomatoes with a gold lid, straight forward to the inner edge of the light-blue trim tiles along the front of the counter (where the white tiles end and the blue trim begins), in millimetres (mm).",
+      "what_to_measure": "Distance from the front of the jar of sun-dried tomatoes with a gold lid, straight forward to the inner edge of the light-blue trim tiles along the front of the counter (where the white tiles end and the blue trim begins), in millimetres (mm).",
+      "gt_value": 266.7,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the front of the jar and laid forward over the white tiles; read about 10 1/2 in at the inner edge of the blue trim.",
+      "evidence": [
+        "evidence/yuanguo-s09-q9.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "transparency"
+      ],
+      "robotics_link": "reach distance from the counter edge to a jar",
+      "why_hard": "The front edge is a rounded tile edge and the jar is surrounded by bottles."
+    },
+    {
+      "query_id": "yuanguo-s09-q10",
+      "group_id": "yuanguo-s09-g2",
+      "group": 2,
+      "page_id": "IMG_5539-g2-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "Horizontal gap between the tall dark cylindrical shaker with a white cap and the gold lid of the jar of sun-dried tomatoes standing next to it, measured between their closest edges, in millimetres (mm).",
+      "what_to_measure": "Horizontal gap between the tall dark cylindrical shaker with a white cap and the gold lid of the jar of sun-dried tomatoes standing next to it, measured between their closest edges, in millimetres (mm).",
+      "gt_value": 9.53,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.0,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked against the white cap of the shaker and held level over the jar's lid; read about 3/8 in at the near edge of the gold lid.",
+      "evidence": [
+        "evidence/yuanguo-s09-q10.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "transparency"
+      ],
+      "robotics_link": "clearance for slipping gripper fingers between two containers",
+      "why_hard": "A very narrow gap between a tall and a short container seen from above."
+    },
+    {
+      "query_id": "yuanguo-s09-q16",
+      "group_id": "yuanguo-s09-g3",
+      "group": 3,
+      "page_id": "IMG_5539-g3-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Two long black utensil handles stick out of the end of the white plastic dish rack that is nearest the sink and hang over the sink: distance between the ends of the two handles, in millimetres (mm).",
+      "what_to_measure": "Two long black utensil handles stick out of the end of the white plastic dish rack that is nearest the sink and hang over the sink: distance between the ends of the two handles, in millimetres (mm).",
+      "gt_value": 80.96,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the end of one black handle and held across to the end of the other; read about 3 3/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s09-q16.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "reflection_mirror"
+      ],
+      "robotics_link": "spacing between two grasp points hanging over the sink",
+      "why_hard": "Thin black handles over a dark, cluttered rack and a stained sink."
+    },
+    {
+      "query_id": "yuanguo-s09-q17",
+      "group_id": "yuanguo-s09-g3",
+      "group": 3,
+      "page_id": "IMG_5539-g3-m6",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top of the brown wooden utensil handle sticking up from the white utensil caddy that hangs on the dish rack over the sink (the caddy also holds cream-handled scissors and a green peeler), above the bottom of the sink basin below it, in millimetres (mm).",
+      "what_to_measure": "Height of the top of the brown wooden utensil handle sticking up from the white utensil caddy that hangs on the dish rack over the sink (the caddy also holds cream-handled scissors and a green peeler), above the bottom of the sink basin below it, in millimetres (mm).",
+      "gt_value": 425.45,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the bottom of the sink basin, held vertically beside the caddy; read about 16 3/4 in at the top of the wooden handle next to the tape.",
+      "evidence": [
+        "evidence/yuanguo-s09-q17.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "small_or_thin",
+        "reflection_mirror"
+      ],
+      "robotics_link": "how far an arm must reach down into the sink compared with items above it",
+      "why_hard": "The sink bottom is hidden from most viewpoints and the caddy is crowded with utensils."
+    },
+    {
+      "query_id": "yuanguo-s09-q18",
+      "group_id": "yuanguo-s09-g4",
+      "group": 4,
+      "page_id": "IMG_5539-g4-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top surface of the bamboo cutting board that lies across the top of the pressure cooker and the black microwave, above the countertop between them, in millimetres (mm).",
+      "what_to_measure": "Height of the top surface of the bamboo cutting board that lies across the top of the pressure cooker and the black microwave, above the countertop between them, in millimetres (mm).",
+      "gt_value": 274.6,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the counter in the gap between the pressure cooker and the microwave; read about 10 13/16 in at the top of the board (its underside is at about 10 3/16 in).",
+      "evidence": [
+        "evidence/yuanguo-s09-q18.jpg"
+      ],
+      "challenges": [
+        "transparency",
+        "reflection_mirror",
+        "occlusion",
+        "textureless"
+      ],
+      "robotics_link": "lift height for taking the board off the appliances",
+      "why_hard": "The light board rests on two dark appliances of different shapes."
+    },
+    {
+      "query_id": "yuanguo-s09-q21",
+      "group_id": "yuanguo-s09-g4",
+      "group": 4,
+      "page_id": "IMG_5539-g4-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "Horizontal gap between the rims of the two white bowls standing next to each other on the dark grey mat beside the dish rack, measured between their closest points, in millimetres (mm).",
+      "what_to_measure": "Horizontal gap between the rims of the two white bowls standing next to each other on the dark grey mat beside the dish rack, measured between their closest points, in millimetres (mm).",
+      "gt_value": 73.82,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.79,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the rim of one bowl and held level across to the other; read about 2 29/32 in at the other bowl's rim.",
+      "evidence": [
+        "evidence/yuanguo-s09-q21.jpg"
+      ],
+      "challenges": [
+        "transparency",
+        "reflection_mirror",
+        "occlusion",
+        "textureless"
+      ],
+      "robotics_link": "clearance between two bowls for a gripper",
+      "why_hard": "Plain white bowls with no texture next to each other."
+    },
+    {
+      "query_id": "yuanguo-s09-q22",
+      "group_id": "yuanguo-s09-g4",
+      "group": 4,
+      "page_id": "IMG_5539-g4-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the lowest shelf of the open white upper cabinet above the microwave, horizontal distance from the green-and-white 365 Sandwich Bags box to the near end of the orange-and-white 365 plastic-wrap box lying on the same shelf, in millimetres (mm).",
+      "what_to_measure": "On the lowest shelf of the open white upper cabinet above the microwave, horizontal distance from the green-and-white 365 Sandwich Bags box to the near end of the orange-and-white 365 plastic-wrap box lying on the same shelf, in millimetres (mm).",
+      "gt_value": 314.33,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the side of the Sandwich Bags box (5570) and held level along the shelf; read about 12 3/8 in at the end of the plastic-wrap box (5569).",
+      "evidence": [
+        "evidence/yuanguo-s09-q22.jpg"
+      ],
+      "challenges": [
+        "transparency",
+        "reflection_mirror",
+        "occlusion",
+        "textureless"
+      ],
+      "robotics_link": "spacing between two boxes on a cabinet shelf for grasping one",
+      "why_hard": "The inside of the cabinet is plain white and partly hidden by the open door."
+    },
+    {
+      "query_id": "yuanguo-s09-q25",
+      "group_id": "yuanguo-s09-g5",
+      "group": 5,
+      "page_id": "IMG_5539-g5-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the bottom of the lower cabinet below the white perforated panel, distance from the rim of the large dark pan lying upside down (with a long black handle and a steel loop handle), straight forward to the front edge of the cabinet bottom, in millimetres (mm).",
+      "what_to_measure": "On the bottom of the lower cabinet below the white perforated panel, distance from the rim of the large dark pan lying upside down (with a long black handle and a steel loop handle), straight forward to the front edge of the cabinet bottom, in millimetres (mm).",
+      "gt_value": 88.9,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.79,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the pan's rim and laid forward over the cabinet bottom; read about 3 1/2 in at its front edge (a small step in the white surface is at about 2 1/8 in).",
+      "evidence": [
+        "evidence/yuanguo-s09-q25.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "reflection_mirror",
+        "dynamic_scene"
+      ],
+      "robotics_link": "reach distance into a low cabinet to grasp a pan",
+      "why_hard": "The dark pan in a dim cabinet and a white edge with little contrast."
+    },
+    {
+      "query_id": "yuanguo-s09-q27",
+      "group_id": "yuanguo-s09-g5",
+      "group": 5,
+      "page_id": "IMG_5539-g5-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the bottom edge of the white lower cabinet body (below the white perforated panel) above the tiled kitchen floor, in millimetres (mm).",
+      "what_to_measure": "Height of the bottom edge of the white lower cabinet body (below the white perforated panel) above the tiled kitchen floor, in millimetres (mm).",
+      "gt_value": 95.25,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the floor, held up to the cabinet body's bottom edge (slightly tilted); read about 3 3/4 in.",
+      "evidence": [
+        "evidence/yuanguo-s09-q27.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "reflection_mirror",
+        "dynamic_scene"
+      ],
+      "robotics_link": "floor clearance under a cabinet door for a robot's base or gripper",
+      "why_hard": "Seen only briefly from a low angle; the white door and pale floor tiles have little contrast."
+    }
+  ]
+}

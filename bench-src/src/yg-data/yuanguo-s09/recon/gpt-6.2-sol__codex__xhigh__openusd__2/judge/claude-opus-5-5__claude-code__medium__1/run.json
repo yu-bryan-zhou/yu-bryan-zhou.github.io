@@ -1,0 +1,14 @@
+{
+  "kind": "judge",
+  "scene_id": "yuanguo-s09",
+  "model": "claude-opus-5-5",
+  "harness": "claude-code",
+  "harness_version": "2.1.340 (Claude Code)",
+  "effort": "medium",
+  "prompt": "prompts/round2/judge.md",
+  "started": "2026-12-16T02:32:58-08:00",
+  "ended": "2026-12-16T02:52:42-08:00",
+  "sessions": 25,
+  "finished": true,
+  "notes": "Prompt: judge.md at eval-infra-kit e03f621, only {WHAT_TO_MEASURE} filled from what_to_measure (logs/<query_id>.prompt.md). One fresh session per measurement in a folder holding only submission/ (a copy of the reconstruction's output/). judge_status in values.json is the judge's own status (ok/approximate/ambiguous/missing/invalid); missing -> not_found, invalid -> failed. This run measured every query of the scene at the time (25 sessions). yuanguo-s09-q2, yuanguo-s09-q3, yuanguo-s09-q6, yuanguo-s09-q11, yuanguo-s09-q13, yuanguo-s09-q14, yuanguo-s09-q15, yuanguo-s09-q19, yuanguo-s09-q20, yuanguo-s09-q24, yuanguo-s09-q26 were later removed from scene.json because the two judges did not agree on them; their values and logs are left out of this folder."
+}

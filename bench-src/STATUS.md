@@ -12,8 +12,9 @@ The Dec 17 handoff packet (the zip Bryan sent) is the primary source on the benc
 |---|---|
 | Live page | https://yu-bryan-zhou.github.io/bench/ |
 | Live page source | `git@github.com:yu-bryan-zhou/yu-bryan-zhou.github.io.git`, branch `master`: `bench/` is the built page, `bench-src/` the builder and this file |
-| Builder inputs (`src/`) | the Drive zip below |
-| Built site with all videos, my notes, unjudged runs | Bryan's Drive, the folder that holds the Dec 17 packet: `bench-site-handoff-2026-12-17.zip`, 1.37 GB, sha256 `9925280003ccc9a8bed878b86a981895e4bc2039bb53345c8bf307da6e6f66c0`. It also contains this file as `HANDOFF.md`. |
+| Builder inputs | `bench-src/src/` in this repository: `deck-slides.pptx` (slides 7, 8, 13, 14, 15, 44 of the Dec 14 deck), `deck/`, `evidence/`, `yg/`, `yg-data/` (the scene, result and judge files the page reads), `export-walkway/`, `tools/` |
+| Work log | `bench-src/WORKLOG.md`: who is changing what right now |
+| My project notes, unjudged runs, older copy of this guide | Bryan's Drive, the folder that holds the Dec 17 packet: `bench-site-handoff-2026-12-17.zip`, 1.37 GB, sha256 `9925280003ccc9a8bed878b86a981895e4bc2039bb53345c8bf307da6e6f66c0`. It also contains this file as `HANDOFF.md`. |
 | Benchmark background | the Dec 17 packet zip in the same Drive folder: `project-brief.md`, `presentation/all-slides.md` (deck text and speaker notes), `presentation/proposal.pptx`, `paper/paper.pdf` |
 | Scored scenes with ground truth | Drive `Round-3-Data-Collection` / `Yuan Guo`: `yuanguo-s06`, `s09`, `s10`, `s11`, each with `scene.json`, `results.json`, `evidence/`, `input/`, `recon/` |
 | Collection instructions | https://docs.google.com/document/d/1h9hMLmVN8xMtsix-oo-ytwE4E9NiBv7Z_g95LX5k95o |
@@ -23,37 +24,41 @@ The Dec 17 handoff packet (the zip Bryan sent) is the primary source on the benc
 
 Drive folder IDs are left out of this public file because those folders are shared as "anyone with the link can edit". Ask Bryan for them. To build, unpack the zip's `bench-site/` and use its `build/`, `src/` and `site/media/`.
 
-## 1. What is in the Drive zip
+## 1. What is in the Drive zip (not needed to build)
 
 | Path | What it is |
 |---|---|
 | `HANDOFF.md` | This file. |
-| `bench-site/build/` | The site builder: `build.py` (page), `motfigs.py` (Motivation figures), `gt.py` (Ground Truth, tool cut-outs), `pptx2svg.py` (deck shapes to SVG), `style.css`, `script.js`, `posters.sh`. Files named `*.vN.*` are earlier versions kept for rollback. `deckfigs.py`, `figs.py` are no longer used. |
+| `bench-site/build/` | An older copy of the site builder (the current one is `bench-src/build/` in the site repo): `build.py` (page), `motfigs.py` (Motivation figures), `gt.py` (Ground Truth, tool cut-outs), `pptx2svg.py` (deck shapes to SVG), `style.css`, `script.js`, `posters.sh`. Files named `*.vN.*` are earlier versions kept for rollback. `deckfigs.py`, `figs.py` are no longer used. |
 | `bench-site/src/` | Builder inputs: `deck/` (images taken from the pptx), `evidence/` (Bryan's measurement photos), `yg/` (frames and evidence crops from the Yuan Guo review page), `export-walkway/` (one exported Harbor task), `tools/` (screenshot and check scripts, and the Yuan Guo review page builder). |
 | `bench-site/site/` | The built page exactly as it is live: `index.html`, `img/`, `media/` (all videos and posters). The builder does not re-encode videos, so keep `site/media/`. |
 | `memory/` | My saved project notes from all sessions, one fact per file. `MEMORY.md` is the index. The ones that matter most here: `project-lab-pitch.md`, `feedback-bench-site-direction.md`, `feedback-html-page-style.md`, `feedback-reports-examples-failures.md`, `project-real2simbench.md`, `project-yuanguo-scenes.md`, `project-no-reconstruction-bound.md`. |
 | `runs/` | GPT-6.3 Astra (max) and Gemini 4 Carbon (high) Harbor runs on Yuan's four scored scenes s06, s09, s10, s11, run overnight on the A6000. Only Harbor's format check has run on them; nobody has judged them yet. Each tar has a `SHA256SUMS` line. I scanned them for credentials: 22 pattern matches, all inside base64 image data or encrypted reasoning blobs in the Codex rollouts, so no real tokens. |
 
-## 2. How to build and publish
+## 2. How to build, publish and work together
+
+Everything needed to build is in this repository. Three agents push here: the Claude Code session on Bryan's lab server, and Codex and Claude Code on his laptop. Bryan also pushes (homepage, CV).
 
 ```
-cd bench-site/build
-export R2S_YG="<local copy of Drive Round-3-Data-Collection/Yuan Guo>"     # scene.json, results.json, recon/*/judge/*/run.json
-export R2S_PPTX="<extracted packet>/presentation/proposal.pptx"
-python3 build.py        # needs Python 3 and Pillow; writes site/index.html and site/img/
+git pull --rebase
+# read bench-src/WORKLOG.md; add a line for what you are about to change; commit and push that line first
+python3 bench-src/build/build.py      # Python 3 + Pillow. Writes bench/index.html and bench/img/,
+                                      # deletes img/ and media/ files the page no longer uses
+# check desktop (1280), phone (390), light and dark: bench-src/src/tools/screens/ has Playwright scripts
+git add -A bench bench-src
+git commit -m "bench: <what changed>"
+git pull --rebase                     # if bench-src changed upstream: rebuild, commit, then push
+git push
 ```
 
-`build.py` asserts that every video it references already exists in `site/media/`. It does not encode video. `posters.sh` (ffmpeg) remakes poster frames; its ffmpeg path is for the lab server.
-
-Publish:
-1. Clone `git@github.com:yu-bryan-zhou/yu-bryan-zhou.github.io.git`.
-2. Copy `site/index.html` and only the `img/` and `media/` files it references into `bench/`. Delete files it no longer references. The lab-server script matches `(?:src|poster|href)="((?:img|media)/[^"#?]+)"`.
-3. Check new images for EXIF and location data; there should be none.
-4. Commit as `bryanzhou008` with no Claude or Codex co-author, session or "Generated with" lines (Bryan's rule for every agent).
-5. `git fetch` and rebase first: Bryan also pushes to this repo (homepage, CV). Never force-push.
-6. Pages serves with `max-age=600`, so a reload can show the old page for up to 10 minutes. Check with a cache-busting query.
-
-Bryan's standing instruction for this site: "after you are done, just push to public on my website, no need to work with previews".
+Rules:
+1. **`bench-src/` is the source; `bench/` is generated.** Never hand-edit `bench/index.html` or `bench/img/`. On a conflict in `bench/`, resolve `bench-src/` first, rebuild, and commit the rebuilt output.
+2. **Claim before you change.** Add a dated line to `bench-src/WORKLOG.md` (who, what, which files) and push it before starting. Mark it done with the commit hash when you finish. Read the log before you start, and do not edit what someone else has claimed.
+3. **Small commits, pushed often.** No force-push, ever.
+4. **Commits:** author `bryanzhou008` only. No Co-Authored-By, session or "Generated with" lines.
+5. **Videos** live in `bench/media/` (H.264, no audio, no metadata). The builder never re-encodes them, and fails if one it needs is missing. Check new photos and videos for faces, people and location stickers.
+6. **Never post Drive folder IDs or links.** The project folders are editable by anyone with the link.
+7. Pages serves with `max-age=600`. Check the live page with a cache-busting query, e.g. `?v=<commit>`.
 
 ## 3. The benchmark, in my words
 

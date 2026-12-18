@@ -1,0 +1,50 @@
+# yuanguo-s10: one Perception's Last Exam scene, exported from an r2s task by harbor/export.py.
+schema_version = "1.4"
+# No `exclude`: with one, Harbor 0.27.0 collects the folder as a tar and a single link pointing outside it aborts the
+# whole extraction (LinkOutsideDestinationError), so the run's entire output is lost. Without it, links are kept as
+# links on the host and skipped one by one on the way to the verifier. Blender's backups (*.blend1) come along.
+artifacts = [{ source = "/work/output" }]
+
+[task]
+name = "perception-last-exam/yuanguo-s10"
+version = "0.1.0"
+description = "Reconstruct the scene in one phone video as a metric 3D scene (Blender, OpenUSD or glTF), with a manifest, the camera path and a render. Measurements are judged centrally; the reward here is the output-format check only."
+keywords = ["3d-reconstruction", "video", "blender", "openusd", "perception"]
+
+[metadata]
+category = "3d-reconstruction"
+scene_id = "yuanguo-s10"
+r2s_task_id = "yuanguo-s10-any"
+input_sha256 = "d2feaf588295dbcb1e611a563e5bd1371fef841a92ae86a15c07424943e987d6"
+prompt_sha256 = "a375b34ca86300c23378a8f3367bb9e010e0c7b3925b3685ccbd08bc5f80b767"
+grading = "format check here; measurements judged centrally (r2s judge)"
+
+[agent]
+timeout_sec = 21600.0
+# While the agent works: the install hosts only (PyPI, GitHub, Blender downloads). Harbor adds the agent's own model
+# host. No model downloads: Hugging Face and other weight hosts are not on the list (r2s "installs" profile).
+network_mode = "allowlist"
+allowed_hosts = ["pypi.org", "files.pythonhosted.org", "github.com", "codeload.github.com", "raw.githubusercontent.com", "download.blender.org"]
+
+[environment]
+build_timeout_sec = 1800.0
+os = "linux"
+cpus = 16
+memory_mb = 64000
+storage_mb = 100000  # only stops a runaway writer; real runs used up to about 25 GB. A stop for disk is never scored
+gpus = 1
+gpu_types = ["H100"]  # official runs: one H100 80 GB; other cards are for internal tests only
+network_mode = "public"           # setup only: an installed agent downloads itself before the agent phase
+
+[verifier]
+timeout_sec = 2400.0
+network_mode = "no-network"
+environment_mode = "separate"    # its own image, built from tests/; the agent never sees it
+
+[verifier.environment]
+build_timeout_sec = 1800.0
+os = "linux"
+cpus = 8
+memory_mb = 32000
+gpus = 0
+network_mode = "no-network"

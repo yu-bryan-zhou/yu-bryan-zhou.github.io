@@ -3,3 +3,6 @@ copy.html
 .vscode
 node_modules/
 npm-debug.log*
+
+# builder caches
+__pycache__/

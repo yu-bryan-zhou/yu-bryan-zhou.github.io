@@ -1,0 +1,512 @@
+{
+  "schema": "r2s-scene/0.1",
+  "scene_id": "yuanguo-s11",
+  "collector": "Yuan Guo",
+  "status": "draft",
+  "environment": "outdoor courtyard of an apartment building at night",
+  "summary": "Night-time walk through the courtyard of an apartment building: concrete paths and exterior stairs with wrought-iron handrails, building entrances lit by wall lanterns, weathered wooden benches, potted plants and shrubs, a bicycle by a railing, and a lawn with small trees in round planters along a central walkway.",
+  "scope": "The courtyard and entry walkways of the building: the concrete paths, steps and stairs with their wrought-iron handrails, railings, gates and mesh fence panels; the wall lanterns and other light fixtures; the doors, doormats and building walls next to these areas; the wooden benches, outdoor tables and chairs and the bicycle; every plant pot and planter with the plants in it, the shrubs, small trees and planting beds along the paths; and everything else on the ground.",
+  "input_video": "input/IMG_5619_mosaic.MOV",
+  "device": "Apple iPhone 16 Pro Max",
+  "resolution": "1080x1920",
+  "fps": 29.982,
+  "duration_s": 45.092,
+  "n_frames": 1352,
+  "calibration_video": null,
+  "evidence_dir": "evidence/",
+  "notes": "Round-2 scene. Ground truth was read from tape-measure photos in evidence/ (inch tape, 25.4 mm/in; gt_uncertainty is the reading uncertainty in mm). The photos were not taken in video order (mostly in reverse), so queries are numbered in video order. 5643+5644, 5645+5646, 5652+5653 and 5660+5661 are each one measurement, giving 25 measurements in 5 groups of 5. Objects are identified by description and, where several look alike, by roughly when they appear in the video.",
+  "scoring": {
+    "query": "correct if within its error_bound of gt_value (relative); counts must match exactly",
+    "group": "an object group is correctly reconstructed only if all 5 of its queries are correct",
+    "scene": "the scene is correctly reconstructed only if all 25 queries are correct"
+  },
+  "groups": [
+    {
+      "group_id": "yuanguo-s11-g1",
+      "title": "The foot of the first exterior staircase and the bicycle beyond it (seen at about 2-9 s): the large jade plant in a terracotta pot beside the white stair base, the old weathered wooden bench against the wall, the round white fixture on the wall under the stairs, and the black-and-blue mountain bicycle parked against the iron railing of the next flight of steps",
+      "robotics": "Working at the cluttered foot of a staircase: placing things on an old bench, and passing a large potted plant and a parked bicycle without hitting them.",
+      "challenges": [
+        "low_light",
+        "occlusion",
+        "small_or_thin",
+        "textureless"
+      ],
+      "query_ids": [
+        "yuanguo-s11-q2",
+        "yuanguo-s11-q3"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s11-g2",
+      "title": "The bicycle and the top of the second flight of steps (seen at about 8-16 s): the bicycle's handlebar, the large terracotta urn with ring handles and the smaller terracotta pot with blue chalk-stick succulents, the big round planter with trailing plants, and the paved landing by the orange tree",
+      "robotics": "Climbing to a landing crowded with heavy pots, and moving past a parked bicycle at the bottom of the steps.",
+      "challenges": [
+        "low_light",
+        "irregular_shape",
+        "occlusion",
+        "small_or_thin"
+      ],
+      "query_ids": [
+        "yuanguo-s11-q6",
+        "yuanguo-s11-q10"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s11-g3",
+      "title": "The landing by the orange tree (seen at about 14-17 s) and the first door of the patio (seen at about 24-25 s): the black railing with square wire mesh, the tall wrought-iron trellis panel against the white wall, and the glass wall lantern and low step beside the aluminium screen door",
+      "robotics": "Reaching a door at night: stepping onto a door step and reaching a wall lantern, next to see-through railings and a trellis.",
+      "challenges": [
+        "low_light",
+        "small_or_thin",
+        "transparency",
+        "textureless"
+      ],
+      "query_ids": [
+        "yuanguo-s11-q11",
+        "yuanguo-s11-q12",
+        "yuanguo-s11-q13",
+        "yuanguo-s11-q14",
+        "yuanguo-s11-q15"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s11-g4",
+      "title": "The patio with bistro furniture (seen at about 24-27 s): the coir 'hello' doormat, the short black handrail by the patio steps, the black metal folding chairs and the slatted wooden bistro table with a grey ribbed flowerpot",
+      "robotics": "Moving between folding chairs and small tables on a patio, and picking up or setting down a flowerpot on a slatted table.",
+      "challenges": [
+        "low_light",
+        "clutter_stacking",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "query_ids": [
+        "yuanguo-s11-q17",
+        "yuanguo-s11-q19",
+        "yuanguo-s11-q20"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s11-g5",
+      "title": "The bistro table, the walk across the lawn and the far end of the courtyard (seen at about 26-44 s): the table top around the flowerpot, the concrete walkway, the round paved area with a small tree in a ring of bricks, the grey-painted staircase with a scrolled black handrail, and the window sill by a grey screen door with potted plants",
+      "robotics": "Long-range navigation along a walkway at night to a staircase and a door, and judging ledge heights at the building wall.",
+      "challenges": [
+        "low_light",
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "query_ids": [
+        "yuanguo-s11-q21",
+        "yuanguo-s11-q23",
+        "yuanguo-s11-q25"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "yuanguo-s11-q2",
+      "group_id": "yuanguo-s11-g1",
+      "group": 1,
+      "page_id": "IMG_5619-g1-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the outer rim of the terracotta pot under the jade plant, straight out across the paving parallel to the white stair base, to the end of the white plastered base of the stairs, in millimetres (mm).",
+      "what_to_measure": "Distance from the outer rim of the terracotta pot under the jade plant, straight out across the paving parallel to the white stair base, to the end of the white plastered base of the stairs, in millimetres (mm).",
+      "gt_value": 282.6,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the outer rim of the pot and laid on the paving; read about 11 1/8 in level with the end of the white stair base.",
+      "evidence": [
+        "evidence/yuanguo-s11-q2.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "occlusion",
+        "small_or_thin",
+        "textureless"
+      ],
+      "robotics_link": "how far a pot stands from a path the robot walks along",
+      "why_hard": "The joint lines are faint at night and the pot rim is shadowed by leaves."
+    },
+    {
+      "query_id": "yuanguo-s11-q3",
+      "group_id": "yuanguo-s11-g1",
+      "group": 1,
+      "page_id": "IMG_5619-g1-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "extent",
+      "definition": "Front-to-back depth of the top of the old weathered wooden bench (dark planks on pale wooden legs) standing against the white wall under the first staircase, measured from its edge against the wall to its outer edge, in millimetres (mm).",
+      "what_to_measure": "Front-to-back depth of the top of the old weathered wooden bench (dark planks on pale wooden legs) standing against the white wall under the first staircase, measured from its edge against the wall to its outer edge, in millimetres (mm).",
+      "gt_value": 973.1,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the bench top's edge against the wall and laid across the planks; read about 38 5/16 in at the outer edge.",
+      "evidence": [
+        "evidence/yuanguo-s11-q3.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "occlusion",
+        "small_or_thin",
+        "textureless"
+      ],
+      "robotics_link": "usable surface for placing objects on a bench",
+      "why_hard": "The dark weathered planks have little contrast in low light."
+    },
+    {
+      "query_id": "yuanguo-s11-q6",
+      "group_id": "yuanguo-s11-g2",
+      "group": 2,
+      "page_id": "IMG_5619-g2-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the grey rubber grip at the end of the mountain bicycle's handlebar (the end nearest the black stair railing) above the surface of the step the tape stands on (the step at the foot of the stair railing, next to the bicycle), in millimetres (mm).",
+      "what_to_measure": "Height of the grey rubber grip at the end of the mountain bicycle's handlebar (the end nearest the black stair railing) above the surface of the step the tape stands on (the step at the foot of the stair railing, next to the bicycle), in millimetres (mm).",
+      "gt_value": 596.9,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 12.7,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the step at the foot of the stair railing, leaning slightly, behind the grip; read about 23 1/2 in level with the middle of the grip end (the tape continues to about 29 3/4 in at the hand).",
+      "evidence": [
+        "evidence/yuanguo-s11-q6.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "irregular_shape",
+        "occlusion",
+        "small_or_thin"
+      ],
+      "robotics_link": "grasp height of a bicycle handlebar",
+      "why_hard": "The grip is small and dark, in front of a black railing with mesh."
+    },
+    {
+      "query_id": "yuanguo-s11-q10",
+      "group_id": "yuanguo-s11-g2",
+      "group": 2,
+      "page_id": "IMG_5619-g2-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the landing at the top of the steps by the orange tree, distance from the white plastered wall across the landing to the black top rail of the railing with square wire mesh, in millimetres (mm).",
+      "what_to_measure": "On the landing at the top of the steps by the orange tree, distance from the white plastered wall across the landing to the black top rail of the railing with square wire mesh, in millimetres (mm).",
+      "gt_value": 914.4,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 12.7,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked on the white wall and held across the landing to the railing's top rail; read about 36 in at the rail.",
+      "evidence": [
+        "evidence/yuanguo-s11-q10.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "irregular_shape",
+        "occlusion",
+        "small_or_thin"
+      ],
+      "robotics_link": "width of the landing a robot must cross",
+      "why_hard": "The white wall is textureless and the black railing is thin, both in low light."
+    },
+    {
+      "query_id": "yuanguo-s11-q11",
+      "group_id": "yuanguo-s11-g3",
+      "group": 3,
+      "page_id": "IMG_5619-g3-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "On the black wrought-iron railing with square wire mesh on the landing by the orange tree, vertical distance from the top of a horizontal crossbar up to the top of the railing's top rail, in millimetres (mm).",
+      "what_to_measure": "On the black wrought-iron railing with square wire mesh on the landing by the orange tree, vertical distance from the top of a horizontal crossbar up to the top of the railing's top rail, in millimetres (mm).",
+      "gt_value": 288.9,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked on the top of the crossbar and held vertically up past the top rail; read about 11 3/8 in at the top of the rail.",
+      "evidence": [
+        "evidence/yuanguo-s11-q11.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "small_or_thin",
+        "transparency",
+        "textureless"
+      ],
+      "robotics_link": "height of a railing rail to grasp or avoid",
+      "why_hard": "Fine wire mesh is see-through and the bars are thin and black."
+    },
+    {
+      "query_id": "yuanguo-s11-q12",
+      "group_id": "yuanguo-s11-g3",
+      "group": 3,
+      "page_id": "IMG_5619-g3-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "Horizontal gap between the white plastered wall and the nearest vertical post of the tall dark wrought-iron trellis panel with scrolls standing against it beside the orange tree, measured near the top of the panel, in millimetres (mm).",
+      "what_to_measure": "Horizontal gap between the white plastered wall and the nearest vertical post of the tall dark wrought-iron trellis panel with scrolls standing against it beside the orange tree, measured near the top of the panel, in millimetres (mm).",
+      "gt_value": 69.8,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.6,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked against the white wall and held horizontally over the panel's top; read about 2 3/4 in at the near side of the post.",
+      "evidence": [
+        "evidence/yuanguo-s11-q12.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "small_or_thin",
+        "transparency",
+        "textureless"
+      ],
+      "robotics_link": "small clearance behind a leaning panel",
+      "why_hard": "The gap is narrow and the dark panel is against bright leaves."
+    },
+    {
+      "query_id": "yuanguo-s11-q13",
+      "group_id": "yuanguo-s11-g3",
+      "group": 3,
+      "page_id": "IMG_5619-g3-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top of the tall dark wrought-iron trellis panel standing against the white wall beside the orange tree, above the highest of the steps beside it, in millimetres (mm).",
+      "what_to_measure": "Height of the top of the tall dark wrought-iron trellis panel standing against the white wall beside the orange tree, above the highest of the steps beside it, in millimetres (mm).",
+      "gt_value": 1419.2,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 12.7,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the highest step beside the panel and held up beside it; read about 55 7/8 in at the top of the panel's post (the case was held higher, at about 61 1/4 in).",
+      "evidence": [
+        "evidence/yuanguo-s11-q13.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "small_or_thin",
+        "transparency",
+        "textureless"
+      ],
+      "robotics_link": "height of a tall thin obstacle",
+      "why_hard": "The thin dark panel is lost against the orange tree's leaves at night."
+    },
+    {
+      "query_id": "yuanguo-s11-q14",
+      "group_id": "yuanguo-s11-g3",
+      "group": 3,
+      "page_id": "IMG_5619-g3-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "On the wall beside the only set of a slatted wooden folding chair with a small slatted wooden table (the set stands next to a large gridded window and an aluminium screen door with a chain-link lower panel): height of the bottom of the glass-paned wall lantern mounted above that set, above the seat of that folding chair, in millimetres (mm).",
+      "what_to_measure": "On the wall beside the only set of a slatted wooden folding chair with a small slatted wooden table (the set stands next to a large gridded window and an aluminium screen door with a chain-link lower panel): height of the bottom of the glass-paned wall lantern mounted above that set, above the seat of that folding chair, in millimetres (mm).",
+      "gt_value": 1606.5,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 12.7,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the bottom of the lantern and run straight down the wall; read about 63 1/4 in level with the top of the folding chair's seat.",
+      "evidence": [
+        "evidence/yuanguo-s11-q14.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "small_or_thin",
+        "transparency",
+        "textureless"
+      ],
+      "robotics_link": "reach height to a wall lantern above furniture",
+      "why_hard": "The lit lantern glares in the dark and its glass panes are transparent."
+    },
+    {
+      "query_id": "yuanguo-s11-q15",
+      "group_id": "yuanguo-s11-g3",
+      "group": 3,
+      "page_id": "IMG_5619-g3-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the low concrete step in front of the only set of a slatted wooden folding chair with a small slatted wooden table (next to a large gridded window and an aluminium screen door with a chain-link lower panel): horizontal distance from the white paper cup standing on that step straight out to the rounded front edge of the step, in millimetres (mm).",
+      "what_to_measure": "On the low concrete step in front of the only set of a slatted wooden folding chair with a small slatted wooden table (next to a large gridded window and an aluminium screen door with a chain-link lower panel): horizontal distance from the white paper cup standing on that step straight out to the rounded front edge of the step, in millimetres (mm).",
+      "gt_value": 279.4,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.18,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the white paper cup standing on the step and laid across the step; read 11 in at the step's rounded front edge.",
+      "evidence": [
+        "evidence/yuanguo-s11-q15.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "small_or_thin",
+        "transparency",
+        "textureless"
+      ],
+      "robotics_link": "where to stand on a door step under a lantern",
+      "why_hard": "The grey step blends with the paving and its edge is rounded."
+    },
+    {
+      "query_id": "yuanguo-s11-q17",
+      "group_id": "yuanguo-s11-g4",
+      "group": 4,
+      "page_id": "IMG_5619-g4-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Straight-line distance from the vertical post of the short black metal handrail beside the patio steps (at the top of the post) to the nearest edge of the top of the nearest slatted wooden bistro table, in millimetres (mm).",
+      "what_to_measure": "Straight-line distance from the vertical post of the short black metal handrail beside the patio steps (at the top of the post) to the nearest edge of the top of the nearest slatted wooden bistro table, in millimetres (mm).",
+      "gt_value": 698.5,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 12.7,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the top of the handrail's vertical post and held down over the patio to the table; read about 27 1/2 in at the near edge of the table top.",
+      "evidence": [
+        "evidence/yuanguo-s11-q17.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "clutter_stacking",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "clearance between a handrail and patio furniture",
+      "why_hard": "The thin black handrail and the slatted table are hard to see against the paving at night."
+    },
+    {
+      "query_id": "yuanguo-s11-q19",
+      "group_id": "yuanguo-s11-g4",
+      "group": 4,
+      "page_id": "IMG_5619-g4-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top of the slatted wooden bistro table that holds a grey ribbed flowerpot, above the seat of the slatted folding chair tucked in front of it, in millimetres (mm).",
+      "what_to_measure": "Height of the top of the slatted wooden bistro table that holds a grey ribbed flowerpot, above the seat of the slatted folding chair tucked in front of it, in millimetres (mm).",
+      "gt_value": 257.2,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the chair seat and held vertically past the table edge; read about 10 1/8 in at the table top.",
+      "evidence": [
+        "evidence/yuanguo-s11-q19.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "clutter_stacking",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "lift height from a chair seat to a table top",
+      "why_hard": "Slatted surfaces repeat and the tape is in front of the table edge (parallax)."
+    },
+    {
+      "query_id": "yuanguo-s11-q20",
+      "group_id": "yuanguo-s11-g4",
+      "group": 4,
+      "page_id": "IMG_5619-g4-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the same slatted wooden bistro table, distance from the base of the grey ribbed flowerpot straight across the slats to the nearest edge of the table top, in millimetres (mm).",
+      "what_to_measure": "On the same slatted wooden bistro table, distance from the base of the grey ribbed flowerpot straight across the slats to the nearest edge of the table top, in millimetres (mm).",
+      "gt_value": 190.5,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the pot's base and laid across the slats; read about 7 1/2 in at the edge of the last slat.",
+      "evidence": [
+        "evidence/yuanguo-s11-q20.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "clutter_stacking",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "how far a pot stands from the table edge",
+      "why_hard": "The weathered grey slats and grey pot have similar colours."
+    },
+    {
+      "query_id": "yuanguo-s11-q21",
+      "group_id": "yuanguo-s11-g5",
+      "group": 5,
+      "page_id": "IMG_5619-g5-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "On the same table, distance from the base of the grey ribbed flowerpot straight along a wooden slat to the slat's end at the table edge, in millimetres (mm).",
+      "what_to_measure": "On the same table, distance from the base of the grey ribbed flowerpot straight along a wooden slat to the slat's end at the table edge, in millimetres (mm).",
+      "gt_value": 219.1,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the pot's base and laid along a slat; read about 8 5/8 in at the end of the slat.",
+      "evidence": [
+        "evidence/yuanguo-s11-q21.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "how far a pot stands from the table edge in the other direction",
+      "why_hard": "The slats repeat and the gaps between them look like edges."
+    },
+    {
+      "query_id": "yuanguo-s11-q23",
+      "group_id": "yuanguo-s11-g5",
+      "group": 5,
+      "page_id": "IMG_5619-g5-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the low ring of red bricks around the small tree in the middle of the round paved area at the end of the central walkway, straight back along the walkway to the rough outer edge of the round paved area, in millimetres (mm).",
+      "what_to_measure": "Distance from the low ring of red bricks around the small tree in the middle of the round paved area at the end of the central walkway, straight back along the walkway to the rough outer edge of the round paved area, in millimetres (mm).",
+      "gt_value": 1149.3,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the brick ring and laid on the paving; read about 45 1/4 in at the rough edge of the round paved area.",
+      "evidence": [
+        "evidence/yuanguo-s11-q23.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "radius of a round paved area around a planted tree",
+      "why_hard": "The paving is uniform and the edge is crumbling and low."
+    },
+    {
+      "query_id": "yuanguo-s11-q25",
+      "group_id": "yuanguo-s11-g5",
+      "group": 5,
+      "page_id": "IMG_5619-g5-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top of the rounded white window-sill ledge beside the grey screen door, with potted arrowhead plants on the ground below the window (near the end of the walk), above the paving, in millimetres (mm).",
+      "what_to_measure": "Height of the top of the rounded white window-sill ledge beside the grey screen door, with potted arrowhead plants on the ground below the window (near the end of the walk), above the paving, in millimetres (mm).",
+      "gt_value": 527.0,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the paving beside a pot and held vertically against the wall; read about 20 3/4 in at the top of the sill ledge.",
+      "evidence": [
+        "evidence/yuanguo-s11-q25.jpg"
+      ],
+      "challenges": [
+        "low_light",
+        "textureless",
+        "small_or_thin",
+        "occlusion"
+      ],
+      "robotics_link": "height of a wall ledge to place objects on",
+      "why_hard": "White ledge on a white wall in low light."
+    }
+  ]
+}

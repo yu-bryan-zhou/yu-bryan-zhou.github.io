@@ -1,0 +1,632 @@
+{
+  "schema": "r2s-scene/0.1",
+  "scene_id": "yuanguo-s06",
+  "collector": "Yuan Guo",
+  "status": "draft",
+  "environment": "apartment living room and kitchen",
+  "summary": "Walk-through of a small apartment from the living room and dining area into the kitchen: a sofa, side table, dining table and chairs, then the kitchen sink and counters, a stove with pots and a pan of pasta, a counter corner crowded with bottles, an open cabinet, and the refrigerator, which is opened at the end.",
+  "scope": "The living room, dining area and kitchen: the furniture in the living and dining area and everything on it, the kitchen countertops, raised ledge, sink, stove and open cabinet and everything on or in them, the inside of the refrigerator, and all surrounding floors, walls and surfaces.",
+  "input_video": "input/IMG_5424.MOV",
+  "device": "Apple iPhone 16 Pro Max",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "duration_s": 27.2,
+  "n_frames": 816,
+  "calibration_video": null,
+  "evidence_dir": "evidence/",
+  "notes": "Round-2 scene. Ground truth was read from tape-measure photos in evidence/ (inch tape, converted at 25.4 mm/in; gt_uncertainty is the reading/parallax uncertainty in mm). Objects are identified by description; where several look alike, by the time they appear in the video.",
+  "scoring": {
+    "query": "correct if within its error_bound of gt_value (relative); counts must match exactly",
+    "group": "an object group is correctly reconstructed only if all 5 of its queries are correct",
+    "scene": "the scene is correctly reconstructed only if all 25 queries are correct"
+  },
+  "groups": [
+    {
+      "group_id": "yuanguo-s06-g1",
+      "title": "The stove and the cookware on it: a steel saucepan of pasta water, a stainless skillet of pasta in a creamy sauce, a red enameled cast-iron Dutch oven, a dark pan with a glass lid and long steel handle, and steel tongs with cream silicone tips",
+      "robotics": "Moving pots between burners, grasping pan handles and picking up a utensil on a crowded stovetop without bumping other cookware.",
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "query_ids": [
+        "yuanguo-s06-q1",
+        "yuanguo-s06-q3"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g2",
+      "title": "The counter corner between the stove and the left sink basin: a dense cluster of oil, sauce and spice bottles, a food container with a wooden spatula in it, and the sink",
+      "robotics": "Picking one bottle out of a dense cluster, reaching past items to the counter edge, and working inside a deep sink basin.",
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "query_ids": [
+        "yuanguo-s06-q7",
+        "yuanguo-s06-q8",
+        "yuanguo-s06-q9",
+        "yuanguo-s06-q10"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g3",
+      "title": "The red-and-white checked dish towel and the wire dish rack on the counter to the right of the sink",
+      "robotics": "Handling folded cloth and unloading dishes from a packed dish rack.",
+      "challenges": [
+        "deformable",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "query_ids": [
+        "yuanguo-s06-q11",
+        "yuanguo-s06-q12",
+        "yuanguo-s06-q13",
+        "yuanguo-s06-q15"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g4",
+      "title": "The raised ledge behind the counter, the open upper cabinet above it, and the groceries and glass on the counter around the rice cooker",
+      "robotics": "Placing items onto a raised ledge and into a cabinet shelf, and grasping between closely spaced groceries.",
+      "challenges": [
+        "occlusion",
+        "small_or_thin",
+        "clutter_stacking"
+      ],
+      "query_ids": [
+        "yuanguo-s06-q16",
+        "yuanguo-s06-q17",
+        "yuanguo-s06-q18",
+        "yuanguo-s06-q19",
+        "yuanguo-s06-q20"
+      ]
+    },
+    {
+      "group_id": "yuanguo-s06-g5",
+      "title": "The dining table with its chairs and the living-room loveseat area with its dark side table",
+      "robotics": "Navigating between furniture and placing or picking objects on a table.",
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "dynamic_scene"
+      ],
+      "query_ids": [
+        "yuanguo-s06-q21",
+        "yuanguo-s06-q22",
+        "yuanguo-s06-q23",
+        "yuanguo-s06-q24",
+        "yuanguo-s06-q25"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "yuanguo-s06-q1",
+      "group_id": "yuanguo-s06-g1",
+      "group": 1,
+      "page_id": "IMG_5424-g1-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "Horizontal gap between the steel saucepan of pasta water and the stainless skillet of pasta in a creamy sauce that sits directly in front of it on the stove: the shortest horizontal distance from the saucepan's outer wall to the skillet's outer rim, in millimetres (mm).",
+      "what_to_measure": "Horizontal gap between the steel saucepan of pasta water and the stainless skillet of pasta in a creamy sauce that sits directly in front of it on the stove: the shortest horizontal distance from the saucepan's outer wall to the skillet's outer rim, in millimetres (mm).",
+      "gt_value": 223.84,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the saucepan's outer wall, laid across the stovetop to the skillet's rim; read 8 13/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q1.jpg"
+      ],
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "free space for moving one pot past another on the stove",
+      "why_hard": "Polished steel reflections and the pasta inside hide the true outlines of both pots."
+    },
+    {
+      "query_id": "yuanguo-s06-q3",
+      "group_id": "yuanguo-s06-g1",
+      "group": 1,
+      "page_id": "IMG_5424-g1-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Vertical height of the lower edge of the red enameled Dutch oven's lid (where the lid sits on the pot) above the top of the stainless skillet's rim, with both on the stove, in millimetres (mm).",
+      "what_to_measure": "Vertical height of the lower edge of the red enameled Dutch oven's lid (where the lid sits on the pot) above the top of the stainless skillet's rim, with both on the stove, in millimetres (mm).",
+      "gt_value": 69.85,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the skillet's rim, held vertically in front of the Dutch oven; read 2 3/4 in at the lid's lower edge.",
+      "evidence": [
+        "evidence/yuanguo-s06-q3.jpg"
+      ],
+      "challenges": [
+        "reflection_mirror",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "clearance for sliding a pan or utensil past the Dutch oven lid",
+      "why_hard": "The two pots are on different burners and partly hide each other; the height difference must be inferred across them."
+    },
+    {
+      "query_id": "yuanguo-s06-q7",
+      "group_id": "yuanguo-s06-g2",
+      "group": 2,
+      "page_id": "IMG_5424-g2-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "In the cluster of bottles in the counter corner between the stove and the sink: horizontal distance between the blue screw cap of the large clear plastic vegetable-oil bottle and the gold screw cap of the tall dark glass bottle, measured between the nearest edges of the two caps, in millimetres (mm).",
+      "what_to_measure": "In the cluster of bottles in the counter corner between the stove and the sink: horizontal distance between the blue screw cap of the large clear plastic vegetable-oil bottle and the gold screw cap of the tall dark glass bottle, measured between the nearest edges of the two caps, in millimetres (mm).",
+      "gt_value": 177.8,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the edge of the blue cap and laid over the bottles to the gold cap; read 7 in at the gold cap's near edge.",
+      "evidence": [
+        "evidence/yuanguo-s06-q7.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "spacing between grasp targets inside a cluttered cluster",
+      "why_hard": "The caps sit at different heights among two dozen bottles that occlude each other."
+    },
+    {
+      "query_id": "yuanguo-s06-q8",
+      "group_id": "yuanguo-s06-g2",
+      "group": 2,
+      "page_id": "IMG_5424-g2-m3",
+      "metric_domain": "object_count",
+      "kind": "count",
+      "definition": "Number of bottles, jars and shakers in the cluster on the counter corner between the stove and the sink, counting every container standing or lying there.",
+      "what_to_measure": "Number of bottles, jars and shakers in the cluster on the counter corner between the stove and the sink, counting every container standing or lying there.",
+      "gt_value": 22,
+      "gt_unit": "count",
+      "gt_status": "measured",
+      "gt_uncertainty": 0,
+      "error_bound": "exact match",
+      "how_measured": "Counted one by one from an overhead photo of the cluster.",
+      "evidence": [
+        "evidence/yuanguo-s06-q8.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "inventory of items to clear or search through",
+      "why_hard": "Tall bottles hide the small jars and shakers behind them from most viewpoints."
+    },
+    {
+      "query_id": "yuanguo-s06-q9",
+      "group_id": "yuanguo-s06-g2",
+      "group": 2,
+      "page_id": "IMG_5424-g2-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top of the cylindrical cleanser can standing on the back edge of a sink basin, against the wall and next to the dish soap bottle, above the bottom of the sink basin whose back edge the can stands on, in millimetres (mm).",
+      "what_to_measure": "Height of the top of the cylindrical cleanser can standing on the back edge of a sink basin, against the wall and next to the dish soap bottle, above the bottom of the sink basin whose back edge the can stands on, in millimetres (mm).",
+      "gt_value": 331.79,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the bottom of the sink basin, held vertically in front of the can; read 13 1/16 in at the top of the can.",
+      "evidence": [
+        "evidence/yuanguo-s06-q9.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "how far an arm must reach down into the sink compared with items on the sink edge",
+      "why_hard": "The sink bottom is mostly hidden and its depth must be inferred from shiny steel walls."
+    },
+    {
+      "query_id": "yuanguo-s06-q10",
+      "group_id": "yuanguo-s06-g2",
+      "group": 2,
+      "page_id": "IMG_5424-g2-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the front of the small 'Everything but the Bagel' seasoning jar with a white cap, standing on the counter in front of the bottle cluster, straight forward to the front edge of the countertop, in millimetres (mm).",
+      "what_to_measure": "Distance from the front of the small 'Everything but the Bagel' seasoning jar with a white cap, standing on the counter in front of the bottle cluster, straight forward to the front edge of the countertop, in millimetres (mm).",
+      "gt_value": 269.9,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the front of the jar, laid on the countertop to its front edge; read 10 5/8 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q10.jpg"
+      ],
+      "challenges": [
+        "clutter_stacking",
+        "occlusion",
+        "transparency",
+        "small_or_thin"
+      ],
+      "robotics_link": "reach distance from the counter edge to a small object",
+      "why_hard": "The small jar is surrounded by larger bottles and the plain countertop has little texture."
+    },
+    {
+      "query_id": "yuanguo-s06-q11",
+      "group_id": "yuanguo-s06-g3",
+      "group": 3,
+      "page_id": "IMG_5424-g3-m1",
+      "metric_domain": "deformable_distance",
+      "kind": "extent",
+      "definition": "Length of the longer side of the red-and-white checked dish towel lying folded on the kitchen counter, as it lies, in millimetres (mm).",
+      "what_to_measure": "Length of the longer side of the red-and-white checked dish towel lying folded on the kitchen counter, as it lies, in millimetres (mm).",
+      "gt_value": 325.4,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure along the towel's longer side, edge to edge; read 12 13/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q11.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "size of a cloth to grasp, fold or move",
+      "why_hard": "Folded fabric has soft, irregular edges and a small knife lies on top of it."
+    },
+    {
+      "query_id": "yuanguo-s06-q12",
+      "group_id": "yuanguo-s06-g3",
+      "group": 3,
+      "page_id": "IMG_5424-g3-m2",
+      "metric_domain": "deformable_distance",
+      "kind": "extent",
+      "definition": "Length of the shorter side of the red-and-white checked dish towel lying folded on the kitchen counter, as it lies, in millimetres (mm).",
+      "what_to_measure": "Length of the shorter side of the red-and-white checked dish towel lying folded on the kitchen counter, as it lies, in millimetres (mm).",
+      "gt_value": 244.48,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure across the towel's shorter side, edge to edge; read about 9 5/8 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q12.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "size of a cloth to grasp, fold or move",
+      "why_hard": "Folded fabric has soft, irregular edges and overlaps a striped towel next to it."
+    },
+    {
+      "query_id": "yuanguo-s06-q13",
+      "group_id": "yuanguo-s06-g3",
+      "group": 3,
+      "page_id": "IMG_5424-g3-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance between the handles of the two blue speckled mugs standing upside down side by side in the dish rack, measured from the middle of one handle to the middle of the other, in millimetres (mm).",
+      "what_to_measure": "Distance between the handles of the two blue speckled mugs standing upside down side by side in the dish rack, measured from the middle of one handle to the middle of the other, in millimetres (mm).",
+      "gt_value": 106.36,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure held level over the mugs from one handle to the other; read about 4 3/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q13.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "spacing between two grasp points on neighbouring mugs",
+      "why_hard": "The mugs sit low in the rack behind wire bars and plastic containers."
+    },
+    {
+      "query_id": "yuanguo-s06-q15",
+      "group_id": "yuanguo-s06-g3",
+      "group": 3,
+      "page_id": "IMG_5424-g3-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top edge of the large cream-colored plate standing upright in the wire dish rack, above the countertop the rack stands on, in millimetres (mm).",
+      "what_to_measure": "Height of the top edge of the large cream-colored plate standing upright in the wire dish rack, above the countertop the rack stands on, in millimetres (mm).",
+      "gt_value": 258.8,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.6,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the countertop (on the striped towel under the rack), held vertically against the plate; read 10 3/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q15.jpg"
+      ],
+      "challenges": [
+        "deformable",
+        "occlusion",
+        "clutter_stacking"
+      ],
+      "robotics_link": "grasp height for pulling a plate out of the rack",
+      "why_hard": "The plate is partly hidden behind the rack's wires and other dishes."
+    },
+    {
+      "query_id": "yuanguo-s06-q16",
+      "group_id": "yuanguo-s06-g4",
+      "group": 4,
+      "page_id": "IMG_5424-g4-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top surface of the raised ledge at the back of the counter (where the woven basket and paper-towel roll stand), above the countertop in front of it, in millimetres (mm).",
+      "what_to_measure": "Height of the top surface of the raised ledge at the back of the counter (where the woven basket and paper-towel roll stand), above the countertop in front of it, in millimetres (mm).",
+      "gt_value": 195.26,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.79,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the countertop against the front of the ledge; read 7 11/16 in at the ledge's top edge.",
+      "evidence": [
+        "evidence/yuanguo-s06-q16.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "small_or_thin",
+        "clutter_stacking"
+      ],
+      "robotics_link": "lift height for placing items onto the ledge",
+      "why_hard": "Cream ledge and cream countertop have almost no texture or contrast."
+    },
+    {
+      "query_id": "yuanguo-s06-q17",
+      "group_id": "yuanguo-s06-g4",
+      "group": 4,
+      "page_id": "IMG_5424-g4-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Horizontal distance from the front edge of the raised ledge to the centre of the clear drinking glass standing upside down on the counter in front of the rice cooker, measured straight out from the ledge, in millimetres (mm).",
+      "what_to_measure": "Horizontal distance from the front edge of the raised ledge to the centre of the clear drinking glass standing upside down on the counter in front of the rice cooker, measured straight out from the ledge, in millimetres (mm).",
+      "gt_value": 266.7,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked over the ledge's front edge and laid across the counter past the rice cooker; read about 10 1/2 in at the glass's centre.",
+      "evidence": [
+        "evidence/yuanguo-s06-q17.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "small_or_thin",
+        "clutter_stacking"
+      ],
+      "robotics_link": "where to reach to grasp a glass on the counter",
+      "why_hard": "The glass is transparent and the rice cooker sits between it and the ledge."
+    },
+    {
+      "query_id": "yuanguo-s06-q18",
+      "group_id": "yuanguo-s06-g4",
+      "group": 4,
+      "page_id": "IMG_5424-g4-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top surface of the lowest shelf inside the open upper cabinet (the shelf holding a pancake-mix bag, tea and spices), above the countertop below it, in millimetres (mm).",
+      "what_to_measure": "Height of the top surface of the lowest shelf inside the open upper cabinet (the shelf holding a pancake-mix bag, tea and spices), above the countertop below it, in millimetres (mm).",
+      "gt_value": 673.1,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure standing on the countertop, held vertically up to the shelf; read about 26 1/2 in at the shelf's top surface.",
+      "evidence": [
+        "evidence/yuanguo-s06-q18.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "small_or_thin",
+        "clutter_stacking"
+      ],
+      "robotics_link": "reach height for placing an item on a cabinet shelf",
+      "why_hard": "The shelf is seen only briefly from below, partly hidden by the cabinet door and its contents."
+    },
+    {
+      "query_id": "yuanguo-s06-q19",
+      "group_id": "yuanguo-s06-g4",
+      "group": 4,
+      "page_id": "IMG_5424-g4-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Shortest horizontal distance from the front edge of the raised ledge to the nearest point of the light-blue carton of chicken broth on the counter in front of it, measured straight out from the ledge, in millimetres (mm).",
+      "what_to_measure": "Shortest horizontal distance from the front edge of the raised ledge to the nearest point of the light-blue carton of chicken broth on the counter in front of it, measured straight out from the ledge, in millimetres (mm).",
+      "gt_value": 155.58,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked over the ledge's front edge and laid on the counter beside the carton; read about 6 1/8 in level with the carton's nearest corner.",
+      "evidence": [
+        "evidence/yuanguo-s06-q19.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "small_or_thin",
+        "clutter_stacking"
+      ],
+      "robotics_link": "free space behind an object before it hits the ledge",
+      "why_hard": "The gap is small and the carton is surrounded by other groceries."
+    },
+    {
+      "query_id": "yuanguo-s06-q20",
+      "group_id": "yuanguo-s06-g4",
+      "group": 4,
+      "page_id": "IMG_5424-g4-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "gap",
+      "definition": "Gap between the red-and-blue tube of tomato paste and the spaghetti package lying next to it on the counter, measured between their closest edges, in millimetres (mm).",
+      "what_to_measure": "Gap between the red-and-blue tube of tomato paste and the spaghetti package lying next to it on the counter, measured between their closest edges, in millimetres (mm).",
+      "gt_value": 30.96,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 0.77,
+      "error_bound": "10%",
+      "how_measured": "Tape measure hooked at the edge of the spaghetti package, laid across to the tube; read about 1 7/32 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q20.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "small_or_thin",
+        "clutter_stacking"
+      ],
+      "robotics_link": "clearance for slipping gripper fingers between two items",
+      "why_hard": "A narrow gap between flat, crinkled packages is hard to resolve from a moving camera."
+    },
+    {
+      "query_id": "yuanguo-s06-q21",
+      "group_id": "yuanguo-s06-g5",
+      "group": 5,
+      "page_id": "IMG_5424-g5-m1",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Distance from the round wooden base of the tree-shaped wooden coaster holder on the dining table to the nearest edge of the tabletop, measured straight across the table, in millimetres (mm).",
+      "what_to_measure": "Distance from the round wooden base of the tree-shaped wooden coaster holder on the dining table to the nearest edge of the tabletop, measured straight across the table, in millimetres (mm).",
+      "gt_value": 287.3,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure hooked at the edge of the base, laid on the tabletop to its edge; read 11 5/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q21.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "dynamic_scene"
+      ],
+      "robotics_link": "reach distance from the table edge to an object on the table",
+      "why_hard": "The wood-grain tabletop is uniform and the holder is seen only briefly."
+    },
+    {
+      "query_id": "yuanguo-s06-q22",
+      "group_id": "yuanguo-s06-g5",
+      "group": 5,
+      "page_id": "IMG_5424-g5-m2",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Horizontal distance from the edge of the dining tabletop to the white wall on the kitchen side of the dining area, measured straight across to the wall from the table edge nearest it, in millimetres (mm).",
+      "what_to_measure": "Horizontal distance from the edge of the dining tabletop to the white wall on the kitchen side of the dining area, measured straight across to the wall from the table edge nearest it, in millimetres (mm).",
+      "gt_value": 587.4,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 3.2,
+      "error_bound": "5%",
+      "how_measured": "Tape measure held level from the table's edge to the wall on the kitchen side, over the chair standing between them; read 23 1/8 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q22.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "dynamic_scene"
+      ],
+      "robotics_link": "free space between the table and the wall for pulling out a chair or passing",
+      "why_hard": "The gap is partly filled by a chair and is seen only briefly while the camera moves."
+    },
+    {
+      "query_id": "yuanguo-s06-q23",
+      "group_id": "yuanguo-s06-g5",
+      "group": 5,
+      "page_id": "IMG_5424-g5-m3",
+      "metric_domain": "rigid_distance",
+      "kind": "distance",
+      "definition": "Horizontal distance across the carpet from the front of the gray loveseat's base to the nearest leg of the dark two-tier side table in front of it (the table holding a large wrapped pack of paper rolls), in millimetres (mm).",
+      "what_to_measure": "Horizontal distance across the carpet from the front of the gray loveseat's base to the nearest leg of the dark two-tier side table in front of it (the table holding a large wrapped pack of paper rolls), in millimetres (mm).",
+      "gt_value": 765.2,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure laid on the carpet from the front of the loveseat's base to the side table's nearest leg; read about 30 1/8 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q23.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "dynamic_scene"
+      ],
+      "robotics_link": "free walkway width between furniture",
+      "why_hard": "Low-texture carpet and upholstery; the side table is partly hidden under the paper-roll pack."
+    },
+    {
+      "query_id": "yuanguo-s06-q24",
+      "group_id": "yuanguo-s06-g5",
+      "group": 5,
+      "page_id": "IMG_5424-g5-m4",
+      "metric_domain": "rigid_distance",
+      "kind": "extent",
+      "definition": "Length of the white wall beside the gray loveseat, measured horizontally along the wall from the inside corner of the room to the wall's outside corner, in millimetres (mm).",
+      "what_to_measure": "Length of the white wall beside the gray loveseat, measured horizontally along the wall from the inside corner of the room to the wall's outside corner, in millimetres (mm).",
+      "gt_value": 1214.4,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 6.4,
+      "error_bound": "5%",
+      "how_measured": "Tape measure held along the wall from corner to corner; read about 47 13/16 in.",
+      "evidence": [
+        "evidence/yuanguo-s06-q24.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "dynamic_scene"
+      ],
+      "robotics_link": "room geometry for navigation and furniture placement",
+      "why_hard": "Plain white walls have no texture, and the wall is mostly seen at a glancing angle."
+    },
+    {
+      "query_id": "yuanguo-s06-q25",
+      "group_id": "yuanguo-s06-g5",
+      "group": 5,
+      "page_id": "IMG_5424-g5-m5",
+      "metric_domain": "rigid_distance",
+      "kind": "height_above",
+      "definition": "Height of the top of the stack of mail and envelopes on the dining table, above the tabletop, in millimetres (mm).",
+      "what_to_measure": "Height of the top of the stack of mail and envelopes on the dining table, above the tabletop, in millimetres (mm).",
+      "gt_value": 123.83,
+      "gt_unit": "mm",
+      "gt_status": "measured",
+      "gt_uncertainty": 1.59,
+      "error_bound": "10%",
+      "how_measured": "Tape measure standing on the tabletop beside the stack; read about 4 7/8 in at the top envelope.",
+      "evidence": [
+        "evidence/yuanguo-s06-q25.jpg"
+      ],
+      "challenges": [
+        "occlusion",
+        "textureless",
+        "dynamic_scene"
+      ],
+      "robotics_link": "grasping and moving a loose stack of paper",
+      "why_hard": "The stack is made of many thin, overlapping sheets with ragged edges."
+    }
+  ]
+}
