@@ -293,3 +293,8 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 .hsw button:last-child{margin-right:36px}}
 .herov.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:640px){.herov.n5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pipe ul.spec{list-style:none;margin:0;padding:0}.pipe ul.spec li{margin:0 0 2px}.pipe ul.spec code{font-size:12px;overflow-wrap:anywhere}
+.pipe ul.spec pre.cmd{margin:6px 0 4px;padding:6px 9px;font-size:12px;white-space:pre}
+.pipe pre.tree{white-space:pre;word-break:normal;overflow-x:auto}.pipe pre.narrow{display:none}
+@media (max-width:560px){.pipe pre.wide{display:none}.pipe pre.narrow{display:block}}
+@media (max-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}

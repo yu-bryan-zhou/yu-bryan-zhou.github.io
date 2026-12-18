@@ -262,8 +262,13 @@ for s, key in WORKED.items():
     cards[key] = (out, len(res["measurements"]))
 
 # hero strip: courtyard bench depth (q3)
-heroq = next(r for r in rows if r["scene"] == "s11" and r["qid"] == "q3" and r["i"] == 0)
-heroq2 = next(r for r in rows if r["scene"] == "s11" and r["qid"] == "q3" and r["i"] == 1)
+# Task example: GPT-6.3 Astra on the night courtyard (Bryan, 2026-12-18). Its bench depth (q3) is read by the published
+# judge, GPT-6.2 Sol at high effort, on the A6000 Harbor run; the judge's scores.json is kept in src/judge/s11-astra63/.
+_hj = json.loads((ROOT / "src" / "judge" / "s11-astra63" / "scores.json").read_text())
+_hm = next(m for m in _hj["measurements"] if m["id"] == "yuanguo-s11-q3")
+assert _hj["judge"]["model"] == "gpt-6.2-sol" and _hj["judge"]["effort"] == "high" and _hm["status"] == "ok"
+heroq = dict(gt=_hm["expected"], value=_hm["got_in_expected_unit"], rel=(_hm["got_in_expected_unit"] - _hm["expected"]) / _hm["expected"])
+assert heroq["gt"] == next(r["gt"] for r in rows if r["scene"] == "s11" and r["qid"] == "q3")   # same truth as the study
 from PIL import Image  # noqa: E402
 tri = Image.open(YGPAGE / "img" / "s11-q3-tri.jpg")
 tri.crop((0, 0, 360, 640)).save(IMG / "hero-video.jpg", quality=88)
@@ -417,7 +422,7 @@ HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Mea
              ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
              ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
              ("bbq", "Barbecue area", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
-             ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
+             ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon"), True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Night courtyard", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], False),  # yuanguo-s11; first Carbon run hit the Gemini weekly limit, rerun 2026-12-18
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
@@ -444,20 +449,45 @@ def hero_set(i, key, models, land):
 hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))
 hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, m, land) for i, (k, _, m, land) in enumerate(HERO_SETS))
 
-code = esc("""O.bench(
-  "wooden_bench_a",
-  center=(-2.45, 4.18, bz),
-  length=1.55,
-  depth=0.46,
-  height=0.80)""").replace("depth=0.46", '<b class="bad">depth=0.46</b>')
+# Step 2 shows the output folder every agent must write (the task's instruction.md, "Output"), with GPT-6.3 Astra's
+# actual scene file name. Two layouts: comments beside each entry, or under it where the column is narrow (phones).
+TREE_WIDE = esc("""output/
+├ scene.blend   # or .usd / .glb
+├ manifest.json # every object and
+│               #  part, with mass
+├ camera.json   # pose, every frame
+├ render.mp4    # scene via camera
+├ src/          # all code, build.sh
+└ NOTES.md      # assumptions""")
+TREE_NARROW = esc("""output/
+├ scene.blend
+│  the 3D scene
+├ manifest.json
+│  objects, mass
+├ camera.json
+│  every frame
+├ render.mp4
+│  via camera
+├ src/  all code
+└ NOTES.md""")
 pipeline = f"""<div class="pipe">
 <figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="metadata"></video><figcaption>one phone video</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code">{code}</pre><figcaption>Blender, OpenUSD or glTF<br>6 h, one H100</figcaption></figure>
+<figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code tree wide">{TREE_WIDE}</pre><pre class="code tree narrow">{TREE_NARROW}</pre><figcaption><ul class="spec">
+<li><b>Task:</b> Harbor, Terminal-Bench format</li>
+<li><b>Sandbox:</b> public Docker image, pinned</li>
+<li><b>Compute:</b> 1 H100, 6 h, 100 GB disk</li>
+<li><b>Network:</b> allow-list only</li>
+<li><b>Output:</b> Blender, OpenUSD or glTF</li>
+<li><pre class="code cmd">harbor run \\
+  -p &lt;task&gt; \\
+  -a &lt;agent&gt; \\
+  -m &lt;model&gt;</pre></li>
+<li><a href="#protocol">Full protocol</a></li></ul></figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">3 Metric 3D scene</div><video src="media/courtyard-opus55.mp4" poster="media/courtyard-opus55.jpg" muted loop playsinline preload="metadata"></video><figcaption>Claude Opus 5.5</figcaption></figure>
+<figure class="pv"><div class="pl">3 Metric 3D scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="metadata"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">4 Hidden measurement</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
+<figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
 </div>"""
 
 TITLE = "Metric Real-to-Sim Reconstruction"

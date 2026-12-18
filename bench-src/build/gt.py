@@ -100,9 +100,9 @@ def _photo(n, img, max_w=400):
 
 
 def tools_html(img):
-    tiles = [f'<figure><img src="img/{_photo(n, img)}" alt="{esc(name)}" loading="lazy">'
-             f'<figcaption><b>{esc(name)}</b>{esc(use)}</figcaption></figure>' for n, name, use in TOOLS]
-    return f'<div class="tools">{"".join(tiles)}</div>'
+    # Photos only under one plain subtitle (Bryan, 2026-12-18); each tool's name stays as alt text
+    tiles = [f'<figure><img src="img/{_photo(n, img)}" alt="{esc(name)}" loading="lazy"></figure>' for n, name, _ in TOOLS]
+    return f'<h4>Real-world measurement tools</h4><div class="tools">{"".join(tiles)}</div>'
 
 
 # ------------------------------------------------------------------ what is measured (slides 18-23)

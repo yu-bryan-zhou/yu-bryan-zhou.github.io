@@ -1,0 +1,63 @@
+{
+ "trial": "trial",
+ "task": "task",
+ "judge": {
+  "agent": "codex",
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "auth": "subscription",
+  "image": "r2s-base.sif",
+  "image_id": "c97ee40b893a0a58a29eac34a89c6d82225b9020922bb0fbbab0dc41728c75f4",
+  "image_pinned": false,
+  "solver_image_id": null
+ },
+ "seconds": 165,
+ "summary": {
+  "measurements_scored": 1,
+  "measurements_correct": 0,
+  "accuracy": 0.0,
+  "groups": {
+   "rigid_distance": false
+  },
+  "groups_passed": 0,
+  "scene_pass": false,
+  "pending": []
+ },
+ "measurements": [
+  {
+   "id": "yuanguo-s11-q3",
+   "group": "rigid_distance",
+   "expected": 973.1,
+   "unit": "mm",
+   "error_bound": "5%",
+   "got": 642.0,
+   "got_unit": "mm",
+   "status": "ok",
+   "ok": false,
+   "got_in_expected_unit": 642.0,
+   "result_file": "result.json",
+   "judge": {
+    "exit_reason": "ok",
+    "active_s": 164.6,
+    "usage": {
+     "input_tokens": 660664,
+     "cached_input_tokens": 613416,
+     "output_tokens": 6324,
+     "turns": 1,
+     "commands": 13
+    },
+    "method": "Projected the evaluated world-space vertices of the four top planks onto the horizontal inward normal of the wall. The span runs from A at the wall-facing edge to B at the outer edge.",
+    "notes": "The reconstructed rear edge sits 126.5 mm from the wall.",
+    "entities": [
+     "workbench",
+     "workbench_board_0",
+     "workbench_board_1",
+     "workbench_board_2",
+     "workbench_board_3",
+     "lower_east_wall"
+    ],
+    "image_id": "c97ee40b893a0a58a29eac34a89c6d82225b9020922bb0fbbab0dc41728c75f4"
+   }
+  }
+ ]
+}
