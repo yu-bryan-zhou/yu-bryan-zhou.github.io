@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Build the lab-facing benchmark page.
+
+Writes site/index.html (full document, for GitHub Pages) and preview/index.html (body only, for a claude.ai preview).
+Every number on the page is computed here from the source files.
+"""
+import html
+import json
+import os
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+PREV = ROOT / "preview"
+IMG = SITE / "img"
+# Yuan Guo's round-3 scenes (Drive: Round-3-Data-Collection/Yuan Guo); set R2S_YG on another machine
+YG = Path(os.environ.get("R2S_YG", "/local1/bryanzhou008/3d/all-data/round3-data/Yuan Guo"))
+YGPAGE = ROOT / "src" / "yg"                   # times.json + img/ (tri frames, evidence crops) from the Yuan Guo review page builder
+EXPORT = ROOT / "src" / "export-walkway"        # task.toml + instruction.md of one exported Harbor task
+FF = "/local1/bryanzhou008/3d/round2-runs/_bin/ffmpeg"
+esc = html.escape
+
+# ---------------------------------------------------------------- models and scenes
+MODELS = {
+    "opus55": ("Claude Opus 5.5", "--m1"), "fable52": ("Claude Fable 5.2", "--m3"), "sol62": ("GPT-6.2 Sol", "--m2"),
+    "astra63": ("GPT-6.3 Astra", None), "gemini4carbon": ("Gemini 4 Carbon", None), "gemini4neon": ("Gemini 4 Neon", None),
+}
+# (key, title, kind, frames, [(model, settings line)])
+SCENES = [
+    ("walkway", "Garden walkway", "Outdoor", 1014, [("opus55", "max, Blender, 289 parts"), ("sol62", "xhigh, OpenUSD, 1,654 parts")]),
+    ("courtyard", "Courtyard at night", "Outdoor, night", 1352, [("opus55", "max, Blender, 286 parts"), ("sol62", "xhigh, OpenUSD, 1,442 parts")]),
+    ("lab1141", "Bio lab: weighing bench", "Science lab", 2368, [("astra63", "max, Blender, 4,323 parts"), ("gemini4carbon", "high, Blender, 371 parts"), ("sol62", "max, Blender, 2,538 parts")]),
+    ("lab1172", "Bio lab: pipetting bench", "Science lab", 1585, [("astra63", "max, Blender, 3,408 parts"), ("gemini4carbon", "high, Blender, 547 parts"), ("sol62", "max, Blender, 3,678 parts")]),
+    ("sink", "Home kitchen", "Home", 1087, [("astra63", "max, Blender, 2,771 parts"), ("gemini4carbon", "high, Blender, 294 parts"), ("gemini4neon", "xhigh, Blender, 277 parts"), ("opus55", "max, Blender, 213 parts")]),
+    ("r6990", "Humanoid robot", "Robotics", 527, [("astra63", "max, Blender, 1,156 parts"), ("gemini4carbon", "high, Blender, 237 parts"), ("gemini4neon", "xhigh, Blender, 132 parts")]),
+    ("r6996", "Bimanual robot arms", "Robotics", 575, [("astra63", "max, Blender, 2,258 parts"), ("gemini4carbon", "high, Blender, 204 parts"), ("gemini4neon", "xhigh, Blender, 185 parts")]),
+    ("r6989", "Lab automation cell", "Robotics", 764, [("astra63", "max, Blender, 3,248 parts"), ("gemini4carbon", "high, Blender, 345 parts"), ("gemini4neon", "xhigh, Blender, 406 parts"), ("fable52", "max, Blender, 470 parts")]),
+    ("r6995", "Electronics bench", "Robotics", 1048, [("astra63", "max, Blender, 1,478 parts"), ("gemini4carbon", "high, Blender, 314 parts"), ("gemini4neon", "xhigh, Blender, 249 parts")]),
+    ("r6981", "Parts cabinet", "Robotics", 768, [("astra63", "max, Blender, 1,540 parts"), ("gemini4carbon", "high, Blender, 224 parts"), ("gemini4neon", "xhigh, Blender, 310 parts")]),
+]
+SCORED = {"s06": "Apartment living room", "s09": "Apartment kitchen", "s10": "Garden walkway", "s11": "Courtyard at night"}
+WORKED = {"s10": "walkway", "s11": "courtyard"}
+LEAVE_OUT = {"s10": {"q3", "q11"}}   # wording / truth still under review: not shown as worked examples
+RUNMODEL = {"claude-opus-5-5": "opus55", "claude-fable-5-2": "fable52", "gpt-6.2-sol": "sol62"}
+
+for key, *_ in SCENES:
+    assert (SITE / "media" / f"{key}-input.mp4").exists(), key
+
+# ---------------------------------------------------------------- scores from the judged runs
+runs, rows = [], []
+removed_total = written_total = 0
+for s, title in SCORED.items():
+    sc = json.loads((YG / f"yuanguo-{s}" / "scene.json").read_text())
+    res = json.loads((YG / f"yuanguo-{s}" / "results.json").read_text())
+    Q = {q["query_id"]: q for q in sc["queries"]}
+    for i, rc in enumerate(res["reconstructions"]):
+        m = RUNMODEL[rc.split("/")[1].split("__")[0]]
+        ok = sum(bool(x["readings"][i]["correct"]) for x in res["measurements"])
+        obj = sum(bool(o["correct_by_reconstruction"][i]) for o in res["objects"])
+        runs.append(dict(scene=s, title=title, model=m, ok=ok, n=len(res["measurements"]), obj=obj, nobj=len(res["objects"])))
+    for meas in res["measurements"]:
+        for i, rd in enumerate(meas["readings"]):
+            v, gt = rd["value"], meas["gt_value"]
+            rows.append(dict(scene=s, qid=meas["query_id"].split("-")[-1], i=i, value=v, gt=gt, unit=meas["gt_unit"],
+                             bound=meas["error_bound"], correct=bool(rd["correct"]),
+                             rel=None if v is None else (v - gt) / gt, q=Q[meas["query_id"]]))
+    removed = []
+    for rc in res["reconstructions"]:
+        for j in res["judges"]:
+            p = YG / f"yuanguo-{s}" / rc / "judge" / j / "run.json"
+            if p.exists():
+                note = json.loads(p.read_text()).get("notes", "")
+                if "were later removed" in note:
+                    removed = re.findall(rf"yuanguo-{s}-(q\d+)", note.split("were later removed")[0].split("(")[-1]) or removed
+    removed_total += len(removed)
+    written_total += len(sc["queries"]) + len(removed)
+
+N = len(rows)
+n_ok = sum(r["correct"] for r in rows)
+n_obj = sum(r["nobj"] for r in runs); n_obj_ok = sum(r["obj"] for r in runs)
+n_scene = len(runs); n_scene_ok = sum(r["obj"] == r["nobj"] for r in runs)
+abs_err = [abs(r["rel"]) for r in rows if r["rel"] is not None]
+n_none = sum(r["rel"] is None for r in rows)
+acc = n_ok / N
+within = {b: sum(e <= b for e in abs_err) / N for b in (0.10, 0.05, 0.02)}
+over50 = sum(e > 0.5 for e in abs_err)
+import statistics  # noqa: E402
+median_err = statistics.median(abs_err)
+models_used = sorted({MODELS[r["model"]][0] for r in runs})
+bins = [("within 5%", 0, 0.05), ("5–10%", 0.05, 0.10), ("10–25%", 0.10, 0.25), ("25–50%", 0.25, 0.50), ("over 50%", 0.50, 1e9)]
+bin_counts = [(lab, sum(lo < e <= hi if lo else e <= hi for e in abs_err)) for lab, lo, hi in bins] + [("not built", n_none)]
+assert sum(c for _, c in bin_counts) == N
+print(f"{n_ok}/{N} correct, objects {n_obj_ok}/{n_obj}, scenes {n_scene_ok}/{n_scene}, within {within}, over50 {over50}, "
+      f"median {median_err:.3f}, removed {removed_total}/{written_total}")
+
+
+def pct(x, d=0):
+    return f"{x * 100:.{d}f}%"
+
+
+# ---------------------------------------------------------------- charts (inline SVG)
+def bar_runs():
+    order = list(SCORED)
+    W, lw, rowh, gap = 760, 300, 26, 14
+    y, out = 10, []
+    for s in order:
+        rs = [r for r in runs if r["scene"] == s]
+        out.append(f'<text x="0" y="{y + 12}" class="ct b">{esc(SCORED[s])}</text>')
+        y += 20
+        for r in rs:
+            name, var = MODELS[r["model"]]
+            w = (W - lw - 70) * r["ok"] / r["n"]
+            out.append(f'<text x="14" y="{y + 17}" class="ct">{esc(name)}</text>'
+                       f'<rect x="{lw}" y="{y + 3}" width="{W - lw - 70:.0f}" height="{rowh - 6}" class="track"/>'
+                       f'<rect x="{lw}" y="{y + 3}" width="{max(w, 2):.1f}" height="{rowh - 6}" rx="3" style="fill:var({var})">'
+                       f'<title>{esc(SCORED[s])}, {esc(name)}: {r["ok"]} of {r["n"]} measurements correct</title></rect>'
+                       f'<text x="{lw + w + 8:.1f}" y="{y + 17}" class="ct">{r["ok"]} / {r["n"]}</text>')
+            y += rowh
+        y += gap
+    ticks = "".join(f'<text x="{lw + (W - lw - 70) * t:.0f}" y="{y + 6}" class="ct ax" text-anchor="middle">{int(t * 100)}%</text>'
+                    for t in (0, 0.25, 0.5, 0.75, 1))
+    return (f'<svg viewBox="0 0 {W} {y + 14}" class="chart" role="img" aria-label="Measurements correct per run">'
+            + "".join(out) + ticks + "</svg>")
+
+
+def bar_bins():
+    W, H, top, base = 760, 250, 26, 200
+    n = len(bin_counts); bw = (W - 40) / n
+    mx = max(c for _, c in bin_counts)
+    out = []
+    for i, (lab, c) in enumerate(bin_counts):
+        h = (base - top) * c / mx; x = 20 + i * bw + 10
+        cls = "barok" if i == 0 else ("barmid" if i == 1 else "barbad")
+        out.append(f'<rect x="{x:.1f}" y="{base - h:.1f}" width="{bw - 20:.1f}" height="{h:.1f}" rx="3" class="{cls}">'
+                   f'<title>{lab}: {c} of {N} answers</title></rect>'
+                   f'<text x="{x + (bw - 20) / 2:.1f}" y="{base - h - 7:.1f}" class="ct" text-anchor="middle">{c}</text>'
+                   f'<text x="{x + (bw - 20) / 2:.1f}" y="{base + 20}" class="ct" text-anchor="middle">{esc(lab)}</text>')
+    out.append(f'<line x1="20" x2="{W - 20}" y1="{base}" y2="{base}" class="axis"/>')
+    return f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="How far off each answer is">' + "".join(out) + "</svg>"
+
+
+def bar_bounds():
+    W, H, top, base = 360, 230, 30, 180
+    items = [("±10%", within[0.10]), ("±5%", within[0.05]), ("±2%", within[0.02])]
+    bw = (W - 40) / 3; out = []
+    for i, (lab, v) in enumerate(items):
+        h = (base - top) * v / 0.30; x = 20 + i * bw + 14
+        out.append(f'<rect x="{x:.1f}" y="{base - h:.1f}" width="{bw - 28:.1f}" height="{h:.1f}" rx="3" class="barbad">'
+                   f'<title>Within {lab}: {pct(v, 1)} of {N} answers</title></rect>'
+                   f'<text x="{x + (bw - 28) / 2:.1f}" y="{base - h - 7:.1f}" class="ct" text-anchor="middle">{pct(v)}</text>'
+                   f'<text x="{x + (bw - 28) / 2:.1f}" y="{base + 20}" class="ct" text-anchor="middle">{lab}</text>')
+    out.append(f'<line x1="20" x2="{W - 20}" y1="{base}" y2="{base}" class="axis"/>')
+    return f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Share of answers within a bound">' + "".join(out) + "</svg>"
+
+
+def line_compound():
+    W, H, l, r, top, base = 380, 230, 44, 16, 14, 190
+    ps = [(acc, f"p = {pct(acc)} (current)", "--q1"), (0.5, "p = 50%", "--q2"), (0.9, "p = 90%", "--q3")]
+    nmax = 30
+    X = lambda n: l + (W - l - r) * (n - 1) / (nmax - 1)
+    Y = lambda v: base - (base - top) * v
+    out = [f'<line x1="{l}" x2="{W - r}" y1="{base}" y2="{base}" class="axis"/>']
+    for t in (0, 0.5, 1):
+        out.append(f'<text x="{l - 6}" y="{Y(t) + 4:.1f}" class="ct ax" text-anchor="end">{int(t * 100)}%</text>')
+    for n in (1, 10, 20, 30):
+        out.append(f'<text x="{X(n):.1f}" y="{base + 18}" class="ct ax" text-anchor="middle">{n}</text>')
+    out.append(f'<text x="{(l + W - r) / 2:.0f}" y="{base + 36}" class="ct ax" text-anchor="middle">measurements per scene</text>')
+    for p, lab, var in ps:
+        pts = " ".join(f"{X(n):.1f},{Y(p ** n):.1f}" for n in range(1, nmax + 1))
+        out.append(f'<polyline points="{pts}" fill="none" stroke-width="2" style="stroke:var({var})"><title>Per-measurement accuracy {lab}</title></polyline>')
+    v25 = 0.9 ** 25
+    out.append(f'<circle cx="{X(25):.1f}" cy="{Y(v25):.1f}" r="4" style="fill:var(--q3)"><title>90% per measurement, 25 measurements: {pct(v25)}</title></circle>'
+               f'<text x="{X(25):.1f}" y="{Y(v25) - 10:.1f}" class="ct" text-anchor="middle">{pct(v25)}</text>')
+    leg = "".join(f'<span><span class="ln" style="background:var({var})"></span>{esc(lab)}</span>' for _, lab, var in reversed(ps))
+    return f'<div class="lleg">{leg}</div><svg viewBox="0 0 {W} {H + 24}" class="chart" role="img" aria-label="Chance of a fully correct scene">' + "".join(out) + "</svg>"
+
+
+
+def html_runs():
+    out = ['<div class="hbars" role="img" aria-label="Measurements correct per run">']
+    for s in SCORED:
+        out.append(f'<div class="grp">{esc(SCORED[s])}</div>')
+        for r in [r for r in runs if r["scene"] == s]:
+            name, var = MODELS[r["model"]]
+            w = 100 * r["ok"] / r["n"]
+            out.append(f'<div class="hb" title="{esc(SCORED[s])}, {esc(name)}: {r["ok"]} of {r["n"]} correct"><span class="lab">{esc(name)}</span>'
+                       f'<span class="trk"><span class="fill" style="width:{w:.1f}%;background:var({var})"></span></span><span class="val">{r["ok"]} / {r["n"]}</span></div>')
+    out.append('<div class="hb ax"><span class="lab"></span><span class="ticks"><span>0%</span><span>50%</span><span>100%</span></span><span class="val"></span></div></div>')
+    return "".join(out)
+
+
+def html_bins():
+    mx = max(c for _, c in bin_counts)
+    cols = []
+    for i, (lab, c) in enumerate(bin_counts):
+        cls = "barok" if i == 0 else ("barmid" if i == 1 else "barbad")
+        cols.append(f'<div class="vb" title="{esc(lab)}: {c} of {N} answers"><span class="v">{c}</span><span class="bar {cls}" style="height:{100 * c / mx:.1f}%"></span><span class="l">{esc(lab)}</span></div>')
+    return '<div class="vbars" role="img" aria-label="How far off each answer is">' + "".join(cols) + "</div>"
+
+# ---------------------------------------------------------------- images for worked examples
+IMG.mkdir(parents=True, exist_ok=True)
+TIMES = json.loads((YGPAGE / "times.json").read_text())
+
+
+def group_time(sc, q):
+    for g in sc["groups"]:
+        if q["query_id"] in g["query_ids"]:
+            m = re.search(r"seen at about (\d+)(?:-(\d+))? s", g["title"])
+            if m:
+                a = int(m.group(1)); b = int(m.group(2) or a)
+                return round((a + b) / 2, 1)
+    return 0.0
+
+
+def fmt_val(v, unit):
+    if unit == "count" or float(v).is_integer():
+        return f"{v:,.0f} {unit}" if unit != "count" else f"{v:.0f}"
+    return f"{v:,.1f} {unit}"
+
+
+def sign(x):
+    return f"+{x * 100:.0f}%" if x >= 0 else f"−{abs(x) * 100:.0f}%"
+
+
+cards = {}
+for s, key in WORKED.items():
+    sc = json.loads((YG / f"yuanguo-{s}" / "scene.json").read_text())
+    res = json.loads((YG / f"yuanguo-{s}" / "results.json").read_text())
+    mods = [RUNMODEL[rc.split("/")[1].split("__")[0]] for rc in res["reconstructions"]]
+    out = []
+    for meas in res["measurements"]:
+        q = next(x for x in sc["queries"] if x["query_id"] == meas["query_id"])
+        qid = meas["query_id"].split("-")[-1]
+        if qid in LEAVE_OUT.get(s, ()):
+            continue
+        tri = IMG / f"{key}-{qid}.jpg"; ev = IMG / f"{key}-{qid}-tape.jpg"
+        shutil.copyfile(YGPAGE / "img" / f"{s}-{qid}-tri.jpg", tri)
+        shutil.copyfile(YGPAGE / "img" / "ev" / f"yuanguo-{s}-{qid}.jpg", ev)
+        t = TIMES.get(s, {}).get(qid) or group_time(sc, q)
+        ans = []
+        for i, rd in enumerate(meas["readings"]):
+            name, var = MODELS[mods[i]]
+            if rd["value"] is None:
+                a = "not built"
+            else:
+                a = f'{fmt_val(rd["value"], meas["gt_unit"])} ({sign((rd["value"] - meas["gt_value"]) / meas["gt_value"])})'
+            mark = '<span class="good">correct</span>' if rd["correct"] else '<span class="bad">wrong</span>'
+            ans.append(f'<span>{esc(name)}: {esc(a)}, {mark}</span>')
+        labels = "".join(f"<span>{esc(x)}</span>" for x in ["Input video"] + [MODELS[m][0] for m in mods])
+        out.append(f"""<div class="qc" id="{key}-{qid}">
+<p class="qt">{esc(q["definition"])}</p>
+<div class="qimgs"><figure class="tri"><div class="lbls">{labels}</div><img src="img/{tri.name}" alt="Video frame and both reconstructions at {t:.0f} s" loading="lazy"></figure>
+<figure class="tape"><div class="lbls"><span>Ground truth</span></div><img src="img/{ev.name}" alt="Photo of the tape-measure reading" loading="lazy"></figure></div>
+<p class="qa"><span><b>Ground truth {esc(fmt_val(meas["gt_value"], meas["gt_unit"]))}</b>, {"exact" if meas["error_bound"] == "exact" else "tolerance ±" + esc(meas["error_bound"])}</span>{"".join(ans)}<a href="#{key}" class="seek" data-scene="rp-{key}" data-t="{t}">Play from {int(t // 60)}:{int(t % 60):02d}</a></p>
+</div>""")
+    cards[key] = (out, len(res["measurements"]))
+
+# hero strip: courtyard bench depth (q3)
+heroq = next(r for r in rows if r["scene"] == "s11" and r["qid"] == "q3" and r["i"] == 0)
+heroq2 = next(r for r in rows if r["scene"] == "s11" and r["qid"] == "q3" and r["i"] == 1)
+from PIL import Image  # noqa: E402
+tri = Image.open(YGPAGE / "img" / "s11-q3-tri.jpg")
+tri.crop((0, 0, 360, 640)).save(IMG / "hero-video.jpg", quality=88)
+tri.crop((360, 0, 720, 640)).save(IMG / "hero-model.jpg", quality=88)
+ev = Image.open(YGPAGE / "img" / "ev" / "yuanguo-s11-q3.jpg")
+w = int(ev.height * 360 / 640)
+ev.crop(((ev.width - w) // 2, 0, (ev.width - w) // 2 + w, ev.height)).resize((360, 640)).save(IMG / "hero-tape.jpg", quality=88)
+
+# evidence gallery (quality section)
+EVID = [("s11", "q3", "Tape: bench depth"), ("s11", "q12", "Tape: wall to trellis post")]
+ev_tiles = []
+for s, qid, lab in EVID:
+    r = next(x for x in rows if x["scene"] == s and x["qid"] == qid)
+    dst = IMG / f"{WORKED[s]}-{qid}-tape.jpg"
+    assert dst.exists()
+    ev_tiles.append(f'<figure><img src="img/{dst.name}" alt="{esc(lab)}" loading="lazy"><figcaption><b>{esc(lab)}</b> {esc(fmt_val(r["gt"], r["unit"]))}</figcaption></figure>')
+
+import gt
+import deckfigs
+import motfigs  # noqa: E402
+_mot = motfigs.build(IMG)
+_fig = lambda k, tag="h4": f'<figure class="mf wide mfig"><{tag}>{esc(_mot[k][0])}</{tag}>{_mot[k][1]}</figure>'
+# Bryan, 2026-12-17: a 2 x 2 grid. Row 1: the barrel beside the asymmetry-of-verification chart.
+# Row 2: visual coding (the loop, bullets, conclusion) beside agentic robotics (training and test time).
+deck_motivation = (f'<div class="mgrid">{_fig("barrel")}{_fig("verify")}{_fig("coding")}{_fig("robotics")}</div>\n'
+                   + "\n".join(_fig(k) for k in ("dims", "coupled", "skills")))
+gt_tools = gt.tools_html(IMG)
+gt_kinds = gt.kinds_html(IMG)
+gt_evidence = gt.evidence_html(IMG, ev_tiles)
+hard_html = gt.hard_html(IMG)
+fails_html = gt.fails_html(IMG)
+protocol_table = gt.protocol_html("One phone video, input.mp4: rotation applied, constant frame rate, SDR, audio and metadata removed.")
+
+# one full measurement record
+rec_q = next(r for r in rows if r["scene"] == "s11" and r["qid"] == "q20")["q"]
+record = {k: rec_q[k] for k in ("definition", "gt_value", "gt_unit", "gt_uncertainty", "error_bound", "how_measured",
+                                "evidence", "challenges", "robotics_link", "why_hard")}
+record = {"query_id": "courtyard-q20", **record, "evidence": ["evidence/courtyard-q20.jpg"]}
+record_json = json.dumps(record, indent=2, ensure_ascii=False)
+
+# exported Harbor task: tree and task.toml without comments
+toml = (EXPORT / "task.toml").read_text()
+toml_lines = []
+for line in toml.splitlines():
+    if line.lstrip().startswith("#"):
+        continue
+    line = re.sub(r"\s+#.*$", "", line)
+    toml_lines.append(line)
+toml_clean = re.sub(r"\n{3,}", "\n\n", "\n".join(toml_lines)).strip().replace("yuanguo-s10", "garden-walkway")
+tree = """garden-walkway/
+├── task.toml              resources, limits, network rules
+├── instruction.md         the task prompt (below), identical for every scene
+├── environment/
+│   ├── Dockerfile         FROM the public base image, pinned by digest
+│   └── input/input.mp4    the only input: one phone video
+└── tests/
+    ├── Dockerfile         separate verifier image, no network
+    ├── test.sh
+    └── check_output.py    output-format check (Harbor reward)"""
+prompt = (EXPORT / "instruction.md").read_text().strip()
+# No reconstruction bound (Bryan, 2026-12-17): the agent reconstructs everything visible; the scope option is removed entirely.
+SCOPE = json.loads((YG / "yuanguo-s10" / "scene.json").read_text())["scope"].strip()
+UNBOUND = [
+    (f"recreate {SCOPE} as a 3D scene", "recreate every object and surface visible in the video as a 3D scene"),
+    ("They can be about any required object or part within the bound. Anything required but missing",
+     "They can be about any object, part or surface visible in the video. Anything visible but missing"),
+    (" This applies even when they are within the reconstruction bound or interact with objects.", " This applies even when they interact with objects."),
+    ("Every remaining object within the bound is its own object, never merged with another. Anything that is not bound or fixed to something else is a separate object. Things outside the bound are optional.",
+     "Every remaining object is its own object, never merged with another. Anything that is not attached or fixed to something else is a separate object."),
+    ("If any included object moves", "If any object moves"),
+]
+for a, b in UNBOUND:
+    assert prompt.count(a) == 1, a[:80]
+    prompt = prompt.replace(a, b)
+assert not re.search(r"\bbound\b|scope", prompt, re.I), re.findall(r".{40}(?:bound|scope).{40}", prompt, re.I)
+
+# ---------------------------------------------------------------- page sections
+import figs  # noqa: E402
+
+
+def dur(frames):
+    return f"{round(frames / 30)} s"
+
+
+# results: one row per model, three levels (as in the deck's results slide)
+AGENT = {"opus55": "Claude Code, max", "fable52": "Claude Code, max", "sol62": "Codex, xhigh"}
+by_model = {}
+for r in runs:
+    m = by_model.setdefault(r["model"], dict(ok=0, n=0, obj=0, nobj=0, sc=0, nsc=0))
+    m["ok"] += r["ok"]; m["n"] += r["n"]; m["obj"] += r["obj"]; m["nobj"] += r["nobj"]
+    m["sc"] += r["obj"] == r["nobj"]; m["nsc"] += 1
+assert sum(m["n"] for m in by_model.values()) == N
+
+
+def frac(a, b):
+    return f'{pct(a / b, 1)} <span class="fr">({a}/{b})</span>'
+
+
+rows_html = "".join(f'<tr><td>{esc(MODELS[k][0])}</td><td>{esc(AGENT[k])}</td><td>{frac(m["sc"], m["nsc"])}</td><td>{frac(m["obj"], m["nobj"])}</td><td>{frac(m["ok"], m["n"])}</td></tr>'
+                    for k, m in sorted(by_model.items(), key=lambda kv: -kv[1]["ok"] / kv[1]["n"]))
+table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th>Scene</th><th>Object</th><th>Measurement</th></tr></thead>
+<tbody>{rows_html}</tbody></table></div>"""
+
+grid = "".join(f"""<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
+<figcaption><b>{esc(t)}</b><span>{esc(kind)}, {dur(fr)}</span></figcaption></figure>""" for k, t, kind, fr, _ in SCENES)
+
+
+def replay(k, t, kind, fr, mods, open_):
+    pre = "metadata" if open_ else "none"
+    figs_ = [f'<figure><figcaption><b>Input video</b><span>{esc(kind)}, {dur(fr)}</span></figcaption>'
+             f'<video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted playsinline preload="{pre}"></video></figure>']
+    for m, line in mods:
+        figs_.append(f'<figure><figcaption><b>{esc(MODELS[m][0])}</b><span>{esc(line)}</span></figcaption>'
+                     f'<video src="media/{k}-{m}.mp4" poster="media/{k}-{m}.jpg" muted playsinline preload="{pre}"></video></figure>')
+    return f"""<details class="rp" id="rp-{k}"{" open" if open_ else ""}><summary>{esc(t)}</summary>
+<div class="ctl"><button class="play">Play all</button><button class="restart">Restart</button><label>Speed <select class="rate"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div>
+<div class="row n{len(figs_)}">{"".join(figs_)}</div></details>"""
+
+
+replays = "".join(replay(*sc_, open_=i < 2) for i, sc_ in enumerate(SCENES[:2])) + "".join(replay(*sc_, open_=False) for sc_ in SCENES[2:])
+
+HERO = [("input", "Input video"), ("astra63", "GPT-6.3 Astra"), ("gemini4carbon", "Gemini 4 Carbon"), ("opus55", "Claude Opus 5.5")]   # Bryan 2026-12-17: Claude instead of Neon; the Fable 5.2 run on this scene (IMG_2007) left no scene
+hero = "".join(f'<figure><video src="media/sink-{k}.mp4" poster="media/sink-{k}.jpg" muted playsinline preload="auto"></video><figcaption>{esc(c)}</figcaption></figure>' for k, c in HERO)
+
+code = esc("""O.bench(
+  "wooden_bench_a",
+  center=(-2.45, 4.18, bz),
+  length=1.55,
+  depth=0.46,
+  height=0.80)""").replace("depth=0.46", '<b class="bad">depth=0.46</b>')
+pipeline = f"""<div class="pipe">
+<figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="metadata"></video><figcaption>one phone video</figcaption></figure>
+<div class="pa" aria-hidden="true">→</div>
+<figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code">{code}</pre><figcaption>Blender, OpenUSD or glTF<br>6 h, one H100</figcaption></figure>
+<div class="pa" aria-hidden="true">→</div>
+<figure class="pv"><div class="pl">3 Metric 3D scene</div><video src="media/courtyard-opus55.mp4" poster="media/courtyard-opus55.jpg" muted loop playsinline preload="metadata"></video><figcaption>Claude Opus 5.5</figcaption></figure>
+<div class="pa" aria-hidden="true">→</div>
+<figure class="pv"><div class="pl">4 Hidden measurement</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
+</div>"""
+
+TITLE = "Metric Real-to-Sim Reconstruction"
+STYLE = (ROOT / "build" / "style.css").read_text()
+SCRIPT = (ROOT / "build" / "script.js").read_text()
+MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
+
+body = f"""<title>{TITLE}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>{STYLE}</style>
+<div class="wrap">
+<nav class="top"><a href="#task">Task</a><a href="#motivation">Motivation</a><a href="#scenes">Scenes</a><a href="#results">Results</a><a href="#ground-truth">Ground Truth</a><a href="#protocol">Protocol</a><span class="sp"></span><button class="tx" data-all="1">Expand all</button><button class="tx" data-all="0">Collapse all</button><button class="tx theme" aria-label="Toggle light/dark mode">{MOON}</button></nav>
+
+<header class="hero">
+<h1>{TITLE}</h1>
+<p class="sub">Coding agents rebuild a real scene from one phone video as a metric 3D scene. Hidden on-site measurements score it.</p>
+<div class="herov" id="hero">{hero}</div>
+</header>
+
+<details class="sec" id="task" open><summary>Task</summary>
+{pipeline}
+{figs.levels()}
+</details>
+
+<details class="sec" id="motivation" open><summary>Motivation</summary>
+{deck_motivation}
+</details>
+
+<details class="sec" id="scenes" open><summary>Scenes</summary>
+<div class="dgrid">{grid}</div>
+<details class="sub" open><summary>Reconstructions</summary>
+{replays}
+</details>
+<details class="sub" open><summary>What makes them hard</summary>
+{hard_html}
+</details>
+</details>
+
+<details class="sec" id="results" open><summary>Results</summary>
+{table}
+<p class="cap1">{n_scene} runs on 4 scenes, {N} measurements. Correct within ±5% or ±10%; an object needs all its measurements, a scene all its objects.</p>
+<details class="sub" open><summary>Where agents fail</summary>
+{fails_html}
+</details>
+</details>
+
+<details class="sec" id="ground-truth" open><summary>Ground Truth</summary>
+<p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
+{gt_tools}
+{gt_kinds}
+<h4>Evidence photos</h4>
+{gt_evidence}
+<ul class="gt">
+<li>Every answer is measured on site and photographed.</li>
+<li>Queries stay hidden until the reconstruction is final.</li>
+<li>Judges read values from the submitted geometry, in absolute units: 126 of 127 readings matched an exact geometry script within 0.1%.</li>
+<li>Queries two judges read differently are dropped ({removed_total} of {written_total}).</li>
+<li>Release 1.0: 50–100 scenes, selected from about ten times as many.</li>
+</ul>
+</details>
+
+<details class="sec" id="protocol" open><summary>Protocol</summary>
+{protocol_table}
+<pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
+</details>
+</div>
+<div id="lb" hidden><img alt=""></div>
+<script>{SCRIPT}</script>
+"""
+_nodeck = re.sub(r'<details class="sec" id="motivation".*?</details>', "", body, flags=re.S)   # the slides keep the deck's own wording
+assert "·" not in _nodeck, [l for l in body.splitlines() if "·" in l][:5]
+
+PREV.mkdir(parents=True, exist_ok=True)
+(PREV / "index.html").write_text(body)
+full = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">"
+        "<meta name=\"robots\" content=\"noindex,nofollow\">"
+        "<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}"
+        "body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>"
+        "</head><body>" + body + "</body></html>")
+(SITE / "index.html").write_text(full)
+(SITE / ".nojekyll").write_text("")
+print("wrote", PREV / "index.html", SITE / "index.html", len(body))
