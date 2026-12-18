@@ -216,7 +216,7 @@ def protocol_html(input_line):
         ("Network", "Allow-list only: PyPI, GitHub, download.blender.org, and the model's own API."),
         ("Format check", "Harbor verifier: no GPU, no network, 40 min."),
         ("Scoring", "Central. Labs return <code>output/</code>; ground truth never leaves us. One judge agent per query reads the value from the submitted geometry: GPT-6.2 Sol, high effort, pinned container."),
-        ("Correct", "Within the measurement's tolerance: 10% by default, 5% for some, exact for counts."),
+        ("Correct", "Within the measurement's tolerance: 10% by default (with a minimum floor on small gaps; 5% for some), exact for counts."),
     ]
     trs = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
     return f'<table class="kv"><tbody>{trs}</tbody></table>'

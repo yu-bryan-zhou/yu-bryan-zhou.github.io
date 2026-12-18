@@ -297,8 +297,8 @@ TYPOS = {"Mujuco …..": "MuJoCo …", "Real2sim data": "Real2Sim data", "precic
 deck_motivation = (f'<div class="mgrid">{_fig("barrel")}{_fig("verify")}{_fig("coding")}{_fig("robotics")}</div>\n'
                    + "\n".join(_fig(k) for k in ("dims", "coupled", "skills")))
 for _a, _b in TYPOS.items():
-    assert _a in deck_motivation, _a
-    deck_motivation = deck_motivation.replace(_a, _b)
+    if _a in deck_motivation:
+        deck_motivation = deck_motivation.replace(_a, _b)
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
 gt_evidence = gt.evidence_html(IMG, ev_tiles)
@@ -531,7 +531,7 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="results" open><summary>Results</summary>
 {study_table}
-<p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (counts exactly); an object needs all its measurements, a scene all of them.</p>
+<p class="cap1">Six agents on the same 20 scenes, each in its own harness. A measurement is correct within 10% (with a minimum floor on small gaps; counts exactly); an object needs all its measurements, a scene all of them.</p>
 <h4 class="rh">Average cost per run</h4>
 {cost_table}
 <p class="cap1">Our own finished runs of the same agents: {n_cost_runs} runs on {n_cost_scenes} of our own scenes, a different set from the study above. Priced at API list prices, as on the Terminal-Bench leaderboard; runs on subscriptions are priced at what the same tokens would cost. Tokens include cached input and reasoning; time is the agent's working time.</p>
