@@ -554,8 +554,8 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="ground-truth" open><summary>Ground Truth</summary>
 <p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
 {gt_tools}
-<details class="sub" open><summary>Examples from our scenes</summary>
-<p class="cap0">Labelled questions from 12 scenes, each drawn on a frame of its input video: yellow marks what is measured, the label is the measured value. {n_gtx_rest} more are at the end of the page.</p>
+<details class="sub" open><summary>3D metrics</summary>
+<p class="cap0">Labelled questions, each drawn on a frame of its input video: yellow marks what is measured, the label is the measured value. {n_gtx_rest} more are at the end of the page.</p>
 {gtx_html}
 </details>
 {gt_twod}

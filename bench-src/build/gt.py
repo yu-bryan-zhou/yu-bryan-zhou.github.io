@@ -170,8 +170,8 @@ def gtx_html(index, site, keep=None):
     for k in items:
         v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
         fig = (f'<figure style="--a:{w / h:.4f}"><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
-               f'title="{esc(v["definition"])}" loading="lazy"><figcaption><b>{esc(v["label"])}</b>'
-               f'{esc(GTX_NAMES.get(v["scene"], v["scene"]))} ({short(k)})</figcaption></figure>')
+               f'title="{esc(v["definition"])}" loading="lazy"><figcaption>{esc(v["label"][:1].upper() + v["label"][1:])}'
+               f'</figcaption></figure>')
         (port if h > w else land).append(fig)
     keyed = [((n + .5) / len(land), f) for n, f in enumerate(land)] + [((n + .5) / len(port), f) for n, f in enumerate(port)]
     figs = [f for _, f in sorted(keyed, key=lambda x: x[0])]

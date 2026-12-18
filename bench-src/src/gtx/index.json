@@ -29,16 +29,6 @@
   "t": 37.5,
   "img": "xiaoliang-s02-q3.jpg"
  },
- "xiaoliang-s02-q4": {
-  "scene": "xiaoliang-s02",
-  "kind": "extent",
-  "label": "mirror width",
-  "value": "437 mm",
-  "definition": "Width of the mirror glass above the bathroom vanity, from the left edge of the glass to the right edge of the glass, in millimetres (mm).",
-  "frame": 20,
-  "t": 9.5,
-  "img": "xiaoliang-s02-q4.jpg"
- },
  "xiaoliang-s02-q5": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
@@ -79,16 +69,6 @@
   "t": 67.5,
   "img": "xiaoliang-s02-q10.jpg"
  },
- "xiaoliang-s02-q11": {
-  "scene": "xiaoliang-s02",
-  "kind": "extent",
-  "label": "towel length",
-  "value": "1337 mm",
-  "definition": "Length of the long side of the white towel hanging on the towel bar beside the bathtub, when it is taken down, fully unfolded and laid flat, in millimetres (mm).",
-  "frame": 138,
-  "t": 68.5,
-  "img": "xiaoliang-s02-q11.jpg"
- },
  "xiaoliang-s02-q12": {
   "scene": "xiaoliang-s02",
   "kind": "extent",
@@ -108,16 +88,6 @@
   "frame": 158,
   "t": 78.5,
   "img": "xiaoliang-s02-q13.jpg"
- },
- "xiaoliang-s02-q14": {
-  "scene": "xiaoliang-s02",
-  "kind": "extent",
-  "label": "paper roll diameter",
-  "value": "80 mm",
-  "definition": "Current outer diameter of the toilet paper roll on its wall holder next to the toilet, in millimetres (mm).",
-  "frame": 12,
-  "t": 5.5,
-  "img": "xiaoliang-s02-q14.jpg"
  },
  "xiaoliang-s02-q15": {
   "scene": "xiaoliang-s02",
@@ -188,16 +158,6 @@
   "frame": 77,
   "t": 38.0,
   "img": "xiaoliang-s02-q21.jpg"
- },
- "xiaoliang-s02-q22": {
-  "scene": "xiaoliang-s02",
-  "kind": "extent",
-  "label": "hoodie drop",
-  "value": "1249 mm",
-  "definition": "Vertical distance from the top of the wall hook holding the light-grey hoodie on the wall to the left of the electrical panel (not the darker hoodie on the door) down to the lowest point of the hoodie as it hangs, in millimetres (mm).",
-  "frame": 68,
-  "t": 33.5,
-  "img": "xiaoliang-s02-q22.jpg"
  },
  "xiaoliang-s02-q23": {
   "scene": "xiaoliang-s02",
@@ -399,16 +359,6 @@
   "t": 45.0,
   "img": "xiaoliang-s03-q19.jpg"
  },
- "xiaoliang-s03-q20": {
-  "scene": "xiaoliang-s03",
-  "kind": "extent",
-  "label": "handle height",
-  "value": "412 mm",
-  "definition": "Height above the trunk floor of the highest point of the right-hand end of the paper shopping bag's back handle (back = farther from the rear of the car; right as seen from behind the car, looking into the trunk), in millimeters (mm).",
-  "frame": 139,
-  "t": 69.0,
-  "img": "xiaoliang-s03-q20.jpg"
- },
  "xiaoliang-s03-q21": {
   "scene": "xiaoliang-s03",
   "kind": "extent",
@@ -468,16 +418,6 @@
   "frame": 9,
   "t": 4.0,
   "img": "xiaoliang-s04-q1.jpg"
- },
- "xiaoliang-s04-q2": {
-  "scene": "xiaoliang-s04",
-  "kind": "extent",
-  "label": "desktop corner span",
-  "value": "1203 mm",
-  "definition": "Straight-line distance between the two front corners of the desktop (front = the side where a person sits): the front corner at the left end of the desk, next to the leaning white tube, and the front corner at the right end of the desk, next to the wooden cabinet. Measure straight across, not along the curved front edge, in millimeters (mm).",
-  "frame": 7,
-  "t": 3.0,
-  "img": "xiaoliang-s04-q2.jpg"
  },
  "xiaoliang-s04-q3": {
   "scene": "xiaoliang-s04",
@@ -689,16 +629,6 @@
   "t": 0.0,
   "img": "xiaoliang-s04-q23.jpg"
  },
- "xiaoliang-s04-q24": {
-  "scene": "xiaoliang-s04",
-  "kind": "height_above",
-  "label": "kettle height",
-  "value": "236 mm",
-  "definition": "Height above the desktop of the highest point of the glass electric kettle, measured together with the black power base it stands on (from the desk surface under the base to the top of the kettle), in millimeters (mm).",
-  "frame": 105,
-  "t": 52.0,
-  "img": "xiaoliang-s04-q24.jpg"
- },
  "xiaoliang-s04-q25": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
@@ -879,26 +809,6 @@
   "t": 59.0,
   "img": "xiaoliang-s06-q17.jpg"
  },
- "xiaoliang-s06-q18": {
-  "scene": "xiaoliang-s06",
-  "kind": "extent",
-  "label": "pill box length",
-  "value": "152 mm",
-  "definition": "Length of the long edge of the transparent smoky-black rectangular pill organizer inside the navy backpack, in millimeters (mm).",
-  "frame": 119,
-  "t": 59.0,
-  "img": "xiaoliang-s06-q18.jpg"
- },
- "xiaoliang-s06-q19": {
-  "scene": "xiaoliang-s06",
-  "kind": "extent",
-  "label": "mat length",
-  "value": "1862 mm",
-  "definition": "Length of the long edge of the black rectangular floor mat lying on the floor (the mat with one triangle-handle weight on it), in millimeters (mm).",
-  "frame": 2,
-  "t": 0.5,
-  "img": "xiaoliang-s06-q19.jpg"
- },
  "xiaoliang-s06-q20": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
@@ -1018,16 +928,6 @@
   "frame": 110,
   "t": 54.5,
   "img": "xiaoliang-s07-q6.jpg"
- },
- "xiaoliang-s07-q7": {
-  "scene": "xiaoliang-s07",
-  "kind": "extent",
-  "label": "handle hole length",
-  "value": "84 mm",
-  "definition": "Longest dimension of the slot-shaped handle hole cut through the light wooden cutting board on table A, measured inside the hole along its long direction, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
-  "frame": 94,
-  "t": 46.5,
-  "img": "xiaoliang-s07-q7.jpg"
  },
  "xiaoliang-s07-q8": {
   "scene": "xiaoliang-s07",
@@ -1249,26 +1149,6 @@
   "t": 23.5,
   "img": "xiaoliang-s08-q4.jpg"
  },
- "xiaoliang-s08-q5": {
-  "scene": "xiaoliang-s08",
-  "kind": "area",
-  "label": "table top area",
-  "value": "5653 cm^2",
-  "definition": "Area of the rectangular top surface of the wooden coffee table (its full length times its full width, measured to the outer edges of the top), in square centimeters (cm^2).",
-  "frame": 8,
-  "t": 3.5,
-  "img": "xiaoliang-s08-q5.jpg"
- },
- "xiaoliang-s08-q6": {
-  "scene": "xiaoliang-s08",
-  "kind": "extent",
-  "label": "basket pull-out",
-  "value": "56 mm",
-  "definition": "The black air fryer on the coffee table has a pull-out basket (drawer) that is partly pulled out. Give how far it is pulled out: the horizontal distance between the front face of the air fryer's body around the basket opening and the rear side of the basket's front panel (the gap that would be zero if the basket were pushed fully in), in millimeters (mm).",
-  "frame": 86,
-  "t": 42.5,
-  "img": "xiaoliang-s08-q6.jpg"
- },
  "xiaoliang-s08-q7": {
   "scene": "xiaoliang-s08",
   "kind": "extent",
@@ -1359,36 +1239,6 @@
   "t": 58.5,
   "img": "xiaoliang-s08-q16.jpg"
  },
- "xiaoliang-s08-q17": {
-  "scene": "xiaoliang-s08",
-  "kind": "extent",
-  "label": "floor head length",
-  "value": "261 mm",
-  "definition": "The vacuum cleaner's black floor head (the flat nozzle at the lower end of the wand) lies on the carpet in front of the armchair. Give the length of its long side (its side-to-side width, measured along its straight front edge from one end to the other), in millimeters (mm).",
-  "frame": 80,
-  "t": 39.5,
-  "img": "xiaoliang-s08-q17.jpg"
- },
- "xiaoliang-s08-q18": {
-  "scene": "xiaoliang-s08",
-  "kind": "extent",
-  "label": "floor head end width",
-  "value": "70 mm",
-  "definition": "Seen from above, the vacuum cleaner's black floor head has one long straight front edge, two short straight end edges, and a rear side that tapers in towards the wand joint (a trapezoid). Give the length of one short end edge: from the front corner of the head straight back to the corner where the tapering rear side begins, in millimeters (mm).",
-  "frame": 80,
-  "t": 39.5,
-  "img": "xiaoliang-s08-q18.jpg"
- },
- "xiaoliang-s08-q19": {
-  "scene": "xiaoliang-s08",
-  "kind": "height_above",
-  "label": "vacuum height",
-  "value": "684 mm",
-  "definition": "Height above the carpet of the highest point of the parked vacuum cleaner with everything attached to it (the top of the arched hose and handle that rises next to the wall behind the blue canister), in millimeters (mm).",
-  "frame": 116,
-  "t": 57.5,
-  "img": "xiaoliang-s08-q19.jpg"
- },
  "xiaoliang-s08-q21": {
   "scene": "xiaoliang-s08",
   "kind": "count",
@@ -1408,16 +1258,6 @@
   "frame": 6,
   "t": 2.5,
   "img": "xiaoliang-s08-q22.jpg"
- },
- "xiaoliang-s08-q23": {
-  "scene": "xiaoliang-s08",
-  "kind": "extent",
-  "label": "wheel diameter",
-  "value": "57 mm",
-  "definition": "Outer diameter of one wheel (a single black roller) of the dark-blue suitcase's caster wheels, in millimeters (mm).",
-  "frame": 126,
-  "t": 62.5,
-  "img": "xiaoliang-s08-q23.jpg"
  },
  "xiaoliang-s08-q24": {
   "scene": "xiaoliang-s08",
@@ -1628,16 +1468,6 @@
   "frame": 4,
   "t": 1.5,
   "img": "yuanguo-s06-q23.jpg"
- },
- "yuanguo-s06-q24": {
-  "scene": "yuanguo-s06",
-  "kind": "extent",
-  "label": "wall length",
-  "value": "1214.4 mm",
-  "definition": "Length of the white wall beside the gray loveseat, measured horizontally along the wall from the inside corner of the room to the wall's outside corner, in millimetres (mm).",
-  "frame": 30,
-  "t": 14.5,
-  "img": "yuanguo-s06-q24.jpg"
  },
  "yuanguo-s09-q1": {
   "scene": "yuanguo-s09",
@@ -1889,16 +1719,6 @@
   "t": 2.0,
   "img": "yuanguo-s11-q2.jpg"
  },
- "yuanguo-s11-q3": {
-  "scene": "yuanguo-s11",
-  "kind": "extent",
-  "label": "bench depth",
-  "value": "973.1 mm",
-  "definition": "Front-to-back depth of the top of the old weathered wooden bench (dark planks on pale wooden legs) standing against the white wall under the first staircase, measured from its edge against the wall to its outer edge, in millimetres (mm).",
-  "frame": 10,
-  "t": 4.5,
-  "img": "yuanguo-s11-q3.jpg"
- },
  "yuanguo-s11-q6": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
@@ -1989,16 +1809,6 @@
   "t": 25.5,
   "img": "yuanguo-s11-q19.jpg"
  },
- "yuanguo-s11-q20": {
-  "scene": "yuanguo-s11",
-  "kind": "distance",
-  "label": "pot to table edge",
-  "value": "190.5 mm",
-  "definition": "On the same slatted wooden bistro table, distance from the base of the grey ribbed flowerpot straight across the slats to the nearest edge of the table top, in millimetres (mm).",
-  "frame": 52,
-  "t": 25.5,
-  "img": "yuanguo-s11-q20.jpg"
- },
  "yuanguo-s11-q21": {
   "scene": "yuanguo-s11",
   "kind": "distance",
@@ -2018,16 +1828,6 @@
   "frame": 89,
   "t": 44.0,
   "img": "yuanguo-s11-q25.jpg"
- },
- "yuanyuan-s05-q1": {
-  "scene": "yuanyuan-s05",
-  "kind": "height",
-  "label": "table height",
-  "value": "53.5 cm",
-  "definition": "Measured height in cm of round black outdoor patio table (from concrete ground to top surface of rim).",
-  "frame": 1,
-  "t": 0.0,
-  "img": "yuanyuan-s05-q1.jpg"
  },
  "yuanyuan-s05-q2": {
   "scene": "yuanyuan-s05",
