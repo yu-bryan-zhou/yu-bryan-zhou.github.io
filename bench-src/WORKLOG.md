@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Cost-per-run table: GPT-6.3 Astra row (24 runs, same rule and pricing as the other rows) | bench-src/build/build.py, bench-src/src/costs/runs.csv | done |
 | 2026-12-18 | lab-server | Top-strip tab names made distinct (Meal prep, Studio apartment, Stovetop cooking, Biology lab, Barbecue area, Robot arms, Office cubicle); scene grid sink/r6996 names kept in step | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Top strip: barbecue tab gets GPT-6.3 Astra (xiaoliang-s07, A6000 run) | bench-src/build/build.py, bench/media | done |
 | 2026-12-18 | lab-server | Top strip: garage tab gets GPT-6.3 Astra (xiaoliang-s03, A6000 run); Carbon / barbecue Astra+Carbon as Coming soon tiles | bench-src/build/build.py, bench/media | done |
