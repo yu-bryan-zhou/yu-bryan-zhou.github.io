@@ -425,7 +425,7 @@ HERO_SETS = [("s06", "Studio apartment", AC + ["fable52"], False),   # sink (Mea
              ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
              ("lab1172", "Biology lab", AC + ["sol62"], False),          # IMG_1172; Opus 5.5 run on hold
              ("bbq", "Barbecue area", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], True),  # xiaoliang-s07; Carbon running on the A6000
-             ("garage", "Parking garage", ["astra63"] + soon("gemini4carbon"), True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
+             ("garage", "Parking garage", ["astra63", "gemini4carbon"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Night courtyard", ["astra63"] + soon("gemini4carbon") + ["opus55", "sol62"], False),  # yuanguo-s11; first Carbon run hit the Gemini weekly limit, rerun 2026-12-18
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),

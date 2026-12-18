@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | lab-server | Parking garage: Gemini 4 Carbon tile (A6000 run xiaoliang-s03-carbon4) replaces Coming soon | bench-src/build/build.py, bench/media/garage-gemini4carbon.* | done |
 | 2026-12-18 | lab-server | Results tables (study + cost): rows grouped by model family, GPT / Gemini / Claude, families by best score | bench-src/build/build.py | done |
 | 2026-12-18 | lab-server | Cost table: GPT-6.3 Astra row and its 24 runs removed (Bryan), back to the six study agents | bench-src/build/build.py, src/costs/runs.csv | done |
 | 2026-12-18 | lab-server | Parking garage tab: Claude Opus 5.5 and GPT-6.2 Sol tiles removed (input, Astra, Carbon soon) | bench-src/build/build.py | done |
