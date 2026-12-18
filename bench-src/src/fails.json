@@ -20,16 +20,6 @@
    "w": 1088,
    "h": 960
   },
-  "s06-fridge": {
-   "img": "s06-fridge.jpg",
-   "tab": "s06",
-   "t": 25.5,
-   "agent": "Gemini 4 Carbon",
-   "title": "Fridge emptied",
-   "desc": "A packed fridge comes back with a few plain boxes.",
-   "w": 1088,
-   "h": 960
-  },
   "cook-toast": {
    "img": "cook-toast.jpg",
    "tab": "cook",
@@ -160,26 +150,6 @@
    "w": 1088,
    "h": 960
   },
-  "s06-sink": {
-   "img": "s06-sink.jpg",
-   "tab": "s06",
-   "t": 11.9,
-   "agent": "Gemini 4 Carbon",
-   "title": "Steel sink turns white",
-   "desc": "The steel sink becomes a white basin; the steel scrubber becomes a grey block.",
-   "w": 1088,
-   "h": 960
-  },
-  "s06-bottles": {
-   "img": "s06-bottles.jpg",
-   "tab": "s06",
-   "t": 18.7,
-   "agent": "Gemini 4 Carbon",
-   "title": "Bottles emptied",
-   "desc": "Dark sauces and oils become clear, empty bottles.",
-   "w": 1088,
-   "h": 960
-  },
   "cook-egg-f": {
    "img": "cook-egg-f.jpg",
    "tab": "cook",
@@ -264,7 +234,7 @@
  "featured": [
   "garage-car",
   "court-tree",
-  "s06-fridge",
+  "r6995-drawers",
   "cook-toast",
   "r6990-frame",
   "bbq-hedge"

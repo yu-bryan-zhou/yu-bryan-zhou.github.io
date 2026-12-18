@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 11:20 | Claude (bench site) | Studio apartment Carbon tile switched to the 2026-12-18 rerun (Bryan); the 3 "Where agents fail" examples from the old s06 Carbon run (fridge, sink, bottles) removed since the rerun gets them right; Engineering lab drawers featured instead | bench-src/build/build.py, src/fails.json, bench/media, bench/img/fails | done |
 | 2026-12-18 11:05 | Claude (bench site) | Top strip: Studio apartment tab moved from first to after Robot arms (Bryan); Lab automation cell now opens first | bench-src/build/build.py | done |
 | 2026-12-18 10:30 | Claude (bench site) | Top strip: Gemini 4 Carbon tiles added on Living room, Gym studio, Cubicle office, Dorm room, Bathroom; GPT-6.2 Sol tiles and placeholders removed from every tab (Bryan: remove once all recons finish); four 16:9 tiles now lay out 2x2 | bench-src/build/build.py, style.css, bench/media | done |
 | 2026-12-18 | Claude (H100) | Where agents fail: 26 new real-vs-rebuild examples from the top-strip videos (6 featured, 20 at the end), five agents; old 8 slide examples moved to the end | gt-illustrations/fails/make_fails.py, bench/img/fails, src/fails.json, build/gt.py, build/build.py, build/style.css | live |

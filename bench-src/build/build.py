@@ -449,7 +449,7 @@ HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook",
              ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus55"], False),  # Sol removed (Bryan 2026-12-18)  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
-             ("s06", "Studio apartment", AC + ["fable52"], False),   # moved later, Bryan 2026-12-18; sink (Meal prep) tab removed
+             ("s06", "Studio apartment", AC + ["fable52"], False),   # moved later, Bryan 2026-12-18; Carbon = 2026-12-18 rerun (s06-gemini-4-carbon-high-rerun.tar); sink (Meal prep) tab removed
              ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon and Opus runs lost to harness failures, rerun undecided
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
              ("ym04", "Bathroom", AC, False),  # yiminwang-s04; A6000 batch 2026-12-18
