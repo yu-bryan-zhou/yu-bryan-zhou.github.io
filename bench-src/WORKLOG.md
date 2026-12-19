@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-18 | h100-claude | Top strip: Opus 5.5 tiles on Biology lab and Cat corner now say "Timed out at 6 h" (both rerun2 runs hit the cap with no render.mp4); placeholder text padded and centred | build.py, style.css | done |
 | 2026-12-18 12:25 | laptop-antigravity | Task scoring row, Motivation & Results: 3-level scoring hierarchy + definitions in Task; non-slide editorial Motivation layout (Perception bottleneck, Asymmetric verification, Holistic world reconstruction) with two annotated HD videos (mot-coupled, mot-skills); unified Results accuracy + cost table with inline bars | bench-src/build/figs.py, motfigs.py, build.py, style.css, script.js, bench/media/mot-* | done |
 | 2026-12-18 12:15 | Claude (bench site) | Featured grids (3D, 2D, Evidence, Where agents fail): last row stretches on desktop so all row ends line up (class "full"); 2D wooden box crop eased from 4:3 to 3:2 | bench-src/build/gt.py, build.py, style.css, bench/img/g2d | done |
 | 2026-12-18 12:00 | Claude (bench site) | Ground Truth: featured 3D metrics 6 to 8 (added 2 tall: can above sink, box to box; fixed order, grid class g3f with 166 px basis so row 2 = 2 wide + 3 tall); 2D 8 to 9 (wooden box area cropped 16:9 to 4:3, added chair to top-right corner); still two rows each | bench-src/build/gt.py, build.py, style.css, src/gtx/selected.json, src/g2d/selected.json, bench/img/g2d | done |

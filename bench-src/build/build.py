@@ -442,16 +442,19 @@ def soon(*models):
     return [(m, SOON) for m in models]
 
 
+TIMEOUT = "Timed out at 6\u00a0h"   # agent hit the 6 h cap before writing render.mp4
+
+
 HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
              ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
-             ("lab1172", "Biology lab", AC + soon("opus55"), False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 run lost to a harness pause, rerun undecided
+             ("lab1172", "Biology lab", AC + [("opus55", TIMEOUT)], False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 rerun2 hit the 6 h cap, no render (2026-12-18)
              ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus55"], True),  # xiaoliang-s07; Sol removed (Bryan 2026-12-18)
              ("garage", "Parking garage", ["astra63", "gemini4carbon"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus55"], False),  # Sol removed (Bryan 2026-12-18)  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
              ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("s06", "Studio apartment", AC + ["fable52"], False),   # moved later, Bryan 2026-12-18; Carbon = 2026-12-18 rerun (s06-gemini-4-carbon-high-rerun.tar); sink (Meal prep) tab removed
-             ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon", "opus55"), False),   # Bryan's video; Carbon and Opus runs lost to harness failures, rerun undecided
+             ("cat", "Cat corner", ["astra63"] + soon("gemini4carbon") + [("opus55", TIMEOUT)], False),   # Bryan's video; Carbon lost to a harness failure (rerun undecided); Opus 5.5 rerun2 hit the 6 h cap, no render
              ("yy05", "Sidewalk café", soon("astra63", "gemini4carbon", "opus55"), False),  # yuanyuan-s05
              ("ym04", "Bathroom", AC, False),  # yiminwang-s04; A6000 batch 2026-12-18
              ("xl08", "Living room", AC, True),           # xiaoliang-s08 (runs on the collector's GitHub only)
