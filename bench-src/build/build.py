@@ -447,7 +447,7 @@ TIMEOUT = "Timed out at 6\u00a0h"   # agent hit the 6 h cap before writing rende
 
 HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
              ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
-             ("lab1172", "Biology lab", AC + [("opus55", TIMEOUT)], False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 rerun2 hit the 6 h cap, no render (2026-12-18)
+             ("lab1172", "Biology lab", AC + ["opus55"], False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 = 2026-12-21 12 h-limit run on the H100 (IMG_1172-opus55-12h.tar, finished in 3.9 h)
              ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus55"], True),  # xiaoliang-s07; Sol removed (Bryan 2026-12-18)
              ("garage", "Parking garage", ["astra63", "gemini4carbon"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
              ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus55"], False),  # Sol removed (Bryan 2026-12-18)  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
@@ -464,7 +464,7 @@ HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook",
 
 
 # runs not directly comparable with the rest of their tab: the note goes in the tile caption
-CAPTION_NOTE = {("lab1172", "opus55"): "unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
+CAPTION_NOTE = {("lab1172", "opus55"): "12\u00a0h limit, unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
 
 
 def hero_set(i, key, models, land):
