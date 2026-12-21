@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-21 | h100-claude | Top strip: Sidewalk café Gemini 4 Carbon tile added (2026-12-21 A6000 run, no-bound prompt, 2.6 h; 540×960 tile, privacy-checked) | build.py, bench/media/yy05-gemini4carbon.* | done |
 | 2026-12-21 | h100-claude | Top strip: Cat corner Gemini 4 Carbon tile added (2026-12-21 rerun on the A6000, no-bound prompt, finished in 1.2 h; 540×960 tile, privacy-checked) | build.py, bench/media/cat-gemini4carbon.* | done |
 | 2026-12-18 | h100-claude | Top strip: Opus 5.5 tiles on Biology lab and Cat corner now say "Timed out at 6 h" (both rerun2 runs hit the cap with no render.mp4); placeholder text padded and centred | build.py, style.css | done |
 | 2026-12-18 12:25 | laptop-antigravity | Task scoring row, Motivation & Results: 3-level scoring hierarchy + definitions in Task; non-slide editorial Motivation layout (Perception bottleneck, Asymmetric verification, Holistic world reconstruction) with two annotated HD videos (mot-coupled, mot-skills); unified Results accuracy + cost table with inline bars | bench-src/build/figs.py, motfigs.py, build.py, style.css, script.js, bench/media/mot-* | done |
