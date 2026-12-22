@@ -579,9 +579,7 @@ body = f"""<title>{TITLE}</title>
 {fails_section}<details class="sub" open><summary>Reconstructions</summary>
 <div id="hero">{hero}</div>
 </details>
-</details>
-
-<details class="sec" id="ground-truth" open><summary>Ground Truth</summary>
+<details class="sub gtm" id="ground-truth" open><summary>Ground Truth Measurements</summary>
 <p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
 {gt_tools}
 <details class="sub" open><summary>3D metrics</summary>
@@ -603,6 +601,7 @@ body = f"""<title>{TITLE}</title>
 <li>Queries two judges read differently are dropped ({removed_total} of {written_total}).</li>
 <li>Release 1.0: 50–100 scenes, selected from about ten times as many.</li>
 </ul>
+</details>
 </details>
 
 <details class="sec" id="protocol" open><summary>Benchmark Protocol</summary>

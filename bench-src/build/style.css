@@ -421,3 +421,8 @@ table.lb{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numer
 .lb tbody .num{text-align:left;padding-left:0;font-size:14.5px}
 .lb tbody td::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--d-muted)}
 }
+
+/* Ground Truth Measurements: a subsection of Results, its own parts one level smaller */
+details.sub.gtm{margin-top:30px}
+.gtm details.sub{margin-top:18px}
+.gtm details.sub>summary,.sec .gtm h4{font-size:15.5px}

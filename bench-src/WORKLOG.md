@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Ground Truth is now "Ground Truth Measurements", a subsection of Results after Reconstructions (Bryan) | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Task step 3 is now "Reconstructed Scene" (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Diversity is collapsible (Bryan), open by default, like Reconstructions | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Results table (Bryan): headers are Scene Acc., Object Acc., Measurement Acc.; the "Accuracy" label above them is gone | build.py | done |
