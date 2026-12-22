@@ -32,7 +32,7 @@ MODELS = {
     "astra63": ("GPT-6.3 Astra", None), "gemini4carbon": ("Gemini 4 Carbon", None), "gemini4neon": ("Gemini 4 Neon", None),
 }
 # (key, title, kind, frames, [(model, settings line)])
-SCENES = [
+SCENES = [      # only for replay(), which the page no longer shows; the scenes on the page come from HERO_SETS
     ("walkway", "Garden walkway", "Outdoor", 1014, [("opus55", "max, Blender, 289 parts"), ("sol62", "xhigh, OpenUSD, 1,654 parts")]),
     ("courtyard", "Night courtyard", "Outdoor, night", 1352, [("opus55", "max, Blender, 286 parts"), ("sol62", "xhigh, OpenUSD, 1,442 parts")]),
     ("lab1141", "Bio lab: weighing bench", "Science lab", 2368, [("astra63", "max, Blender, 4,323 parts"), ("gemini4carbon", "high, Blender, 371 parts"), ("sol62", "max, Blender, 2,538 parts")]),
@@ -48,9 +48,6 @@ SCORED = {"s06": "Apartment living room", "s09": "Apartment kitchen", "s10": "Ga
 WORKED = {"s10": "walkway", "s11": "courtyard"}
 LEAVE_OUT = {"s10": {"q3", "q11"}}   # wording / truth still under review: not shown as worked examples
 RUNMODEL = {"claude-opus-5-5": "opus55", "claude-fable-5-2": "fable52", "gpt-6.2-sol": "sol62"}
-
-for key, *_ in SCENES:
-    assert (SITE / "media" / f"{key}-input.mp4").exists(), key
 
 # ---------------------------------------------------------------- scores from the judged runs
 runs, rows = [], []
@@ -478,7 +475,7 @@ def hero_set(i, key, models, land):
     return f'<div class="{cls}" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
 
 
-# Scenes section: the input video of every Domain Diversity scene, name only. Rows mix portrait and landscape so that nothing is cropped.
+# Domain Diversity (Task section): the input video of every scene, name only. Rows mix portrait and landscape so that nothing is cropped.
 SCENE_ROWS = [("r6989", "cook", "r6995", "lab1172", "bbq"), ("garage", "courtyard", "xl08"), ("xl06", "r6990", "r6996", "s06", "cat"), ("yy05", "ym04", "xl04", "xl02")]
 _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
 assert sorted(_sc) == sorted(k for r_ in SCENE_ROWS for k in r_)
@@ -533,6 +530,19 @@ STYLE = (ROOT / "build" / "style.css").read_text()
 SCRIPT = (ROOT / "build" / "script.js").read_text()
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
+# "Where agents fail" is commented out (Bryan, 2026-12-22): set SHOW_FAILS = True to bring back the section and its list under More examples.
+SHOW_FAILS = False
+_fails_section = f"""<details class="sub" open><summary>Where agents fail</summary>
+<p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
+{fails_html}
+</details>
+"""
+_fails_appendix = f"""<details class="sub"><summary>Where agents fail ({n_fails_rest})</summary>
+{fails_rest_html}
+</details>
+"""
+fails_section, fails_appendix = (_fails_section, _fails_appendix) if SHOW_FAILS else ("", "")
+
 body = f"""<title>{TITLE}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>{STYLE}</style>
@@ -547,23 +557,18 @@ body = f"""<title>{TITLE}</title>
 {pipeline}
 {figs.levels()}
 <h3 class="mh tdiv">Domain Diversity</h3>
-<div id="hero">{hero}</div>
+<div class="dgrid scenes">{grid}</div>
 </details>
 
 <details class="sec" id="motivation" open><summary>Motivation</summary>
 {deck_motivation}
 </details>
 
-<details class="sec" id="scenes" open><summary>Scenes</summary>
-<div class="dgrid scenes">{grid}</div>
-</details>
-
 <details class="sec" id="results" open><summary>Results</summary>
 {study_table}
 <p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
-<details class="sub" open><summary>Where agents fail</summary>
-<p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
-{fails_html}
+{fails_section}<details class="sub" open><summary>Reconstructions</summary>
+<div id="hero">{hero}</div>
 </details>
 </details>
 
@@ -606,10 +611,7 @@ body = f"""<title>{TITLE}</title>
 <details class="sub"><summary>Evidence photos ({n_evx})</summary>
 {evx_all_html}
 </details>
-<details class="sub"><summary>Where agents fail ({n_fails_rest})</summary>
-{fails_rest_html}
-</details>
-<details class="sub"><summary>Earlier slide examples</summary>
+{fails_appendix}<details class="sub"><summary>Earlier slide examples</summary>
 {gt_kinds}
 {gt_twod}
 {fails_old_html}
@@ -635,7 +637,7 @@ full = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
 if not IN_REPO:
     (SITE / ".nojekyll").write_text("")
 else:   # keep bench/ to what the page uses
-    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?]+)"', full))
+    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?]+)"', full + _fails_section + _fails_appendix))   # files of the commented-out section stay
     _missing = [r for r in _refs if not (SITE / r).exists()]
     assert not _missing, _missing
     for _p in [p for d in ("img", "media") for p in (SITE / d).rglob("*") if p.is_file()]:
