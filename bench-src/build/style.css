@@ -385,9 +385,6 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .vchart .vfig svg.vphone{display:none}
 @media (max-width:600px){.vchart .vfig svg.vwide{display:none}.vchart .vfig svg.vphone{display:block}}
 
-/* Scene examples inside the Task section */
-h3.mh.tdiv{margin:34px 0 10px}
-
 /* Diversity: vertical videos five to a row, horizontal ones three to a row */
 .dgrid.scenes{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .srow{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}

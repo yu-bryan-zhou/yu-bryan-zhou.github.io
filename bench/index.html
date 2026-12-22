@@ -387,9 +387,6 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .vchart .vfig svg.vphone{display:none}
 @media (max-width:600px){.vchart .vfig svg.vwide{display:none}.vchart .vfig svg.vphone{display:block}}
 
-/* Scene examples inside the Task section */
-h3.mh.tdiv{margin:34px 0 10px}
-
 /* Diversity: vertical videos five to a row, horizontal ones three to a row */
 .dgrid.scenes{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .srow{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -498,7 +495,7 @@ table.lb{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numer
   <circle cx="432" cy="76" r="9.5" class="f-mbad"/><text x="432" y="80" class="fmark" text-anchor="middle">✗</text>
   <circle cx="464" cy="76" r="9.5" class="f-mok"/><text x="464" y="80" class="fmark" text-anchor="middle">✓</text>
 </svg><div class="lv-defs"><div><b>Measurement</b> — within ±10% of physical truth (minimum floor on tiny gaps; exact for counts).</div><div><b>Object</b> — passes only when every measurement on that object passes.</div><div><b>Scene</b> — passes only when every measurement across the scene passes.</div></div></div>
-<h3 class="mh tdiv">Diversity</h3>
+<details class="sub" open><summary>Diversity</summary>
 <div class="dgrid scenes"><div class="srow p5"><figure class="dv"><video src="media/r6989-input.mp4" poster="media/r6989-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption>Lab automation cell</figcaption></figure><figure class="dv"><video src="media/r6995-input.mp4" poster="media/r6995-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption>Engineering lab</figcaption></figure><figure class="dv"><video src="media/lab1172-input.mp4" poster="media/lab1172-input.jpg" muted loop playsinline preload="metadata"></video>
@@ -516,6 +513,7 @@ table.lb{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numer
 <figcaption>Living room</figcaption></figure><figure class="dv"><video src="media/xl04-input.mp4" poster="media/xl04-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption>Cubicle office</figcaption></figure><figure class="dv"><video src="media/xl02-input.mp4" poster="media/xl02-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption>Dorm room</figcaption></figure></div></div>
+</details>
 </details>
 
 <details class="sec" id="motivation" open><summary>Motivation</summary>
