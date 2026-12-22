@@ -455,7 +455,7 @@ HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook",
              ("r6996", "Robot arms", AC + ["gemini4neon"], False),
              ("s06", "Studio apartment", AC + ["fable52"], False),   # moved later, Bryan 2026-12-18; Carbon = 2026-12-18 rerun (s06-gemini-4-carbon-high-rerun.tar); sink (Meal prep) tab removed
              ("cat", "Cat corner", AC + ["opus55"], False),   # Bryan's video; Carbon = 2026-12-21 rerun on the A6000 (cat-corner-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (cat-corner-opus55-12h.tar, 4.7 h)
-             ("yy05", "Sidewalk café", soon("astra63") + ["gemini4carbon", "opus55"], False),  # yuanyuan-s05; Carbon = 2026-12-21 A6000 run (yuanyuan-s05-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (yuanyuan-s05-opus55-12h.tar, 4.4 h; format_ok 0 only because scene_path has a leading "/"); Astra waits for Codex limit
+             ("yy05", "Sidewalk café", ["astra63", "gemini4carbon", "opus55"], False),  # yuanyuan-s05; Carbon = 2026-12-21 A6000 run (yuanyuan-s05-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (yuanyuan-s05-opus55-12h.tar, 4.4 h; format_ok 0 only because scene_path has a leading "/"); Astra = 2026-12-21 H100 Harbor run (yuanyuan-s05-astra63.tar, 0.55 h, format_ok 1)
              ("ym04", "Bathroom", AC, False),  # yiminwang-s04; A6000 batch 2026-12-18
              ("xl08", "Living room", AC, True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", AC, True),            # xiaoliang-s06

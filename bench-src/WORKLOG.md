@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-21 | h100-claude | Top strip: Sidewalk café GPT-6.3 Astra tile added (2026-12-21 H100 Harbor run, max effort, no-bound prompt, 33 min of work, format check passed; 540×960 tile, privacy-checked) | build.py, bench/media/yy05-astra63.* | done |
 | 2026-12-21 | h100-claude | Top strip: Cat corner Opus 5.5 tile added (2026-12-21 H100 run with a 12 h limit, no-bound prompt, finished in 4.7 h; caption "12 h limit"; 540×960 tile, privacy-checked) | build.py, bench/media/cat-opus55.* | done |
 | 2026-12-21 | h100-claude | Top strip: Sidewalk café Opus 5.5 tile added (2026-12-21 H100 run with a 12 h limit, no-bound prompt, finished in 4.4 h; caption "12 h limit"; 540×960 tile, privacy-checked) | build.py, bench/media/yy05-opus55.* | done |
 | 2026-12-21 | h100-claude | Top strip: Biology lab Opus 5.5 tile added (2026-12-21 H100 run with a 12 h limit, no-bound prompt, finished in 3.9 h; caption "12 h limit, unbounded prompt"; 540×960 tile, privacy-checked) | build.py, bench/media/lab1172-opus55.* | done |
