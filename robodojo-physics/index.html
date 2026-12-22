@@ -1,0 +1,1178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboDojo physical parameters</title><style>
+:root{--bg:#ffffff;--fg:#1d2330;--mut:#5d6575;--line:#e3e6ec;--card:#ffffff;--acc:#2f5bd3;--bad:#c8322b;--ref:#c9d1df;--code:#f1f5fc;--codefg:#1b2a4a;--grid:#eef0f4}
+@media (prefers-color-scheme: dark){:root{--bg:#141821;--fg:#e6e9ef;--mut:#a0a8b8;--line:#2b3140;--card:#1b2130;--acc:#7da2ff;--bad:#ff6b5e;--ref:#47526a;--code:#1f2a42;--codefg:#e8eefc;--grid:#232a39}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 24px 80px}
+h1{font-size:30px;margin:6px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.01em}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.tools button{font:inherit;font-size:14px;color:var(--mut);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;margin-left:6px}
+.tools button:hover{color:var(--fg)}
+.find{margin:0 0 22px;padding:0;list-style:none;columns:2;column-gap:36px}
+.find li{break-inside:avoid;margin:0 0 6px;padding-left:0}
+.find a{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--mut)}
+.find b{color:var(--bad);font-weight:600}
+details{border-top:1px solid var(--line)}
+details.s2>summary{list-style:none;cursor:pointer;padding:14px 0 10px;display:flex;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details.s2>summary::before{content:"";width:0;height:0;border-left:8px solid var(--mut);border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}
+details[open].s2>summary::before{transform:rotate(90deg)}
+summary h2{display:inline;font-size:22px;margin:0;letter-spacing:-0.005em}
+.body{padding:0 0 22px}
+p{margin:6px 0 12px;max-width:1100px}
+ul{margin:8px 0 14px;padding-left:1.1em}
+li{margin:3px 0}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--acc)}
+pre{background:var(--code);color:var(--codefg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;margin:4px 0 14px}
+pre code{color:var(--codefg);font-size:13.5px}
+.codet{font-size:13px;color:var(--mut);margin-top:10px}
+.chart{width:100%;height:auto;display:block;margin:8px 0 14px}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .tick{fill:var(--mut);font-size:12.5px}
+.chart .lab{fill:var(--fg);font-size:14px}
+.chart .val{fill:var(--bad);font-size:13.5px;font-weight:600}
+.chart .ref{fill:var(--ref)}
+.chart .err{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:3 3;opacity:.7}
+.chart .sim{fill:var(--bad)}
+.chart .sim2{fill:none;stroke:var(--bad);stroke-width:2}
+.chart .matline{stroke:var(--ref);stroke-width:1.5;stroke-dasharray:4 4}
+.chart .mat{fill:var(--mut);font-size:12.5px}
+.chart .dot{fill:var(--mut);opacity:.45}
+.chart .dot.hot{fill:var(--bad);opacity:.85}
+.chart .ring{fill:none;stroke:var(--fg);stroke-width:1.3}
+.chart .dlab{fill:var(--fg);font-size:13px}
+.chart .bar{fill:var(--ref)}
+.chart .bar.hot{fill:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;margin:10px 0 16px}
+.card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;display:block}
+.card.com img{aspect-ratio:auto;background:transparent;padding:6px 4px}
+.ch{display:flex;justify-content:space-between;gap:8px;padding:8px 10px 6px;font-size:14px;align-items:baseline}
+.cn{font-weight:600;text-transform:capitalize;white-space:nowrap}
+.ca{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl{padding:6px 10px 2px;font-size:13.5px;line-height:1.5}
+.cs{padding:0 10px 9px;font-size:12px;color:var(--mut)}
+.k{color:var(--mut)}
+.v{font-weight:600;margin-right:6px}
+.v.bad{color:var(--bad)}
+.links{padding:2px 10px 10px}
+.lb{display:grid;grid-template-columns:96px 1fr 58px;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
+.ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbar{height:7px;background:var(--grid);border-radius:4px;overflow:hidden}
+.lbar i{display:block;height:100%;background:var(--bad)}
+.lv{text-align:right}
+.pair{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.pair .card{max-width:300px}
+.pair>div,.body,.grid>*{min-width:0}
+p code,li code{overflow-wrap:anywhere}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(560px,100%),1fr));gap:14px;margin:8px 0 14px}
+.scene{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.scene img{width:100%;display:block}
+.scene figcaption{font-size:13px;color:#5d6575;padding:6px 10px;background:#fff;border-top:1px solid #e3e6ec}
+.vid{margin:10px 0 20px}
+.vid video{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+.vid figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.filter{font:inherit;font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:320px;margin:4px 0}
+.missing{color:var(--bad)}
+@media (max-width:760px){.top{flex-wrap:wrap}.tools button{margin:4px 6px 0 0}.find{columns:1}.pair{grid-template-columns:1fr}h1{font-size:23px}.filter{width:100%}}
+</style></head><body><main>
+<div class="top"><h1>RoboDojo physical parameters</h1><div class="tools"><button data-act="open">Expand all</button><button data-act="close">Collapse all</button></div></div>
+
+<ul class="find">
+<li><a href="#egg">Egg</a>: <b>300 g</b>, real 45 to 75 g, so the 4 eggs outweigh their carton 12×.</li>
+<li><a href="#cloth">Cloth</a>: <b>95 to 104 kg</b> per long-sleeve top, with gravity doubled.</li>
+<li><a href="#liquid">Liquid</a>: <b>19,000 kg/m³</b>, so 159 ml weighs 2.99 kg.</li>
+<li><a href="#heavy">Too heavy</a>: 52 rigid assets; a 1 cm ball at 54,000 kg/m³, a coin and a key at 23,700+.</li>
+<li><a href="#light">Too light</a>: 35 rigid assets; every hammer 50 g, a baseball bat 50 g, a monitor 181 g.</li>
+<li><a href="#clamp">Clamp</a>: nothing above <b>0.5 kg</b>; 0.05 kg is the most common mass.</li>
+<li><a href="#com">Center of mass and inertia</a>: never authored on any of 656 objects, so hammers balance mid-handle.</li>
+<li><a href="#art">Articulations</a>: 0.5 kg toaster levers; on main every articulation weighs 100 g.</li>
+<li><a href="#settings">Friction</a>: dynamic 1.5 above static 0.6; robot gravity off; 100 N fingers.</li>
+</ul>
+
+<details class="s2" id="grip" open><summary><h2>Same gripper, same squeeze force</h2></summary><div class="body">
+<p>Two force-limited fingers close on the object and lift it 12 cm. The friction and gripper settings are the same in both panels; only the object's mass differs. The left panel uses the real-world mass and the right panel uses the RoboDojo value. Simulated in PhysX (Isaac Sim 5.1) with RoboDojo's rigid-object path: <code>set_mass</code>, object friction 0.6 static and 1.5 dynamic, PhysX default material on the fingers.</p>
+<figure class="vid"><video src="media/grip_egg.mp4" poster="media/grip_egg.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>Egg (Rigid/egg/00000, fill_egg_holder). A 1.2 N squeeze holds a 55 g egg with a 2× margin. The RoboDojo egg weighs 300 g and slides out of the same grasp.</figcaption></figure>
+<figure class="vid"><video src="media/grip_bottle.mp4" poster="media/grip_bottle.jpg" controls loop muted playsinline preload="metadata"></video><figcaption>Baijiu bottle (Rigid/wuliangye/00000, pour_liquid_into_cup). In RoboDojo the bottle weighs 0.15 kg and carries 2.99 kg of liquid. Here the liquid is modelled as rigid mass added to the bottle. A 6 N squeeze lifts the bottle when it holds 159 ml of water, but not with RoboDojo's liquid.</figcaption></figure>
+</div></details><details class="s2" id="overview" open><summary><h2>Mass against the real object</h2></summary><div class="body">
+<p>The grey bar is the plausible real-world range and the red dot is the mass PhysX uses. Where two dots appear, the smaller dot is the value on current main. Values were read back from PhysX after <code>world.reset()</code>, or computed exactly from the code path for cloth and liquid.</p>
+<svg class="chart" viewBox="0 0 1180 586" role="img">
+<line x1="330.0" y1="28" x2="330.0" y2="556" class="grid"/>
+<text x="330.0" y="22" class="tick" text-anchor="middle">1 g</text>
+<text x="330.0" y="574" class="tick" text-anchor="middle">1 g</text>
+<line x1="479.7" y1="28" x2="479.7" y2="556" class="grid"/>
+<text x="479.7" y="22" class="tick" text-anchor="middle">10 g</text>
+<text x="479.7" y="574" class="tick" text-anchor="middle">10 g</text>
+<line x1="629.4" y1="28" x2="629.4" y2="556" class="grid"/>
+<text x="629.4" y="22" class="tick" text-anchor="middle">100 g</text>
+<text x="629.4" y="574" class="tick" text-anchor="middle">100 g</text>
+<line x1="779.1" y1="28" x2="779.1" y2="556" class="grid"/>
+<text x="779.1" y="22" class="tick" text-anchor="middle">1 kg</text>
+<text x="779.1" y="574" class="tick" text-anchor="middle">1 kg</text>
+<line x1="928.9" y1="28" x2="928.9" y2="556" class="grid"/>
+<text x="928.9" y="22" class="tick" text-anchor="middle">10 kg</text>
+<text x="928.9" y="574" class="tick" text-anchor="middle">10 kg</text>
+<line x1="1078.6" y1="28" x2="1078.6" y2="556" class="grid"/>
+<text x="1078.6" y="22" class="tick" text-anchor="middle">100 kg</text>
+<text x="1078.6" y="574" class="tick" text-anchor="middle">100 kg</text>
+<text x="316" y="56.0" class="lab" text-anchor="end">long-sleeve top (cloth)</text>
+<rect x="655.8" y="45.0" width="45.1" height="12" rx="6" class="ref"/>
+<line x1="678.3" y1="51.0" x2="1076.4" y2="51.0" class="err"/>
+<circle cx="1076.4" cy="51.0" r="6.5" class="sim"/>
+<text x="643.8" y="56.0" class="val" text-anchor="end">96.65 kg, 2× gravity</text>
+<text x="316" y="86.0" class="lab" text-anchor="end">baijiu in bottle (liquid)</text>
+<rect x="657.9" y="75.0" width="4.1" height="12" rx="6" class="ref"/>
+<line x1="660.0" y1="81.0" x2="850.3" y2="81.0" class="err"/>
+<circle cx="850.3" cy="81.0" r="6.5" class="sim"/>
+<text x="862.3" y="86.0" class="val">2.99 kg for 159 ml</text>
+<text x="316" y="116.0" class="lab" text-anchor="end">egg</text>
+<rect x="577.5" y="105.0" width="33.2" height="12" rx="6" class="ref"/>
+<line x1="594.1" y1="111.0" x2="700.9" y2="111.0" class="err"/>
+<circle cx="700.9" cy="111.0" r="6.5" class="sim"/>
+<text x="712.9" y="116.0" class="val">300 g</text>
+<text x="316" y="146.0" class="lab" text-anchor="end">coin</text>
+<rect x="401.4" y="135.0" width="90.1" height="12" rx="6" class="ref"/>
+<line x1="446.5" y1="141.0" x2="584.4" y2="141.0" class="err"/>
+<circle cx="584.4" cy="141.0" r="6.5" class="sim"/>
+<text x="596.4" y="146.0" class="val">50 g</text>
+<text x="316" y="176.0" class="lab" text-anchor="end">key (insert_key)</text>
+<rect x="434.6" y="165.0" width="116.5" height="12" rx="6" class="ref"/>
+<line x1="492.9" y1="171.0" x2="674.5" y2="171.0" class="err"/>
+<circle cx="674.5" cy="171.0" r="6.5" class="sim"/>
+<text x="686.5" y="176.0" class="val">200 g</text>
+<text x="316" y="206.0" class="lab" text-anchor="end">1 cm ball (pour_balls)</text>
+<rect x="284.9" y="195.0" width="116.5" height="12" rx="6" class="ref"/>
+<line x1="343.2" y1="201.0" x2="584.4" y2="201.0" class="err"/>
+<circle cx="584.4" cy="201.0" r="6.5" class="sim"/>
+<text x="596.4" y="206.0" class="val">50 g</text>
+<text x="316" y="236.0" class="lab" text-anchor="end">tic-tac-toe piece</text>
+<rect x="479.7" y="225.0" width="104.6" height="12" rx="6" class="ref"/>
+<line x1="532.0" y1="231.0" x2="629.4" y2="231.0" class="err"/>
+<circle cx="629.4" cy="231.0" r="6.5" class="sim"/>
+<text x="641.4" y="236.0" class="val">100 g</text>
+<text x="316" y="266.0" class="lab" text-anchor="end">paper ball</text>
+<rect x="375.1" y="255.0" width="104.6" height="12" rx="6" class="ref"/>
+<line x1="427.4" y1="261.0" x2="614.9" y2="261.0" class="err"/>
+<circle cx="614.9" cy="261.0" r="6.5" class="sim"/>
+<text x="626.9" y="266.0" class="val">80 g</text>
+<text x="316" y="296.0" class="lab" text-anchor="end">slice of bread</text>
+<rect x="524.8" y="285.0" width="45.1" height="12" rx="6" class="ref"/>
+<line x1="547.3" y1="291.0" x2="606.2" y2="291.0" class="err"/>
+<circle cx="606.2" cy="291.0" r="6.5" class="sim"/>
+<text x="618.2" y="296.0" class="val">70 g</text>
+<text x="316" y="326.0" class="lab" text-anchor="end">phone (conveyor)</text>
+<rect x="651.3" y="315.0" width="37.7" height="12" rx="6" class="ref"/>
+<line x1="670.2" y1="321.0" x2="734.1" y2="321.0" class="err"/>
+<circle cx="734.1" cy="321.0" r="6.5" class="sim"/>
+<text x="746.1" y="326.0" class="val">500 g</text>
+<text x="316" y="356.0" class="lab" text-anchor="end">hammer</text>
+<rect x="700.9" y="345.0" width="63.8" height="12" rx="6" class="ref"/>
+<line x1="732.7" y1="351.0" x2="584.4" y2="351.0" class="err"/>
+<circle cx="584.4" cy="351.0" r="6.5" class="sim"/>
+<text x="776.6" y="356.0" class="val">50 g</text>
+<text x="316" y="386.0" class="lab" text-anchor="end">baseball bat</text>
+<rect x="768.6" y="375.0" width="10.6" height="12" rx="6" class="ref"/>
+<line x1="773.9" y1="381.0" x2="584.4" y2="381.0" class="err"/>
+<circle cx="584.4" cy="381.0" r="6.5" class="sim"/>
+<text x="791.1" y="386.0" class="val">50 g</text>
+<text x="316" y="416.0" class="lab" text-anchor="end">hand broom</text>
+<rect x="674.5" y="405.0" width="71.4" height="12" rx="6" class="ref"/>
+<line x1="710.2" y1="411.0" x2="584.4" y2="411.0" class="err"/>
+<circle cx="584.4" cy="411.0" r="6.5" class="sim"/>
+<text x="757.9" y="416.0" class="val">50 g</text>
+<text x="316" y="446.0" class="lab" text-anchor="end">wine / baijiu bottle (empty)</text>
+<rect x="734.1" y="435.0" width="56.9" height="12" rx="6" class="ref"/>
+<line x1="762.5" y1="441.0" x2="655.8" y2="441.0" class="err"/>
+<circle cx="655.8" cy="441.0" r="6.5" class="sim"/>
+<text x="803.0" y="446.0" class="val">150 g</text>
+<text x="316" y="476.0" class="lab" text-anchor="end">monitor</text>
+<rect x="850.6" y="465.0" width="55.1" height="12" rx="6" class="ref"/>
+<line x1="878.1" y1="471.0" x2="668.0" y2="471.0" class="err"/>
+<circle cx="668.0" cy="471.0" r="6.5" class="sim"/>
+<text x="917.7" y="476.0" class="val">181 g</text>
+<text x="316" y="506.0" class="lab" text-anchor="end">laptop (articulation)</text>
+<rect x="779.1" y="495.0" width="59.6" height="12" rx="6" class="ref"/>
+<line x1="808.9" y1="501.0" x2="733.3" y2="501.0" class="err"/>
+<circle cx="733.3" cy="501.0" r="6.5" class="sim"/>
+<line x1="808.9" y1="501.0" x2="629.4" y2="501.0" class="err"/>
+<circle cx="629.4" cy="501.0" r="5" class="sim2"/>
+<text x="850.7" y="506.0" class="val">494 g (f57e163), 100 g (main)</text>
+<text x="316" y="536.0" class="lab" text-anchor="end">toaster (articulation)</text>
+<rect x="779.1" y="525.0" width="59.6" height="12" rx="6" class="ref"/>
+<line x1="808.9" y1="531.0" x2="711.6" y2="531.0" class="err"/>
+<circle cx="711.6" cy="531.0" r="6.5" class="sim"/>
+<line x1="808.9" y1="531.0" x2="629.4" y2="531.0" class="err"/>
+<circle cx="629.4" cy="531.0" r="5" class="sim2"/>
+<text x="850.7" y="536.0" class="val">0.35–1.19 kg (f57e163), 100 g (main)</text>
+</svg>
+</div></details><details class="s2" id="egg" open><summary><h2>Egg: 300 g</h2></summary><div class="body">
+<div class="scenes"><figure class="scene"><img loading="lazy" src="img/scene/fill_egg_holder_0.webp" alt="fill_egg_holder_0"><figcaption>fill_egg_holder, seed 0, layout 0</figcaption></figure></div>
+<div class="pair">
+<div><figure class="card" data-q="rigid/egg/00000 fill_egg_holder, labels target0 to target3 (780 layout instances)"><figcaption class="ch"><span class="cn">egg</span><span class="ca">Rigid/egg/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__egg__00000.webp" alt="Rigid/egg/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">300 g</span> <span class="k">real</span> <span class="v">45–75 g</span> <span class="k">density</span> <span class="v bad">7,333 kg/m³</span></div><div class="cs">fill_egg_holder, labels target0 to target3 (780 layout instances)</div></figure></div>
+<div>
+<ul>
+<li>All 4 eggs together weigh 1.2 kg. They go into an <code>egg_holder</code> articulation that weighs 0.10 kg (0.070 kg body and 0.034 kg lid).</li>
+<li>PhysX reports a collision volume of 40.9 cm³, which puts the egg near steel density. A real egg is about 1,030 kg/m³.</li>
+<li>Source: <code>Assets/Object/RoboDojo/Rigid/egg/00000/metadata.json</code>, copied into every layout file.</li>
+</ul>
+<div class="codet">Assets/Eval_Layout/RoboDojo/arx_x5/0/fill_egg_holder_0.json</div><pre><code>&quot;Rigid&quot;: {&quot;egg&quot;: [
+  {&quot;label&quot;: &quot;target0&quot;, &quot;category_idx&quot;: 0, &quot;physics&quot;: {&quot;mass&quot;: 0.3, &quot;type&quot;: &quot;rigid&quot;}},
+  {&quot;label&quot;: &quot;target1&quot;, &quot;category_idx&quot;: 0, &quot;physics&quot;: {&quot;mass&quot;: 0.3, &quot;type&quot;: &quot;rigid&quot;}},
+  {&quot;label&quot;: &quot;target2&quot;, &quot;category_idx&quot;: 0, &quot;physics&quot;: {&quot;mass&quot;: 0.3, &quot;type&quot;: &quot;rigid&quot;}},
+  {&quot;label&quot;: &quot;target3&quot;, &quot;category_idx&quot;: 0, &quot;physics&quot;: {&quot;mass&quot;: 0.3, &quot;type&quot;: &quot;rigid&quot;}}]}</code></pre>
+</div></div>
+</div></details><details class="s2" id="cloth" open><summary><h2>Cloth: 95 to 104 kg per garment</h2></summary><div class="body">
+<div class="grid" id=""><figure class="card" data-q="garment/top_long/00001 fold_clothes, fold_clothes_random  (particle_mass 0.01 kg, gravity_scale 2)"><figcaption class="ch"><span class="cn">long-sleeve top</span><span class="ca">Garment/Top_Long/00001</span></figcaption><img loading="lazy" src="img/obj/Garment__Top_Long__00001.webp" alt="Garment/Top_Long/00001"><div class="cl"><span class="k">vertices</span> <span class="v">10,410</span> <span class="k">sim</span> <span class="v bad">104.10 kg</span> <span class="k">real</span> <span class="v">0.15–0.3 kg</span></div><div class="cs">fold_clothes, fold_clothes_random  (particle_mass 0.01 kg, gravity_scale 2)</div></figure>
+<figure class="card" data-q="garment/top_long/00004 fold_clothes, fold_clothes_random  (particle_mass 0.01 kg, gravity_scale 2)"><figcaption class="ch"><span class="cn">long-sleeve top</span><span class="ca">Garment/Top_Long/00004</span></figcaption><img loading="lazy" src="img/obj/Garment__Top_Long__00004.webp" alt="Garment/Top_Long/00004"><div class="cl"><span class="k">vertices</span> <span class="v">9,487</span> <span class="k">sim</span> <span class="v bad">94.87 kg</span> <span class="k">real</span> <span class="v">0.15–0.3 kg</span></div><div class="cs">fold_clothes, fold_clothes_random  (particle_mass 0.01 kg, gravity_scale 2)</div></figure>
+<figure class="card" data-q="garment/top_long/00009 fold_clothes, fold_clothes_random  (particle_mass 0.01 kg, gravity_scale 2)"><figcaption class="ch"><span class="cn">long-sleeve top</span><span class="ca">Garment/Top_Long/00009</span></figcaption><img loading="lazy" src="img/obj/Garment__Top_Long__00009.webp" alt="Garment/Top_Long/00009"><div class="cl"><span class="k">vertices</span> <span class="v">9,665</span> <span class="k">sim</span> <span class="v bad">96.65 kg</span> <span class="k">real</span> <span class="v">0.15–0.3 kg</span></div><div class="cs">fold_clothes, fold_clothes_random  (particle_mass 0.01 kg, gravity_scale 2)</div></figure></div>
+<ul>
+<li>Total mass is <code>particle_mass</code> times the number of mesh points. RoboDojo sets 0.01 kg per particle, so 9,665 points give 96.65 kg.</li>
+<li>The layout also sets <code>particle_material.gravity_scale: 2</code>, so the cloth is pulled down like 190 to 210 kg.</li>
+<li>The layout's <code>physics.mass: 0.05</code> for garments is never read. This is unchanged on current main.</li>
+</ul>
+<div class="codet">env/scene_manager/objects/garment.py:153</div><pre><code>particle_mass=float(self.inst_garment_cfg.get(&quot;particle_mass&quot;, 1e-2)),</code></pre>
+<div class="codet">isaacsim.core.prims single_cloth_prim.py:149</div><pre><code>if particle_mass is not None:
+    count = len(self._prim.GetAttribute(&quot;points&quot;).Get())
+    particle_mass = self._backend_utils.create_tensor_from_list(
+        [particle_mass] * count, dtype=&quot;float32&quot;, device=self._device
+    )</code></pre>
+<div class="codet">isaacsim.core.prims cloth_prim.py:409</div><pre><code>mass_api.GetMassAttr().Set(sum(masses[idx_count].tolist()))</code></pre>
+</div></details><details class="s2" id="liquid" open><summary><h2>Liquid: 19,000 kg/m³</h2></summary><div class="body">
+<div class="scenes"><figure class="scene"><img loading="lazy" src="img/scene/pour_liquid_into_cup_0.webp" alt="pour_liquid_into_cup_0"><figcaption>pour_liquid_into_cup, seed 0, layout 0</figcaption></figure></div>
+<div class="grid" id=""><figure class="card" data-q="rigid/wuliangye/00000 pour_liquid_into_cup[_random]  (5,976 particles at 0.5 g, bottle 0.15 kg)"><figcaption class="ch"><span class="cn">baijiu bottle + liquid</span><span class="ca">Rigid/wuliangye/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__wuliangye__00000.webp" alt="Rigid/wuliangye/00000"><div class="cl"><span class="k">liquid</span> <span class="v">159 ml</span> <span class="k">sim</span> <span class="v bad">2.99 kg</span> <span class="k">water</span> <span class="v">159 g</span></div><div class="cs">pour_liquid_into_cup[_random]  (5,976 particles at 0.5 g, bottle 0.15 kg)</div></figure><figure class="card" data-q="rigid/wine_bottle/00000 pour_by_language  (1,887 particles at 0.5 g, bottle 0.15 kg)"><figcaption class="ch"><span class="cn">wine bottle + liquid</span><span class="ca">Rigid/wine_bottle/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__wine_bottle__00000.webp" alt="Rigid/wine_bottle/00000"><div class="cl"><span class="k">liquid</span> <span class="v">50 ml</span> <span class="k">sim</span> <span class="v bad">0.94 kg</span> <span class="k">water</span> <span class="v">50 g</span></div><div class="cs">pour_by_language  (1,887 particles at 0.5 g, bottle 0.15 kg)</div></figure></div>
+<ul>
+<li>Particles sit on a 3 mm grid (<code>fluid_rest_offset</code> 0.0015 in the layouts). Each particle stands for 0.027 ml but carries 0.5 g, which is about 19× the density of water, close to gold.</li>
+<li>The bottle holding the liquid weighs 0.15 kg in the layout.</li>
+<li>Current main fixes this: particle mass is now density × spacing³, with density defaulting to 1000.</li>
+</ul>
+<div class="codet">env/scene_manager/objects/fluid.py:136 (f57e163)</div><pre><code>particleUtils.add_physx_particleset_pointinstancer(
+    ...
+    particle_mass=0.0005,
+    density=0.0,
+)</code></pre>
+</div></details><details class="s2" id="heavy" open><summary><h2>Rigid objects that are too heavy (52)</h2></summary><div class="body">
+<div class="scenes"><figure class="scene"><img loading="lazy" src="img/scene/deposit_coin_0.webp" alt="deposit_coin_0"><figcaption>deposit_coin, seed 0, layout 0</figcaption></figure><figure class="scene"><img loading="lazy" src="img/scene/insert_key_0.webp" alt="insert_key_0"><figcaption>insert_key, seed 0, layout 0</figcaption></figure><figure class="scene"><img loading="lazy" src="img/scene/pour_balls_into_vase_0.webp" alt="pour_balls_into_vase_0"><figcaption>pour_balls_into_vase, seed 0, layout 0</figcaption></figure><figure class="scene"><img loading="lazy" src="img/scene/play_tic_tac_toe_0.webp" alt="play_tic_tac_toe_0"><figcaption>play_tic_tac_toe, seed 0, layout 0</figcaption></figure></div>
+<p>Included if the sim mass is more than 2× the top of the real range, or if the density (sim mass divided by PhysX collision volume) is above steel's 7,850 kg/m³.</p>
+<input class="filter" placeholder="Filter by object or task" data-grid="g-heavy"><div class="grid" id="g-heavy"><figure class="card" data-q="rigid/sphere/00000 pour_balls_into_vase  (1155 layout instances)"><figcaption class="ch"><span class="cn">sphere</span><span class="ca">Rigid/sphere/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__sphere__00000.webp" alt="Rigid/sphere/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">2–30 g</span> <span class="k">density</span> <span class="v bad">54,295 kg/m³</span></div><div class="cs">pour_balls_into_vase  (1155 layout instances)</div></figure>
+<figure class="card" data-q="rigid/bottle_opener/00000 general_pickup  (1 layout instances)"><figcaption class="ch"><span class="cn">bottle opener</span><span class="ca">Rigid/bottle_opener/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__bottle_opener__00000.webp" alt="Rigid/bottle_opener/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">80 g</span> <span class="k">real</span> <span class="v">20–100 g</span> <span class="k">density</span> <span class="v bad">41,526 kg/m³</span></div><div class="cs">general_pickup  (1 layout instances)</div></figure>
+<figure class="card" data-q="clutter/racket/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (119 layout instances)"><figcaption class="ch"><span class="cn">racket</span><span class="ca">Clutter/racket/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__racket__00000.webp" alt="Clutter/racket/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">90 g</span> <span class="k">real</span> <span class="v">80–350 g</span> <span class="k">density</span> <span class="v bad">28,364 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (119 layout instances)</div></figure>
+<figure class="card" data-q="rigid/cup/00007 general_pickup, pick_from_conveyor_by_image  (49 layout instances)"><figcaption class="ch"><span class="cn">cup</span><span class="ca">Rigid/cup/00007</span></figcaption><img loading="lazy" src="img/obj/Rigid__cup__00007.webp" alt="Rigid/cup/00007"><div class="cl"><span class="k">sim</span> <span class="v bad">350 g</span> <span class="k">real</span> <span class="v">100–400 g</span> <span class="k">density</span> <span class="v bad">24,585 kg/m³</span></div><div class="cs">general_pickup, pick_from_conveyor_by_image  (49 layout instances)</div></figure>
+<figure class="card" data-q="rigid/coin/00000 deposit_coin  (180 layout instances)"><figcaption class="ch"><span class="cn">coin</span><span class="ca">Rigid/coin/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__coin__00000.webp" alt="Rigid/coin/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">3–12 g</span> <span class="k">density</span> <span class="v bad">23,868 kg/m³</span></div><div class="cs">deposit_coin  (180 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wrench/00001 general_pickup  (2 layout instances)"><figcaption class="ch"><span class="cn">wrench</span><span class="ca">Rigid/wrench/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__wrench__00001.webp" alt="Rigid/wrench/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">100–500 g</span> <span class="k">density</span> <span class="v bad">23,842 kg/m³</span></div><div class="cs">general_pickup  (2 layout instances)</div></figure>
+<figure class="card" data-q="rigid/key/00000 insert_key  (165 layout instances)"><figcaption class="ch"><span class="cn">key</span><span class="ca">Rigid/key/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__key__00000.webp" alt="Rigid/key/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">200 g</span> <span class="k">real</span> <span class="v">5–30 g</span> <span class="k">density</span> <span class="v bad">23,716 kg/m³</span></div><div class="cs">insert_key  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/cube/00004 cover_blocks  (165 layout instances)"><figcaption class="ch"><span class="cn">cube</span><span class="ca">Rigid/cube/00004</span></figcaption><img loading="lazy" src="img/obj/Rigid__cube__00004.webp" alt="Rigid/cube/00004"><div class="cl"><span class="k">sim</span> <span class="v bad">350 g</span> <span class="k">real</span> <span class="v">10–300 g</span> <span class="k">density</span> <span class="v bad">22,400 kg/m³</span></div><div class="cs">cover_blocks  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/cube/00006 cover_blocks  (165 layout instances)"><figcaption class="ch"><span class="cn">cube</span><span class="ca">Rigid/cube/00006</span></figcaption><img loading="lazy" src="img/obj/Rigid__cube__00006.webp" alt="Rigid/cube/00006"><div class="cl"><span class="k">sim</span> <span class="v bad">350 g</span> <span class="k">real</span> <span class="v">10–300 g</span> <span class="k">density</span> <span class="v bad">22,400 kg/m³</span></div><div class="cs">cover_blocks  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/cube/00005 cover_blocks  (165 layout instances)"><figcaption class="ch"><span class="cn">cube</span><span class="ca">Rigid/cube/00005</span></figcaption><img loading="lazy" src="img/obj/Rigid__cube__00005.webp" alt="Rigid/cube/00005"><div class="cl"><span class="k">sim</span> <span class="v bad">350 g</span> <span class="k">real</span> <span class="v">10–300 g</span> <span class="k">density</span> <span class="v bad">22,400 kg/m³</span></div><div class="cs">cover_blocks  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/watch/00006 classify_objects_by_language  (71 layout instances)"><figcaption class="ch"><span class="cn">watch</span><span class="ca">Rigid/watch/00006</span></figcaption><img loading="lazy" src="img/obj/Rigid__watch__00006.webp" alt="Rigid/watch/00006"><div class="cl"><span class="k">sim</span> <span class="v bad">60 g</span> <span class="k">real</span> <span class="v">30–200 g</span> <span class="k">density</span> <span class="v bad">18,253 kg/m³</span></div><div class="cs">classify_objects_by_language  (71 layout instances)</div></figure>
+<figure class="card" data-q="rigid/car/00010 classify_objects_by_language, general_pickup, pick_from_conveyor_by_image  (87 layout instances)"><figcaption class="ch"><span class="cn">car</span><span class="ca">Rigid/car/00010</span></figcaption><img loading="lazy" src="img/obj/Rigid__car__00010.webp" alt="Rigid/car/00010"><div class="cl"><span class="k">sim</span> <span class="v bad">450 g</span> <span class="k">real</span> <span class="v">50–500 g</span> <span class="k">density</span> <span class="v bad">16,177 kg/m³</span></div><div class="cs">classify_objects_by_language, general_pickup, pick_from_conveyor_by_image  (87 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wrench/00002 general_pickup  (3 layout instances)"><figcaption class="ch"><span class="cn">wrench</span><span class="ca">Rigid/wrench/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__wrench__00002.webp" alt="Rigid/wrench/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">220 g</span> <span class="k">real</span> <span class="v">100–500 g</span> <span class="k">density</span> <span class="v bad">15,735 kg/m³</span></div><div class="cs">general_pickup  (3 layout instances)</div></figure>
+<figure class="card" data-q="clutter/plane/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (116 layout instances)"><figcaption class="ch"><span class="cn">plane</span><span class="ca">Clutter/plane/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__plane__00000.webp" alt="Clutter/plane/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">500 g</span> <span class="k">real</span> <span class="v">50–500 g</span> <span class="k">density</span> <span class="v bad">15,039 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (116 layout instances)</div></figure>
+<figure class="card" data-q="rigid/watch/00005 classify_objects_by_language  (56 layout instances)"><figcaption class="ch"><span class="cn">watch</span><span class="ca">Rigid/watch/00005</span></figcaption><img loading="lazy" src="img/obj/Rigid__watch__00005.webp" alt="Rigid/watch/00005"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">30–200 g</span> <span class="k">density</span> <span class="v bad">14,201 kg/m³</span></div><div class="cs">classify_objects_by_language  (56 layout instances)</div></figure>
+<figure class="card" data-q="rigid/watch/00007 classify_objects_by_language  (57 layout instances)"><figcaption class="ch"><span class="cn">watch</span><span class="ca">Rigid/watch/00007</span></figcaption><img loading="lazy" src="img/obj/Rigid__watch__00007.webp" alt="Rigid/watch/00007"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">30–200 g</span> <span class="k">density</span> <span class="v bad">12,247 kg/m³</span></div><div class="cs">classify_objects_by_language  (57 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00001 arrange_largest_number, solve_equation  (91 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00001.webp" alt="Rigid/number/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">11,909 kg/m³</span></div><div class="cs">arrange_largest_number, solve_equation  (91 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00011 arrange_largest_number, solve_equation  (91 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00011</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00011.webp" alt="Rigid/number/00011"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">11,909 kg/m³</span></div><div class="cs">arrange_largest_number, solve_equation  (91 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00021 arrange_largest_number, solve_equation  (103 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00021</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00021.webp" alt="Rigid/number/00021"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">11,909 kg/m³</span></div><div class="cs">arrange_largest_number, solve_equation  (103 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00041 arrange_largest_number_random  (19 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00041</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00041.webp" alt="Rigid/number/00041"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">11,909 kg/m³</span></div><div class="cs">arrange_largest_number_random  (19 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00031 arrange_largest_number_random  (22 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00031</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00031.webp" alt="Rigid/number/00031"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">11,909 kg/m³</span></div><div class="cs">arrange_largest_number_random  (22 layout instances)</div></figure>
+<figure class="card" data-q="clutter/racket/00004 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (92 layout instances)"><figcaption class="ch"><span class="cn">racket</span><span class="ca">Clutter/racket/00004</span></figcaption><img loading="lazy" src="img/obj/Clutter__racket__00004.webp" alt="Clutter/racket/00004"><div class="cl"><span class="k">sim</span> <span class="v bad">90 g</span> <span class="k">real</span> <span class="v">80–350 g</span> <span class="k">density</span> <span class="v bad">11,701 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (92 layout instances)</div></figure>
+<figure class="card" data-q="rigid/car/00013 classify_objects_by_language  (39 layout instances)"><figcaption class="ch"><span class="cn">car</span><span class="ca">Rigid/car/00013</span></figcaption><img loading="lazy" src="img/obj/Rigid__car__00013.webp" alt="Rigid/car/00013"><div class="cl"><span class="k">sim</span> <span class="v bad">450 g</span> <span class="k">real</span> <span class="v">50–500 g</span> <span class="k">density</span> <span class="v bad">11,389 kg/m³</span></div><div class="cs">classify_objects_by_language  (39 layout instances)</div></figure>
+<figure class="card" data-q="clutter/coin/00001 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (197 layout instances)"><figcaption class="ch"><span class="cn">coin</span><span class="ca">Clutter/coin/00001</span></figcaption><img loading="lazy" src="img/obj/Clutter__coin__00001.webp" alt="Clutter/coin/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">3–12 g</span> <span class="k">density</span> <span class="v bad">10,968 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (197 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wrench/00000 store_tools_in_toolbox  (165 layout instances)"><figcaption class="ch"><span class="cn">wrench</span><span class="ca">Rigid/wrench/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__wrench__00000.webp" alt="Rigid/wrench/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">350 g</span> <span class="k">real</span> <span class="v">100–500 g</span> <span class="k">density</span> <span class="v bad">10,837 kg/m³</span></div><div class="cs">store_tools_in_toolbox  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/shovel/00002 general_pickup  (3 layout instances)"><figcaption class="ch"><span class="cn">shovel</span><span class="ca">Rigid/shovel/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__shovel__00002.webp" alt="Rigid/shovel/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">350 g</span> <span class="k">real</span> <span class="v">50–500 g</span> <span class="k">density</span> <span class="v bad">10,636 kg/m³</span></div><div class="cs">general_pickup  (3 layout instances)</div></figure>
+<figure class="card" data-q="clutter/clip/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (173 layout instances)"><figcaption class="ch"><span class="cn">clip</span><span class="ca">Clutter/clip/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__clip__00000.webp" alt="Clutter/clip/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">1–20 g</span> <span class="k">density</span> <span class="v bad">10,082 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (173 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wooden_toy/00002 classify_objects_by_language  (52 layout instances)"><figcaption class="ch"><span class="cn">wooden toy</span><span class="ca">Rigid/wooden_toy/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__wooden_toy__00002.webp" alt="Rigid/wooden_toy/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">450 g</span> <span class="k">real</span> <span class="v">10–300 g</span> <span class="k">density</span> <span class="v bad">10,035 kg/m³</span></div><div class="cs">classify_objects_by_language  (52 layout instances)</div></figure>
+<figure class="card" data-q="rigid/corkscrew/00000 general_pickup  (3 layout instances)"><figcaption class="ch"><span class="cn">corkscrew</span><span class="ca">Rigid/corkscrew/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__corkscrew__00000.webp" alt="Rigid/corkscrew/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">120 g</span> <span class="k">real</span> <span class="v">50–300 g</span> <span class="k">density</span> <span class="v bad">9,802 kg/m³</span></div><div class="cs">general_pickup  (3 layout instances)</div></figure>
+<figure class="card" data-q="rigid/watch/00004 classify_objects_by_language  (68 layout instances)"><figcaption class="ch"><span class="cn">watch</span><span class="ca">Rigid/watch/00004</span></figcaption><img loading="lazy" src="img/obj/Rigid__watch__00004.webp" alt="Rigid/watch/00004"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">30–200 g</span> <span class="k">density</span> <span class="v bad">9,648 kg/m³</span></div><div class="cs">classify_objects_by_language  (68 layout instances)</div></figure>
+<figure class="card" data-q="rigid/mug/00019 pour_liquid_into_cup_random  (31 layout instances)"><figcaption class="ch"><span class="cn">mug</span><span class="ca">Rigid/mug/00019</span></figcaption><img loading="lazy" src="img/obj/Rigid__mug__00019.webp" alt="Rigid/mug/00019"><div class="cl"><span class="k">sim</span> <span class="v bad">500 g</span> <span class="k">real</span> <span class="v">250–450 g</span> <span class="k">density</span> <span class="v bad">9,277 kg/m³</span></div><div class="cs">pour_liquid_into_cup_random  (31 layout instances)</div></figure>
+<figure class="card" data-q="rigid/chessman/00000 play_tic_tac_toe  (1125 layout instances)"><figcaption class="ch"><span class="cn">chessman</span><span class="ca">Rigid/chessman/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__chessman__00000.webp" alt="Rigid/chessman/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">10–50 g</span> <span class="k">density</span> <span class="v bad">9,001 kg/m³</span></div><div class="cs">play_tic_tac_toe  (1125 layout instances)</div></figure>
+<figure class="card" data-q="rigid/car/00011 classify_objects_by_language, general_pickup  (30 layout instances)"><figcaption class="ch"><span class="cn">car</span><span class="ca">Rigid/car/00011</span></figcaption><img loading="lazy" src="img/obj/Rigid__car__00011.webp" alt="Rigid/car/00011"><div class="cl"><span class="k">sim</span> <span class="v bad">450 g</span> <span class="k">real</span> <span class="v">50–500 g</span> <span class="k">density</span> <span class="v bad">8,817 kg/m³</span></div><div class="cs">classify_objects_by_language, general_pickup  (30 layout instances)</div></figure>
+<figure class="card" data-q="rigid/chocolate_bar/00004 classify_objects_by_language  (47 layout instances)"><figcaption class="ch"><span class="cn">chocolate bar</span><span class="ca">Rigid/chocolate_bar/00004</span></figcaption><img loading="lazy" src="img/obj/Rigid__chocolate_bar__00004.webp" alt="Rigid/chocolate_bar/00004"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">40–100 g</span> <span class="k">density</span> <span class="v bad">8,344 kg/m³</span></div><div class="cs">classify_objects_by_language  (47 layout instances)</div></figure>
+<figure class="card" data-q="rigid/mug/00015 pour_liquid_into_cup  (59 layout instances)"><figcaption class="ch"><span class="cn">mug</span><span class="ca">Rigid/mug/00015</span></figcaption><img loading="lazy" src="img/obj/Rigid__mug__00015.webp" alt="Rigid/mug/00015"><div class="cl"><span class="k">sim</span> <span class="v bad">500 g</span> <span class="k">real</span> <span class="v">250–450 g</span> <span class="k">density</span> <span class="v bad">8,145 kg/m³</span></div><div class="cs">pour_liquid_into_cup  (59 layout instances)</div></figure>
+<figure class="card" data-q="rigid/earbuds/00002 sweep_blocks_random  (43 layout instances)"><figcaption class="ch"><span class="cn">earbuds</span><span class="ca">Rigid/earbuds/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__earbuds__00002.webp" alt="Rigid/earbuds/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">30–80 g</span> <span class="k">density</span> <span class="v bad">8,131 kg/m³</span></div><div class="cs">sweep_blocks_random  (43 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00007 arrange_largest_number, solve_equation  (82 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00007</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00007.webp" alt="Rigid/number/00007"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">8,034 kg/m³</span></div><div class="cs">arrange_largest_number, solve_equation  (82 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00027 arrange_largest_number, solve_equation  (84 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00027</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00027.webp" alt="Rigid/number/00027"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">8,034 kg/m³</span></div><div class="cs">arrange_largest_number, solve_equation  (84 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00017 arrange_largest_number, solve_equation  (73 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00017</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00017.webp" alt="Rigid/number/00017"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">8,034 kg/m³</span></div><div class="cs">arrange_largest_number, solve_equation  (73 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00037 arrange_largest_number_random  (25 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00037</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00037.webp" alt="Rigid/number/00037"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">8,034 kg/m³</span></div><div class="cs">arrange_largest_number_random  (25 layout instances)</div></figure>
+<figure class="card" data-q="rigid/number/00047 arrange_largest_number_random  (14 layout instances)"><figcaption class="ch"><span class="cn">number</span><span class="ca">Rigid/number/00047</span></figcaption><img loading="lazy" src="img/obj/Rigid__number__00047.webp" alt="Rigid/number/00047"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">5–100 g</span> <span class="k">density</span> <span class="v bad">8,034 kg/m³</span></div><div class="cs">arrange_largest_number_random  (14 layout instances)</div></figure>
+<figure class="card" data-q="rigid/egg/00000 fill_egg_holder  (780 layout instances)"><figcaption class="ch"><span class="cn">egg</span><span class="ca">Rigid/egg/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__egg__00000.webp" alt="Rigid/egg/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">300 g</span> <span class="k">real</span> <span class="v">45–75 g</span> <span class="k">density</span> <span class="v">7,333 kg/m³</span></div><div class="cs">fill_egg_holder  (780 layout instances)</div></figure>
+<figure class="card" data-q="rigid/chessman/00001 play_tic_tac_toe  (900 layout instances)"><figcaption class="ch"><span class="cn">chessman</span><span class="ca">Rigid/chessman/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__chessman__00001.webp" alt="Rigid/chessman/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">10–50 g</span> <span class="k">density</span> <span class="v">7,022 kg/m³</span></div><div class="cs">play_tic_tac_toe  (900 layout instances)</div></figure>
+<figure class="card" data-q="clutter/card/00001 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (178 layout instances)"><figcaption class="ch"><span class="cn">card</span><span class="ca">Clutter/card/00001</span></figcaption><img loading="lazy" src="img/obj/Clutter__card__00001.webp" alt="Clutter/card/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">54.4 g</span> <span class="k">real</span> <span class="v">2–10 g</span> <span class="k">density</span> <span class="v">6,802 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (178 layout instances)</div></figure>
+<figure class="card" data-q="rigid/paper_ball/00001 sweep_blocks_random  (43 layout instances)"><figcaption class="ch"><span class="cn">paper ball</span><span class="ca">Rigid/paper_ball/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__paper_ball__00001.webp" alt="Rigid/paper_ball/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">80 g</span> <span class="k">real</span> <span class="v">2–10 g</span> <span class="k">density</span> <span class="v">6,610 kg/m³</span></div><div class="cs">sweep_blocks_random  (43 layout instances)</div></figure>
+<figure class="card" data-q="rigid/phone/00000 match_and_pick_from_conveyor  (25 layout instances)"><figcaption class="ch"><span class="cn">phone</span><span class="ca">Rigid/phone/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__phone__00000.webp" alt="Rigid/phone/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">500 g</span> <span class="k">real</span> <span class="v">140–250 g</span> <span class="k">density</span> <span class="v">4,960 kg/m³</span></div><div class="cs">match_and_pick_from_conveyor  (25 layout instances)</div></figure>
+<figure class="card" data-q="rigid/paper_ball/00002 sweep_blocks_random  (38 layout instances)"><figcaption class="ch"><span class="cn">paper ball</span><span class="ca">Rigid/paper_ball/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__paper_ball__00002.webp" alt="Rigid/paper_ball/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">80 g</span> <span class="k">real</span> <span class="v">2–10 g</span> <span class="k">density</span> <span class="v">2,625 kg/m³</span></div><div class="cs">sweep_blocks_random  (38 layout instances)</div></figure>
+<figure class="card" data-q="rigid/paper_ball/00000 sweep_blocks_random  (56 layout instances)"><figcaption class="ch"><span class="cn">paper ball</span><span class="ca">Rigid/paper_ball/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__paper_ball__00000.webp" alt="Rigid/paper_ball/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">80 g</span> <span class="k">real</span> <span class="v">2–10 g</span> <span class="k">density</span> <span class="v">1,827 kg/m³</span></div><div class="cs">sweep_blocks_random  (56 layout instances)</div></figure>
+<figure class="card" data-q="clutter/coin/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (164 layout instances)"><figcaption class="ch"><span class="cn">coin</span><span class="ca">Clutter/coin/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__coin__00000.webp" alt="Clutter/coin/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">3–12 g</span> <span class="k">density</span> <span class="v">1,515 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (164 layout instances)</div></figure>
+<figure class="card" data-q="clutter/card/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (164 layout instances)"><figcaption class="ch"><span class="cn">card</span><span class="ca">Clutter/card/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__card__00000.webp" alt="Clutter/card/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">2–10 g</span> <span class="k">density</span> <span class="v">1,415 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (164 layout instances)</div></figure>
+<figure class="card" data-q="rigid/correction_tape/00000 general_pickup, pick_from_conveyor_by_image  (46 layout instances)"><figcaption class="ch"><span class="cn">correction tape</span><span class="ca">Rigid/correction_tape/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__correction_tape__00000.webp" alt="Rigid/correction_tape/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">120 g</span> <span class="k">real</span> <span class="v">10–40 g</span> <span class="k">density</span> <span class="v">967 kg/m³</span></div><div class="cs">general_pickup, pick_from_conveyor_by_image  (46 layout instances)</div></figure>
+<figure class="card" data-q="rigid/thread/00000 general_pickup  (1 layout instances)"><figcaption class="ch"><span class="cn">thread</span><span class="ca">Rigid/thread/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__thread__00000.webp" alt="Rigid/thread/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">500 g</span> <span class="k">real</span> <span class="v">10–50 g</span> <span class="k">density</span> <span class="v">877 kg/m³</span></div><div class="cs">general_pickup  (1 layout instances)</div></figure></div>
+</div></details><details class="s2" id="light" open><summary><h2>Rigid objects that are too light (35)</h2></summary><div class="body">
+<div class="scenes"><figure class="scene"><img loading="lazy" src="img/scene/store_tools_in_toolbox_0.webp" alt="store_tools_in_toolbox_0"><figcaption>store_tools_in_toolbox, seed 0, layout 0</figcaption></figure><figure class="scene"><img loading="lazy" src="img/scene/sweep_blocks_0.webp" alt="sweep_blocks_0"><figcaption>sweep_blocks, seed 0, layout 0</figcaption></figure></div>
+<p>Included if the sim mass is less than half the bottom of the real range.</p>
+<input class="filter" placeholder="Filter by object or task" data-grid="g-light"><div class="grid" id="g-light"><figure class="card" data-q="clutter/baseball_bat/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (183 layout instances)"><figcaption class="ch"><span class="cn">baseball bat</span><span class="ca">Clutter/baseball_bat/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__baseball_bat__00000.webp" alt="Clutter/baseball_bat/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">850 g–1 kg</span> <span class="k">density</span> <span class="v">4,067 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (183 layout instances)</div></figure>
+<figure class="card" data-q="clutter/monitor/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (87 layout instances)"><figcaption class="ch"><span class="cn">monitor</span><span class="ca">Clutter/monitor/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__monitor__00000.webp" alt="Clutter/monitor/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">181 g</span> <span class="k">real</span> <span class="v">3–7 kg</span> <span class="k">density</span> <span class="v">264 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (87 layout instances)</div></figure>
+<figure class="card" data-q="clutter/hammer/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (117 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Clutter/hammer/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__hammer__00000.webp" alt="Clutter/hammer/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">1,155 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (117 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00003 pack_objects_into_box  (27 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00003</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00003.webp" alt="Rigid/hammer/00003"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">2,259 kg/m³</span></div><div class="cs">pack_objects_into_box  (27 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00002 pack_objects_into_box  (39 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00002.webp" alt="Rigid/hammer/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">1,880 kg/m³</span></div><div class="cs">pack_objects_into_box  (39 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00000 pack_objects_into_box  (24 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00000.webp" alt="Rigid/hammer/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">2,430 kg/m³</span></div><div class="cs">pack_objects_into_box  (24 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00001 pack_objects_into_box  (43 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00001.webp" alt="Rigid/hammer/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">1,264 kg/m³</span></div><div class="cs">pack_objects_into_box  (43 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00004 pack_objects_into_box  (32 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00004</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00004.webp" alt="Rigid/hammer/00004"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">1,136 kg/m³</span></div><div class="cs">pack_objects_into_box  (32 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00008 pack_objects_into_box_random  (46 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00008</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00008.webp" alt="Rigid/hammer/00008"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">746 kg/m³</span></div><div class="cs">pack_objects_into_box_random  (46 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00006 pack_objects_into_box_random  (44 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00006</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00006.webp" alt="Rigid/hammer/00006"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">1,942 kg/m³</span></div><div class="cs">pack_objects_into_box_random  (44 layout instances)</div></figure>
+<figure class="card" data-q="rigid/hammer/00005 store_tools_in_toolbox  (165 layout instances)"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00005</span></figcaption><img loading="lazy" src="img/obj/Rigid__hammer__00005.webp" alt="Rigid/hammer/00005"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">300–800 g</span> <span class="k">density</span> <span class="v">913 kg/m³</span></div><div class="cs">store_tools_in_toolbox  (165 layout instances)</div></figure>
+<figure class="card" data-q="clutter/graphics_card/00001 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (65 layout instances)"><figcaption class="ch"><span class="cn">graphics card</span><span class="ca">Clutter/graphics_card/00001</span></figcaption><img loading="lazy" src="img/obj/Clutter__graphics_card__00001.webp" alt="Clutter/graphics_card/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">500 g–2 kg</span> <span class="k">density</span> <span class="v">125 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (65 layout instances)</div></figure>
+<figure class="card" data-q="clutter/graphics_card/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +7  (27 layout instances)"><figcaption class="ch"><span class="cn">graphics card</span><span class="ca">Clutter/graphics_card/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__graphics_card__00000.webp" alt="Clutter/graphics_card/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">500 g–2 kg</span> <span class="k">density</span> <span class="v">41 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +7  (27 layout instances)</div></figure>
+<figure class="card" data-q="clutter/book_shelf/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (143 layout instances)"><figcaption class="ch"><span class="cn">book shelf</span><span class="ca">Clutter/book_shelf/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__book_shelf__00000.webp" alt="Clutter/book_shelf/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">61.8 g</span> <span class="k">real</span> <span class="v">300 g–3 kg</span> <span class="k">density</span> <span class="v">635 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (143 layout instances)</div></figure>
+<figure class="card" data-q="clutter/oscilloscope/00000 arrange_largest_number_random, fold_clothes_random, hang_mugs_random +7  (46 layout instances)"><figcaption class="ch"><span class="cn">oscilloscope</span><span class="ca">Clutter/oscilloscope/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__oscilloscope__00000.webp" alt="Clutter/oscilloscope/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">500 g</span> <span class="k">real</span> <span class="v">2–8 kg</span> <span class="k">density</span> <span class="v">149 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, hang_mugs_random +7  (46 layout instances)</div></figure>
+<figure class="card" data-q="clutter/audio/00002 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (143 layout instances)"><figcaption class="ch"><span class="cn">audio</span><span class="ca">Clutter/audio/00002</span></figcaption><img loading="lazy" src="img/obj/Clutter__audio__00002.webp" alt="Clutter/audio/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">200 g–1.5 kg</span> <span class="k">density</span> <span class="v">1,501 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (143 layout instances)</div></figure>
+<figure class="card" data-q="clutter/game_machine/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (125 layout instances)"><figcaption class="ch"><span class="cn">game machine</span><span class="ca">Clutter/game_machine/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__game_machine__00000.webp" alt="Clutter/game_machine/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">200–500 g</span> <span class="k">density</span> <span class="v">161 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (125 layout instances)</div></figure>
+<figure class="card" data-q="clutter/earth_globe/00000 arrange_largest_number_random, fold_clothes_random, hang_mugs_random +7  (24 layout instances)"><figcaption class="ch"><span class="cn">earth globe</span><span class="ca">Clutter/earth_globe/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__earth_globe__00000.webp" alt="Clutter/earth_globe/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">200 g–1.5 kg</span> <span class="k">density</span> <span class="v">21 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, hang_mugs_random +7  (24 layout instances)</div></figure>
+<figure class="card" data-q="rigid/game_machine/00000 match_and_pick_from_conveyor  (119 layout instances)"><figcaption class="ch"><span class="cn">game machine</span><span class="ca">Rigid/game_machine/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__game_machine__00000.webp" alt="Rigid/game_machine/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">200–500 g</span> <span class="k">density</span> <span class="v">1,134 kg/m³</span></div><div class="cs">match_and_pick_from_conveyor  (119 layout instances)</div></figure>
+<figure class="card" data-q="rigid/shoe/00003 pack_objects_into_box  (14 layout instances)"><figcaption class="ch"><span class="cn">shoe</span><span class="ca">Rigid/shoe/00003</span></figcaption><img loading="lazy" src="img/obj/Rigid__shoe__00003.webp" alt="Rigid/shoe/00003"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">200–600 g</span> <span class="k">density</span> <span class="v">181 kg/m³</span></div><div class="cs">pack_objects_into_box  (14 layout instances)</div></figure>
+<figure class="card" data-q="rigid/broom/00000 sweep_blocks, sweep_blocks_random  (255 layout instances)"><figcaption class="ch"><span class="cn">broom</span><span class="ca">Rigid/broom/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__broom__00000.webp" alt="Rigid/broom/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">50 g</span> <span class="k">real</span> <span class="v">200–600 g</span> <span class="k">density</span> <span class="v">319 kg/m³</span></div><div class="cs">sweep_blocks, sweep_blocks_random  (255 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wine_bottle/00002 pour_by_language  (165 layout instances)"><figcaption class="ch"><span class="cn">wine bottle</span><span class="ca">Rigid/wine_bottle/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__wine_bottle__00002.webp" alt="Rigid/wine_bottle/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.5 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_by_language  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wine_bottle/00000 pour_by_language  (165 layout instances)"><figcaption class="ch"><span class="cn">wine bottle</span><span class="ca">Rigid/wine_bottle/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__wine_bottle__00000.webp" alt="Rigid/wine_bottle/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.5 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_by_language  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wine_bottle/00001 pour_by_language  (165 layout instances)"><figcaption class="ch"><span class="cn">wine bottle</span><span class="ca">Rigid/wine_bottle/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__wine_bottle__00001.webp" alt="Rigid/wine_bottle/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.5 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_by_language  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wuliangye/00000 pour_liquid_into_cup  (165 layout instances)"><figcaption class="ch"><span class="cn">wuliangye</span><span class="ca">Rigid/wuliangye/00000</span></figcaption><img loading="lazy" src="img/obj/Rigid__wuliangye__00000.webp" alt="Rigid/wuliangye/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.2 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_liquid_into_cup  (165 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wuliangye/00002 pour_liquid_into_cup_random  (26 layout instances)"><figcaption class="ch"><span class="cn">wuliangye</span><span class="ca">Rigid/wuliangye/00002</span></figcaption><img loading="lazy" src="img/obj/Rigid__wuliangye__00002.webp" alt="Rigid/wuliangye/00002"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.2 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_liquid_into_cup_random  (26 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wuliangye/00003 pour_liquid_into_cup_random  (33 layout instances)"><figcaption class="ch"><span class="cn">wuliangye</span><span class="ca">Rigid/wuliangye/00003</span></figcaption><img loading="lazy" src="img/obj/Rigid__wuliangye__00003.webp" alt="Rigid/wuliangye/00003"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.2 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_liquid_into_cup_random  (33 layout instances)</div></figure>
+<figure class="card" data-q="rigid/wuliangye/00001 pour_liquid_into_cup_random  (31 layout instances)"><figcaption class="ch"><span class="cn">wuliangye</span><span class="ca">Rigid/wuliangye/00001</span></figcaption><img loading="lazy" src="img/obj/Rigid__wuliangye__00001.webp" alt="Rigid/wuliangye/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">150 g</span> <span class="k">real</span> <span class="v">500 g–1.2 kg</span> <span class="k">density</span> <span class="v">727 kg/m³</span></div><div class="cs">pour_liquid_into_cup_random  (31 layout instances)</div></figure>
+<figure class="card" data-q="clutter/cereal/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (119 layout instances)"><figcaption class="ch"><span class="cn">cereal</span><span class="ca">Clutter/cereal/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__cereal__00000.webp" alt="Clutter/cereal/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">100 g</span> <span class="k">real</span> <span class="v">300–600 g</span> <span class="k">density</span> <span class="v">80 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (119 layout instances)</div></figure>
+<figure class="card" data-q="clutter/kettle/00001 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (53 layout instances)"><figcaption class="ch"><span class="cn">kettle</span><span class="ca">Clutter/kettle/00001</span></figcaption><img loading="lazy" src="img/obj/Clutter__kettle__00001.webp" alt="Clutter/kettle/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">300 g</span> <span class="k">real</span> <span class="v">800 g–1.5 kg</span> <span class="k">density</span> <span class="v">206 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (53 layout instances)</div></figure>
+<figure class="card" data-q="clutter/kettle/00000 arrange_largest_number_random, fold_clothes_random, hang_mugs_random +7  (41 layout instances)"><figcaption class="ch"><span class="cn">kettle</span><span class="ca">Clutter/kettle/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__kettle__00000.webp" alt="Clutter/kettle/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">300 g</span> <span class="k">real</span> <span class="v">800 g–1.5 kg</span> <span class="k">density</span> <span class="v">186 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, hang_mugs_random +7  (41 layout instances)</div></figure>
+<figure class="card" data-q="clutter/body_lotion/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (100 layout instances)"><figcaption class="ch"><span class="cn">body lotion</span><span class="ca">Clutter/body_lotion/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__body_lotion__00000.webp" alt="Clutter/body_lotion/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">80 g</span> <span class="k">real</span> <span class="v">200–500 g</span> <span class="k">density</span> <span class="v">354 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (100 layout instances)</div></figure>
+<figure class="card" data-q="rigid/mug/00006 hang_mugs  (20 layout instances)"><figcaption class="ch"><span class="cn">mug</span><span class="ca">Rigid/mug/00006</span></figcaption><img loading="lazy" src="img/obj/Rigid__mug__00006.webp" alt="Rigid/mug/00006"><div class="cl"><span class="k">sim</span> <span class="v bad">120 g</span> <span class="k">real</span> <span class="v">250–450 g</span> <span class="k">density</span> <span class="v">1,441 kg/m³</span></div><div class="cs">hang_mugs  (20 layout instances)</div></figure>
+<figure class="card" data-q="clutter/scale/00000 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (61 layout instances)"><figcaption class="ch"><span class="cn">scale</span><span class="ca">Clutter/scale/00000</span></figcaption><img loading="lazy" src="img/obj/Clutter__scale__00000.webp" alt="Clutter/scale/00000"><div class="cl"><span class="k">sim</span> <span class="v bad">250 g</span> <span class="k">real</span> <span class="v">500 g–2 kg</span> <span class="k">density</span> <span class="v">289 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (61 layout instances)</div></figure>
+<figure class="card" data-q="clutter/scale/00001 arrange_largest_number_random, fold_clothes_random, general_pickup +8  (102 layout instances)"><figcaption class="ch"><span class="cn">scale</span><span class="ca">Clutter/scale/00001</span></figcaption><img loading="lazy" src="img/obj/Clutter__scale__00001.webp" alt="Clutter/scale/00001"><div class="cl"><span class="k">sim</span> <span class="v bad">250 g</span> <span class="k">real</span> <span class="v">500 g–2 kg</span> <span class="k">density</span> <span class="v">725 kg/m³</span></div><div class="cs">arrange_largest_number_random, fold_clothes_random, general_pickup +8  (102 layout instances)</div></figure></div>
+</div></details><details class="s2" id="clamp" open><summary><h2>Mass clamp and placeholder value</h2></summary><div class="body">
+<svg class="chart" viewBox="0 0 1180 300" role="img">
+<rect x="51.0" y="40.0" width="28.0" height="210.0" class="bar hot"><title>0.05 kg: 169 assets</title></rect>
+<text x="65.0" y="34.0" class="tick" text-anchor="middle">169</text>
+<text x="65.0" y="268.0" class="tick" text-anchor="middle">0.05</text>
+<rect x="81.0" y="243.8" width="28.0" height="6.2" class="bar"><title>0.0512 kg: 5 assets</title></rect>
+<rect x="111.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0513 kg: 1 assets</title></rect>
+<text x="125.0" y="268.0" class="tick" text-anchor="middle">0.0513</text>
+<rect x="141.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0517 kg: 1 assets</title></rect>
+<rect x="171.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0533 kg: 1 assets</title></rect>
+<text x="185.0" y="268.0" class="tick" text-anchor="middle">0.0533</text>
+<rect x="201.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0536 kg: 1 assets</title></rect>
+<rect x="231.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0544 kg: 1 assets</title></rect>
+<text x="245.0" y="268.0" class="tick" text-anchor="middle">0.0544</text>
+<rect x="261.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0562 kg: 1 assets</title></rect>
+<rect x="291.0" y="232.6" width="28.0" height="17.4" class="bar"><title>0.06 kg: 14 assets</title></rect>
+<text x="305.0" y="268.0" class="tick" text-anchor="middle">0.06</text>
+<rect x="321.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0618 kg: 1 assets</title></rect>
+<rect x="351.0" y="243.8" width="28.0" height="6.2" class="bar"><title>0.07 kg: 5 assets</title></rect>
+<text x="365.0" y="268.0" class="tick" text-anchor="middle">0.07</text>
+<rect x="381.0" y="206.5" width="28.0" height="43.5" class="bar"><title>0.08 kg: 35 assets</title></rect>
+<text x="395.0" y="200.5" class="tick" text-anchor="middle">35</text>
+<rect x="411.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.085 kg: 1 assets</title></rect>
+<text x="425.0" y="268.0" class="tick" text-anchor="middle">0.085</text>
+<rect x="441.0" y="241.3" width="28.0" height="8.7" class="bar"><title>0.09 kg: 7 assets</title></rect>
+<rect x="471.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.0991 kg: 1 assets</title></rect>
+<text x="485.0" y="268.0" class="tick" text-anchor="middle">0.0991</text>
+<rect x="501.0" y="144.4" width="28.0" height="105.6" class="bar"><title>0.1 kg: 85 assets</title></rect>
+<text x="515.0" y="138.4" class="tick" text-anchor="middle">85</text>
+<rect x="531.0" y="226.4" width="28.0" height="23.6" class="bar"><title>0.12 kg: 19 assets</title></rect>
+<text x="545.0" y="220.4" class="tick" text-anchor="middle">19</text>
+<text x="545.0" y="268.0" class="tick" text-anchor="middle">0.12</text>
+<rect x="561.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.127 kg: 1 assets</title></rect>
+<rect x="591.0" y="230.1" width="28.0" height="19.9" class="bar"><title>0.143 kg: 16 assets</title></rect>
+<text x="605.0" y="224.1" class="tick" text-anchor="middle">16</text>
+<text x="605.0" y="268.0" class="tick" text-anchor="middle">0.143</text>
+<rect x="621.0" y="200.3" width="28.0" height="49.7" class="bar"><title>0.15 kg: 40 assets</title></rect>
+<text x="635.0" y="194.3" class="tick" text-anchor="middle">40</text>
+<rect x="651.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.158 kg: 1 assets</title></rect>
+<text x="665.0" y="268.0" class="tick" text-anchor="middle">0.158</text>
+<rect x="681.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.164 kg: 1 assets</title></rect>
+<rect x="711.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.18 kg: 1 assets</title></rect>
+<text x="725.0" y="268.0" class="tick" text-anchor="middle">0.18</text>
+<rect x="741.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.181 kg: 1 assets</title></rect>
+<rect x="771.0" y="247.5" width="28.0" height="2.5" class="bar"><title>0.19 kg: 2 assets</title></rect>
+<text x="785.0" y="268.0" class="tick" text-anchor="middle">0.19</text>
+<rect x="801.0" y="209.0" width="28.0" height="41.0" class="bar"><title>0.2 kg: 33 assets</title></rect>
+<text x="815.0" y="203.0" class="tick" text-anchor="middle">33</text>
+<rect x="831.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.21 kg: 1 assets</title></rect>
+<text x="845.0" y="268.0" class="tick" text-anchor="middle">0.21</text>
+<rect x="861.0" y="225.1" width="28.0" height="24.9" class="bar"><title>0.22 kg: 20 assets</title></rect>
+<text x="875.0" y="219.1" class="tick" text-anchor="middle">20</text>
+<rect x="891.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.222 kg: 1 assets</title></rect>
+<text x="905.0" y="268.0" class="tick" text-anchor="middle">0.222</text>
+<rect x="921.0" y="200.3" width="28.0" height="49.7" class="bar"><title>0.25 kg: 40 assets</title></rect>
+<text x="935.0" y="194.3" class="tick" text-anchor="middle">40</text>
+<rect x="951.0" y="248.8" width="28.0" height="1.2" class="bar"><title>0.269 kg: 1 assets</title></rect>
+<text x="965.0" y="268.0" class="tick" text-anchor="middle">0.269</text>
+<rect x="981.0" y="247.5" width="28.0" height="2.5" class="bar"><title>0.28 kg: 2 assets</title></rect>
+<rect x="1011.0" y="237.6" width="28.0" height="12.4" class="bar"><title>0.3 kg: 10 assets</title></rect>
+<text x="1025.0" y="268.0" class="tick" text-anchor="middle">0.3</text>
+<rect x="1041.0" y="228.9" width="28.0" height="21.1" class="bar"><title>0.32 kg: 17 assets</title></rect>
+<text x="1055.0" y="222.9" class="tick" text-anchor="middle">17</text>
+<rect x="1071.0" y="197.8" width="28.0" height="52.2" class="bar"><title>0.35 kg: 42 assets</title></rect>
+<text x="1085.0" y="191.8" class="tick" text-anchor="middle">42</text>
+<text x="1085.0" y="268.0" class="tick" text-anchor="middle">0.35</text>
+<rect x="1101.0" y="205.3" width="28.0" height="44.7" class="bar"><title>0.45 kg: 36 assets</title></rect>
+<text x="1115.0" y="199.3" class="tick" text-anchor="middle">36</text>
+<rect x="1131.0" y="211.5" width="28.0" height="38.5" class="bar hot"><title>0.5 kg: 31 assets</title></rect>
+<text x="1145.0" y="205.5" class="tick" text-anchor="middle">31</text>
+<text x="1145.0" y="268.0" class="tick" text-anchor="middle">0.5</text>
+<text x="50" y="292" class="tick">mass in kg (one bar per distinct value); bar height = number of rigid assets</text>
+</svg>
+<ul>
+<li>No dynamic object can weigh more than 0.5 kg. 31 of 645 rigid assets sit exactly at the cap.</li>
+<li>0.05 kg is the most common value: 169 of 645 assets, including coins, cards, pens, hammers, a baseball bat and a broom.</li>
+<li>Current main clamps to the range 0.05 to 0.5 kg.</li>
+</ul>
+<div class="codet">env/scene_manager/objects/rigid.py:65, 206 (f57e163)</div><pre><code>self.mass = min(self.physics_config.get(&quot;mass&quot;, 0.5), 0.5)
+...
+if self.mass &lt;= 0:
+    self.mass = 0.05
+self.set_mass(self.mass)</code></pre>
+</div></details><details class="s2" id="density" open><summary><h2>Density of every rigid object</h2></summary><div class="body">
+<p>Each dot is one of the 645 rigid assets used in the eval layouts. Density is the mass PhysX uses divided by the collision volume PhysX computes (from a second pass with density 1000). 41 assets are denser than steel.</p>
+<svg class="chart" viewBox="0 0 1180 380" role="img">
+<line x1="423.0" y1="24" x2="423.0" y2="340" class="matline"/>
+<text x="423.0" y="18" class="mat" text-anchor="middle">cork 240</text>
+<line x1="595.0" y1="42" x2="595.0" y2="340" class="matline"/>
+<text x="595.0" y="36" class="mat" text-anchor="middle">water 1,000</text>
+<line x1="714.7" y1="24" x2="714.7" y2="340" class="matline"/>
+<text x="714.7" y="18" class="mat" text-anchor="middle">aluminium 2,700</text>
+<line x1="843.3" y1="42" x2="843.3" y2="340" class="matline"/>
+<text x="843.3" y="36" class="mat" text-anchor="middle">steel 7,850</text>
+<line x1="887.7" y1="24" x2="887.7" y2="340" class="matline"/>
+<text x="887.7" y="18" class="mat" text-anchor="middle">lead 11,340</text>
+<line x1="970.7" y1="42" x2="970.7" y2="340" class="matline"/>
+<text x="970.7" y="36" class="mat" text-anchor="middle">osmium 22,590</text>
+<text x="40.0" y="366" class="tick" text-anchor="middle">10 kg/m³</text>
+<text x="317.5" y="366" class="tick" text-anchor="middle">100 kg/m³</text>
+<text x="595.0" y="366" class="tick" text-anchor="middle">1,000 kg/m³</text>
+<text x="872.5" y="366" class="tick" text-anchor="middle">10,000 kg/m³</text>
+<text x="1150.0" y="366" class="tick" text-anchor="middle">100,000 kg/m³</text>
+<circle cx="477.1" cy="82.3" r="3.4" class="dot"><title>Rigid/triangular_prism/00000 376 kg/m³</title></circle>
+<circle cx="613.5" cy="121.6" r="3.4" class="dot"><title>Rigid/cube/00000 1,166 kg/m³</title></circle>
+<circle cx="827.7" cy="268.3" r="3.4" class="dot"><title>Rigid/number/00002 6,896 kg/m³</title></circle>
+<circle cx="800.0" cy="211.4" r="3.4" class="dot"><title>Rigid/number/00008 5,479 kg/m³</title></circle>
+<circle cx="846.1" cy="84.5" r="3.4" class="dot hot"><title>Rigid/number/00007 8,034 kg/m³</title></circle>
+<circle cx="819.8" cy="172.6" r="3.4" class="dot"><title>Rigid/number/00000 6,456 kg/m³</title></circle>
+<circle cx="810.0" cy="184.6" r="3.4" class="dot"><title>Rigid/number/00021 5,954 kg/m³</title></circle>
+<circle cx="762.6" cy="101.5" r="3.4" class="dot"><title>Rigid/number/00027 4,017 kg/m³</title></circle>
+<circle cx="736.2" cy="251.0" r="3.4" class="dot"><title>Rigid/number/00020 3,228 kg/m³</title></circle>
+<circle cx="737.7" cy="89.6" r="3.4" class="dot"><title>Rigid/number/00023 3,267 kg/m³</title></circle>
+<circle cx="821.2" cy="161.7" r="3.4" class="dot"><title>Rigid/number/00003 6,534 kg/m³</title></circle>
+<circle cx="816.6" cy="194.4" r="3.4" class="dot"><title>Rigid/number/00005 6,287 kg/m³</title></circle>
+<circle cx="803.7" cy="172.0" r="3.4" class="dot"><title>Rigid/number/00026 5,648 kg/m³</title></circle>
+<circle cx="829.2" cy="212.6" r="3.4" class="dot"><title>Rigid/number/00024 6,980 kg/m³</title></circle>
+<circle cx="827.7" cy="251.8" r="3.4" class="dot"><title>Rigid/number/00022 6,896 kg/m³</title></circle>
+<circle cx="846.1" cy="308.6" r="3.4" class="dot hot"><title>Rigid/number/00027 8,034 kg/m³</title></circle>
+<circle cx="805.9" cy="133.9" r="3.4" class="dot"><title>Rigid/number/00029 5,754 kg/m³</title></circle>
+<circle cx="821.2" cy="228.6" r="3.4" class="dot"><title>Rigid/number/00023 6,534 kg/m³</title></circle>
+<circle cx="819.8" cy="241.0" r="3.4" class="dot"><title>Rigid/number/00020 6,456 kg/m³</title></circle>
+<circle cx="829.2" cy="136.1" r="3.4" class="dot"><title>Rigid/number/00004 6,980 kg/m³</title></circle>
+<circle cx="803.7" cy="60.4" r="3.4" class="dot"><title>Rigid/number/00006 5,648 kg/m³</title></circle>
+<circle cx="805.9" cy="313.1" r="3.4" class="dot"><title>Rigid/number/00009 5,754 kg/m³</title></circle>
+<circle cx="893.6" cy="137.6" r="3.4" class="dot hot"><title>Rigid/number/00001 11,909 kg/m³</title></circle>
+<circle cx="893.6" cy="141.6" r="3.4" class="dot hot"><title>Rigid/number/00011 11,909 kg/m³</title></circle>
+<circle cx="821.2" cy="291.8" r="3.4" class="dot"><title>Rigid/number/00013 6,534 kg/m³</title></circle>
+<circle cx="805.9" cy="212.1" r="3.4" class="dot"><title>Rigid/number/00019 5,754 kg/m³</title></circle>
+<circle cx="816.6" cy="182.5" r="3.4" class="dot"><title>Rigid/number/00015 6,287 kg/m³</title></circle>
+<circle cx="816.6" cy="261.1" r="3.4" class="dot"><title>Rigid/number/00025 6,287 kg/m³</title></circle>
+<circle cx="893.6" cy="67.9" r="3.4" class="dot hot"><title>Rigid/number/00021 11,909 kg/m³</title></circle>
+<circle cx="800.0" cy="243.8" r="3.4" class="dot"><title>Rigid/number/00028 5,479 kg/m³</title></circle>
+<circle cx="827.7" cy="157.3" r="3.4" class="dot"><title>Rigid/number/00012 6,896 kg/m³</title></circle>
+<circle cx="803.7" cy="83.6" r="3.4" class="dot"><title>Rigid/number/00016 5,648 kg/m³</title></circle>
+<circle cx="846.1" cy="231.7" r="3.4" class="dot hot"><title>Rigid/number/00017 8,034 kg/m³</title></circle>
+<circle cx="800.0" cy="302.2" r="3.4" class="dot"><title>Rigid/number/00018 5,479 kg/m³</title></circle>
+<circle cx="829.2" cy="113.9" r="3.4" class="dot"><title>Rigid/number/00014 6,980 kg/m³</title></circle>
+<circle cx="803.7" cy="223.8" r="3.4" class="dot"><title>Rigid/number/00046 5,648 kg/m³</title></circle>
+<circle cx="821.2" cy="137.5" r="3.4" class="dot"><title>Rigid/number/00043 6,534 kg/m³</title></circle>
+<circle cx="816.6" cy="252.9" r="3.4" class="dot"><title>Rigid/number/00045 6,287 kg/m³</title></circle>
+<circle cx="827.7" cy="247.8" r="3.4" class="dot"><title>Rigid/number/00042 6,896 kg/m³</title></circle>
+<circle cx="412.0" cy="116.9" r="3.4" class="dot"><title>Clutter/pokeball/00007 219 kg/m³</title></circle>
+<circle cx="605.2" cy="275.8" r="3.4" class="dot"><title>Clutter/phone_stand/00001 1,088 kg/m³</title></circle>
+<circle cx="359.8" cy="231.0" r="3.4" class="dot"><title>Clutter/box/00001 142 kg/m³</title></circle>
+<circle cx="612.3" cy="237.5" r="3.4" class="dot"><title>Clutter/hammer/00000 1,155 kg/m³</title></circle>
+<circle cx="604.1" cy="273.2" r="3.4" class="dot"><title>Clutter/cap/00000 1,078 kg/m³</title></circle>
+<circle cx="385.0" cy="171.4" r="3.4" class="dot"><title>Clutter/keyboard/00000 175 kg/m³</title></circle>
+<circle cx="359.7" cy="257.3" r="3.4" class="dot"><title>Clutter/french_fries/00000 142 kg/m³</title></circle>
+<circle cx="443.2" cy="288.4" r="3.4" class="dot"><title>Clutter/house/00001 284 kg/m³</title></circle>
+<circle cx="495.9" cy="86.6" r="3.4" class="dot"><title>Clutter/ice_cream/00000 439 kg/m³</title></circle>
+<circle cx="728.6" cy="280.9" r="3.4" class="dot"><title>Clutter/darts_board/00000 3,031 kg/m³</title></circle>
+<circle cx="715.7" cy="162.4" r="3.4" class="dot"><title>Clutter/book/00004 2,722 kg/m³</title></circle>
+<circle cx="740.1" cy="184.7" r="3.4" class="dot"><title>Clutter/sculpture/00000 3,335 kg/m³</title></circle>
+<circle cx="772.0" cy="98.0" r="3.4" class="dot"><title>Clutter/garage/00016 4,345 kg/m³</title></circle>
+<circle cx="404.9" cy="241.6" r="3.4" class="dot"><title>Clutter/toy_car/00001 207 kg/m³</title></circle>
+<circle cx="441.3" cy="135.9" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00008 279 kg/m³</title></circle>
+<circle cx="571.8" cy="286.5" r="3.4" class="dot"><title>Clutter/stapler/00000 825 kg/m³</title></circle>
+<circle cx="575.9" cy="131.6" r="3.4" class="dot"><title>Clutter/bridge/00000 853 kg/m³</title></circle>
+<circle cx="643.9" cy="206.1" r="3.4" class="dot"><title>Clutter/audio/00002 1,501 kg/m³</title></circle>
+<circle cx="756.9" cy="163.9" r="3.4" class="dot"><title>Clutter/dice/00000 3,833 kg/m³</title></circle>
+<circle cx="998.1" cy="219.4" r="3.4" class="dot hot"><title>Clutter/racket/00000 28,364 kg/m³</title></circle>
+<circle cx="893.6" cy="111.1" r="3.4" class="dot hot"><title>Rigid/number/00041 11,909 kg/m³</title></circle>
+<circle cx="800.0" cy="106.9" r="3.4" class="dot"><title>Rigid/number/00048 5,479 kg/m³</title></circle>
+<circle cx="429.2" cy="254.2" r="3.4" class="dot"><title>Clutter/cake/00000 253 kg/m³</title></circle>
+<circle cx="626.9" cy="255.6" r="3.4" class="dot"><title>Clutter/phone_stand/00000 1,303 kg/m³</title></circle>
+<circle cx="725.0" cy="207.4" r="3.4" class="dot"><title>Clutter/plate/00001 2,940 kg/m³</title></circle>
+<circle cx="564.5" cy="299.5" r="3.4" class="dot"><title>Clutter/garage/00002 777 kg/m³</title></circle>
+<circle cx="464.0" cy="113.5" r="3.4" class="dot"><title>Clutter/racket/00002 337 kg/m³</title></circle>
+<circle cx="474.8" cy="281.2" r="3.4" class="dot"><title>Clutter/tissue/00001 369 kg/m³</title></circle>
+<circle cx="546.4" cy="103.9" r="3.4" class="dot"><title>Clutter/walkie_talkie/00000 668 kg/m³</title></circle>
+<circle cx="415.7" cy="310.7" r="3.4" class="dot"><title>Clutter/pokeball/00004 226 kg/m³</title></circle>
+<circle cx="441.3" cy="222.2" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00000 279 kg/m³</title></circle>
+<circle cx="643.0" cy="217.8" r="3.4" class="dot"><title>Clutter/stapler/00002 1,490 kg/m³</title></circle>
+<circle cx="672.0" cy="312.3" r="3.4" class="dot"><title>Clutter/pen/00002 1,895 kg/m³</title></circle>
+<circle cx="457.7" cy="264.6" r="3.4" class="dot"><title>Clutter/comb/00000 320 kg/m³</title></circle>
+<circle cx="614.5" cy="265.4" r="3.4" class="dot"><title>Clutter/gamepad/00000 1,176 kg/m³</title></circle>
+<circle cx="661.7" cy="74.1" r="3.4" class="dot"><title>Clutter/microscope/00000 1,739 kg/m³</title></circle>
+<circle cx="636.9" cy="156.0" r="3.4" class="dot"><title>Clutter/card/00000 1,415 kg/m³</title></circle>
+<circle cx="624.2" cy="82.1" r="3.4" class="dot"><title>Clutter/glasses/00000 1,274 kg/m³</title></circle>
+<circle cx="438.3" cy="110.3" r="3.4" class="dot"><title>Clutter/house/00002 272 kg/m³</title></circle>
+<circle cx="805.9" cy="115.6" r="3.4" class="dot"><title>Rigid/number/00049 5,754 kg/m³</title></circle>
+<circle cx="612.2" cy="283.2" r="3.4" class="dot"><title>Clutter/can/00000 1,154 kg/m³</title></circle>
+<circle cx="379.3" cy="93.0" r="3.4" class="dot"><title>Clutter/garage/00004 167 kg/m³</title></circle>
+<circle cx="813.4" cy="137.2" r="3.4" class="dot"><title>Clutter/wrench/00000 6,122 kg/m³</title></circle>
+<circle cx="490.2" cy="188.1" r="3.4" class="dot"><title>Clutter/toothpaste/00001 419 kg/m³</title></circle>
+<circle cx="674.0" cy="280.9" r="3.4" class="dot"><title>Clutter/box/00002 1,926 kg/m³</title></circle>
+<circle cx="826.1" cy="311.0" r="3.4" class="dot"><title>Clutter/card/00001 6,802 kg/m³</title></circle>
+<circle cx="508.9" cy="244.1" r="3.4" class="dot"><title>Clutter/nvlink/00000 490 kg/m³</title></circle>
+<circle cx="579.6" cy="115.6" r="3.4" class="dot"><title>Clutter/cup/00003 880 kg/m³</title></circle>
+<circle cx="540.6" cy="201.7" r="3.4" class="dot"><title>Clutter/puzzle_pieces/00000 637 kg/m³</title></circle>
+<circle cx="589.5" cy="243.5" r="3.4" class="dot"><title>Clutter/helmets/00001 955 kg/m³</title></circle>
+<circle cx="407.1" cy="73.5" r="3.4" class="dot"><title>Clutter/pokeball/00006 210 kg/m³</title></circle>
+<circle cx="921.7" cy="236.8" r="3.4" class="dot hot"><title>Clutter/plane/00000 15,039 kg/m³</title></circle>
+<circle cx="441.3" cy="155.8" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00007 279 kg/m³</title></circle>
+<circle cx="292.8" cy="213.3" r="3.4" class="dot"><title>Clutter/money_stack/00000 81 kg/m³</title></circle>
+<circle cx="689.6" cy="234.1" r="3.4" class="dot"><title>Clutter/racket/00003 2,192 kg/m³</title></circle>
+<circle cx="627.5" cy="234.0" r="3.4" class="dot"><title>Clutter/screwdriver/00000 1,309 kg/m³</title></circle>
+<circle cx="803.7" cy="196.0" r="3.4" class="dot"><title>Rigid/number/00036 5,648 kg/m³</title></circle>
+<circle cx="800.0" cy="204.2" r="3.4" class="dot"><title>Rigid/number/00038 5,479 kg/m³</title></circle>
+<circle cx="846.1" cy="111.5" r="3.4" class="dot hot"><title>Rigid/number/00037 8,034 kg/m³</title></circle>
+<circle cx="823.8" cy="188.7" r="3.4" class="dot"><title>Rigid/number/00039 6,673 kg/m³</title></circle>
+<circle cx="816.6" cy="92.6" r="3.4" class="dot"><title>Rigid/number/00035 6,287 kg/m³</title></circle>
+<circle cx="400.4" cy="185.0" r="3.4" class="dot"><title>Clutter/pokeball/00003 199 kg/m³</title></circle>
+<circle cx="441.3" cy="199.4" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00006 279 kg/m³</title></circle>
+<circle cx="543.3" cy="261.3" r="3.4" class="dot"><title>Clutter/toy/00001 651 kg/m³</title></circle>
+<circle cx="665.5" cy="162.4" r="3.4" class="dot"><title>Clutter/garage/00001 1,795 kg/m³</title></circle>
+<circle cx="390.4" cy="65.1" r="3.4" class="dot"><title>Clutter/mask/00000 183 kg/m³</title></circle>
+<circle cx="394.5" cy="197.2" r="3.4" class="dot"><title>Clutter/magic_potion/00000 189 kg/m³</title></circle>
+<circle cx="771.1" cy="113.4" r="3.4" class="dot"><title>Clutter/pen/00001 4,312 kg/m³</title></circle>
+<circle cx="445.5" cy="252.7" r="3.4" class="dot"><title>Clutter/shampoo/00000 289 kg/m³</title></circle>
+<circle cx="492.1" cy="161.1" r="3.4" class="dot"><title>Clutter/notes_holder/00000 426 kg/m³</title></circle>
+<circle cx="616.2" cy="158.9" r="3.4" class="dot"><title>Clutter/toy_car/00000 1,192 kg/m³</title></circle>
+<circle cx="773.8" cy="296.5" r="3.4" class="dot"><title>Clutter/eraser/00000 4,410 kg/m³</title></circle>
+<circle cx="645.1" cy="162.2" r="3.4" class="dot"><title>Clutter/coin/00000 1,515 kg/m³</title></circle>
+<circle cx="764.1" cy="150.7" r="3.4" class="dot"><title>Clutter/baseball_bat/00000 4,067 kg/m³</title></circle>
+<circle cx="522.9" cy="150.5" r="3.4" class="dot"><title>Clutter/stapler/00004 550 kg/m³</title></circle>
+<circle cx="502.4" cy="185.0" r="3.4" class="dot"><title>Clutter/tissue/00002 464 kg/m³</title></circle>
+<circle cx="829.2" cy="84.3" r="3.4" class="dot"><title>Rigid/number/00044 6,980 kg/m³</title></circle>
+<circle cx="846.1" cy="202.2" r="3.4" class="dot hot"><title>Rigid/number/00047 8,034 kg/m³</title></circle>
+<circle cx="609.9" cy="299.6" r="3.4" class="dot"><title>Clutter/toy_plane/00001 1,132 kg/m³</title></circle>
+<circle cx="504.4" cy="206.4" r="3.4" class="dot"><title>Clutter/book/00001 471 kg/m³</title></circle>
+<circle cx="374.7" cy="253.4" r="3.4" class="dot"><title>Clutter/game_machine/00000 161 kg/m³</title></circle>
+<circle cx="620.1" cy="306.3" r="3.4" class="dot"><title>Clutter/trophy/00001 1,232 kg/m³</title></circle>
+<circle cx="463.4" cy="279.0" r="3.4" class="dot"><title>Clutter/garage/00005 336 kg/m³</title></circle>
+<circle cx="447.2" cy="253.4" r="3.4" class="dot"><title>Clutter/piano/00000 293 kg/m³</title></circle>
+<circle cx="626.8" cy="271.4" r="3.4" class="dot"><title>Clutter/chocolate/00000 1,302 kg/m³</title></circle>
+<circle cx="603.1" cy="273.2" r="3.4" class="dot"><title>Clutter/toothpaste/00000 1,070 kg/m³</title></circle>
+<circle cx="674.4" cy="126.0" r="3.4" class="dot"><title>Clutter/office_mail/00000 1,933 kg/m³</title></circle>
+<circle cx="821.2" cy="185.3" r="3.4" class="dot"><title>Rigid/number/00033 6,534 kg/m³</title></circle>
+<circle cx="893.6" cy="149.1" r="3.4" class="dot hot"><title>Rigid/number/00031 11,909 kg/m³</title></circle>
+<circle cx="365.5" cy="128.1" r="3.4" class="dot"><title>Clutter/oscilloscope/00000 149 kg/m³</title></circle>
+<circle cx="586.3" cy="208.6" r="3.4" class="dot"><title>Clutter/stapler/00001 930 kg/m³</title></circle>
+<circle cx="462.0" cy="142.7" r="3.4" class="dot"><title>Clutter/cup/00001 332 kg/m³</title></circle>
+<circle cx="540.3" cy="220.9" r="3.4" class="dot"><title>Clutter/book_shelf/00000 635 kg/m³</title></circle>
+<circle cx="445.5" cy="211.4" r="3.4" class="dot"><title>Clutter/scale/00000 289 kg/m³</title></circle>
+<circle cx="441.3" cy="87.1" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00011 279 kg/m³</title></circle>
+<circle cx="769.7" cy="175.0" r="3.4" class="dot"><title>Clutter/garage/00009 4,262 kg/m³</title></circle>
+<circle cx="517.8" cy="161.4" r="3.4" class="dot"><title>Clutter/earbuds/00000 527 kg/m³</title></circle>
+<circle cx="668.5" cy="243.7" r="3.4" class="dot"><title>Clutter/box/00004 1,841 kg/m³</title></circle>
+<circle cx="577.8" cy="82.9" r="3.4" class="dot"><title>Clutter/cutter/00000 867 kg/m³</title></circle>
+<circle cx="628.4" cy="103.9" r="3.4" class="dot"><title>Clutter/plier/00000 1,319 kg/m³</title></circle>
+<circle cx="827.7" cy="193.3" r="3.4" class="dot"><title>Rigid/number/00032 6,896 kg/m³</title></circle>
+<circle cx="829.2" cy="165.2" r="3.4" class="dot"><title>Rigid/number/00034 6,980 kg/m³</title></circle>
+<circle cx="441.3" cy="233.0" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00004 279 kg/m³</title></circle>
+<circle cx="255.7" cy="146.5" r="3.4" class="dot"><title>Clutter/plant/00000 60 kg/m³</title></circle>
+<circle cx="873.5" cy="111.3" r="3.4" class="dot hot"><title>Clutter/clip/00000 10,082 kg/m³</title></circle>
+<circle cx="447.0" cy="302.3" r="3.4" class="dot"><title>Clutter/calculator/00000 293 kg/m³</title></circle>
+<circle cx="883.6" cy="123.4" r="3.4" class="dot hot"><title>Clutter/coin/00001 10,968 kg/m³</title></circle>
+<circle cx="251.1" cy="98.2" r="3.4" class="dot"><title>Clutter/garage/00015 58 kg/m³</title></circle>
+<circle cx="536.9" cy="132.8" r="3.4" class="dot"><title>Clutter/tissue/00003 617 kg/m³</title></circle>
+<circle cx="728.2" cy="148.3" r="3.4" class="dot"><title>Clutter/ice_cream/00001 3,021 kg/m³</title></circle>
+<circle cx="737.1" cy="118.5" r="3.4" class="dot"><title>Clutter/key/00000 3,251 kg/m³</title></circle>
+<circle cx="796.4" cy="199.4" r="3.4" class="dot"><title>Clutter/ball/00000 5,318 kg/m³</title></circle>
+<circle cx="607.0" cy="303.6" r="3.4" class="dot"><title>Clutter/power_bank/00000 1,105 kg/m³</title></circle>
+<circle cx="748.0" cy="92.8" r="3.4" class="dot"><title>Clutter/tape_measure/00000 3,560 kg/m³</title></circle>
+<circle cx="819.8" cy="167.9" r="3.4" class="dot"><title>Rigid/number/00040 6,456 kg/m³</title></circle>
+<circle cx="493.0" cy="233.7" r="3.4" class="dot"><title>Clutter/bottle/00000 429 kg/m³</title></circle>
+<circle cx="415.7" cy="290.0" r="3.4" class="dot"><title>Clutter/pokeball/00000 226 kg/m³</title></circle>
+<circle cx="447.8" cy="319.9" r="3.4" class="dot"><title>Clutter/calculator/00001 295 kg/m³</title></circle>
+<circle cx="577.8" cy="97.3" r="3.4" class="dot"><title>Clutter/cup/00002 867 kg/m³</title></circle>
+<circle cx="254.0" cy="199.7" r="3.4" class="dot"><title>Clutter/sandwich/00000 59 kg/m³</title></circle>
+<circle cx="819.8" cy="289.1" r="3.4" class="dot"><title>Rigid/number/00030 6,456 kg/m³</title></circle>
+<circle cx="513.6" cy="73.8" r="3.4" class="dot"><title>Clutter/book/00002 509 kg/m³</title></circle>
+<circle cx="778.1" cy="213.0" r="3.4" class="dot"><title>Clutter/pen/00000 4,570 kg/m³</title></circle>
+<circle cx="578.8" cy="105.2" r="3.4" class="dot"><title>Clutter/stapler/00003 874 kg/m³</title></circle>
+<circle cx="469.8" cy="259.6" r="3.4" class="dot"><title>Clutter/body_lotion/00000 354 kg/m³</title></circle>
+<circle cx="432.1" cy="303.8" r="3.4" class="dot"><title>Clutter/candle/00000 259 kg/m³</title></circle>
+<circle cx="344.8" cy="200.0" r="3.4" class="dot"><title>Clutter/graphics_card/00001 125 kg/m³</title></circle>
+<circle cx="409.9" cy="62.3" r="3.4" class="dot"><title>Clutter/pokeball/00008 215 kg/m³</title></circle>
+<circle cx="350.9" cy="76.7" r="3.4" class="dot"><title>Clutter/dog_toy/00000 132 kg/m³</title></circle>
+<circle cx="539.3" cy="168.1" r="3.4" class="dot"><title>Clutter/cap/00001 630 kg/m³</title></circle>
+<circle cx="441.3" cy="280.3" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00013 279 kg/m³</title></circle>
+<circle cx="681.9" cy="121.6" r="3.4" class="dot"><title>Clutter/sculpture/00002 2,056 kg/m³</title></circle>
+<circle cx="460.7" cy="234.0" r="3.4" class="dot"><title>Clutter/audio/00000 328 kg/m³</title></circle>
+<circle cx="664.8" cy="165.4" r="3.4" class="dot"><title>Clutter/racket/00001 1,785 kg/m³</title></circle>
+<circle cx="441.3" cy="128.9" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00010 279 kg/m³</title></circle>
+<circle cx="320.7" cy="243.0" r="3.4" class="dot"><title>Clutter/croissant/00000 103 kg/m³</title></circle>
+<circle cx="609.7" cy="140.1" r="3.4" class="dot"><title>Clutter/glasses/00001 1,130 kg/m³</title></circle>
+<circle cx="549.2" cy="156.7" r="3.4" class="dot"><title>Clutter/mini_fan/00002 684 kg/m³</title></circle>
+<circle cx="406.5" cy="259.0" r="3.4" class="dot"><title>Clutter/garage/00000 209 kg/m³</title></circle>
+<circle cx="678.1" cy="188.8" r="3.4" class="dot"><title>Clutter/box/00003 1,993 kg/m³</title></circle>
+<circle cx="767.4" cy="263.8" r="3.4" class="dot"><title>Clutter/office_mail/00001 4,182 kg/m³</title></circle>
+<circle cx="441.3" cy="194.2" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00001 279 kg/m³</title></circle>
+<circle cx="594.3" cy="101.6" r="3.4" class="dot"><title>Clutter/jeans/00000 994 kg/m³</title></circle>
+<circle cx="451.2" cy="175.4" r="3.4" class="dot"><title>Clutter/mini_fan/00000 303 kg/m³</title></circle>
+<circle cx="769.8" cy="286.9" r="3.4" class="dot"><title>Clutter/toy/00000 4,266 kg/m³</title></circle>
+<circle cx="451.3" cy="206.9" r="3.4" class="dot"><title>Clutter/audio/00001 304 kg/m³</title></circle>
+<circle cx="290.0" cy="310.9" r="3.4" class="dot"><title>Clutter/cereal/00000 80 kg/m³</title></circle>
+<circle cx="499.6" cy="60.3" r="3.4" class="dot"><title>Clutter/cup/00000 453 kg/m³</title></circle>
+<circle cx="343.8" cy="148.5" r="3.4" class="dot"><title>Clutter/coffee_bag/00000 124 kg/m³</title></circle>
+<circle cx="441.3" cy="260.0" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00002 279 kg/m³</title></circle>
+<circle cx="535.3" cy="238.4" r="3.4" class="dot"><title>Clutter/garage/00011 609 kg/m³</title></circle>
+<circle cx="685.5" cy="205.9" r="3.4" class="dot"><title>Clutter/sculpture/00001 2,119 kg/m³</title></circle>
+<circle cx="791.5" cy="232.6" r="3.4" class="dot"><title>Clutter/balance/00000 5,106 kg/m³</title></circle>
+<circle cx="434.4" cy="287.9" r="3.4" class="dot"><title>Clutter/monitor/00000 264 kg/m³</title></circle>
+<circle cx="352.5" cy="237.7" r="3.4" class="dot"><title>Clutter/sound_card/00000 134 kg/m³</title></circle>
+<circle cx="234.1" cy="202.3" r="3.4" class="dot"><title>Clutter/calendar/00000 50 kg/m³</title></circle>
+<circle cx="545.0" cy="206.2" r="3.4" class="dot"><title>Clutter/garage/00008 661 kg/m³</title></circle>
+<circle cx="441.3" cy="233.3" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00012 279 kg/m³</title></circle>
+<circle cx="328.2" cy="144.2" r="3.4" class="dot"><title>Clutter/toy/00002 109 kg/m³</title></circle>
+<circle cx="245.5" cy="234.1" r="3.4" class="dot"><title>Clutter/bag/00000 55 kg/m³</title></circle>
+<circle cx="422.7" cy="219.9" r="3.4" class="dot"><title>Clutter/keyboard/00001 239 kg/m³</title></circle>
+<circle cx="403.4" cy="264.3" r="3.4" class="dot"><title>Clutter/box/00000 204 kg/m³</title></circle>
+<circle cx="419.2" cy="184.9" r="3.4" class="dot"><title>Clutter/pencil_case/00000 233 kg/m³</title></circle>
+<circle cx="671.6" cy="67.0" r="3.4" class="dot"><title>Clutter/toy_plane/00000 1,889 kg/m³</title></circle>
+<circle cx="541.7" cy="199.6" r="3.4" class="dot"><title>Clutter/foosball_table/00000 643 kg/m³</title></circle>
+<circle cx="441.3" cy="283.0" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00014 279 kg/m³</title></circle>
+<circle cx="400.0" cy="226.4" r="3.4" class="dot"><title>Clutter/cake/00001 198 kg/m³</title></circle>
+<circle cx="556.3" cy="227.3" r="3.4" class="dot"><title>Clutter/scale/00001 725 kg/m³</title></circle>
+<circle cx="411.4" cy="161.6" r="3.4" class="dot"><title>Clutter/pokeball/00002 218 kg/m³</title></circle>
+<circle cx="600.7" cy="152.7" r="3.4" class="dot"><title>Clutter/garage/00017 1,049 kg/m³</title></circle>
+<circle cx="427.7" cy="246.9" r="3.4" class="dot"><title>Clutter/tissue/00000 250 kg/m³</title></circle>
+<circle cx="409.8" cy="80.2" r="3.4" class="dot"><title>Clutter/pokeball/00005 215 kg/m³</title></circle>
+<circle cx="561.5" cy="285.3" r="3.4" class="dot"><title>Clutter/garage/00003 757 kg/m³</title></circle>
+<circle cx="486.4" cy="287.8" r="3.4" class="dot"><title>Clutter/chinese_pavillion/00000 406 kg/m³</title></circle>
+<circle cx="333.5" cy="310.2" r="3.4" class="dot"><title>Clutter/garage/00013 114 kg/m³</title></circle>
+<circle cx="891.4" cy="95.3" r="3.4" class="dot hot"><title>Clutter/racket/00004 11,701 kg/m³</title></circle>
+<circle cx="636.5" cy="90.0" r="3.4" class="dot"><title>Clutter/lamp/00000 1,411 kg/m³</title></circle>
+<circle cx="357.5" cy="292.4" r="3.4" class="dot"><title>Clutter/headphones/00000 139 kg/m³</title></circle>
+<circle cx="390.2" cy="164.3" r="3.4" class="dot"><title>Clutter/mini_fan/00001 183 kg/m³</title></circle>
+<circle cx="633.6" cy="130.3" r="3.4" class="dot"><title>Clutter/iron/00000 1,378 kg/m³</title></circle>
+<circle cx="622.5" cy="159.4" r="3.4" class="dot"><title>Clutter/toy_plane/00002 1,257 kg/m³</title></circle>
+<circle cx="419.0" cy="231.5" r="3.4" class="dot"><title>Clutter/pokeball/00001 232 kg/m³</title></circle>
+<circle cx="518.6" cy="102.0" r="3.4" class="dot"><title>Clutter/trophy/00000 531 kg/m³</title></circle>
+<circle cx="432.0" cy="186.7" r="3.4" class="dot"><title>Clutter/book/00000 259 kg/m³</title></circle>
+<circle cx="682.0" cy="231.6" r="3.4" class="dot"><title>Clutter/bowl/00001 2,058 kg/m³</title></circle>
+<circle cx="441.3" cy="247.4" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00003 279 kg/m³</title></circle>
+<circle cx="403.6" cy="63.2" r="3.4" class="dot"><title>Rigid/block/00000 204 kg/m³</title></circle>
+<circle cx="608.9" cy="270.8" r="3.4" class="dot"><title>Rigid/block/00002 1,123 kg/m³</title></circle>
+<circle cx="641.2" cy="172.9" r="3.4" class="dot"><title>Rigid/block/00001 1,467 kg/m³</title></circle>
+<circle cx="750.4" cy="173.3" r="3.4" class="dot"><title>Rigid/block/00003 3,631 kg/m³</title></circle>
+<circle cx="455.5" cy="206.2" r="3.4" class="dot"><title>Rigid/block/00004 314 kg/m³</title></circle>
+<circle cx="642.0" cy="132.8" r="3.4" class="dot"><title>Rigid/pen/00004 1,478 kg/m³</title></circle>
+<circle cx="759.9" cy="290.5" r="3.4" class="dot"><title>Rigid/pen/00001 3,929 kg/m³</title></circle>
+<circle cx="770.8" cy="115.2" r="3.4" class="dot"><title>Rigid/watch/00001 4,302 kg/m³</title></circle>
+<circle cx="751.0" cy="201.1" r="3.4" class="dot"><title>Rigid/watch/00000 3,650 kg/m³</title></circle>
+<circle cx="438.2" cy="103.7" r="3.4" class="dot"><title>Rigid/garage/00015 272 kg/m³</title></circle>
+<circle cx="639.1" cy="220.2" r="3.4" class="dot"><title>Rigid/garage/00014 1,442 kg/m³</title></circle>
+<circle cx="560.4" cy="294.5" r="3.4" class="dot"><title>Rigid/action_camera/00001 750 kg/m³</title></circle>
+<circle cx="698.2" cy="289.5" r="3.4" class="dot"><title>Rigid/pen/00000 2,355 kg/m³</title></circle>
+<circle cx="595.2" cy="95.0" r="3.4" class="dot"><title>Rigid/action_camera/00000 1,002 kg/m³</title></circle>
+<circle cx="617.5" cy="222.5" r="3.4" class="dot"><title>Rigid/action_camera/00002 1,205 kg/m³</title></circle>
+<circle cx="756.9" cy="292.1" r="3.4" class="dot"><title>Rigid/toy_car/00000 3,831 kg/m³</title></circle>
+<circle cx="527.8" cy="112.1" r="3.4" class="dot"><title>Rigid/toy_car/00001 573 kg/m³</title></circle>
+<circle cx="786.8" cy="167.8" r="3.4" class="dot"><title>Rigid/watch/00002 4,912 kg/m³</title></circle>
+<circle cx="827.6" cy="245.4" r="3.4" class="dot"><title>Rigid/toy_car/00002 6,888 kg/m³</title></circle>
+<circle cx="735.4" cy="251.9" r="3.4" class="dot"><title>Rigid/toy_car/00004 3,205 kg/m³</title></circle>
+<circle cx="746.9" cy="177.3" r="3.4" class="dot"><title>Rigid/toy_car/00003 3,526 kg/m³</title></circle>
+<circle cx="797.5" cy="226.0" r="3.4" class="dot"><title>Rigid/car/00014 5,366 kg/m³</title></circle>
+<circle cx="829.5" cy="233.9" r="3.4" class="dot"><title>Rigid/car/00012 7,001 kg/m³</title></circle>
+<circle cx="868.2" cy="151.8" r="3.4" class="dot hot"><title>Rigid/watch/00004 9,648 kg/m³</title></circle>
+<circle cx="914.8" cy="229.5" r="3.4" class="dot hot"><title>Rigid/watch/00005 14,201 kg/m³</title></circle>
+<circle cx="622.4" cy="210.1" r="3.4" class="dot"><title>Rigid/wooden_toy/00001 1,256 kg/m³</title></circle>
+<circle cx="888.2" cy="241.3" r="3.4" class="dot hot"><title>Rigid/car/00013 11,389 kg/m³</title></circle>
+<circle cx="930.5" cy="193.0" r="3.4" class="dot hot"><title>Rigid/car/00010 16,177 kg/m³</title></circle>
+<circle cx="945.0" cy="147.5" r="3.4" class="dot hot"><title>Rigid/watch/00006 18,253 kg/m³</title></circle>
+<circle cx="850.7" cy="172.9" r="3.4" class="dot hot"><title>Rigid/chocolate_bar/00004 8,344 kg/m³</title></circle>
+<circle cx="778.6" cy="299.8" r="3.4" class="dot"><title>Rigid/chocolate_bar/00001 4,587 kg/m³</title></circle>
+<circle cx="789.3" cy="108.8" r="3.4" class="dot"><title>Rigid/chocolate_bar/00002 5,013 kg/m³</title></circle>
+<circle cx="822.6" cy="98.6" r="3.4" class="dot"><title>Rigid/chocolate_bar/00003 6,607 kg/m³</title></circle>
+<circle cx="684.6" cy="63.2" r="3.4" class="dot"><title>Rigid/pepper/00002 2,103 kg/m³</title></circle>
+<circle cx="857.3" cy="281.6" r="3.4" class="dot hot"><title>Rigid/car/00011 8,817 kg/m³</title></circle>
+<circle cx="628.8" cy="317.0" r="3.4" class="dot"><title>Rigid/wooden_toy/00004 1,324 kg/m³</title></circle>
+<circle cx="799.7" cy="121.5" r="3.4" class="dot"><title>Rigid/wooden_toy/00000 5,466 kg/m³</title></circle>
+<circle cx="872.9" cy="129.2" r="3.4" class="dot hot"><title>Rigid/wooden_toy/00002 10,035 kg/m³</title></circle>
+<circle cx="896.9" cy="111.6" r="3.4" class="dot hot"><title>Rigid/watch/00007 12,247 kg/m³</title></circle>
+<circle cx="796.0" cy="216.1" r="3.4" class="dot"><title>Rigid/car/00015 5,301 kg/m³</title></circle>
+<circle cx="732.1" cy="186.1" r="3.4" class="dot"><title>Rigid/chocolate_bar/00000 3,118 kg/m³</title></circle>
+<circle cx="708.3" cy="273.3" r="3.4" class="dot"><title>Rigid/pepper/00000 2,561 kg/m³</title></circle>
+<circle cx="590.7" cy="114.5" r="3.4" class="dot"><title>Rigid/wooden_toy/00003 965 kg/m³</title></circle>
+<circle cx="756.3" cy="288.3" r="3.4" class="dot"><title>Rigid/pepper/00001 3,813 kg/m³</title></circle>
+<circle cx="969.7" cy="172.0" r="3.4" class="dot hot"><title>Rigid/cube/00004 22,400 kg/m³</title></circle>
+<circle cx="969.7" cy="172.0" r="6" class="ring"/>
+<text x="959.7" y="176.0" class="dlab" text-anchor="end">cube, cover_blocks</text>
+<circle cx="969.7" cy="270.0" r="3.4" class="dot hot"><title>Rigid/cube/00006 22,400 kg/m³</title></circle>
+<circle cx="969.7" cy="268.5" r="3.4" class="dot hot"><title>Rigid/cube/00005 22,400 kg/m³</title></circle>
+<circle cx="638.4" cy="296.8" r="3.4" class="dot"><title>Rigid/cup/00001 1,434 kg/m³</title></circle>
+<circle cx="977.3" cy="264.0" r="3.4" class="dot hot"><title>Rigid/coin/00000 23,868 kg/m³</title></circle>
+<circle cx="977.3" cy="264.0" r="6" class="ring"/>
+<text x="967.3" y="268.0" class="dlab" text-anchor="end">coin, deposit_coin</text>
+<circle cx="675.5" cy="218.5" r="3.4" class="dot"><title>Rigid/factory_nut/00002 1,950 kg/m³</title></circle>
+<circle cx="675.5" cy="205.9" r="3.4" class="dot"><title>Rigid/factory_nut/00001 1,950 kg/m³</title></circle>
+<circle cx="675.5" cy="109.5" r="3.4" class="dot"><title>Rigid/factory_nut/00004 1,950 kg/m³</title></circle>
+<circle cx="675.5" cy="190.4" r="3.4" class="dot"><title>Rigid/factory_nut/00003 1,950 kg/m³</title></circle>
+<circle cx="675.5" cy="300.9" r="3.4" class="dot"><title>Rigid/factory_nut/00000 1,950 kg/m³</title></circle>
+<circle cx="835.1" cy="126.0" r="3.4" class="dot"><title>Rigid/egg/00000 7,333 kg/m³</title></circle>
+<circle cx="835.1" cy="126.0" r="6" class="ring"/>
+<text x="825.1" y="130.0" class="dlab" text-anchor="end">egg, fill_egg_holder</text>
+<circle cx="548.9" cy="65.6" r="3.4" class="dot"><title>Rigid/oil_pen/00001 682 kg/m³</title></circle>
+<circle cx="524.0" cy="232.5" r="3.4" class="dot"><title>Rigid/oil_pen/00000 555 kg/m³</title></circle>
+<circle cx="629.2" cy="145.0" r="3.4" class="dot"><title>Rigid/pen_holder/00000 1,328 kg/m³</title></circle>
+<circle cx="404.7" cy="95.3" r="3.4" class="dot"><title>Clutter/kettle/00001 206 kg/m³</title></circle>
+<circle cx="441.3" cy="96.3" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00005 279 kg/m³</title></circle>
+<circle cx="350.8" cy="266.7" r="3.4" class="dot"><title>Clutter/cake/00002 132 kg/m³</title></circle>
+<circle cx="127.5" cy="309.4" r="3.4" class="dot"><title>Clutter/earth_globe/00000 21 kg/m³</title></circle>
+<circle cx="577.8" cy="195.3" r="3.4" class="dot"><title>Clutter/helmets/00000 867 kg/m³</title></circle>
+<circle cx="562.0" cy="159.7" r="3.4" class="dot"><title>Clutter/book/00003 761 kg/m³</title></circle>
+<circle cx="474.8" cy="192.6" r="3.4" class="dot"><title>Clutter/garage/00014 369 kg/m³</title></circle>
+<circle cx="677.7" cy="275.6" r="3.4" class="dot"><title>Clutter/bowl/00000 1,987 kg/m³</title></circle>
+<circle cx="585.4" cy="254.2" r="3.4" class="dot"><title>Clutter/ball/00001 924 kg/m³</title></circle>
+<circle cx="518.5" cy="76.7" r="3.4" class="dot"><title>Clutter/garage/00007 530 kg/m³</title></circle>
+<circle cx="392.4" cy="115.3" r="3.4" class="dot"><title>Clutter/kettle/00000 186 kg/m³</title></circle>
+<circle cx="747.1" cy="285.6" r="3.4" class="dot"><title>Clutter/garage/00010 3,532 kg/m³</title></circle>
+<circle cx="706.7" cy="188.2" r="3.4" class="dot"><title>Clutter/plate/00000 2,527 kg/m³</title></circle>
+<circle cx="441.3" cy="231.0" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00015 279 kg/m³</title></circle>
+<circle cx="211.1" cy="262.2" r="3.4" class="dot"><title>Clutter/graphics_card/00000 41 kg/m³</title></circle>
+<circle cx="653.5" cy="225.5" r="3.4" class="dot"><title>Rigid/scissor/00000 1,625 kg/m³</title></circle>
+<circle cx="619.7" cy="250.8" r="3.4" class="dot"><title>Rigid/shovel/00000 1,227 kg/m³</title></circle>
+<circle cx="614.8" cy="201.9" r="3.4" class="dot"><title>Rigid/remote/00000 1,179 kg/m³</title></circle>
+<circle cx="333.0" cy="119.6" r="3.4" class="dot"><title>Clutter/palette/00000 114 kg/m³</title></circle>
+<circle cx="513.0" cy="108.6" r="3.4" class="dot"><title>Rigid/whisk/00000 506 kg/m³</title></circle>
+<circle cx="664.1" cy="318.3" r="3.4" class="dot"><title>Rigid/seashell/00000 1,775 kg/m³</title></circle>
+<circle cx="532.4" cy="62.7" r="3.4" class="dot"><title>Rigid/shovel/00001 595 kg/m³</title></circle>
+<circle cx="647.0" cy="239.6" r="3.4" class="dot"><title>Rigid/usb_multip/00000 1,539 kg/m³</title></circle>
+<circle cx="662.3" cy="289.0" r="3.4" class="dot"><title>Rigid/pen/00010 1,748 kg/m³</title></circle>
+<circle cx="450.2" cy="120.2" r="3.4" class="dot"><title>Rigid/toy/00000 301 kg/m³</title></circle>
+<circle cx="545.9" cy="72.6" r="3.4" class="dot"><title>Rigid/toy/00002 665 kg/m³</title></circle>
+<circle cx="764.1" cy="163.8" r="3.4" class="dot"><title>Rigid/watch/00003 4,069 kg/m³</title></circle>
+<circle cx="624.9" cy="145.8" r="3.4" class="dot"><title>Rigid/owl/00000 1,281 kg/m³</title></circle>
+<circle cx="543.9" cy="180.0" r="3.4" class="dot"><title>Rigid/teddy_bear/00000 654 kg/m³</title></circle>
+<circle cx="495.2" cy="171.1" r="3.4" class="dot"><title>Rigid/waffle/00000 437 kg/m³</title></circle>
+<circle cx="553.3" cy="304.9" r="3.4" class="dot"><title>Rigid/toy/00001 708 kg/m³</title></circle>
+<circle cx="519.9" cy="91.0" r="3.4" class="dot"><title>Rigid/jewelry_box/00000 536 kg/m³</title></circle>
+<circle cx="502.9" cy="305.4" r="3.4" class="dot"><title>Rigid/grapes/00000 466 kg/m³</title></circle>
+<circle cx="536.6" cy="71.9" r="3.4" class="dot"><title>Rigid/chick/00000 616 kg/m³</title></circle>
+<circle cx="758.5" cy="303.9" r="3.4" class="dot"><title>Rigid/tape_roll/00000 3,882 kg/m³</title></circle>
+<circle cx="977.2" cy="146.6" r="3.4" class="dot hot"><title>Rigid/wrench/00001 23,842 kg/m³</title></circle>
+<circle cx="720.0" cy="249.0" r="3.4" class="dot"><title>Rigid/tiara/00000 2,822 kg/m³</title></circle>
+<circle cx="686.6" cy="60.8" r="3.4" class="dot"><title>Rigid/piler/00000 2,139 kg/m³</title></circle>
+<circle cx="879.9" cy="176.3" r="3.4" class="dot hot"><title>Rigid/shovel/00002 10,636 kg/m³</title></circle>
+<circle cx="536.9" cy="236.2" r="3.4" class="dot"><title>Rigid/clock/00000 618 kg/m³</title></circle>
+<circle cx="818.9" cy="223.4" r="3.4" class="dot"><title>Rigid/car/00009 6,411 kg/m³</title></circle>
+<circle cx="366.9" cy="269.7" r="3.4" class="dot"><title>Rigid/noodles/00000 151 kg/m³</title></circle>
+<circle cx="506.8" cy="99.9" r="3.4" class="dot"><title>Rigid/glue/00000 481 kg/m³</title></circle>
+<circle cx="713.3" cy="164.3" r="3.4" class="dot"><title>Rigid/drawing_compass/00000 2,669 kg/m³</title></circle>
+<circle cx="558.8" cy="219.6" r="3.4" class="dot"><title>Rigid/tape_dispense/00000 740 kg/m³</title></circle>
+<circle cx="870.1" cy="67.5" r="3.4" class="dot hot"><title>Rigid/corkscrew/00000 9,802 kg/m³</title></circle>
+<circle cx="591.0" cy="277.3" r="3.4" class="dot"><title>Rigid/correction_tape/00000 967 kg/m³</title></circle>
+<circle cx="564.1" cy="168.2" r="3.4" class="dot"><title>Rigid/paint_roller/00000 774 kg/m³</title></circle>
+<circle cx="580.6" cy="124.0" r="3.4" class="dot"><title>Rigid/power_bank/00002 887 kg/m³</title></circle>
+<circle cx="719.3" cy="117.8" r="3.4" class="dot"><title>Rigid/mug/00008 2,805 kg/m³</title></circle>
+<circle cx="766.5" cy="229.2" r="3.4" class="dot"><title>Rigid/mug/00005 4,148 kg/m³</title></circle>
+<circle cx="669.9" cy="72.4" r="3.4" class="dot"><title>Rigid/mug/00007 1,862 kg/m³</title></circle>
+<circle cx="764.2" cy="123.6" r="3.4" class="dot"><title>Rigid/mug/00004 4,073 kg/m³</title></circle>
+<circle cx="765.5" cy="139.0" r="3.4" class="dot"><title>Rigid/mug/00002 4,115 kg/m³</title></circle>
+<circle cx="594.5" cy="127.2" r="3.4" class="dot"><title>Rigid/mug/00000 996 kg/m³</title></circle>
+<circle cx="704.1" cy="250.0" r="3.4" class="dot"><title>Rigid/mug/00001 2,472 kg/m³</title></circle>
+<circle cx="639.0" cy="214.0" r="3.4" class="dot"><title>Rigid/mug/00006 1,441 kg/m³</title></circle>
+<circle cx="801.5" cy="295.0" r="3.4" class="dot"><title>Rigid/mug/00009 5,549 kg/m³</title></circle>
+<circle cx="812.2" cy="242.3" r="3.4" class="dot"><title>Rigid/mug/00003 6,063 kg/m³</title></circle>
+<circle cx="726.3" cy="136.6" r="3.4" class="dot"><title>Rigid/mug/00010 2,972 kg/m³</title></circle>
+<circle cx="662.8" cy="144.3" r="3.4" class="dot"><title>Rigid/mug/00014 1,756 kg/m³</title></circle>
+<circle cx="651.2" cy="92.0" r="3.4" class="dot"><title>Rigid/mug/00013 1,594 kg/m³</title></circle>
+<circle cx="651.2" cy="123.1" r="3.4" class="dot"><title>Rigid/mug/00012 1,594 kg/m³</title></circle>
+<circle cx="653.9" cy="217.2" r="3.4" class="dot"><title>Rigid/mug/00011 1,631 kg/m³</title></circle>
+<circle cx="441.3" cy="250.1" r="3.4" class="dot"><title>Clutter/minecraft_blocks/00009 279 kg/m³</title></circle>
+<circle cx="582.8" cy="136.9" r="3.4" class="dot"><title>Clutter/garage/00006 903 kg/m³</title></circle>
+<circle cx="339.3" cy="149.5" r="3.4" class="dot"><title>Clutter/garage/00012 120 kg/m³</title></circle>
+<circle cx="592.9" cy="268.8" r="3.4" class="dot"><title>Rigid/phone/00000 983 kg/m³</title></circle>
+<circle cx="976.6" cy="218.0" r="3.4" class="dot hot"><title>Rigid/key/00000 23,716 kg/m³</title></circle>
+<circle cx="976.6" cy="218.0" r="6" class="ring"/>
+<text x="966.6" y="222.0" class="dlab" text-anchor="end">key, insert_key</text>
+<circle cx="580.7" cy="82.0" r="3.4" class="dot"><title>Rigid/test_tube/00002 888 kg/m³</title></circle>
+<circle cx="520.4" cy="78.5" r="3.4" class="dot"><title>Rigid/mahjong/00035 539 kg/m³</title></circle>
+<circle cx="520.4" cy="257.4" r="3.4" class="dot"><title>Rigid/mahjong/00004 539 kg/m³</title></circle>
+<circle cx="520.4" cy="188.9" r="3.4" class="dot"><title>Rigid/mahjong/00019 539 kg/m³</title></circle>
+<circle cx="520.4" cy="170.5" r="3.4" class="dot"><title>Rigid/mahjong/00007 539 kg/m³</title></circle>
+<circle cx="520.4" cy="224.7" r="3.4" class="dot"><title>Rigid/mahjong/00020 539 kg/m³</title></circle>
+<circle cx="520.4" cy="257.7" r="3.4" class="dot"><title>Rigid/mahjong/00040 539 kg/m³</title></circle>
+<circle cx="520.4" cy="78.2" r="3.4" class="dot"><title>Rigid/mahjong/00009 539 kg/m³</title></circle>
+<circle cx="520.4" cy="310.1" r="3.4" class="dot"><title>Rigid/mahjong/00024 539 kg/m³</title></circle>
+<circle cx="520.4" cy="309.1" r="3.4" class="dot"><title>Rigid/mahjong/00038 539 kg/m³</title></circle>
+<circle cx="520.4" cy="168.3" r="3.4" class="dot"><title>Rigid/mahjong/00016 539 kg/m³</title></circle>
+<circle cx="520.4" cy="182.1" r="3.4" class="dot"><title>Rigid/mahjong/00015 539 kg/m³</title></circle>
+<circle cx="520.4" cy="130.8" r="3.4" class="dot"><title>Rigid/mahjong/00008 539 kg/m³</title></circle>
+<circle cx="520.4" cy="212.7" r="3.4" class="dot"><title>Rigid/mahjong/00021 539 kg/m³</title></circle>
+<circle cx="520.4" cy="113.3" r="3.4" class="dot"><title>Rigid/mahjong/00041 539 kg/m³</title></circle>
+<circle cx="520.4" cy="199.0" r="3.4" class="dot"><title>Rigid/mahjong/00018 539 kg/m³</title></circle>
+<circle cx="520.4" cy="295.1" r="3.4" class="dot"><title>Rigid/mahjong/00039 539 kg/m³</title></circle>
+<circle cx="520.4" cy="191.6" r="3.4" class="dot"><title>Rigid/mahjong/00000 539 kg/m³</title></circle>
+<circle cx="520.4" cy="275.0" r="3.4" class="dot"><title>Rigid/mahjong/00014 539 kg/m³</title></circle>
+<circle cx="520.4" cy="106.6" r="3.4" class="dot"><title>Rigid/mahjong/00037 539 kg/m³</title></circle>
+<circle cx="520.4" cy="289.7" r="3.4" class="dot"><title>Rigid/mahjong/00012 539 kg/m³</title></circle>
+<circle cx="520.4" cy="92.0" r="3.4" class="dot"><title>Rigid/mahjong/00023 539 kg/m³</title></circle>
+<circle cx="520.4" cy="115.3" r="3.4" class="dot"><title>Rigid/mahjong/00006 539 kg/m³</title></circle>
+<circle cx="520.4" cy="247.3" r="3.4" class="dot"><title>Rigid/mahjong/00028 539 kg/m³</title></circle>
+<circle cx="520.4" cy="138.5" r="3.4" class="dot"><title>Rigid/mahjong/00034 539 kg/m³</title></circle>
+<circle cx="520.4" cy="90.9" r="3.4" class="dot"><title>Rigid/mahjong/00001 539 kg/m³</title></circle>
+<circle cx="520.4" cy="82.6" r="3.4" class="dot"><title>Rigid/mahjong/00003 539 kg/m³</title></circle>
+<circle cx="520.4" cy="266.3" r="3.4" class="dot"><title>Rigid/mahjong/00027 539 kg/m³</title></circle>
+<circle cx="520.4" cy="65.1" r="3.4" class="dot"><title>Rigid/mahjong/00010 539 kg/m³</title></circle>
+<circle cx="520.4" cy="74.6" r="3.4" class="dot"><title>Rigid/mahjong/00025 539 kg/m³</title></circle>
+<circle cx="520.4" cy="305.8" r="3.4" class="dot"><title>Rigid/mahjong/00011 539 kg/m³</title></circle>
+<circle cx="520.4" cy="263.4" r="3.4" class="dot"><title>Rigid/mahjong/00033 539 kg/m³</title></circle>
+<circle cx="520.4" cy="156.3" r="3.4" class="dot"><title>Rigid/mahjong/00036 539 kg/m³</title></circle>
+<circle cx="520.4" cy="110.0" r="3.4" class="dot"><title>Rigid/mahjong/00031 539 kg/m³</title></circle>
+<circle cx="520.4" cy="285.5" r="3.4" class="dot"><title>Rigid/mahjong/00002 539 kg/m³</title></circle>
+<circle cx="520.4" cy="264.8" r="3.4" class="dot"><title>Rigid/mahjong/00032 539 kg/m³</title></circle>
+<circle cx="520.4" cy="233.8" r="3.4" class="dot"><title>Rigid/mahjong/00030 539 kg/m³</title></circle>
+<circle cx="520.4" cy="197.9" r="3.4" class="dot"><title>Rigid/mahjong/00013 539 kg/m³</title></circle>
+<circle cx="520.4" cy="196.6" r="3.4" class="dot"><title>Rigid/mahjong/00026 539 kg/m³</title></circle>
+<circle cx="520.4" cy="314.3" r="3.4" class="dot"><title>Rigid/mahjong/00005 539 kg/m³</title></circle>
+<circle cx="520.4" cy="195.8" r="3.4" class="dot"><title>Rigid/mahjong/00022 539 kg/m³</title></circle>
+<circle cx="520.4" cy="81.8" r="3.4" class="dot"><title>Rigid/mahjong/00017 539 kg/m³</title></circle>
+<circle cx="520.4" cy="79.4" r="3.4" class="dot"><title>Rigid/mahjong/00029 539 kg/m³</title></circle>
+<circle cx="535.2" cy="214.8" r="3.4" class="dot"><title>Rigid/bread/00000 609 kg/m³</title></circle>
+<circle cx="564.2" cy="250.5" r="3.4" class="dot"><title>Clutter/meta_quest/00000 774 kg/m³</title></circle>
+<circle cx="296.7" cy="223.3" r="3.4" class="dot"><title>Clutter/plant/00001 84 kg/m³</title></circle>
+<circle cx="610.1" cy="253.1" r="3.4" class="dot"><title>Rigid/game_machine/00000 1,134 kg/m³</title></circle>
+<circle cx="573.5" cy="136.5" r="3.4" class="dot"><title>Rigid/garage/00016 837 kg/m³</title></circle>
+<circle cx="734.2" cy="156.5" r="3.4" class="dot"><title>Rigid/puppet/00000 3,174 kg/m³</title></circle>
+<circle cx="788.0" cy="129.0" r="3.4" class="dot"><title>Rigid/phone/00000 4,960 kg/m³</title></circle>
+<circle cx="506.3" cy="156.9" r="3.4" class="dot"><title>Rigid/ice_cream/00000 479 kg/m³</title></circle>
+<circle cx="638.8" cy="129.3" r="3.4" class="dot"><title>Rigid/bottle/00047 1,439 kg/m³</title></circle>
+<circle cx="519.3" cy="276.9" r="3.4" class="dot"><title>Rigid/camera/00002 533 kg/m³</title></circle>
+<circle cx="821.1" cy="98.4" r="3.4" class="dot"><title>Rigid/plate/00002 6,528 kg/m³</title></circle>
+<circle cx="507.4" cy="114.1" r="3.4" class="dot"><title>Rigid/headset/00007 484 kg/m³</title></circle>
+<circle cx="181.6" cy="245.7" r="3.4" class="dot"><title>Rigid/bag/00000 32 kg/m³</title></circle>
+<circle cx="526.2" cy="163.5" r="3.4" class="dot"><title>Rigid/mouse/00004 565 kg/m³</title></circle>
+<circle cx="648.4" cy="148.7" r="3.4" class="dot"><title>Rigid/alarm/00000 1,558 kg/m³</title></circle>
+<circle cx="481.3" cy="313.4" r="3.4" class="dot"><title>Rigid/keyboard/00000 389 kg/m³</title></circle>
+<circle cx="647.5" cy="292.4" r="3.4" class="dot"><title>Rigid/garage/00008 1,546 kg/m³</title></circle>
+<circle cx="656.1" cy="116.9" r="3.4" class="dot"><title>Rigid/mouse/00007 1,661 kg/m³</title></circle>
+<circle cx="447.2" cy="100.4" r="3.4" class="dot"><title>Rigid/keyboard/00002 293 kg/m³</title></circle>
+<circle cx="702.4" cy="188.0" r="3.4" class="dot"><title>Rigid/garage/00006 2,438 kg/m³</title></circle>
+<circle cx="445.4" cy="209.3" r="3.4" class="dot"><title>Rigid/keyboard/00001 289 kg/m³</title></circle>
+<circle cx="558.2" cy="150.1" r="3.4" class="dot"><title>Rigid/mouse/00006 737 kg/m³</title></circle>
+<circle cx="452.4" cy="213.8" r="3.4" class="dot"><title>Rigid/garage/00005 306 kg/m³</title></circle>
+<circle cx="528.3" cy="236.3" r="3.4" class="dot"><title>Rigid/garage/00007 575 kg/m³</title></circle>
+<circle cx="650.5" cy="271.8" r="3.4" class="dot"><title>Rigid/garage/00011 1,585 kg/m³</title></circle>
+<circle cx="749.0" cy="123.0" r="3.4" class="dot"><title>Rigid/car/00007 3,588 kg/m³</title></circle>
+<circle cx="687.1" cy="227.7" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00002 2,147 kg/m³</title></circle>
+<circle cx="693.2" cy="75.1" r="3.4" class="dot"><title>Rigid/hammer/00003 2,259 kg/m³</title></circle>
+<circle cx="388.9" cy="76.8" r="3.4" class="dot"><title>Rigid/shoe/00003 181 kg/m³</title></circle>
+<circle cx="469.4" cy="74.4" r="3.4" class="dot"><title>Rigid/box/00000 353 kg/m³</title></circle>
+<circle cx="700.1" cy="90.3" r="3.4" class="dot"><title>Rigid/car/00000 2,392 kg/m³</title></circle>
+<circle cx="671.1" cy="263.3" r="3.4" class="dot"><title>Rigid/hammer/00002 1,880 kg/m³</title></circle>
+<circle cx="605.2" cy="156.4" r="3.4" class="dot"><title>Rigid/shoe/00006 1,089 kg/m³</title></circle>
+<circle cx="707.3" cy="188.1" r="3.4" class="dot"><title>Rigid/car/00006 2,540 kg/m³</title></circle>
+<circle cx="702.0" cy="177.2" r="3.4" class="dot"><title>Rigid/hammer/00000 2,430 kg/m³</title></circle>
+<circle cx="623.0" cy="113.8" r="3.4" class="dot"><title>Rigid/shoe/00002 1,262 kg/m³</title></circle>
+<circle cx="730.9" cy="71.9" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00001 3,089 kg/m³</title></circle>
+<circle cx="544.2" cy="107.3" r="3.4" class="dot"><title>Rigid/shoe/00005 656 kg/m³</title></circle>
+<circle cx="608.3" cy="283.2" r="3.4" class="dot"><title>Rigid/shoe/00001 1,117 kg/m³</title></circle>
+<circle cx="750.8" cy="148.0" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00003 3,643 kg/m³</title></circle>
+<circle cx="623.2" cy="169.3" r="3.4" class="dot"><title>Rigid/hammer/00001 1,264 kg/m³</title></circle>
+<circle cx="541.4" cy="128.7" r="3.4" class="dot"><title>Rigid/shoe/00004 641 kg/m³</title></circle>
+<circle cx="700.6" cy="252.7" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00000 2,403 kg/m³</title></circle>
+<circle cx="610.3" cy="242.6" r="3.4" class="dot"><title>Rigid/hammer/00004 1,136 kg/m³</title></circle>
+<circle cx="608.6" cy="159.8" r="3.4" class="dot"><title>Rigid/shoe/00000 1,119 kg/m³</title></circle>
+<circle cx="604.3" cy="191.7" r="3.4" class="dot"><title>Rigid/shoe/00007 1,080 kg/m³</title></circle>
+<circle cx="691.1" cy="162.9" r="3.4" class="dot"><title>Rigid/car/00003 2,220 kg/m³</title></circle>
+<circle cx="680.2" cy="209.1" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00006 2,028 kg/m³</title></circle>
+<circle cx="559.6" cy="214.3" r="3.4" class="dot"><title>Rigid/hammer/00008 746 kg/m³</title></circle>
+<circle cx="592.6" cy="210.1" r="3.4" class="dot"><title>Rigid/shoe/00015 981 kg/m³</title></circle>
+<circle cx="670.9" cy="294.4" r="3.4" class="dot"><title>Rigid/car/00005 1,877 kg/m³</title></circle>
+<circle cx="706.2" cy="307.1" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00004 2,516 kg/m³</title></circle>
+<circle cx="596.9" cy="73.4" r="3.4" class="dot"><title>Rigid/shoe/00017 1,016 kg/m³</title></circle>
+<circle cx="655.3" cy="158.7" r="3.4" class="dot"><title>Rigid/car/00002 1,650 kg/m³</title></circle>
+<circle cx="683.8" cy="70.5" r="3.4" class="dot"><title>Rigid/electric_toothbrush/00005 2,089 kg/m³</title></circle>
+<circle cx="675.0" cy="157.4" r="3.4" class="dot"><title>Rigid/hammer/00006 1,942 kg/m³</title></circle>
+<circle cx="682.3" cy="268.8" r="3.4" class="dot"><title>Rigid/shoe/00010 2,063 kg/m³</title></circle>
+<circle cx="590.9" cy="236.7" r="3.4" class="dot"><title>Rigid/shoe/00008 967 kg/m³</title></circle>
+<circle cx="682.4" cy="207.5" r="3.4" class="dot"><title>Rigid/car/00004 2,065 kg/m³</title></circle>
+<circle cx="653.1" cy="82.4" r="3.4" class="dot"><title>Rigid/shoe/00009 1,619 kg/m³</title></circle>
+<circle cx="581.3" cy="271.0" r="3.4" class="dot"><title>Rigid/shoe/00014 892 kg/m³</title></circle>
+<circle cx="615.8" cy="219.2" r="3.4" class="dot"><title>Rigid/car/00001 1,188 kg/m³</title></circle>
+<circle cx="678.7" cy="138.7" r="3.4" class="dot"><title>Rigid/shoe/00011 2,003 kg/m³</title></circle>
+<circle cx="595.3" cy="264.2" r="3.4" class="dot"><title>Rigid/shoe/00016 1,002 kg/m³</title></circle>
+<circle cx="602.0" cy="70.2" r="3.4" class="dot"><title>Rigid/shoe/00013 1,060 kg/m³</title></circle>
+<circle cx="303.2" cy="108.8" r="3.4" class="dot"><title>Rigid/basket_grasp/00002 89 kg/m³</title></circle>
+<circle cx="658.0" cy="265.2" r="3.4" class="dot"><title>Rigid/peeler/00000 1,686 kg/m³</title></circle>
+<circle cx="532.0" cy="71.9" r="3.4" class="dot"><title>Rigid/remote/00001 593 kg/m³</title></circle>
+<circle cx="495.3" cy="94.4" r="3.4" class="dot"><title>Rigid/figurine/00000 437 kg/m³</title></circle>
+<circle cx="544.9" cy="190.4" r="3.4" class="dot"><title>Rigid/yogurt/00001 660 kg/m³</title></circle>
+<circle cx="435.0" cy="244.6" r="3.4" class="dot"><title>Rigid/donut/00000 265 kg/m³</title></circle>
+<circle cx="980.9" cy="213.2" r="3.4" class="dot hot"><title>Rigid/cup/00007 24,585 kg/m³</title></circle>
+<circle cx="640.7" cy="69.6" r="3.4" class="dot"><title>Rigid/can/00000 1,461 kg/m³</title></circle>
+<circle cx="522.7" cy="131.4" r="3.4" class="dot"><title>Rigid/sachet/00000 549 kg/m³</title></circle>
+<circle cx="745.9" cy="243.6" r="3.4" class="dot"><title>Rigid/mallet_stand/00000 3,498 kg/m³</title></circle>
+<circle cx="659.7" cy="150.6" r="3.4" class="dot"><title>Rigid/mallet/00000 1,711 kg/m³</title></circle>
+<circle cx="721.4" cy="110.5" r="3.4" class="dot"><title>Rigid/stackingblocks/00000 2,855 kg/m³</title></circle>
+<circle cx="707.3" cy="60.6" r="3.4" class="dot"><title>Rigid/stackingblocks/00002 2,539 kg/m³</title></circle>
+<circle cx="619.1" cy="128.3" r="3.4" class="dot"><title>Rigid/stackingblocks/00001 1,221 kg/m³</title></circle>
+<circle cx="658.8" cy="302.0" r="3.4" class="dot"><title>Rigid/stackingblocks/00003 1,698 kg/m³</title></circle>
+<circle cx="859.8" cy="80.0" r="3.4" class="dot hot"><title>Rigid/chessman/00000 9,001 kg/m³</title></circle>
+<circle cx="859.8" cy="80.0" r="6" class="ring"/>
+<text x="849.8" y="84.0" class="dlab" text-anchor="end">chessman, play_tic_tac_toe</text>
+<circle cx="829.9" cy="203.8" r="3.4" class="dot"><title>Rigid/chessman/00001 7,022 kg/m³</title></circle>
+<circle cx="567.5" cy="296.5" r="3.4" class="dot"><title>Rigid/charger/00000 796 kg/m³</title></circle>
+<circle cx="657.3" cy="242.2" r="3.4" class="dot"><title>Rigid/socket/00000 1,677 kg/m³</title></circle>
+<circle cx="638.4" cy="133.1" r="3.4" class="dot"><title>Rigid/cup/00006 1,434 kg/m³</title></circle>
+<circle cx="1076.4" cy="310.0" r="3.4" class="dot hot"><title>Rigid/sphere/00000 54,295 kg/m³</title></circle>
+<circle cx="1076.4" cy="310.0" r="6" class="ring"/>
+<text x="1066.4" y="314.0" class="dlab" text-anchor="end">ball, pour_balls_into_vase</text>
+<circle cx="556.6" cy="91.0" r="3.4" class="dot"><title>Rigid/wine_bottle/00002 727 kg/m³</title></circle>
+<circle cx="556.6" cy="189.7" r="3.4" class="dot"><title>Rigid/wine_bottle/00000 727 kg/m³</title></circle>
+<circle cx="556.6" cy="128.4" r="3.4" class="dot"><title>Rigid/wine_bottle/00001 727 kg/m³</title></circle>
+<circle cx="699.4" cy="287.7" r="3.4" class="dot"><title>Rigid/wine_bowl/00000 2,378 kg/m³</title></circle>
+<circle cx="785.2" cy="285.2" r="3.4" class="dot"><title>Rigid/wine_bowl/00001 4,846 kg/m³</title></circle>
+<circle cx="716.1" cy="258.1" r="3.4" class="dot"><title>Rigid/wine_bowl/00002 2,732 kg/m³</title></circle>
+<circle cx="556.6" cy="157.6" r="3.4" class="dot"><title>Rigid/wuliangye/00000 727 kg/m³</title></circle>
+<circle cx="825.2" cy="267.2" r="3.4" class="dot"><title>Rigid/mug/00016 6,754 kg/m³</title></circle>
+<circle cx="847.8" cy="314.8" r="3.4" class="dot hot"><title>Rigid/mug/00015 8,145 kg/m³</title></circle>
+<circle cx="795.2" cy="156.1" r="3.4" class="dot"><title>Rigid/goblet/00006 5,264 kg/m³</title></circle>
+<circle cx="556.6" cy="196.6" r="3.4" class="dot"><title>Rigid/wuliangye/00002 727 kg/m³</title></circle>
+<circle cx="781.7" cy="102.2" r="3.4" class="dot"><title>Rigid/mug/00017 4,709 kg/m³</title></circle>
+<circle cx="556.6" cy="88.2" r="3.4" class="dot"><title>Rigid/wuliangye/00003 727 kg/m³</title></circle>
+<circle cx="795.7" cy="247.2" r="3.4" class="dot"><title>Rigid/mug/00018 5,287 kg/m³</title></circle>
+<circle cx="863.5" cy="75.7" r="3.4" class="dot hot"><title>Rigid/mug/00019 9,277 kg/m³</title></circle>
+<circle cx="556.6" cy="216.4" r="3.4" class="dot"><title>Rigid/wuliangye/00001 727 kg/m³</title></circle>
+<circle cx="785.6" cy="89.5" r="3.4" class="dot"><title>Rigid/t/00000 4,861 kg/m³</title></circle>
+<circle cx="785.6" cy="233.9" r="3.4" class="dot"><title>Rigid/t/00001 4,861 kg/m³</title></circle>
+<circle cx="226.8" cy="255.9" r="3.4" class="dot"><title>Clutter/house/00000 47 kg/m³</title></circle>
+<circle cx="496.6" cy="304.6" r="3.4" class="dot"><title>Rigid/bottle/00041 442 kg/m³</title></circle>
+<circle cx="475.5" cy="161.4" r="3.4" class="dot"><title>Rigid/bottle/00060 371 kg/m³</title></circle>
+<circle cx="422.4" cy="161.3" r="3.4" class="dot"><title>Rigid/bottle/00025 239 kg/m³</title></circle>
+<circle cx="459.7" cy="163.9" r="3.4" class="dot"><title>Rigid/bottle/00022 325 kg/m³</title></circle>
+<circle cx="486.4" cy="243.5" r="3.4" class="dot"><title>Rigid/bottle/00050 406 kg/m³</title></circle>
+<circle cx="498.6" cy="264.8" r="3.4" class="dot"><title>Rigid/bottle/00059 449 kg/m³</title></circle>
+<circle cx="483.2" cy="90.1" r="3.4" class="dot"><title>Rigid/bottle/00002 395 kg/m³</title></circle>
+<circle cx="495.3" cy="144.4" r="3.4" class="dot"><title>Rigid/bottle/00005 437 kg/m³</title></circle>
+<circle cx="452.2" cy="74.4" r="3.4" class="dot"><title>Rigid/bottle/00000 306 kg/m³</title></circle>
+<circle cx="315.9" cy="121.1" r="3.4" class="dot"><title>Rigid/bottle/00055 99 kg/m³</title></circle>
+<circle cx="819.8" cy="250.8" r="3.4" class="dot"><title>Rigid/number/00010 6,456 kg/m³</title></circle>
+<circle cx="750.4" cy="303.6" r="3.4" class="dot"><title>Rigid/plus/00000 3,629 kg/m³</title></circle>
+<circle cx="693.7" cy="314.9" r="3.4" class="dot"><title>Rigid/minus/00000 2,268 kg/m³</title></circle>
+<circle cx="750.4" cy="77.7" r="3.4" class="dot"><title>Rigid/division/00000 3,629 kg/m³</title></circle>
+<circle cx="750.4" cy="164.5" r="3.4" class="dot"><title>Rigid/multiplication/00000 3,629 kg/m³</title></circle>
+<circle cx="693.7" cy="286.8" r="3.4" class="dot"><title>Rigid/equal/00000 2,268 kg/m³</title></circle>
+<circle cx="628.4" cy="191.2" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00014 1,319 kg/m³</title></circle>
+<circle cx="506.3" cy="150.9" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00013 479 kg/m³</title></circle>
+<circle cx="340.9" cy="263.4" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00011 121 kg/m³</title></circle>
+<circle cx="279.3" cy="284.7" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00010 73 kg/m³</title></circle>
+<circle cx="413.3" cy="97.9" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00012 221 kg/m³</title></circle>
+<circle cx="480.4" cy="194.5" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00002 387 kg/m³</title></circle>
+<circle cx="699.3" cy="98.3" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00004 2,376 kg/m³</title></circle>
+<circle cx="409.5" cy="106.9" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00001 215 kg/m³</title></circle>
+<circle cx="350.0" cy="198.0" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00000 131 kg/m³</title></circle>
+<circle cx="575.1" cy="125.7" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00003 848 kg/m³</title></circle>
+<circle cx="354.8" cy="269.3" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00005 136 kg/m³</title></circle>
+<circle cx="494.8" cy="155.0" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00007 435 kg/m³</title></circle>
+<circle cx="584.1" cy="107.1" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00008 913 kg/m³</title></circle>
+<circle cx="424.7" cy="223.6" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00006 243 kg/m³</title></circle>
+<circle cx="708.5" cy="128.1" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00009 2,564 kg/m³</title></circle>
+<circle cx="371.1" cy="77.3" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00020 156 kg/m³</title></circle>
+<circle cx="710.2" cy="319.8" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00024 2,602 kg/m³</title></circle>
+<circle cx="490.7" cy="107.9" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00022 421 kg/m³</title></circle>
+<circle cx="593.0" cy="94.1" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00023 984 kg/m³</title></circle>
+<circle cx="432.5" cy="184.9" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00021 260 kg/m³</title></circle>
+<circle cx="611.9" cy="61.0" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00018 1,150 kg/m³</title></circle>
+<circle cx="438.8" cy="265.2" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00016 274 kg/m³</title></circle>
+<circle cx="506.4" cy="79.5" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00017 480 kg/m³</title></circle>
+<circle cx="382.7" cy="70.3" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00015 172 kg/m³</title></circle>
+<circle cx="724.1" cy="311.2" r="3.4" class="dot"><title>Rigid/matryoshka_dolls/00019 2,918 kg/m³</title></circle>
+<circle cx="807.5" cy="194.4" r="3.4" class="dot"><title>Rigid/block/00009 5,831 kg/m³</title></circle>
+<circle cx="807.5" cy="301.5" r="3.4" class="dot"><title>Rigid/block/00018 5,831 kg/m³</title></circle>
+<circle cx="807.5" cy="293.2" r="3.4" class="dot"><title>Rigid/block/00015 5,831 kg/m³</title></circle>
+<circle cx="807.5" cy="250.8" r="3.4" class="dot"><title>Rigid/block/00012 5,831 kg/m³</title></circle>
+<circle cx="836.3" cy="67.7" r="3.4" class="dot"><title>Rigid/block/00014 7,407 kg/m³</title></circle>
+<circle cx="836.3" cy="227.4" r="3.4" class="dot"><title>Rigid/block/00005 7,407 kg/m³</title></circle>
+<circle cx="836.3" cy="76.9" r="3.4" class="dot"><title>Rigid/block/00008 7,407 kg/m³</title></circle>
+<circle cx="781.2" cy="62.8" r="3.4" class="dot"><title>Rigid/block/00013 4,688 kg/m³</title></circle>
+<circle cx="781.2" cy="279.5" r="3.4" class="dot"><title>Rigid/block/00007 4,688 kg/m³</title></circle>
+<circle cx="781.2" cy="139.8" r="3.4" class="dot"><title>Rigid/block/00016 4,688 kg/m³</title></circle>
+<circle cx="836.3" cy="254.3" r="3.4" class="dot"><title>Rigid/block/00017 7,407 kg/m³</title></circle>
+<circle cx="781.2" cy="197.8" r="3.4" class="dot"><title>Rigid/block/00019 4,688 kg/m³</title></circle>
+<circle cx="836.3" cy="263.9" r="3.4" class="dot"><title>Rigid/block/00011 7,407 kg/m³</title></circle>
+<circle cx="807.5" cy="226.3" r="3.4" class="dot"><title>Rigid/block/00006 5,831 kg/m³</title></circle>
+<circle cx="781.2" cy="312.9" r="3.4" class="dot"><title>Rigid/block/00010 4,688 kg/m³</title></circle>
+<circle cx="613.5" cy="183.4" r="3.4" class="dot"><title>Rigid/cube/00001 1,166 kg/m³</title></circle>
+<circle cx="613.5" cy="281.8" r="3.4" class="dot"><title>Rigid/cube/00007 1,166 kg/m³</title></circle>
+<circle cx="613.5" cy="273.7" r="3.4" class="dot"><title>Rigid/cube/00008 1,166 kg/m³</title></circle>
+<circle cx="613.5" cy="212.5" r="3.4" class="dot"><title>Rigid/cube/00002 1,166 kg/m³</title></circle>
+<circle cx="724.0" cy="191.6" r="3.4" class="dot"><title>Rigid/cube/00009 2,915 kg/m³</title></circle>
+<circle cx="724.0" cy="171.8" r="3.4" class="dot"><title>Rigid/cube/00003 2,915 kg/m³</title></circle>
+<circle cx="752.8" cy="228.0" r="3.4" class="dot"><title>Rigid/block/00026 3,704 kg/m³</title></circle>
+<circle cx="752.8" cy="110.9" r="3.4" class="dot"><title>Rigid/block/00023 3,704 kg/m³</title></circle>
+<circle cx="752.8" cy="174.2" r="3.4" class="dot"><title>Rigid/block/00020 3,704 kg/m³</title></circle>
+<circle cx="732.3" cy="228.2" r="3.4" class="dot"><title>Rigid/block/00025 3,125 kg/m³</title></circle>
+<circle cx="732.3" cy="139.9" r="3.4" class="dot"><title>Rigid/block/00028 3,125 kg/m³</title></circle>
+<circle cx="732.3" cy="116.3" r="3.4" class="dot"><title>Rigid/block/00022 3,125 kg/m³</title></circle>
+<circle cx="745.9" cy="87.6" r="3.4" class="dot"><title>Rigid/block/00024 3,499 kg/m³</title></circle>
+<circle cx="745.9" cy="269.2" r="3.4" class="dot"><title>Rigid/block/00027 3,499 kg/m³</title></circle>
+<circle cx="745.9" cy="287.7" r="3.4" class="dot"><title>Rigid/block/00021 3,499 kg/m³</title></circle>
+<circle cx="734.8" cy="276.8" r="3.4" class="dot"><title>Rigid/bowl/00010 3,189 kg/m³</title></circle>
+<circle cx="619.9" cy="243.7" r="3.4" class="dot"><title>Rigid/bowl/00008 1,230 kg/m³</title></circle>
+<circle cx="709.7" cy="217.2" r="3.4" class="dot"><title>Rigid/bowl/00002 2,590 kg/m³</title></circle>
+<circle cx="727.7" cy="75.1" r="3.4" class="dot"><title>Rigid/bowl/00005 3,007 kg/m³</title></circle>
+<circle cx="597.0" cy="289.0" r="3.4" class="dot"><title>Rigid/bowl/00003 1,017 kg/m³</title></circle>
+<circle cx="606.9" cy="183.1" r="3.4" class="dot"><title>Rigid/bowl/00007 1,104 kg/m³</title></circle>
+<circle cx="769.5" cy="238.5" r="3.4" class="dot"><title>Rigid/bowl/00001 4,254 kg/m³</title></circle>
+<circle cx="649.9" cy="91.5" r="3.4" class="dot"><title>Rigid/bowl/00009 1,578 kg/m³</title></circle>
+<circle cx="638.5" cy="253.9" r="3.4" class="dot"><title>Rigid/bowl/00014 1,434 kg/m³</title></circle>
+<circle cx="513.9" cy="98.2" r="3.4" class="dot"><title>Rigid/bowl/00011 510 kg/m³</title></circle>
+<circle cx="712.2" cy="309.2" r="3.4" class="dot"><title>Rigid/bowl/00015 2,644 kg/m³</title></circle>
+<circle cx="637.3" cy="244.8" r="3.4" class="dot"><title>Rigid/bowl/00012 1,420 kg/m³</title></circle>
+<circle cx="652.0" cy="198.0" r="3.4" class="dot"><title>Rigid/bowl/00013 1,605 kg/m³</title></circle>
+<circle cx="470.6" cy="229.9" r="3.4" class="dot"><title>Rigid/headset/00006 356 kg/m³</title></circle>
+<circle cx="527.4" cy="119.8" r="3.4" class="dot"><title>Rigid/headset/00005 571 kg/m³</title></circle>
+<circle cx="536.9" cy="189.8" r="3.4" class="dot"><title>Rigid/headset/00004 618 kg/m³</title></circle>
+<circle cx="508.8" cy="82.4" r="3.4" class="dot"><title>Rigid/headset/00002 489 kg/m³</title></circle>
+<circle cx="487.6" cy="132.7" r="3.4" class="dot"><title>Rigid/headset/00003 410 kg/m³</title></circle>
+<circle cx="472.2" cy="134.2" r="3.4" class="dot"><title>Rigid/headset/00009 361 kg/m³</title></circle>
+<circle cx="509.4" cy="102.9" r="3.4" class="dot"><title>Rigid/headset/00008 491 kg/m³</title></circle>
+<circle cx="520.9" cy="168.2" r="3.4" class="dot"><title>Rigid/headset/00010 541 kg/m³</title></circle>
+<circle cx="584.1" cy="76.4" r="3.4" class="dot"><title>Rigid/hammer/00005 913 kg/m³</title></circle>
+<circle cx="698.2" cy="66.7" r="3.4" class="dot"><title>Rigid/pliers/00000 2,355 kg/m³</title></circle>
+<circle cx="671.0" cy="146.5" r="3.4" class="dot"><title>Rigid/tape_measure/00000 1,878 kg/m³</title></circle>
+<circle cx="882.2" cy="317.8" r="3.4" class="dot hot"><title>Rigid/wrench/00000 10,837 kg/m³</title></circle>
+<circle cx="634.6" cy="249.0" r="3.4" class="dot"><title>Rigid/t/00000 1,389 kg/m³</title></circle>
+<circle cx="634.6" cy="171.2" r="3.4" class="dot"><title>Rigid/t/00001 1,389 kg/m³</title></circle>
+<circle cx="592.4" cy="111.8" r="3.4" class="dot"><title>Rigid/broom_shovel/00000 979 kg/m³</title></circle>
+<circle cx="457.3" cy="91.6" r="3.4" class="dot"><title>Rigid/broom/00000 319 kg/m³</title></circle>
+<circle cx="746.1" cy="168.3" r="3.4" class="dot"><title>Rigid/small_cube/00008 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="229.9" r="3.4" class="dot"><title>Rigid/small_cube/00007 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="274.8" r="3.4" class="dot"><title>Rigid/small_cube/00001 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="180.2" r="3.4" class="dot"><title>Rigid/small_cube/00004 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="281.5" r="3.4" class="dot"><title>Rigid/small_cube/00005 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="270.9" r="3.4" class="dot"><title>Rigid/small_cube/00002 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="280.9" r="3.4" class="dot"><title>Rigid/small_cube/00000 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="146.3" r="3.4" class="dot"><title>Rigid/small_cube/00009 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="181.4" r="3.4" class="dot"><title>Rigid/small_cube/00006 3,505 kg/m³</title></circle>
+<circle cx="746.1" cy="101.7" r="3.4" class="dot"><title>Rigid/small_cube/00003 3,505 kg/m³</title></circle>
+<circle cx="711.3" cy="212.0" r="3.4" class="dot"><title>Rigid/paper_ball/00002 2,625 kg/m³</title></circle>
+<circle cx="667.6" cy="71.0" r="3.4" class="dot"><title>Rigid/paper_ball/00000 1,827 kg/m³</title></circle>
+<circle cx="598.2" cy="182.1" r="3.4" class="dot"><title>Rigid/brick/00002 1,027 kg/m³</title></circle>
+<circle cx="769.0" cy="102.5" r="3.4" class="dot"><title>Rigid/earbuds/00001 4,237 kg/m³</title></circle>
+<circle cx="847.6" cy="184.2" r="3.4" class="dot hot"><title>Rigid/earbuds/00002 8,131 kg/m³</title></circle>
+<circle cx="663.9" cy="107.1" r="3.4" class="dot"><title>Rigid/brick/00001 1,772 kg/m³</title></circle>
+<circle cx="629.7" cy="60.4" r="3.4" class="dot"><title>Rigid/brick/00000 1,334 kg/m³</title></circle>
+<circle cx="612.8" cy="169.7" r="3.4" class="dot"><title>Rigid/earbuds/00000 1,159 kg/m³</title></circle>
+<circle cx="822.6" cy="171.3" r="3.4" class="dot"><title>Rigid/paper_ball/00001 6,610 kg/m³</title></circle>
+<circle cx="478.3" cy="200.7" r="3.4" class="dot"><title>Rigid/headphone/00000 380 kg/m³</title></circle>
+<circle cx="686.2" cy="92.4" r="3.4" class="dot"><title>Rigid/mouse/00008 2,131 kg/m³</title></circle>
+<circle cx="1044.1" cy="189.6" r="3.4" class="dot hot"><title>Rigid/bottle_opener/00000 41,526 kg/m³</title></circle>
+<circle cx="632.1" cy="137.9" r="3.4" class="dot"><title>Rigid/handled_paint/00000 1,361 kg/m³</title></circle>
+<circle cx="603.2" cy="81.2" r="3.4" class="dot"><title>Rigid/helicopter/00000 1,071 kg/m³</title></circle>
+<circle cx="471.7" cy="166.7" r="3.4" class="dot"><title>Rigid/speaker/00000 359 kg/m³</title></circle>
+<circle cx="566.8" cy="233.4" r="3.4" class="dot"><title>Rigid/bottle/00061 791 kg/m³</title></circle>
+<circle cx="579.1" cy="138.7" r="3.4" class="dot"><title>Rigid/thread/00000 877 kg/m³</title></circle>
+<circle cx="609.9" cy="245.5" r="3.4" class="dot"><title>Rigid/cactus/00000 1,131 kg/m³</title></circle>
+<circle cx="593.5" cy="265.1" r="3.4" class="dot"><title>Rigid/pot/00001 988 kg/m³</title></circle>
+<circle cx="927.1" cy="63.6" r="3.4" class="dot hot"><title>Rigid/wrench/00002 15,735 kg/m³</title></circle>
+<circle cx="835.1" cy="116.0" r="3.4" class="dot"><title>Rigid/saw/00000 7,335 kg/m³</title></circle>
+<circle cx="668.3" cy="133.7" r="3.4" class="dot"><title>Rigid/kiwi/00000 1,838 kg/m³</title></circle>
+<circle cx="777.3" cy="214.0" r="3.4" class="dot"><title>Rigid/bell/00000 4,537 kg/m³</title></circle>
+<circle cx="364.2" cy="186.6" r="3.4" class="dot"><title>Rigid/garage/00017 147 kg/m³</title></circle>
+<circle cx="645.7" cy="207.7" r="3.4" class="dot"><title>Rigid/nail_clippers/00000 1,523 kg/m³</title></circle>
+<circle cx="604.2" cy="79.2" r="3.4" class="dot"><title>Rigid/scan/00000 1,079 kg/m³</title></circle>
+<circle cx="723.1" cy="134.6" r="3.4" class="dot"><title>Rigid/prayer_bead/00000 2,895 kg/m³</title></circle>
+<circle cx="361.3" cy="101.8" r="3.4" class="dot"><title>Rigid/chocolate_bag/00000 144 kg/m³</title></circle>
+<circle cx="528.5" cy="254.0" r="3.4" class="dot"><title>Rigid/trophy/00000 576 kg/m³</title></circle>
+<circle cx="601.1" cy="237.7" r="3.4" class="dot"><title>Rigid/shoe/00012 1,052 kg/m³</title></circle>
+<circle cx="503.8" cy="139.3" r="3.4" class="dot"><title>Rigid/binoculars/00000 469 kg/m³</title></circle>
+<circle cx="762.0" cy="287.8" r="3.4" class="dot"><title>Rigid/car/00008 3,998 kg/m³</title></circle>
+<circle cx="676.0" cy="95.3" r="3.4" class="dot"><title>Rigid/pen/00011 1,959 kg/m³</title></circle>
+<circle cx="653.2" cy="64.6" r="3.4" class="dot"><title>Rigid/watering_can/00000 1,621 kg/m³</title></circle>
+<circle cx="826.7" cy="157.1" r="3.4" class="dot"><title>Rigid/glasses/00000 6,839 kg/m³</title></circle>
+</svg>
+</div></details><details class="s2" id="com" open><summary><h2>Center of mass and inertia are never authored</h2></summary><div class="body">
+<ul>
+<li>Across all 656 dynamic assets, none authors a center of mass or an inertia tensor. Only 7 author a mass.</li>
+<li>PhysX therefore treats every object as a uniform-density solid made of its collision hulls. Mugs, bottles and tools get the COM and inertia of a homogeneous block, and the inertia then scales with the clamped mass.</li>
+</ul>
+<p>The red dot is the center of mass PhysX uses and the cross is the bounding-box center, shown on the object's mesh points. Every hammer's COM sits 26 to 66% along its length, where a uniform solid would put it. A real claw hammer's COM is close to the head.</p>
+<div class="grid" id=""><figure class="card com" data-q="rigid/broom/00000"><figcaption class="ch"><span class="cn">broom</span><span class="ca">Rigid/broom/00000</span></figcaption><img loading="lazy" src="img/com/Rigid__broom__00000.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">65%</span> <span class="k">length</span> <span class="v">25.0 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">sweep_blocks, sweep_blocks_random</div></figure>
+<figure class="card com" data-q="rigid/hammer/00000"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00000</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00000.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">56%</span> <span class="k">length</span> <span class="v">15.9 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box</div></figure>
+<figure class="card com" data-q="rigid/hammer/00001"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00001</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00001.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">54%</span> <span class="k">length</span> <span class="v">16.0 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box</div></figure>
+<figure class="card com" data-q="rigid/hammer/00002"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00002</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00002.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">42%</span> <span class="k">length</span> <span class="v">16.0 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box</div></figure>
+<figure class="card com" data-q="rigid/hammer/00003"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00003</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00003.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">31%</span> <span class="k">length</span> <span class="v">14.3 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box</div></figure>
+<figure class="card com" data-q="rigid/hammer/00004"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00004</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00004.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">66%</span> <span class="k">length</span> <span class="v">14.3 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box</div></figure>
+<figure class="card com" data-q="rigid/hammer/00005"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00005</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00005.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">51%</span> <span class="k">length</span> <span class="v">22.8 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">store_tools_in_toolbox</div></figure>
+<figure class="card com" data-q="rigid/hammer/00006"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00006</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00006.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">59%</span> <span class="k">length</span> <span class="v">14.6 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box_random</div></figure>
+<figure class="card com" data-q="rigid/hammer/00008"><figcaption class="ch"><span class="cn">hammer</span><span class="ca">Rigid/hammer/00008</span></figcaption><img loading="lazy" src="img/com/Rigid__hammer__00008.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">26%</span> <span class="k">length</span> <span class="v">17.9 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">pack_objects_into_box_random</div></figure>
+<figure class="card com" data-q="rigid/mallet/00000"><figcaption class="ch"><span class="cn">mallet</span><span class="ca">Rigid/mallet/00000</span></figcaption><img loading="lazy" src="img/com/Rigid__mallet__00000.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">30%</span> <span class="k">length</span> <span class="v">21.4 cm</span> <span class="k">mass</span> <span class="v">50 g</span></div><div class="cs">play_Xylophone</div></figure>
+<figure class="card com" data-q="rigid/wrench/00000"><figcaption class="ch"><span class="cn">wrench</span><span class="ca">Rigid/wrench/00000</span></figcaption><img loading="lazy" src="img/com/Rigid__wrench__00000.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">38%</span> <span class="k">length</span> <span class="v">16.7 cm</span> <span class="k">mass</span> <span class="v">350 g</span></div><div class="cs">store_tools_in_toolbox</div></figure>
+<figure class="card com" data-q="rigid/wrench/00001"><figcaption class="ch"><span class="cn">wrench</span><span class="ca">Rigid/wrench/00001</span></figcaption><img loading="lazy" src="img/com/Rigid__wrench__00001.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">52%</span> <span class="k">length</span> <span class="v">17.0 cm</span> <span class="k">mass</span> <span class="v">150 g</span></div><div class="cs">general_pickup</div></figure>
+<figure class="card com" data-q="rigid/wrench/00002"><figcaption class="ch"><span class="cn">wrench</span><span class="ca">Rigid/wrench/00002</span></figcaption><img loading="lazy" src="img/com/Rigid__wrench__00002.png" alt=""><div class="cl"><span class="k">COM along length</span> <span class="v">38%</span> <span class="k">length</span> <span class="v">15.6 cm</span> <span class="k">mass</span> <span class="v">220 g</span></div><div class="cs">general_pickup</div></figure></div>
+</div></details><details class="s2" id="art" open><summary><h2>Articulations</h2></summary><div class="body">
+<ul>
+<li>On f57e163 the layout's <code>physics.mass: 0.1</code> is ignored, and link masses come from USD density or authored values. Two toasters have a sliding link authored at 0.5 kg, 2 to 3× heavier than the toaster body.</li>
+<li>Current main rescales every articulation to a total of 0.1 kg, so the laptop, toaster and egg carton each weigh 100 g.</li>
+</ul>
+<div class="scenes"><figure class="scene"><img loading="lazy" src="img/scene/make_toast_0.webp" alt="make_toast_0"><figcaption>make_toast, seed 0, layout 0</figcaption></figure><figure class="scene"><img loading="lazy" src="img/scene/store_laptop_and_headphones_0.webp" alt="store_laptop_and_headphones_0"><figcaption>store_laptop_and_headphones, seed 0, layout 0</figcaption></figure></div>
+<div class="grid" id=""><figure class="card" data-q="articulation/springbutton/00002 press_by_number, swap_blocks"><figcaption class="ch"><span class="cn">SpringButton</span><span class="ca">Articulation/SpringButton/00002</span></figcaption><img loading="lazy" src="img/obj/Articulation__SpringButton__00002.webp" alt="Articulation/SpringButton/00002"><div class="cl"><span class="k">f57e163</span> <span class="v bad">19.9 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 20–150 g</span></div><div class="cs">press_by_number, swap_blocks</div><div class="links"><div class="lb"><span class="ln">E_body_16</span><span class="lbar"><i style="width:27%"></i></span><span class="lv">4.19 g</span></div><div class="lb"><span class="ln">E_button_01_13</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">15.7 g</span></div></div></figure>
+<figure class="card" data-q="articulation/springbutton/00003 press_by_number"><figcaption class="ch"><span class="cn">SpringButton</span><span class="ca">Articulation/SpringButton/00003</span></figcaption><img loading="lazy" src="img/obj/Articulation__SpringButton__00003.webp" alt="Articulation/SpringButton/00003"><div class="cl"><span class="k">f57e163</span> <span class="v bad">18.7 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 20–150 g</span></div><div class="cs">press_by_number</div><div class="links"><div class="lb"><span class="ln">E_body_16</span><span class="lbar"><i style="width:29%"></i></span><span class="lv">4.19 g</span></div><div class="lb"><span class="ln">E_button_01_13</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">14.5 g</span></div></div></figure>
+<figure class="card" data-q="articulation/egg_holder/00000 fill_egg_holder"><figcaption class="ch"><span class="cn">egg holder</span><span class="ca">Articulation/egg_holder/00000</span></figcaption><img loading="lazy" src="img/obj/Articulation__egg_holder__00000.webp" alt="Articulation/egg_holder/00000"><div class="cl"><span class="k">f57e163</span> <span class="v bad">103 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 20–100 g</span></div><div class="cs">fill_egg_holder</div><div class="links"><div class="lb"><span class="ln">E_body_5</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">69.7 g</span></div><div class="lb"><span class="ln">E_lid_25</span><span class="lbar"><i style="width:48%"></i></span><span class="lv">33.7 g</span></div></div></figure>
+<figure class="card" data-q="articulation/laptop/00000 store_laptop_and_headphones"><figcaption class="ch"><span class="cn">laptop</span><span class="ca">Articulation/laptop/00000</span></figcaption><img loading="lazy" src="img/obj/Articulation__laptop__00000.webp" alt="Articulation/laptop/00000"><div class="cl"><span class="k">f57e163</span> <span class="v bad">494 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">store_laptop_and_headphones</div><div class="links"><div class="lb"><span class="ln">E_body_1</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">250 g</span></div><div class="lb"><span class="ln">E_displayer_5</span><span class="lbar"><i style="width:98%"></i></span><span class="lv">244 g</span></div></div></figure>
+<figure class="card" data-q="articulation/laptop/00001 store_laptop_and_headphones_random"><figcaption class="ch"><span class="cn">laptop</span><span class="ca">Articulation/laptop/00001</span></figcaption><img loading="lazy" src="img/obj/Articulation__laptop__00001.webp" alt="Articulation/laptop/00001"><div class="cl"><span class="k">f57e163</span> <span class="v bad">494 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">store_laptop_and_headphones_random</div><div class="links"><div class="lb"><span class="ln">E_body_1</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">250 g</span></div><div class="lb"><span class="ln">E_displayer_5</span><span class="lbar"><i style="width:98%"></i></span><span class="lv">244 g</span></div></div></figure>
+<figure class="card" data-q="articulation/laptop/00002 store_laptop_and_headphones_random"><figcaption class="ch"><span class="cn">laptop</span><span class="ca">Articulation/laptop/00002</span></figcaption><img loading="lazy" src="img/obj/Articulation__laptop__00002.webp" alt="Articulation/laptop/00002"><div class="cl"><span class="k">f57e163</span> <span class="v bad">494 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">store_laptop_and_headphones_random</div><div class="links"><div class="lb"><span class="ln">E_body_1</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">250 g</span></div><div class="lb"><span class="ln">E_displayer_5</span><span class="lbar"><i style="width:98%"></i></span><span class="lv">244 g</span></div></div></figure>
+<figure class="card" data-q="articulation/laptop/00003 store_laptop_and_headphones_random"><figcaption class="ch"><span class="cn">laptop</span><span class="ca">Articulation/laptop/00003</span></figcaption><img loading="lazy" src="img/obj/Articulation__laptop__00003.webp" alt="Articulation/laptop/00003"><div class="cl"><span class="k">f57e163</span> <span class="v bad">494 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">store_laptop_and_headphones_random</div><div class="links"><div class="lb"><span class="ln">E_body_1</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">250 g</span></div><div class="lb"><span class="ln">E_displayer_5</span><span class="lbar"><i style="width:98%"></i></span><span class="lv">244 g</span></div></div></figure>
+<figure class="card" data-q="articulation/toaster/00000 make_toast"><figcaption class="ch"><span class="cn">toaster</span><span class="ca">Articulation/toaster/00000</span></figcaption><img loading="lazy" src="img/obj/Articulation__toaster__00000.webp" alt="Articulation/toaster/00000"><div class="cl"><span class="k">f57e163</span> <span class="v bad">1.19 kg</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">make_toast</div><div class="links"><div class="lb"><span class="ln">base</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">1.17 kg</span></div><div class="lb"><span class="ln">link_0</span><span class="lbar"><i style="width:1%"></i></span><span class="lv">8.17 g</span></div><div class="lb"><span class="ln">link_1</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">4.37 g</span></div><div class="lb"><span class="ln">link_2</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">0.143 g</span></div></div></figure>
+<figure class="card" data-q="articulation/toaster/00001 make_toast"><figcaption class="ch"><span class="cn">toaster</span><span class="ca">Articulation/toaster/00001</span></figcaption><img loading="lazy" src="img/obj/Articulation__toaster__00001.webp" alt="Articulation/toaster/00001"><div class="cl"><span class="k">f57e163</span> <span class="v bad">355 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">make_toast</div><div class="links"><div class="lb"><span class="ln">base</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">349 g</span></div><div class="lb"><span class="ln">link_0</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">1.26 g</span></div><div class="lb"><span class="ln">link_1</span><span class="lbar"><i style="width:1%"></i></span><span class="lv">3.97 g</span></div></div></figure>
+<figure class="card" data-q="articulation/toaster/00002 make_toast_random"><figcaption class="ch"><span class="cn">toaster</span><span class="ca">Articulation/toaster/00002</span></figcaption><img loading="lazy" src="img/obj/Articulation__toaster__00002.webp" alt="Articulation/toaster/00002"><div class="cl"><span class="k">f57e163</span> <span class="v bad">717 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">make_toast_random</div><div class="links"><div class="lb"><span class="ln">base</span><span class="lbar"><i style="width:42%"></i></span><span class="lv">209 g</span></div><div class="lb"><span class="ln">link_0</span><span class="lbar"><i style="width:2%"></i></span><span class="lv">8.26 g</span></div><div class="lb"><span class="ln">link_1</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">500 g</span></div><div class="lb"><span class="ln">link_2</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">0.0865 g</span></div><div class="lb"><span class="ln">link_3</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">0.0865 g</span></div><div class="lb"><span class="ln">link_4</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">0.0821 g</span></div></div></figure>
+<figure class="card" data-q="articulation/toaster/00004 make_toast_random"><figcaption class="ch"><span class="cn">toaster</span><span class="ca">Articulation/toaster/00004</span></figcaption><img loading="lazy" src="img/obj/Articulation__toaster__00004.webp" alt="Articulation/toaster/00004"><div class="cl"><span class="k">f57e163</span> <span class="v bad">667 g</span> <span class="k">main</span> <span class="v bad">100 g</span> <span class="k">real 1–2.5 kg</span></div><div class="cs">make_toast_random</div><div class="links"><div class="lb"><span class="ln">base</span><span class="lbar"><i style="width:33%"></i></span><span class="lv">163 g</span></div><div class="lb"><span class="ln">link_0</span><span class="lbar"><i style="width:100%"></i></span><span class="lv">500 g</span></div><div class="lb"><span class="ln">link_1</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">1.85 g</span></div><div class="lb"><span class="ln">link_2</span><span class="lbar"><i style="width:0%"></i></span><span class="lv">1.76 g</span></div></div></figure></div>
+</div></details><details class="s2" id="settings"><summary><h2>Friction and robot settings</h2></summary><div class="body">
+<ul>
+<li>The default rigid friction (f57e163) is static 0.6 and dynamic 1.5. Dynamic friction above static is unphysical: an object grips harder once it starts sliding. Current main uses 0.5 and 0.5.</li>
+<li><code>swap_T</code> layouts set friction to 2.0 and 2.0 for the T blocks.</li>
+<li>Metadata and layout masses disagree for <code>t</code> (0.35 kg vs 0.1 kg), <code>phone/00000</code> (0.0991 kg vs 0.5 kg) and number tiles 20, 21, 23 and 27 (0.1 kg vs 0.05 kg).</li>
+<li>The X5 arm has gravity disabled on its links. Each gripper finger can apply 100 N, and the fingers have no physics material, so they get the PhysX default.</li>
+</ul>
+<div class="codet">env/scene_manager/objects/rigid.py:74 (f57e163)</div><pre><code>static_friction=self.physics_config.get(&quot;static_friction&quot;, 0.6),
+dynamic_friction=self.physics_config.get(&quot;dynamic_friction&quot;, 1.5),</code></pre>
+<div class="codet">env/robot_manager/robot_config/x5.py</div><pre><code>rigid_props=sim_utils.RigidBodyPropertiesCfg(
+    disable_gravity=True,
+    max_depenetration_velocity=5.0,
+),
+...
+&quot;gripper&quot;: ImplicitActuatorCfg(
+    joint_names_expr=[&quot;joint7&quot;, &quot;joint8&quot;],
+    effort_limit_sim=100.0,
+    stiffness=2300,
+    damping=100,
+),</code></pre>
+</div></details><details class="s2" id="method"><summary><h2>Method and data</h2></summary><div class="body">
+<ul>
+<li>Assets: HF <code>RoboDojo-Benchmark/RoboDojo</code>, ASSET_VERSION 2026.12.01. Code: commit f57e163; the object and robot code paths are identical to 09bd5f5. Current main is d419d61.</li>
+<li>Layouts: all 8,070 eval layouts (54 tasks, seeds 0 to 2, 73,940 object instances).</li>
+<li>Mass, inertia and COM: each of the 656 dynamic assets was spawned in Isaac Sim 5.1 the way RoboDojo spawns it (<code>SingleRigidPrim(..., scale=layout scale)</code>, then <code>set_mass(min(m, 0.5))</code>) and read back from the PhysX views after reset. Collision volume came from a second pass with density 1000.</li>
+<li>Cloth and liquid: mass computed from the code path (points × particle_mass; particle count from <code>generate_particles_in_convex_mesh</code> × 0.5 g).</li>
+<li>Real-world ranges are hand estimates. The density and inertia results don't depend on them.</li>
+<li>Renders were made with pyrender from the asset USD files. Videos come from PhysX runs (Isaac Sim 5.1) recorded and rendered offline.</li>
+</ul>
+</div></details>
+</main><script>
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const o=b.dataset.act==='open';document.querySelectorAll('details').forEach(d=>d.open=o)});
+document.querySelectorAll('.filter').forEach(inp=>inp.oninput=()=>{const q=inp.value.toLowerCase().trim();document.querySelectorAll('#'+inp.dataset.grid+' .card').forEach(c=>{c.style.display=!q||c.dataset.q.includes(q)?'':'none'})});
+document.querySelectorAll('.find a').forEach(a=>a.onclick=()=>{const d=document.querySelector(a.getAttribute('href'));if(d)d.open=true});
+</script></body></html>
