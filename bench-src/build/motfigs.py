@@ -59,7 +59,7 @@ def _barrel_svg():
     cod_top = base_y - staves[2] * max_h
 
     parts = [
-        '<svg viewBox="0 0 276 286" class="mdraw native-svg" role="img" '
+        '<svg viewBox="0 0 286 286" class="mdraw native-svg" role="img" '
         'aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability">'
     ]
     for i, frac in enumerate(staves):

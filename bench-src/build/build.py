@@ -562,16 +562,16 @@ body = f"""<title>{TITLE}</title>
 <h1>{TITLE}</h1>
 </header>
 
+<details class="sec" id="motivation" open><summary>Motivation</summary>
+{deck_motivation}
+</details>
+
 <details class="sec" id="task" open><summary>Task</summary>
 {pipeline}
 {figs.levels()}
 <details class="sub" open><summary>Diversity</summary>
 <div class="dgrid scenes">{grid}</div>
 </details>
-</details>
-
-<details class="sec" id="motivation" open><summary>Motivation</summary>
-{deck_motivation}
 </details>
 
 <details class="sec" id="results" open><summary>Results</summary>
