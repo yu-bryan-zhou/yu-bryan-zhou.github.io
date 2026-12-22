@@ -1,7 +1,7 @@
-"""v2 desk scene (Blender 4.5 / Cycles): realistic materials, articulated props, one walnut box moved/resized.
+"""v3 desk scene (Blender 4.5 / Cycles): realistic materials, articulated props, one walnut box moved/resized.
 Modes:
-  blender -b --factory-startup -P render2.py -- props            -> props.json (exact box volume + mass)
-  blender -b --factory-startup -P render2.py -- render plan2.json outdir first last rx ry spp
+  blender -b --factory-startup -P render3.py -- props            -> props.json (exact box volume )
+  blender -b --factory-startup -P render3.py -- render plan3.json outdir first last rx ry spp
   (spp 0 = projection + visibility only)"""
 import bpy, bmesh, json, math, os, sys
 from mathutils import Vector, Matrix
@@ -17,11 +17,6 @@ for o in list(bpy.data.objects):
     bpy.data.objects.remove(o, do_unlink=True)
 
 BOX = dict(w=200.0, d=140.0, h=100.0, seam=74.0, wall=10.0)
-RHO_WALNUT, RHO_BRASS = 0.64e-6, 8.5e-6          # kg / mm3
-LAPTOP = dict(x0=-464.0, x1=-160.0, y0=-96.0, y1=116.0, h=15.0)
-BOTTLE = dict(cx=193.0, cy=-10.0, r=38.0, body_h=205.0)
-BOOKS_FRONT, BOOKS_X0 = 140.0, -190.0
-NOTEBOOK = dict(x0=-135.0, x1=95.0, y0=-283.0, y1=-120.0, h=12.0)
 
 
 # ------------------------------------------------------------------ helpers
@@ -166,7 +161,7 @@ M_WELL = principled("well", srgb("#0e0f11"), 0.6)
 M_PAD = principled("pad", srgb("#a9acb2"), 0.18, metal=0.6, coat=0.6)
 M_BEZEL = principled("bezel", srgb("#0b0b0c"), 0.08, coat=1.0, coat_rough=0.02)
 M_SCREEN = principled("screen", (0, 0, 0), 0.35, coat=0.15, coat_rough=0.25, spec=0.2)
-N_, L_, P_ = nodes(M_SCREEN); st = N_.new("ShaderNodeTexImage"); st.image = bpy.data.images.load(f"{A}/gen/screen.png")
+N_, L_, P_ = nodes(M_SCREEN); st = N_.new("ShaderNodeTexImage"); st.image = bpy.data.images.load(f"{A}/gen/screen3.png")
 L_.new(st.outputs["Color"], P_.inputs["Emission Color"]); P_.inputs["Emission Strength"].default_value = 1.6
 M_BOTTLE = principled("powdercoat", srgb("#55705f"), 0.62, spec=0.4); noise_bump(M_BOTTLE, 2600, 0.12, detail=4)
 M_STEEL = principled("steel", srgb("#c7c9cc"), 0.2, metal=1.0, aniso=0.4)
@@ -178,7 +173,7 @@ w_.bands_direction = "Z"; L_.new(obj_coords(M_PAPER), w_.inputs["Vector"]); bump
 M_PEN = principled("pen", srgb("#16171a"), 0.3, coat=0.5)
 M_CHROME = principled("chrome", (0.9, 0.9, 0.9), 0.08, metal=1.0)
 M_CERAMIC = principled("ceramic", srgb("#f1eee8"), 0.18, coat=0.6, coat_rough=0.05)
-M_COFFEE = principled("coffee", srgb("#2a170c"), 0.05, coat=0.8)
+M_COFFEE = principled("coffee", srgb("#2a170c"), 0.35, spec=0.25)
 M_GLASS = principled("phone_glass", srgb("#08090b"), 0.04, coat=1.0, coat_rough=0.01)
 M_LAMP = principled("lamp", srgb("#202226"), 0.4, metal=0.6)
 M_BULB = principled("bulb", (1, 1, 1), 0.3); nodes(M_BULB)[2].inputs["Emission Color"].default_value = (1.0, 0.78, 0.52, 1)
@@ -206,80 +201,93 @@ def mesh_volume(o):
 
 if MODE == "props":
     root, parts = build_box(); bpy.context.view_layer.update()
-    vb, vl, vp = (mesh_volume(o) for o in parts)
-    w, d, h, t = BOX["w"], BOX["d"], BOX["h"], BOX["wall"]
-    cavity = (w - 2 * t) * (d - 2 * t) * (h - 2 * t)
-    mass = RHO_WALNUT * (vb + vl - cavity) + RHO_BRASS * vp
-    json.dump(dict(volume_mm3=vb + vl + vp, wood_mm3=vb + vl, brass_mm3=vp, cavity_mm3=cavity, mass_kg=mass,
-                   rho_walnut_g_cm3=0.64, rho_brass_g_cm3=8.5), open("props.json", "w"), indent=1)
-    print("PROPS", vb + vl + vp, mass); sys.exit(0)
+    json.dump(dict(volume_mm3=sum(mesh_volume(o) for o in parts)), open("props.json", "w")); sys.exit(0)
 
-plan = json.load(open(argv[1])); OUT = argv[2]; F0, F1 = int(argv[3]), int(argv[4])
-RX, RY, SPP = int(argv[5]), int(argv[6]), int(argv[7])
-os.makedirs(OUT, exist_ok=True)
+plan = json.load(open(argv[1])); OUT = argv[2]; F0, F1 = int(argv[3]), int(argv[4]); RX, RY, SPP = map(int, argv[5:8])
+os.makedirs(OUT, exist_ok=True); LY = plan["layout"]
 
-# ------------------------------------------------------------------ table
-box("table", -1400, 1400, -1400, 1400, -35, 0, M_TABLE)
 
-# ------------------------------------------------------------------ laptop (open, hinged lid, keyboard, trackpad)
-lp = LAPTOP
-base = box("lap_base", lp["x0"], lp["x1"], lp["y0"], lp["y1"], 0, lp["h"], M_ALU, bev=2.5)
-cut = box("lap_cut", lp["x0"] + 22, lp["x1"] - 22, 2, lp["y1"] - 12, lp["h"] - 1.6, lp["h"] + 5, None)
-cut2 = box("lap_cut2", (lp["x0"] + lp["x1"]) / 2 - 62, (lp["x0"] + lp["x1"]) / 2 + 62, lp["y0"] + 12, lp["y0"] + 82, lp["h"] - 0.35, lp["h"] + 5, None)
-for c_ in (cut, cut2):
-    c_.hide_render = True; c_.hide_viewport = True
-    bo = base.modifiers.new("cut", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = c_; bo.solver = "EXACT"
-base.modifiers.move(base.modifiers.find("bev"), len(base.modifiers) - 1)
-box("lap_well", lp["x0"] + 22.2, lp["x1"] - 22.2, 2.2, lp["y1"] - 12.2, lp["h"] - 1.6, lp["h"] - 1.55, M_WELL)
-box("lap_pad", (lp["x0"] + lp["x1"]) / 2 - 61.8, (lp["x0"] + lp["x1"]) / 2 + 61.8, lp["y0"] + 12.2, lp["y0"] + 81.8, lp["h"] - 0.35, lp["h"] - 0.3, M_PAD)
-bm = bmesh.new()
-kx0, ky1, pitch, ksz = lp["x0"] + 26, lp["y1"] - 16, 18.2, 15.6
-rows = [14, 14, 14, 13, 12, 9]
-for r_, n_ in enumerate(rows):
-    y = ky1 - r_ * 17.6 - ksz / 2; x = kx0
-    widths = [1.0] * n_
-    if r_ == 5:
-        widths = [1, 1, 1, 1.25, 5.3, 1.25, 1, 1, 1]
-    elif r_ == 4:
-        widths = [1.9] + [1.0] * 10 + [1.9]
-    elif r_ == 3:
-        widths = [1.55] + [1.0] * 11 + [1.55]
-    tot = sum(widths) * pitch
-    sc_ = (lp["x1"] - 26 - kx0) / tot
-    for wv in widths:
-        kw = wv * pitch * sc_ - (pitch - ksz)
-        g = bmesh.ops.create_cube(bm, size=1.0)
-        for v in g["verts"]:
-            v.co = Vector((x + kw / 2 + v.co.x * kw, y + v.co.y * ksz, lp["h"] - 1.55 + 0.8 + v.co.z * 1.6)) * MM
-        x += wv * pitch * sc_
-keys = new_obj("lap_keys", bm, M_KEY); bevel(keys, 0.6, 2); smooth(keys)
-hinge = link(bpy.data.objects.new("lap_hinge", None)); hinge.location = Vector(((lp["x0"] + lp["x1"]) / 2, lp["y1"] - 3, lp["h"] + 0.2)) * MM
-LW, LD, LT = lp["x1"] - lp["x0"], lp["y1"] - lp["y0"] - 3, 5.0
-lid = box("lap_lid", -LW / 2, LW / 2, -LD, 0, 0, LT, M_ALU, bev=2.0, parent=hinge)
-box("lap_bezel", -LW / 2 + 1.2, LW / 2 - 1.2, -LD + 1.2, -1.2, -0.05, 0.4, M_BEZEL, parent=hinge)
-scr = box("lap_screen", -LW / 2 + 9, LW / 2 - 9, -LD + 10, -14, -0.1, 0.0, M_SCREEN, parent=hinge)
-me = scr.data; uv = me.uv_layers.new()
-for poly in me.polygons:
-    for li in poly.loop_indices:
-        co = me.vertices[me.loops[li].vertex_index].co
-        uv.data[li].uv = ((co.x / MM + LW / 2 - 9) / (LW - 18), 1 - (co.y / MM - (-LD + 10)) / (LD - 24))
-hinge.rotation_euler = (math.radians(-110), 0, 0)
-box("lap_foot", lp["x0"] + 20, lp["x1"] - 20, lp["y0"] + 10, lp["y1"] - 10, -0.0, 0.01, M_FELT)
+def frame(name, x, y, rot):
+    e = link(bpy.data.objects.new(name, None)); e.location = (x * MM, y * MM, 0); e.rotation_euler = (0, 0, math.radians(rot)); return e
 
-# ------------------------------------------------------------------ insulated bottle with shoulder, cap and loop handle
-bt = BOTTLE; cx, cy, r = bt["cx"], bt["cy"], bt["r"]
-cyl("bottle_body", cx, cy, 0, bt["body_h"], r, r, M_BOTTLE, bev=1.5)
-cyl("bottle_shoulder", cx, cy, bt["body_h"], bt["body_h"] + 13, r, 29.5, M_BOTTLE)
-cyl("bottle_ring", cx, cy, bt["body_h"] + 13, bt["body_h"] + 18, 30.5, 30.5, M_STEEL, bev=0.6)
-cyl("bottle_cap", cx, cy, bt["body_h"] + 18, bt["body_h"] + 44, 31, 31, M_CAPTOP, bev=2.0)
-bpy.ops.mesh.primitive_torus_add(major_radius=16 * MM, minor_radius=3.6 * MM, major_segments=64, minor_segments=24,
-                                 location=(cx * MM, cy * MM, (bt["body_h"] + 52) * MM), rotation=(math.radians(90), 0, math.radians(20)))
+
+def rprism(name, w, d, r, z0, z1, m, bev=0.0, parent=None, cx=0.0, cy=0.0, seg=20, bseg=5):
+    """rounded-rectangle prism (true arcs, so the outline matches plan3.py)."""
+    bm = bmesh.new(); pts = []
+    for sx, sy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
+        for k in range(seg + 1):
+            a = math.radians(a0 + 90 * k / seg); pts.append((cx + sx * (w / 2 - r) + r * math.cos(a), cy + sy * (d / 2 - r) + r * math.sin(a)))
+    lo, hi = ([bm.verts.new(Vector((x, y, z)) * MM) for x, y in pts] for z in (z0, z1)); n = len(pts)
+    bm.faces.new(hi); bm.faces.new(lo[::-1])
+    for k in range(n):
+        bm.faces.new((lo[k], lo[(k + 1) % n], hi[(k + 1) % n], hi[k]))
+    o = new_obj(name, bm, m, parent); smooth(o); o.data.set_sharp_from_angle(angle=math.radians(40))
+    if bev:
+        bevel(o, bev, bseg, 40); o.modifiers.new("wn", "WEIGHTED_NORMAL").keep_sharp = True
+    return o
+
+
+def top_uv(o, x0, x1, y0, y1, flip=False):
+    me = o.data; uv = me.uv_layers.new()
+    for p in me.polygons:
+        for li in p.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co / MM; v = (c.y - y0) / (y1 - y0); uv.data[li].uv = ((c.x - x0) / (x1 - x0), 1 - v if flip else v)
+
+
+def cutter(o, c):
+    c.hide_render = True; c.hide_viewport = True
+    b = o.modifiers.new("cut", "BOOLEAN"); b.operation = "DIFFERENCE"; b.object = c; b.solver = "EXACT"
+
+
+box("table", -1700, 1700, -1700, 1700, -35, 0, M_TABLE)
+
+# ------------------------------------------------------------------ laptop: unibody base, recessed keyboard, hinge, thin lid
+q = LY["LAPTOP"]; LAP = frame("LAP", q["x"], q["y"], q["rot"]); W, D, H = q["w"], q["d"], q["h"]
+M_SPACE = principled("lap_alu", srgb("#a4a7ad"), 0.36, metal=1.0); noise_bump(M_SPACE, 2200, 0.025)
+M_LEGEND = principled("legend", (0, 0, 0), 0.5, spec=0.3); image_color(M_LEGEND, f"{A}/gen/keys3.png")
+base = rprism("lap_base", W, D, q["r"], 1.2, H, M_SPACE, bev=2.6, parent=LAP)
+KW, KD, KY = 272.0, 104.0, 38.0                     # keyboard well (centre KY), then trackpad and speaker holes
+cutter(base, rprism("c1", KW + 3, KD + 3, 4, H - 1.9, H + 5, None, parent=LAP, cy=KY))
+cutter(base, rprism("c2", 126, 76, 5, H - 0.35, H + 5, None, parent=LAP, cy=-60))
+cutter(base, box("c3", -45, 45, -D / 2 - 5, -D / 2 + 3.2, H - 2.2, H + 5, None, parent=LAP))
+rprism("lap_well", KW + 2.9, KD + 2.9, 4, H - 1.95, H - 1.85, M_WELL, parent=LAP, cy=KY)
+rprism("lap_pad", 125.2, 75.2, 4.6, H - 0.4, H - 0.12, principled("pad3", srgb("#9b9ea5"), 0.3, metal=0.7, coat=0.4), parent=LAP, cy=-60)
+ROWS = [[1.0] * 14, [1.0] * 13 + [1.5], [1.5] + [1.0] * 13, [1.75] + [1.0] * 11 + [1.75], [2.25] + [1.0] * 10 + [2.25], [1, 1, 1, 1.25, 5.5, 1.25, 1, 1, 1, 1]]
+rp = KD / 6
+for r_, ws in enumerate(ROWS):
+    x = -KW / 2; S = KW / sum(ws); yc = KY + KD / 2 - (r_ + 0.5) * rp
+    for w_ in ws:
+        k = rprism("key", w_ * S - 2.4, rp - 2.4, 1.9, H - 1.8, H - 0.1, M_LEGEND, bev=0.35, parent=LAP, cx=x + w_ * S / 2, cy=yc, seg=5, bseg=2)
+        top_uv(k, -KW / 2, KW / 2, KY - KD / 2, KY + KD / 2); x += w_ * S
+for sx in (-1, 1):
+    for i in range(3):
+        for j in range(26):
+            cyl("spk", sx * (142 + i * 2.6), KY - 48 + j * 3.8, H - 0.2, H + 0.02, 0.6, 0.6, M_WELL, seg=10, parent=LAP)
+    for fy in (-90, 90):
+        cyl("foot", sx * 125, fy, 0, 1.3, 7, 7, M_FELT, seg=32, parent=LAP)
+for i, (yy, ln) in enumerate(((78, 9), (62, 9), (42, 15))):       # ports, sunk in the right side
+    cutter(base, box("port", W / 2 - 4, W / 2 + 3, yy - ln / 2, yy + ln / 2, 5.6, 8.8, None, parent=LAP))
+rod("lap_barrel", (-W / 2 + 26, D / 2 - 4.5, H + 0.6), (W / 2 - 26, D / 2 - 4.5, H + 0.6), 3.6, M_WELL, parent=LAP)
+hinge = link(bpy.data.objects.new("hinge", None), LAP); hinge.location = Vector((0, D / 2 - 4.5, H + 1.0)) * MM; hinge.rotation_euler = (math.radians(-110), 0, 0)
+LD = D - 6; LC = -LD / 2 - 1.5
+rprism("lap_lid", W, LD, 11, 0.6, 5.4, M_SPACE, bev=1.6, parent=hinge, cy=LC)
+rprism("lap_glass", W - 3, LD - 3, 10, 0.2, 0.7, M_BEZEL, parent=hinge, cy=LC)
+sw, sd = W - 14, (W - 14) / 1.5
+scr = rprism("lap_screen", sw, sd, 4, 0.05, 0.25, M_SCREEN, parent=hinge, cy=LC); top_uv(scr, -sw / 2, sw / 2, LC - sd / 2, LC + sd / 2, flip=True)
+cyl("lap_cam", 0, LC - LD / 2 + 3.4, 0.1, 0.25, 1.1, 1.1, M_GLASS, seg=24, parent=hinge)
+
+# ------------------------------------------------------------------ bottle
+bt = LY["BOTTLE"]; cx, cy, r, bh = bt["x"], bt["y"], bt["r"], 205.0
+cyl("bottle_body", cx, cy, 0, bh, r, r, M_BOTTLE, bev=1.5); cyl("bottle_shoulder", cx, cy, bh, bh + 13, r, 29.5, M_BOTTLE)
+cyl("bottle_ring", cx, cy, bh + 13, bh + 18, 30.5, 30.5, M_STEEL, bev=0.6); cyl("bottle_cap", cx, cy, bh + 18, bh + 44, 31, 31, M_CAPTOP, bev=2.0)
+bpy.ops.mesh.primitive_torus_add(major_radius=16 * MM, minor_radius=3.6 * MM, major_segments=64, minor_segments=24, location=(cx * MM, cy * MM, (bh + 52) * MM), rotation=(math.radians(90), 0, math.radians(20)))
 lo = bpy.context.active_object; lo.data.materials.append(M_CAPTOP); lo.data.shade_smooth()
 
-# ------------------------------------------------------------------ books between two steel bookends, spines flush at y = BOOKS_FRONT
-books = json.load(open("books.json")); x = BOOKS_X0
+# ------------------------------------------------------------------ books (group angled, spines pushed in unevenly)
+BK = LY["BOOKS"]; BG = frame("BG", BK["x"], BK["y"], BK["rot"]); x = 0.0
+books = json.load(open("books.json"))[:BK["n"]]
 for i, b in enumerate(books):
-    t, hh, dd = b["t"], b["h"], b["d"]
+    t, hh, dd = b["t"], b["h"], b["d"]; BOOKS_FRONT = BK["jit"][i]
     cloth = principled(f"cloth{i}", srgb("#%02x%02x%02x" % tuple(b["rgb"])), 0.7); noise_bump(cloth, 900, 0.18)
     spine = principled(f"spine{i}", (1, 1, 1), 0.65); image_color(spine, f"{A}/gen/spine{i}.png"); noise_bump(spine, 900, 0.15)
     top = principled(f"top{i}", srgb("#efe8d8"), 0.85)
@@ -296,7 +304,7 @@ for i, b in enumerate(books):
     wv = TN.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "X"; wv.inputs["Scale"].default_value = 1800
     TL.new(obj_coords(top), wv.inputs["Vector"]); mb = TN.new("ShaderNodeMath"); mb.operation = "MULTIPLY"
     TL.new(wv.outputs["Fac"], mb.inputs[0]); TL.new(mk.outputs[0], mb.inputs[1]); bump(top, mb.outputs[0], 0.25)
-    o = box(f"book{i}", x, x + t, BOOKS_FRONT, BOOKS_FRONT + dd, 0, hh, [spine, cloth, top])
+    o = box(f"book{i}", x, x + t, BOOKS_FRONT, BOOKS_FRONT + dd, 0, hh, [spine, cloth, top], parent=BG)
     me = o.data; uv = me.uv_layers.new()
     for poly in me.polygons:
         n = poly.normal
@@ -306,42 +314,42 @@ for i, b in enumerate(books):
             uv.data[li].uv = ((co.x / MM - x) / t, co.z / MM / hh)
     bevel(o, 1.0, 3); smooth(o)
     x += t
-for side, xe in ((-1, BOOKS_X0), (1, x)):
-    xa, xb = (xe - 2.0, xe) if side < 0 else (xe, xe + 2.0)
-    box(f"bookend{side}", xa, xb, BOOKS_FRONT + 6, BOOKS_FRONT + 150, 0, 165, M_STEEL, bev=0.6)
+for xa in (-2.2, x + 0.2):
+    box("bookend", xa, xa + 2.0, 12, 150, 0, 165, M_STEEL, bev=0.6, parent=BG)
 
-# ------------------------------------------------------------------ leather notebook with page block + pen
-nb = NOTEBOOK
-box("nb_back", nb["x0"], nb["x1"], nb["y0"], nb["y1"], 0, 1.4, M_LEATHER, bev=0.6)
-box("nb_pages", nb["x0"] + 1.2, nb["x1"] - 2.5, nb["y0"] + 2.5, nb["y1"] - 2.5, 1.4, nb["h"] - 1.4, M_PAPER)
-box("nb_front", nb["x0"], nb["x1"], nb["y0"], nb["y1"], nb["h"] - 1.4, nb["h"], M_LEATHER, bev=0.6)
-box("nb_band", nb["x1"] - 30, nb["x1"] - 24, nb["y0"] + 0.5, nb["y1"] - 0.5, nb["h"], nb["h"] + 0.8, principled("band", srgb("#1b1c1e"), 0.5))
-pen = link(bpy.data.objects.new("pen", None)); pen.location = Vector((-20, -200, nb["h"] + 0.8 + 5)) * MM
-pen.rotation_euler = (0, 0, math.radians(32))
-rod("pen_body", (-62, 0, 0), (55, 0, 0), 5.0, M_PEN, parent=pen)
-cyl_tip = rod("pen_tip", (55, 0, 0), (68, 0, 0), 3.2, M_CHROME, parent=pen)
-rod("pen_clip", (-55, 0, 5.4), (-20, 0, 5.4), 1.2, M_CHROME, parent=pen)
-
-# ------------------------------------------------------------------ phone, mug, articulated desk lamp
-ph = box("phone", -350, -276, -310, -160, 0.0, 7.6, principled("phone_frame", srgb("#2b2d31"), 0.25, metal=0.9), bev=3.5)
-box("phone_glass", -348.5, -277.5, -308.5, -161.5, 7.6, 7.7, M_GLASS, bev=0.0)
-mx, my = 300.0, -175.0
+# ------------------------------------------------------------------ notebook, pen, phone, mug
+q = LY["NOTEBOOK"]; NB = frame("NB", q["x"], q["y"], q["rot"]); w, d, h, r = q["w"], q["d"], q["h"], q["r"]
+rprism("nb_back", w, d, r, 0, 1.4, M_LEATHER, bev=0.5, parent=NB); rprism("nb_front", w, d, r, h - 1.4, h, M_LEATHER, bev=0.5, parent=NB)
+rprism("nb_pages", w - 4, d - 5, r - 1, 1.4, h - 1.4, M_PAPER, parent=NB)
+box("nb_band", w / 2 - 30, w / 2 - 24, -d / 2 + 0.5, d / 2 - 0.5, h, h + 0.8, principled("band", srgb("#1b1c1e"), 0.5), parent=NB)
+q = LY["PEN"]; PN = frame("PN", q["x"], q["y"], q["rot"])          # lies on the table; the flat end faces the box
+a = bevel(rod("pen_body", (-46, 0, 5), (67, 0, 5), 5.0, M_PEN, parent=PN), 0.8); rod("pen_ring", (18, 0, 5), (21, 0, 5), 4.99, M_CHROME, parent=PN)
+tip = cyl("pen_tip", 0, 0, 0, 21, 1.0, 4.6, M_CHROME, parent=PN); tip.rotation_euler = (0, math.radians(90), 0); tip.location = Vector((-67, 0, 5)) * MM
+rod("pen_clip", (26, 0, 11), (62, 0, 11), 1.1, M_CHROME, parent=PN); rod("pen_clip2", (62, 0, 8), (62, 0, 11), 1.1, M_CHROME, parent=PN)
+q = LY["PHONE"]; PH = frame("PH", q["x"], q["y"], q["rot"]); w, d, h = q["w"], q["d"], q["h"]
+rprism("phone", w, d, q["r"], 0, h, principled("phone_frame", srgb("#3a3d43"), 0.28, metal=0.95), bev=1.8, parent=PH)
+rprism("phone_glass", w - 3.8, d - 3.8, q["r"] - 1.9, h - 0.1, h + 0.05, M_GLASS, parent=PH)
+M_LOCK = principled("lock", (0, 0, 0), 0.06, coat=1.0); t_ = nodes(M_LOCK)[0].new("ShaderNodeTexImage"); t_.image = bpy.data.images.load(f"{A}/gen/phone3.png")
+nodes(M_LOCK)[1].new(t_.outputs["Color"], nodes(M_LOCK)[2].inputs["Emission Color"]); nodes(M_LOCK)[2].inputs["Emission Strength"].default_value = 0.8
+top_uv(rprism("phone_lcd", w - 7, d - 7, q["r"] - 3.5, h, h + 0.08, M_LOCK, parent=PH), -w / 2 + 3.5, w / 2 - 3.5, -d / 2 + 3.5, d / 2 - 3.5)
+mx, my = -418.0, -160.0
 cyl("mug", mx, my, 0, 95, 41, 41, M_CERAMIC, bev=1.5, caps=False)
 cyl("mug_in", mx, my, 4, 95, 37.5, 37.5, M_CERAMIC, caps=False)
 cyl("mug_base", mx, my, 0, 4, 41, 41, M_CERAMIC)
 cyl("coffee", mx, my, 70, 71, 37.6, 37.6, M_COFFEE)
-cyl("mug_rim", mx, my, 94, 95, 41, 37.5, M_CERAMIC)
+cyl("mug_rim", mx, my, 94.9, 95.2, 41, 37.5, M_CERAMIC, caps=False)
 bpy.ops.mesh.primitive_torus_add(major_radius=24 * MM, minor_radius=5.5 * MM, major_segments=48, minor_segments=20,
-                                 location=((mx + 41) * MM, my * MM, 50 * MM), rotation=(math.radians(90), 0, 0))
+                                 location=((mx - 41) * MM, my * MM, 50 * MM), rotation=(math.radians(90), 0, 0))
 hd = bpy.context.active_object; hd.data.materials.append(M_CERAMIC); hd.data.shade_smooth()
-LB = Vector((520, 150, 0)); J1 = LB + Vector((0, 0, 30)); J2 = Vector((505, 115, 205)); J3 = Vector((440, 30, 228))
-cyl("lamp_base", LB.x, LB.y, 0, 18, 68, 64, M_LAMP, bev=2)
+cutter(bpy.context.active_object, cyl("mug_cut", mx, my, -5, 100, 39, 39, M_CERAMIC))      # the handle stops inside the wall
+LB = Vector((LY["LAMP"]["x"], LY["LAMP"]["y"], 0)); J1 = LB + Vector((0, 0, 30)); J2 = Vector((378, 45, 195)); J3 = Vector((345, -20, 255))
+cyl("lamp_base", LB.x, LB.y, 0, 18, LY["LAMP"]["r"], LY["LAMP"]["r"], M_LAMP, bev=2)
 cyl("lamp_post", LB.x, LB.y, 18, 30, 16, 16, M_LAMP)
 for a_, b_ in ((J1, J2), (J2, J3)):
     rod("lamp_arm", a_, b_, 6, M_LAMP); rod("lamp_arm2", a_ + Vector((14, 0, 0)), b_ + Vector((14, 0, 0)), 2.2, M_STEEL)
 for j in (J1, J2, J3):
     sphere("lamp_joint", j, 11, M_STEEL)
-hdir = (Vector((330, -90, 0)) - J3).normalized()
+hdir = (Vector((150, -40, 0)) - J3).normalized()
 head = rod("lamp_head", J3 + hdir * 10, J3 + hdir * 85, 30, M_LAMP, seg=64)
 head2 = link(bpy.data.objects.new("lamp_shade", None))
 sh = cyl("lamp_mouth", 0, 0, 0, 30, 30, 56, M_LAMP, seg=96, caps=False)
@@ -353,7 +361,8 @@ so = link(bpy.data.objects.new("lampspot", spot)); so.location = (J3 + hdir * 10
 so.rotation_euler = hdir.to_track_quat("-Z", "Y").to_euler()
 
 # ------------------------------------------------------------------ moved box + committed ghost outline
-ROOT, PARTS = build_box()
+ROOT, PARTS = build_box(); ROOT.rotation_euler = (0, 0, math.radians(LY["BOX"]["rot"]))
+GH = frame("GH", 0, 0, LY["BOX"]["rot"])
 B = BOX
 def ghost():
     w, d = B["w"], B["d"]; dash, gap, t = 9.0, 6.0, 2.2
@@ -363,16 +372,16 @@ def ghost():
         while p < ln:
             q = min(p + dash, ln); x0, y0, x1, y1 = ax + ux * p, ay + uy * p, ax + ux * q, ay + uy * q
             if abs(ux) > abs(uy):
-                box("ghost", min(x0, x1), max(x0, x1), y0 - t / 2, y0 + t / 2, 0.05, 0.35, M_GHOST)
+                box("ghost", min(x0, x1), max(x0, x1), y0 - t / 2, y0 + t / 2, 0.05, 0.35, M_GHOST, parent=GH)
             else:
-                box("ghost", x0 - t / 2, x0 + t / 2, min(y0, y1), max(y0, y1), 0.05, 0.35, M_GHOST)
+                box("ghost", x0 - t / 2, x0 + t / 2, min(y0, y1), max(y0, y1), 0.05, 0.35, M_GHOST, parent=GH)
             p += dash + gap
 ghost()
 
 # ------------------------------------------------------------------ camera, lights, world
-cam_d = bpy.data.cameras.new("cam"); cam_d.lens = 40; cam_d.sensor_width = 36
+cam_d = bpy.data.cameras.new("cam"); cam_d.lens = 39; cam_d.sensor_width = 36
 cam = link(bpy.data.objects.new("cam", cam_d)); sc.camera = cam
-cam.location = Vector((-0.47, -0.86, 0.76)); tgt = Vector((-0.07, 0.0, 0.035))
+cam.location = Vector((-0.26, -0.90, 0.92)); tgt = Vector((-0.065, 0.02, 0.035))
 cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
 ld = bpy.data.lights.new("key", "AREA"); ld.shape = "RECTANGLE"; ld.size = 1.2; ld.size_y = 0.8; ld.energy = 120; ld.color = (1.0, 0.97, 0.93)
 key = link(bpy.data.objects.new("key", ld)); key.location = (-0.9, -0.35, 1.35)
@@ -400,7 +409,12 @@ sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium H
 sc.render.image_settings.file_format = "PNG"
 
 proj = {}
+key_ = lambda f: tuple(round(v, 6) for v in plan["frames"][f]["box"].values())
+first = {}; [first.setdefault(key_(f), f) for f in range(len(plan["frames"]))]        # identical frames are rendered once
+PART, NPART = map(int, os.environ.get("PART", "0/1").split("/")); MINE = set(sorted(first.values())[PART::NPART]) if SPP and NPART > 1 else None
 for f in range(F0, F1 + 1):
+    if MINE is not None and f not in MINE:
+        continue
     fr = plan["frames"][f]; b = fr["box"]
     ROOT.location = (b["xc"] * MM, b["yc"] * MM, 0); ROOT.scale = (b["s"],) * 3
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
@@ -409,15 +423,28 @@ for f in range(F0, F1 + 1):
         pts = []
         for p in (c["p0"], c["p1"]):
             co = world_to_camera_view(sc, cam, Vector(p) * MM); pts.append((co.x * RX, (1 - co.y) * RY))
-        hidden = 0; P0, P1 = Vector(c["p0"]) * MM, Vector(c["p1"]) * MM
+        P0, P1 = Vector(c["p0"]) * MM, Vector(c["p1"]) * MM; vis = []
         if (P1 - P0).length > 1e-6:
-            for k in range(1, 10):
-                q = P0.lerp(P1, k / 10); dv = q - cam.location
-                hit, loc, nrm, idx, ob, mtx = sc.ray_cast(dg, cam.location, dv.normalized(), distance=dv.length - 0.0008)
-                hidden += bool(hit and not ob.name.startswith("ghost"))
-        rec.append(dict(id=c["id"], a=pts[0], b=pts[1], hidden=hidden))
-    proj[f] = dict(segs=rec)
+            for k in range(24):
+                dv = P0.lerp(P1, (k + 0.5) / 24) - cam.location
+                hit, *_, ob, _m = sc.ray_cast(dg, cam.location, dv.normalized(), distance=dv.length - 0.0012)
+                vis.append(not (hit and not ob.name.startswith("ghost")))
+        rec.append(dict(id=c["id"], a=pts[0], b=pts[1], vis=vis))
+    # litre grid: 100 mm lines on the box faces that look at the camera
+    def px(p):
+        co = world_to_camera_view(sc, cam, ROOT.matrix_world @ (Vector(p) / b["s"] * MM)); return (co.x * RX, (1 - co.y) * RY)
+    sw_, sd_, sh_ = (B[k] * b["s"] for k in ("w", "d", "h")); X, Y = sw_ / 2, sd_ / 2; faces, grid = [], []
+    loc = ROOT.matrix_world.inverted() @ cam.location; gx = [g * 100.0 for g in range(1, 5) if g * 100 < sw_ - 1]; gy = [g * 100.0 for g in range(1, 5) if g * 100 < sd_ - 1]; gz = [g * 100.0 for g in range(1, 5) if g * 100 < sh_ - 1]
+    faces.append([px(p) for p in ((-X, -Y, sh_), (X, -Y, sh_), (X, Y, sh_), (-X, Y, sh_))])
+    grid += [[px((-X + g, -Y, sh_)), px((-X + g, Y, sh_))] for g in gx] + [[px((-X, -Y + g, sh_)), px((X, -Y + g, sh_))] for g in gy]
+    faces.append([px(p) for p in ((-X, -Y, 0), (X, -Y, 0), (X, -Y, sh_), (-X, -Y, sh_))])
+    grid += [[px((-X + g, -Y, 0)), px((-X + g, -Y, sh_))] for g in gx] + [[px((-X, -Y, g)), px((X, -Y, g))] for g in gz]
+    sx_ = None if abs(loc.x) < B["w"] / 2 * MM else (X if loc.x > 0 else -X)
+    if sx_ is not None:
+        faces.append([px(p) for p in ((sx_, -Y, 0), (sx_, Y, 0), (sx_, Y, sh_), (sx_, -Y, sh_))])
+        grid += [[px((sx_, -Y + g, 0)), px((sx_, -Y + g, sh_))] for g in gy] + [[px((sx_, -Y, g)), px((sx_, Y, g))] for g in gz]
+    proj[f] = dict(segs=rec, faces=faces, grid=grid)
     if SPP > 0:
         sc.render.filepath = os.path.join(OUT, f"f{f:04d}.png"); bpy.ops.render.render(write_still=True)
-json.dump(proj, open(os.path.join(OUT, f"proj_{F0:04d}_{F1:04d}.json"), "w"))
+json.dump(proj, open(os.path.join(OUT, f"proj_{F0:04d}_{F1:04d}.json" if NPART == 1 else f"part{PART}.json"), "w"))
 print("DONE", F0, F1)

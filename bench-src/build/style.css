@@ -354,19 +354,21 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
 .vtxt p.mp:last-child{margin-bottom:0}
 .vfig{min-width:0}
-.mvids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.mvids{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:22px}
 .mvids figure{margin:0;min-width:0}
 .mvids video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--panel)}
 .mvids .vt{left:auto;top:auto;right:8px;bottom:8px}
 .mvids figcaption{font-size:14px;line-height:1.42;color:var(--d-muted);margin-top:6px}
 .mvids figcaption b{color:var(--text);font-weight:600}
-.mskills{display:flex;flex-direction:column}
-.mskills table{width:100%;flex:1;border-collapse:collapse;font-size:13px;line-height:1.3;color:var(--text)}
-.mskills th{font-size:12.5px;font-weight:600;text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--d-faint)}
-.mskills td{padding:3px 10px 4px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-.mskills td:nth-child(2){font-weight:600}
-.mskills th:last-child,.mskills td:last-child{padding-right:0}
-.mskills td,.mskills th{white-space:nowrap}
-.mskills code{font-size:11.5px;background:none;padding:0;color:inherit}
+.mvids .mtasks video{aspect-ratio:1}
+.mnow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 3px;font-size:13px;line-height:1.3;color:var(--d-muted)}
+.mnow b{font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap}
+.mnow span{text-align:right}
+.mtasks ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.mtasks li{min-width:0;margin:0;line-height:1}
+.mtasks li button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;font-size:12.5px;line-height:1.25;padding:4px 0 3px;color:var(--text);border-bottom:2px solid var(--line);background:linear-gradient(var(--d-teal),var(--d-teal)) 0 100%/calc(var(--p,0)*100%) 2px no-repeat;background-origin:border-box;background-clip:border-box;white-space:nowrap}
+.mtasks li button:hover,.mtasks li button[aria-current]{color:var(--d-teal)}
+.mtasks li button[aria-current]{font-weight:600}
+.mtasks li button:focus-visible{outline:2px solid var(--d-teal);outline-offset:2px}
 @media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}.mskills table{font-size:12px}.mskills code{font-size:10px}.mskills td:last-child,.mskills th:last-child{display:none}}
+@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}}

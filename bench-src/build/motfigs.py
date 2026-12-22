@@ -295,24 +295,16 @@ def beat_verify():
 </div>"""
 
 
-# ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (coupled-geometry video + the slide-14 task list)
+# ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (coupled-geometry video + the 12-task explorer)
 def beat_holistic():
-    # Deck slide 14: one line of the scene program per perception skill, and the benchmark that tests that skill alone.
+    # The 12 perception tasks of deck slide 14 with the benchmarks that test each one alone. The clip (bench-src/build/tasks12)
+    # shows the input for 2 s, then each task for 7/3 s; script.js keeps the list and the clip in step.
     skills = [
-        ("cam.data.lens = 26.0", "Camera intrinsics", "rarely tested"),
-        ("cam.matrix_world = pose[t]", "Camera pose", "KITTI odometry"),
-        ('table = add("side_table")', "Object detection", "COCO"),
-        ("table.mesh = top + 4 legs", "Segmentation &amp; shape", "ADE20K"),
-        ('add("plate", count=4)', "Counting", "TallyQA"),
-        ("table.size = (.90, .26, .45)", "Metric size", "Omni3D"),
-        ("table.loc = (0.4, 1.9, 0.0)", "Depth", "NYUv2, KITTI"),
-        ("table.rotation.z = 0.31", "Object pose", "BOP"),
-        ('table.material = "black wood"', "Materials", "MINC"),
-        ("bowl.parent = table", "Contact &amp; support", "NYUv2 support"),
-        ("bowl.frames = range(0, 120)", "Object tracking", "MOT17, TAO"),
-        ("blinds.slat_angle[t] = 75", "State over time", "Ego4D"),
+        ("Camera intrinsics", "rarely benchmarked"), ("Camera pose", "KITTI odometry"), ("Object detection", "COCO"), ("Segmentation", "ADE20K"),
+        ("Counting", "TallyQA"), ("Metric size", "Omni3D"), ("Depth", "NYUv2, KITTI"), ("6-DoF object pose", "BOP"),
+        ("Materials", "MINC"), ("Contact and support", "NYUv2 support"), ("Object tracking", "MOT17, TAO"), ("State over time", "Ego4D state change"),
     ]
-    rows = "".join(f"<tr><td><code>{c}</code></td><td>{k}</td><td>{b}</td></tr>" for c, k, b in skills)
+    items = "".join(f'<li><button type="button" data-t="{2 + i * 7 / 3:.3f}" data-b="{b}">{k}</button></li>' for i, (k, b) in enumerate(skills))
     return f"""<div class="mbeat">
   <h3 class="mh">Holistic world reconstruction</h3>
   <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
@@ -321,12 +313,11 @@ def beat_holistic():
       <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
       <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
     </figure>
-    <figure class="mskills">
-      <table>
-        <thead><tr><th>Scene program line</th><th>Perception task</th><th>Tested alone by</th></tr></thead>
-        <tbody>{rows}</tbody>
-      </table>
-      <figcaption><b>Every perception task in one scene program.</b> Existing benchmarks each grade one of these lines in isolation. Here, every line must agree with every frame.</figcaption>
+    <figure class="mtasks">
+      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
+      <p class="mnow" aria-live="off"><b>Input video</b><span>one phone recording</span></p>
+      <ol>{items}</ol>
+      <figcaption><b>Twelve perception tasks, one answer.</b> All read from one scene that GPT-6.3 Astra rebuilt from the video.</figcaption>
     </figure>
   </div>
 </div>"""

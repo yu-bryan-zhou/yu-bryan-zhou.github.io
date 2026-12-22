@@ -12,6 +12,27 @@ if ("IntersectionObserver" in window) {
   grid.forEach(v => io.observe(v));
 } else grid.forEach(v => v.play().catch(() => {}));
 
+// Twelve-task explorer: the list follows the clip; choosing a task jumps to it.
+document.querySelectorAll(".mtasks").forEach(fig => {
+  const v = fig.querySelector("video"), bs = [...fig.querySelectorAll("li button")], name = fig.querySelector(".mnow b"), note = fig.querySelector(".mnow span");
+  const t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0], intro = [name.textContent, note.textContent];
+  let cur = -2, raf = 0;
+  const paint = () => {
+    const t = v.currentTime + 0.27, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));   // 0.27 s: halfway through the sweep
+    if (i !== cur) {
+      cur = i;
+      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else { b.removeAttribute("aria-current"); b.style.removeProperty("--p"); } });
+      name.textContent = i < 0 ? intro[0] : bs[i].textContent;
+      note.textContent = i < 0 ? intro[1] : bs[i].dataset.b.startsWith("rarely") ? bs[i].dataset.b : "usual benchmark: " + bs[i].dataset.b;
+    }
+    if (i >= 0) bs[i].style.setProperty("--p", Math.min(1, (t - t0[i]) / step));
+    raf = v.paused ? 0 : requestAnimationFrame(paint);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
+  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + 0.6; }));
+});
+
 // Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.
 // A pause made by the viewer sticks: scrolling away and back does not restart those videos.
 function pauseControl(vids, lead, single) {

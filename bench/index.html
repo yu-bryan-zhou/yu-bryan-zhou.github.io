@@ -356,22 +356,24 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
 .vtxt p.mp:last-child{margin-bottom:0}
 .vfig{min-width:0}
-.mvids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.mvids{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:22px}
 .mvids figure{margin:0;min-width:0}
 .mvids video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--panel)}
 .mvids .vt{left:auto;top:auto;right:8px;bottom:8px}
 .mvids figcaption{font-size:14px;line-height:1.42;color:var(--d-muted);margin-top:6px}
 .mvids figcaption b{color:var(--text);font-weight:600}
-.mskills{display:flex;flex-direction:column}
-.mskills table{width:100%;flex:1;border-collapse:collapse;font-size:13px;line-height:1.3;color:var(--text)}
-.mskills th{font-size:12.5px;font-weight:600;text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--d-faint)}
-.mskills td{padding:3px 10px 4px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-.mskills td:nth-child(2){font-weight:600}
-.mskills th:last-child,.mskills td:last-child{padding-right:0}
-.mskills td,.mskills th{white-space:nowrap}
-.mskills code{font-size:11.5px;background:none;padding:0;color:inherit}
+.mvids .mtasks video{aspect-ratio:1}
+.mnow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 3px;font-size:13px;line-height:1.3;color:var(--d-muted)}
+.mnow b{font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap}
+.mnow span{text-align:right}
+.mtasks ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.mtasks li{min-width:0;margin:0;line-height:1}
+.mtasks li button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;font-size:12.5px;line-height:1.25;padding:4px 0 3px;color:var(--text);border-bottom:2px solid var(--line);background:linear-gradient(var(--d-teal),var(--d-teal)) 0 100%/calc(var(--p,0)*100%) 2px no-repeat;background-origin:border-box;background-clip:border-box;white-space:nowrap}
+.mtasks li button:hover,.mtasks li button[aria-current]{color:var(--d-teal)}
+.mtasks li button[aria-current]{font-weight:600}
+.mtasks li button:focus-visible{outline:2px solid var(--d-teal);outline-offset:2px}
 @media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}.mskills table{font-size:12px}.mskills code{font-size:10px}.mskills td:last-child,.mskills th:last-child{display:none}}
+@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap">
 
@@ -589,12 +591,11 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
       <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
       <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
     </figure>
-    <figure class="mskills">
-      <table>
-        <thead><tr><th>Scene program line</th><th>Perception task</th><th>Tested alone by</th></tr></thead>
-        <tbody><tr><td><code>cam.data.lens = 26.0</code></td><td>Camera intrinsics</td><td>rarely tested</td></tr><tr><td><code>cam.matrix_world = pose[t]</code></td><td>Camera pose</td><td>KITTI odometry</td></tr><tr><td><code>table = add("side_table")</code></td><td>Object detection</td><td>COCO</td></tr><tr><td><code>table.mesh = top + 4 legs</code></td><td>Segmentation &amp; shape</td><td>ADE20K</td></tr><tr><td><code>add("plate", count=4)</code></td><td>Counting</td><td>TallyQA</td></tr><tr><td><code>table.size = (.90, .26, .45)</code></td><td>Metric size</td><td>Omni3D</td></tr><tr><td><code>table.loc = (0.4, 1.9, 0.0)</code></td><td>Depth</td><td>NYUv2, KITTI</td></tr><tr><td><code>table.rotation.z = 0.31</code></td><td>Object pose</td><td>BOP</td></tr><tr><td><code>table.material = "black wood"</code></td><td>Materials</td><td>MINC</td></tr><tr><td><code>bowl.parent = table</code></td><td>Contact &amp; support</td><td>NYUv2 support</td></tr><tr><td><code>bowl.frames = range(0, 120)</code></td><td>Object tracking</td><td>MOT17, TAO</td></tr><tr><td><code>blinds.slat_angle[t] = 75</code></td><td>State over time</td><td>Ego4D</td></tr></tbody>
-      </table>
-      <figcaption><b>Every perception task in one scene program.</b> Existing benchmarks each grade one of these lines in isolation. Here, every line must agree with every frame.</figcaption>
+    <figure class="mtasks">
+      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
+      <p class="mnow" aria-live="off"><b>Input video</b><span>one phone recording</span></p>
+      <ol><li><button type="button" data-t="2.000" data-b="rarely benchmarked">Camera intrinsics</button></li><li><button type="button" data-t="4.333" data-b="KITTI odometry">Camera pose</button></li><li><button type="button" data-t="6.667" data-b="COCO">Object detection</button></li><li><button type="button" data-t="9.000" data-b="ADE20K">Segmentation</button></li><li><button type="button" data-t="11.333" data-b="TallyQA">Counting</button></li><li><button type="button" data-t="13.667" data-b="Omni3D">Metric size</button></li><li><button type="button" data-t="16.000" data-b="NYUv2, KITTI">Depth</button></li><li><button type="button" data-t="18.333" data-b="BOP">6-DoF object pose</button></li><li><button type="button" data-t="20.667" data-b="MINC">Materials</button></li><li><button type="button" data-t="23.000" data-b="NYUv2 support">Contact and support</button></li><li><button type="button" data-t="25.333" data-b="MOT17, TAO">Object tracking</button></li><li><button type="button" data-t="27.667" data-b="Ego4D state change">State over time</button></li></ol>
+      <figcaption><b>Twelve perception tasks, one answer.</b> All read from one scene that GPT-6.3 Astra rebuilt from the video.</figcaption>
     </figure>
   </div>
 </div>
@@ -687,6 +688,27 @@ if ("IntersectionObserver" in window) {
   }), { threshold: 0.25 });
   grid.forEach(v => io.observe(v));
 } else grid.forEach(v => v.play().catch(() => {}));
+
+// Twelve-task explorer: the list follows the clip; choosing a task jumps to it.
+document.querySelectorAll(".mtasks").forEach(fig => {
+  const v = fig.querySelector("video"), bs = [...fig.querySelectorAll("li button")], name = fig.querySelector(".mnow b"), note = fig.querySelector(".mnow span");
+  const t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0], intro = [name.textContent, note.textContent];
+  let cur = -2, raf = 0;
+  const paint = () => {
+    const t = v.currentTime + 0.27, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));   // 0.27 s: halfway through the sweep
+    if (i !== cur) {
+      cur = i;
+      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else { b.removeAttribute("aria-current"); b.style.removeProperty("--p"); } });
+      name.textContent = i < 0 ? intro[0] : bs[i].textContent;
+      note.textContent = i < 0 ? intro[1] : bs[i].dataset.b.startsWith("rarely") ? bs[i].dataset.b : "usual benchmark: " + bs[i].dataset.b;
+    }
+    if (i >= 0) bs[i].style.setProperty("--p", Math.min(1, (t - t0[i]) / step));
+    raf = v.paused ? 0 : requestAnimationFrame(paint);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
+  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + 0.6; }));
+});
 
 // Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.
 // A pause made by the viewer sticks: scrolling away and back does not restart those videos.
