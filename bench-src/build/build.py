@@ -541,7 +541,7 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="task" open><summary>Task</summary>
 {pipeline}
 {figs.levels()}
-<h3 class="mh tdiv">Scene Diversity</h3>
+<h3 class="mh tdiv">Domain Diversity</h3>
 <div id="hero">{hero}</div>
 </details>
 

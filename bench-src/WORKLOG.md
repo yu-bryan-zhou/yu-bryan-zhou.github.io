@@ -4,7 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
-| 2026-12-22 | h100-claude | "Task Diversity" is now "Scene Diversity" (Bryan); title size fits one line on desktop, two on phones | build.py, style.css | done |
+| 2026-12-22 | h100-claude | "Task Diversity" is now "Domain Diversity" (Bryan); title size fits one line on desktop, two on phones | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Page title (Bryan): "Precise Real-World Scene Reconstruction from Video" | build.py | done |
 | 2026-12-22 | h100-claude | Bryan: line under the page title removed; Motivation section 3 video v4: an ordinary desk with the laptop as main object, only the small checks line top left, legend at bottom right removed | build.py, coupled/, bench/media/mot-coupled.* | done |
 | 2026-12-22 | h100-claude | Bryan: the scene examples (former top strip) now sit in the Task section under "Task Diversity"; the page opens with the title and goes straight to Task | build.py, style.css | done |
