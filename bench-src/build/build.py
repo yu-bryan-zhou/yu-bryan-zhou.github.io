@@ -286,6 +286,7 @@ for s, qid, lab in EVID:
 import gt
 import motfigs  # noqa: E402
 deck_motivation = motfigs.build_html(IMG)
+mot_full = motfigs.full_text_html()
 gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
 gt_twod = gt.twod_html(IMG)
@@ -619,7 +620,10 @@ body = f"""<title>{TITLE}</title>
 <details class="sub"><summary>Evidence photos ({n_evx})</summary>
 {evx_all_html}
 </details>
-{fails_appendix}<details class="sub"><summary>Earlier slide examples</summary>
+{fails_appendix}<details class="sub"><summary>Motivation, full text</summary>
+{mot_full}
+</details>
+<details class="sub"><summary>Earlier slide examples</summary>
 {gt_kinds}
 {gt_twod}
 {fails_old_html}

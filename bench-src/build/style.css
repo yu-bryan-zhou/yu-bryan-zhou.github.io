@@ -426,3 +426,6 @@ table.lb{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numer
 details.sub.gtm{margin-top:30px}
 .gtm details.sub{margin-top:18px}
 .gtm details.sub>summary,.sec .gtm h4{font-size:15.5px}
+
+/* Motivation: one short line beside each figure, centred on it */
+.mbeat.vsplit>.vtxt{align-self:center}

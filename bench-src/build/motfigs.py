@@ -186,17 +186,17 @@ def beat_bottleneck():
     train_grid = photo_grid(
         heads[0][0] % 1000,
         train_rows,
-        [("1. Real capture", ""), ("2. Metric Real2Sim", "gate"), ("3. Parallel sim", ""), ("4. Real deployment", "")],
+        [("1. Real capture", ""), ("2. Real2Sim", "gate"), ("3. Parallel sim", ""), ("4. Real deployment", "")],
     )
     test_grid = photo_grid(
         heads[1][0] % 1000,
         test_rows,
-        [("1. Fragile workspace", ""), ("2. Test-time sim", "gate"), ("3. High-stakes act", ""), ("4. Irreversible drop", "gate")],
+        [("1. Workspace", ""), ("2. Test-time sim", "gate"), ("3. High-stakes act", ""), ("4. Irreversible", "gate")],
     )
 
     return f"""<div class="mbeat">
   <h3 class="mh">Perception Bottleneck in Visual Coding and Agentic Robotics</h3>
-  <p class="mp">Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.</p>
+  <p class="mp">Coding agents write 3,000-part scenes, yet still misjudge scale, counts and contact.</p>
   <div class="b4grid">
     <div class="bcol"><div class="blab">Capability ceiling</div>{_barrel_svg()}</div>
     <div class="bcol"><div class="blab">Visual coding loop</div>{_loop_svg()}</div>
@@ -272,8 +272,7 @@ def beat_verify():
     return f"""<div class="mbeat vsplit mwide vchart">
   <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
   <div class="vtxt">
-    <p class="mp">Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.</p>
-    <p class="mp">Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.</p>
+    <p class="mp">Good benchmarks are hard to solve but easy to verify. On-site measurements do this for real scenes.</p>
   </div>
   <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
 </div>"""
@@ -284,7 +283,7 @@ def beat_holistic():
     return """<div class="mbeat vsplit mwide">
   <h3 class="mh">Precise Scene Reconstruction Requires Global Consistency Among All Objects</h3>
   <div class="vtxt">
-    <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
+    <p class="mp">Every object shares one geometry, so fixing one measurement can break another.</p>
   </div>
   <figure class="mfig">
     <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
@@ -311,7 +310,7 @@ def beat_tasks():
         out += "</ol>"
     return f"""<div class="mbeat">
   <h3 class="mh">All Perception Challenges in One</h3>
-  <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all sixteen, and the answers must agree with each other and with every frame of the video.</p>
+  <p class="mp">One submitted scene answers all sixteen.</p>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
@@ -319,6 +318,23 @@ def beat_tasks():
     <div class="mlist">{out}</div>
   </div>
 </div>"""
+
+
+# The longer Motivation text, shown under More examples since 2026-12-22 (Bryan: far too much text in the section itself)
+FULL_TEXT = [
+    ('Perception Bottleneck in Visual Coding and Agentic Robotics',
+     ['Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.']),
+    ('Leveraging Generation-Verification Asymmetry to Scale Task Difficulty',
+     ['Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.', 'Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.']),
+    ('Precise Scene Reconstruction Requires Global Consistency Among All Objects',
+     ['Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).']),
+    ('All Perception Challenges in One',
+     ['Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all sixteen, and the answers must agree with each other and with every frame of the video.']),
+]
+
+
+def full_text_html():
+    return "\n".join(f"<h4>{h}</h4>\n" + "\n".join(f'<p class="mp">{t}</p>' for t in ps) for h, ps in FULL_TEXT)
 
 
 def build_html(img_dir):
