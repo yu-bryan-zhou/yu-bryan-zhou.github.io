@@ -475,12 +475,13 @@ def hero_set(i, key, models, land):
     return f'<div class="{cls}" data-k="{key}"{"" if i == 0 else " hidden"}>{figs_}</div>'
 
 
-# Domain Diversity (Task section): the input video of every scene, name only. Rows mix portrait and landscape so that nothing is cropped.
-SCENE_ROWS = [("r6989", "cook", "r6995", "lab1172", "bbq"), ("garage", "courtyard", "xl08"), ("xl06", "r6990", "r6996", "s06", "cat"), ("yy05", "ym04", "xl04", "xl02")]
+# Domain Diversity (Task section): the input video of every scene, name only. Vertical and horizontal videos never share a row (Bryan, 2026-12-22).
+SCENE_ROWS = [("p4", ("r6989", "r6995", "lab1172", "r6990")), ("p4", ("r6996", "cook", "cat", "yy05")), ("p3", ("s06", "ym04", "courtyard")),
+              ("l3", ("bbq", "garage", "xl06")), ("l3", ("xl08", "xl04", "xl02"))]
 _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
-assert sorted(_sc) == sorted(k for r_ in SCENE_ROWS for k in r_)
-grid = "".join('<div class="srow">' + "".join(f'''<figure class="dv{" land" if _sc[k][1] else ""}"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>{esc(_sc[k][0])}</figcaption></figure>''' for k in r_) + "</div>" for r_ in SCENE_ROWS)
+assert sorted(_sc) == sorted(k for _, r_ in SCENE_ROWS for k in r_) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
+grid = "".join(f'<div class="srow {c}">' + "".join(f'''<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
+<figcaption>{esc(_sc[k][0])}</figcaption></figure>''' for k in r_) + "</div>" for c, r_ in SCENE_ROWS)
 hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))
 hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, m, land) for i, (k, _, m, land) in enumerate(HERO_SETS))
 
@@ -556,7 +557,7 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="task" open><summary>Task</summary>
 {pipeline}
 {figs.levels()}
-<h3 class="mh tdiv">Domain Diversity</h3>
+<h3 class="mh tdiv">Diversity</h3>
 <div class="dgrid scenes">{grid}</div>
 </details>
 
