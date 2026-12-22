@@ -356,17 +356,22 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
 .vtxt p.mp:last-child{margin-bottom:0}
 .vfig{min-width:0}
-.tpills{display:flex;flex-wrap:wrap;gap:7px 9px;margin:2px 0 16px}
-.tpills span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.tpills i{width:7px;height:7px;border-radius:50%;flex:none}
 .mvids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .mvids figure{margin:0;min-width:0}
 .mvids video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--panel)}
 .mvids .vt{left:auto;top:auto;right:8px;bottom:8px}
 .mvids figcaption{font-size:14px;line-height:1.42;color:var(--d-muted);margin-top:6px}
 .mvids figcaption b{color:var(--text);font-weight:600}
+.mskills{display:flex;flex-direction:column}
+.mskills table{width:100%;flex:1;border-collapse:collapse;font-size:13px;line-height:1.3;color:var(--text)}
+.mskills th{font-size:12.5px;font-weight:600;text-align:left;padding:0 10px 6px 0;border-bottom:1px solid var(--d-faint)}
+.mskills td{padding:3px 10px 4px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.mskills td:nth-child(2){font-weight:600}
+.mskills th:last-child,.mskills td:last-child{padding-right:0}
+.mskills td,.mskills th{white-space:nowrap}
+.mskills code{font-size:11.5px;background:none;padding:0;color:inherit}
 @media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.b4grid,.mvids{grid-template-columns:minmax(0,1fr)}.mskills table{font-size:12px}.mskills code{font-size:10px}.mskills td:last-child,.mskills th:last-child{display:none}}
 </style>
 <div class="wrap">
 
@@ -579,15 +584,17 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 <div class="mbeat">
   <h3 class="mh">Holistic world reconstruction</h3>
   <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
-  <div class="tpills" aria-label="Unified perception tasks"><span><i style="background:var(--d-indigo)"></i>Camera intrinsics & 6-DoF SLAM</span><span><i style="background:var(--d-teal)"></i>Object detection & segmentation</span><span><i style="background:var(--d-teal)"></i>Exact instance counting</span><span><i style="background:var(--d-teal)"></i>3D shape & metric depth</span><span><i style="background:var(--d-teal)"></i>6-DoF pose & clearances</span><span><i style="background:var(--d-teal)"></i>Materials, mass & volume</span><span><i style="background:var(--d-orange)"></i>Physical contact & 4D tracking</span></div>
   <div class="mvids">
     <figure>
       <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
       <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
     </figure>
-    <figure>
-      <video src="media/mot-skills.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="metadata"></video>
-      <figcaption><b>All perception tasks on one video.</b> Camera odometry, 4D articulated motion, counting, materials, and metric clearances must all agree in one scene program.</figcaption>
+    <figure class="mskills">
+      <table>
+        <thead><tr><th>Scene program line</th><th>Perception task</th><th>Tested alone by</th></tr></thead>
+        <tbody><tr><td><code>cam.data.lens = 26.0</code></td><td>Camera intrinsics</td><td>rarely tested</td></tr><tr><td><code>cam.matrix_world = pose[t]</code></td><td>Camera pose</td><td>KITTI odometry</td></tr><tr><td><code>table = add("side_table")</code></td><td>Object detection</td><td>COCO</td></tr><tr><td><code>table.mesh = top + 4 legs</code></td><td>Segmentation &amp; shape</td><td>ADE20K</td></tr><tr><td><code>add("plate", count=4)</code></td><td>Counting</td><td>TallyQA</td></tr><tr><td><code>table.size = (.90, .26, .45)</code></td><td>Metric size</td><td>Omni3D</td></tr><tr><td><code>table.loc = (0.4, 1.9, 0.0)</code></td><td>Depth</td><td>NYUv2, KITTI</td></tr><tr><td><code>table.rotation.z = 0.31</code></td><td>Object pose</td><td>BOP</td></tr><tr><td><code>table.material = "black wood"</code></td><td>Materials</td><td>MINC</td></tr><tr><td><code>bowl.parent = table</code></td><td>Contact &amp; support</td><td>NYUv2 support</td></tr><tr><td><code>bowl.frames = range(0, 120)</code></td><td>Object tracking</td><td>MOT17, TAO</td></tr><tr><td><code>blinds.slat_angle[t] = 75</code></td><td>State over time</td><td>Ego4D</td></tr></tbody>
+      </table>
+      <figcaption><b>Every perception task in one scene program.</b> Existing benchmarks each grade one of these lines in isolation. Here, every line must agree with every frame.</figcaption>
     </figure>
   </div>
 </div>

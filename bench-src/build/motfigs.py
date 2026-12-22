@@ -295,30 +295,38 @@ def beat_verify():
 </div>"""
 
 
-# ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (pills + 2 real HD videos)
+# ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (coupled-geometry video + the slide-14 task list)
 def beat_holistic():
-    tasks = [
-        ("var(--d-indigo)", "Camera intrinsics & 6-DoF SLAM"),
-        ("var(--d-teal)", "Object detection & segmentation"),
-        ("var(--d-teal)", "Exact instance counting"),
-        ("var(--d-teal)", "3D shape & metric depth"),
-        ("var(--d-teal)", "6-DoF pose & clearances"),
-        ("var(--d-teal)", "Materials, mass & volume"),
-        ("var(--d-orange)", "Physical contact & 4D tracking"),
+    # Deck slide 14: one line of the scene program per perception skill, and the benchmark that tests that skill alone.
+    skills = [
+        ("cam.data.lens = 26.0", "Camera intrinsics", "rarely tested"),
+        ("cam.matrix_world = pose[t]", "Camera pose", "KITTI odometry"),
+        ('table = add("side_table")', "Object detection", "COCO"),
+        ("table.mesh = top + 4 legs", "Segmentation &amp; shape", "ADE20K"),
+        ('add("plate", count=4)', "Counting", "TallyQA"),
+        ("table.size = (.90, .26, .45)", "Metric size", "Omni3D"),
+        ("table.loc = (0.4, 1.9, 0.0)", "Depth", "NYUv2, KITTI"),
+        ("table.rotation.z = 0.31", "Object pose", "BOP"),
+        ('table.material = "black wood"', "Materials", "MINC"),
+        ("bowl.parent = table", "Contact &amp; support", "NYUv2 support"),
+        ("bowl.frames = range(0, 120)", "Object tracking", "MOT17, TAO"),
+        ("blinds.slat_angle[t] = 75", "State over time", "Ego4D"),
     ]
-    pills = "".join(f'<span><i style="background:{c}"></i>{t}</span>' for c, t in tasks)
+    rows = "".join(f"<tr><td><code>{c}</code></td><td>{k}</td><td>{b}</td></tr>" for c, k, b in skills)
     return f"""<div class="mbeat">
   <h3 class="mh">Holistic world reconstruction</h3>
   <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
-  <div class="tpills" aria-label="Unified perception tasks">{pills}</div>
   <div class="mvids">
     <figure>
       <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
       <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
     </figure>
-    <figure>
-      <video src="media/mot-skills.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="metadata"></video>
-      <figcaption><b>All perception tasks on one video.</b> Camera odometry, 4D articulated motion, counting, materials, and metric clearances must all agree in one scene program.</figcaption>
+    <figure class="mskills">
+      <table>
+        <thead><tr><th>Scene program line</th><th>Perception task</th><th>Tested alone by</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+      <figcaption><b>Every perception task in one scene program.</b> Existing benchmarks each grade one of these lines in isolation. Here, every line must agree with every frame.</figcaption>
     </figure>
   </div>
 </div>"""
