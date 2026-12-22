@@ -1,0 +1,423 @@
+"""v2 desk scene (Blender 4.5 / Cycles): realistic materials, articulated props, one walnut box moved/resized.
+Modes:
+  blender -b --factory-startup -P render2.py -- props            -> props.json (exact box volume + mass)
+  blender -b --factory-startup -P render2.py -- render plan2.json outdir first last rx ry spp
+  (spp 0 = projection + visibility only)"""
+import bpy, bmesh, json, math, os, sys
+from mathutils import Vector, Matrix
+from bpy_extras.object_utils import world_to_camera_view
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+MODE = argv[0]
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in dir() else os.getcwd()
+A = os.path.join(os.getcwd(), "assets")
+MM = 0.001
+sc = bpy.context.scene
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o, do_unlink=True)
+
+BOX = dict(w=200.0, d=140.0, h=100.0, seam=74.0, wall=10.0)
+RHO_WALNUT, RHO_BRASS = 0.64e-6, 8.5e-6          # kg / mm3
+LAPTOP = dict(x0=-464.0, x1=-160.0, y0=-96.0, y1=116.0, h=15.0)
+BOTTLE = dict(cx=193.0, cy=-10.0, r=38.0, body_h=205.0)
+BOOKS_FRONT, BOOKS_X0 = 140.0, -190.0
+NOTEBOOK = dict(x0=-135.0, x1=95.0, y0=-283.0, y1=-120.0, h=12.0)
+
+
+# ------------------------------------------------------------------ helpers
+def srgb(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+def link(o, parent=None):
+    sc.collection.objects.link(o)
+    if parent is not None:
+        o.parent = parent
+    return o
+
+
+def new_obj(name, bm, m, parent=None):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = link(bpy.data.objects.new(name, me), parent)
+    if m is not None:
+        for mm in (m if isinstance(m, list) else [m]):
+            o.data.materials.append(mm)
+    return o
+
+
+def bevel(o, w, seg=4, angle=30):
+    b = o.modifiers.new("bev", "BEVEL"); b.width = w * MM; b.segments = seg; b.limit_method = "ANGLE"
+    b.angle_limit = math.radians(angle); b.harden_normals = False
+    return o
+
+
+def smooth(o):
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def box(name, x0, x1, y0, y1, z0, z1, m, bev=0.0, parent=None, seg=4):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector(((x0 + x1) / 2 + v.co.x * (x1 - x0), (y0 + y1) / 2 + v.co.y * (y1 - y0), (z0 + z1) / 2 + v.co.z * (z1 - z0))) * MM
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = new_obj(name, bm, m, parent)
+    if bev:
+        bevel(o, bev, seg); smooth(o)
+    return o
+
+
+def cyl(name, cx, cy, z0, z1, r0, r1, m, seg=128, bev=0.0, parent=None, caps=True):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=caps, segments=seg, radius1=r0 * MM, radius2=r1 * MM, depth=(z1 - z0) * MM)
+    bmesh.ops.translate(bm, verts=bm.verts, vec=Vector((cx, cy, (z0 + z1) / 2)) * MM)
+    o = new_obj(name, bm, m, parent); smooth(o)
+    if bev:
+        bevel(o, bev, 3)
+    return o
+
+
+def rod(name, p, q, r, m, seg=48, parent=None):
+    p, q = Vector(p), Vector(q); d = q - p
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r * MM, radius2=r * MM, depth=d.length * MM)
+    o = new_obj(name, bm, m, parent); smooth(o)
+    o.location = (p + q) / 2 * MM; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    return o
+
+
+def sphere(name, c, r, m, parent=None, seg=48):
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=r * MM)
+    o = new_obj(name, bm, m, parent); smooth(o); o.location = Vector(c) * MM
+    return o
+
+
+# ------------------------------------------------------------------ materials
+def principled(name, rgb, rough=0.5, metal=0.0, coat=0.0, coat_rough=0.05, spec=0.5, aniso=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (*rgb, 1); p.inputs["Roughness"].default_value = rough
+    p.inputs["Metallic"].default_value = metal; p.inputs["Coat Weight"].default_value = coat
+    p.inputs["Coat Roughness"].default_value = coat_rough; p.inputs["Specular IOR Level"].default_value = spec
+    p.inputs["Anisotropic"].default_value = aniso
+    return m
+
+
+def nodes(m):
+    return m.node_tree.nodes, m.node_tree.links, m.node_tree.nodes["Principled BSDF"]
+
+
+def obj_coords(m, scale=1.0):
+    N, L, _ = nodes(m)
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (scale, scale, scale)
+    L.new(tc.outputs["Object"], mp.inputs["Vector"]); return mp.outputs["Vector"]
+
+
+def bump(m, height_socket, strength=0.2, dist=0.001):
+    N, L, p = nodes(m)
+    b = N.new("ShaderNodeBump"); b.inputs["Strength"].default_value = strength; b.inputs["Distance"].default_value = dist
+    L.new(height_socket, b.inputs["Height"]); L.new(b.outputs["Normal"], p.inputs["Normal"]); return b
+
+
+def noise_bump(m, scale, strength, detail=8.0, dist=0.0005):
+    N, L, p = nodes(m)
+    n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail
+    L.new(obj_coords(m), n.inputs["Vector"]); bump(m, n.outputs["Fac"], strength, dist); return n
+
+
+def image_pbr(m, stem, scale, tint=None, tint_fac=0.0, rough_mul=1.0, nrm=0.6, box_proj=True):
+    N, L, p = nodes(m); v = obj_coords(m, scale)
+    def tex(path, noncolor):
+        t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(path, check_existing=True)
+        if noncolor:
+            t.image.colorspace_settings.name = "Non-Color"
+        if box_proj:
+            t.projection = "BOX"; t.projection_blend = 0.25
+        L.new(v, t.inputs["Vector"]); return t
+    d = tex(f"{A}/{stem}_diff_2k.jpg", False)
+    col = d.outputs["Color"]
+    if tint is not None:
+        mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs["Factor"].default_value = tint_fac
+        L.new(col, mx.inputs["A"]); mx.inputs["B"].default_value = (*tint, 1); col = mx.outputs["Result"]
+    L.new(col, p.inputs["Base Color"])
+    r = tex(f"{A}/{stem}_rough_2k.jpg", True)
+    mr = N.new("ShaderNodeMath"); mr.operation = "MULTIPLY"; mr.inputs[1].default_value = rough_mul
+    L.new(r.outputs["Color"], mr.inputs[0]); L.new(mr.outputs[0], p.inputs["Roughness"])
+    n = tex(f"{A}/{stem}_nor_2k.jpg", True)
+    nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nrm
+    L.new(n.outputs["Color"], nm.inputs["Color"]); L.new(nm.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def image_color(m, path, uv=True):
+    N, L, p = nodes(m)
+    t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(path, check_existing=True)
+    L.new(t.outputs["Color"], p.inputs["Base Color"]); return t
+
+
+M_WALNUT = image_pbr(principled("walnut", (1, 1, 1), 0.45, coat=0.35, coat_rough=0.18), "fine_grained_wood", 4.0,
+                     tint=srgb("#8a5a38"), tint_fac=0.8, rough_mul=0.9, nrm=0.35)
+M_BRASS = principled("brass", srgb("#c9a35a"), 0.28, metal=1.0); noise_bump(M_BRASS, 900, 0.04)
+M_TABLE = image_pbr(principled("table", (1, 1, 1), 0.5, coat=0.08, coat_rough=0.35), "oak_veneer_01", 1.1, rough_mul=1.15, nrm=0.4)
+M_ALU = principled("alu", srgb("#c4c7cc"), 0.32, metal=1.0, aniso=0.5); noise_bump(M_ALU, 1500, 0.03)
+M_KEY = principled("key", srgb("#1d1f23"), 0.55, spec=0.3)
+M_WELL = principled("well", srgb("#0e0f11"), 0.6)
+M_PAD = principled("pad", srgb("#a9acb2"), 0.18, metal=0.6, coat=0.6)
+M_BEZEL = principled("bezel", srgb("#0b0b0c"), 0.08, coat=1.0, coat_rough=0.02)
+M_SCREEN = principled("screen", (0, 0, 0), 0.35, coat=0.15, coat_rough=0.25, spec=0.2)
+N_, L_, P_ = nodes(M_SCREEN); st = N_.new("ShaderNodeTexImage"); st.image = bpy.data.images.load(f"{A}/gen/screen.png")
+L_.new(st.outputs["Color"], P_.inputs["Emission Color"]); P_.inputs["Emission Strength"].default_value = 1.6
+M_BOTTLE = principled("powdercoat", srgb("#55705f"), 0.62, spec=0.4); noise_bump(M_BOTTLE, 2600, 0.12, detail=4)
+M_STEEL = principled("steel", srgb("#c7c9cc"), 0.2, metal=1.0, aniso=0.4)
+M_CAPTOP = principled("captop", srgb("#1f2124"), 0.5)
+M_LEATHER = principled("leather", srgb("#2c3d33"), 0.55, coat=0.1); noise_bump(M_LEATHER, 380, 0.35, detail=10)
+M_PAPER = principled("paper", srgb("#efe8d8"), 0.85)
+N_, L_, P_ = nodes(M_PAPER); w_ = N_.new("ShaderNodeTexWave"); w_.wave_type = "BANDS"; w_.inputs["Scale"].default_value = 2600
+w_.bands_direction = "Z"; L_.new(obj_coords(M_PAPER), w_.inputs["Vector"]); bump(M_PAPER, w_.outputs["Fac"], 0.15)
+M_PEN = principled("pen", srgb("#16171a"), 0.3, coat=0.5)
+M_CHROME = principled("chrome", (0.9, 0.9, 0.9), 0.08, metal=1.0)
+M_CERAMIC = principled("ceramic", srgb("#f1eee8"), 0.18, coat=0.6, coat_rough=0.05)
+M_COFFEE = principled("coffee", srgb("#2a170c"), 0.05, coat=0.8)
+M_GLASS = principled("phone_glass", srgb("#08090b"), 0.04, coat=1.0, coat_rough=0.01)
+M_LAMP = principled("lamp", srgb("#202226"), 0.4, metal=0.6)
+M_BULB = principled("bulb", (1, 1, 1), 0.3); nodes(M_BULB)[2].inputs["Emission Color"].default_value = (1.0, 0.78, 0.52, 1)
+nodes(M_BULB)[2].inputs["Emission Strength"].default_value = 12.0
+M_GHOST = principled("ghost", srgb("#f5f1e8"), 0.7)
+M_FELT = principled("felt", srgb("#3a3a3a"), 0.9)
+
+
+# ------------------------------------------------------------------ the moved object: walnut box with lid + brass plate
+def build_box():
+    root = link(bpy.data.objects.new("BOXROOT", None))
+    w, d, h, s_ = BOX["w"], BOX["d"], BOX["h"], BOX["seam"]
+    base = box("box_base", -w / 2, w / 2, -d / 2, d / 2, 0, s_, M_WALNUT, bev=2.2, parent=root)
+    lid = box("box_lid", -w / 2, w / 2, -d / 2, d / 2, s_, h, M_WALNUT, bev=2.2, parent=root)
+    plate = box("box_brass", -14, 14, -d / 2 - 1.2, -d / 2 + 0.0, s_ - 9, s_ + 7, M_BRASS, bev=0.5, parent=root, seg=2)
+    return root, [base, lid, plate]
+
+
+def mesh_volume(o):
+    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg)
+    bm = bmesh.new(); bm.from_mesh(ev.to_mesh()); bm.transform(o.matrix_world)
+    v = bm.calc_volume(signed=False); bm.free(); ev.to_mesh_clear()
+    return v / MM ** 3
+
+
+if MODE == "props":
+    root, parts = build_box(); bpy.context.view_layer.update()
+    vb, vl, vp = (mesh_volume(o) for o in parts)
+    w, d, h, t = BOX["w"], BOX["d"], BOX["h"], BOX["wall"]
+    cavity = (w - 2 * t) * (d - 2 * t) * (h - 2 * t)
+    mass = RHO_WALNUT * (vb + vl - cavity) + RHO_BRASS * vp
+    json.dump(dict(volume_mm3=vb + vl + vp, wood_mm3=vb + vl, brass_mm3=vp, cavity_mm3=cavity, mass_kg=mass,
+                   rho_walnut_g_cm3=0.64, rho_brass_g_cm3=8.5), open("props.json", "w"), indent=1)
+    print("PROPS", vb + vl + vp, mass); sys.exit(0)
+
+plan = json.load(open(argv[1])); OUT = argv[2]; F0, F1 = int(argv[3]), int(argv[4])
+RX, RY, SPP = int(argv[5]), int(argv[6]), int(argv[7])
+os.makedirs(OUT, exist_ok=True)
+
+# ------------------------------------------------------------------ table
+box("table", -1400, 1400, -1400, 1400, -35, 0, M_TABLE)
+
+# ------------------------------------------------------------------ laptop (open, hinged lid, keyboard, trackpad)
+lp = LAPTOP
+base = box("lap_base", lp["x0"], lp["x1"], lp["y0"], lp["y1"], 0, lp["h"], M_ALU, bev=2.5)
+cut = box("lap_cut", lp["x0"] + 22, lp["x1"] - 22, 2, lp["y1"] - 12, lp["h"] - 1.6, lp["h"] + 5, None)
+cut2 = box("lap_cut2", (lp["x0"] + lp["x1"]) / 2 - 62, (lp["x0"] + lp["x1"]) / 2 + 62, lp["y0"] + 12, lp["y0"] + 82, lp["h"] - 0.35, lp["h"] + 5, None)
+for c_ in (cut, cut2):
+    c_.hide_render = True; c_.hide_viewport = True
+    bo = base.modifiers.new("cut", "BOOLEAN"); bo.operation = "DIFFERENCE"; bo.object = c_; bo.solver = "EXACT"
+base.modifiers.move(base.modifiers.find("bev"), len(base.modifiers) - 1)
+box("lap_well", lp["x0"] + 22.2, lp["x1"] - 22.2, 2.2, lp["y1"] - 12.2, lp["h"] - 1.6, lp["h"] - 1.55, M_WELL)
+box("lap_pad", (lp["x0"] + lp["x1"]) / 2 - 61.8, (lp["x0"] + lp["x1"]) / 2 + 61.8, lp["y0"] + 12.2, lp["y0"] + 81.8, lp["h"] - 0.35, lp["h"] - 0.3, M_PAD)
+bm = bmesh.new()
+kx0, ky1, pitch, ksz = lp["x0"] + 26, lp["y1"] - 16, 18.2, 15.6
+rows = [14, 14, 14, 13, 12, 9]
+for r_, n_ in enumerate(rows):
+    y = ky1 - r_ * 17.6 - ksz / 2; x = kx0
+    widths = [1.0] * n_
+    if r_ == 5:
+        widths = [1, 1, 1, 1.25, 5.3, 1.25, 1, 1, 1]
+    elif r_ == 4:
+        widths = [1.9] + [1.0] * 10 + [1.9]
+    elif r_ == 3:
+        widths = [1.55] + [1.0] * 11 + [1.55]
+    tot = sum(widths) * pitch
+    sc_ = (lp["x1"] - 26 - kx0) / tot
+    for wv in widths:
+        kw = wv * pitch * sc_ - (pitch - ksz)
+        g = bmesh.ops.create_cube(bm, size=1.0)
+        for v in g["verts"]:
+            v.co = Vector((x + kw / 2 + v.co.x * kw, y + v.co.y * ksz, lp["h"] - 1.55 + 0.8 + v.co.z * 1.6)) * MM
+        x += wv * pitch * sc_
+keys = new_obj("lap_keys", bm, M_KEY); bevel(keys, 0.6, 2); smooth(keys)
+hinge = link(bpy.data.objects.new("lap_hinge", None)); hinge.location = Vector(((lp["x0"] + lp["x1"]) / 2, lp["y1"] - 3, lp["h"] + 0.2)) * MM
+LW, LD, LT = lp["x1"] - lp["x0"], lp["y1"] - lp["y0"] - 3, 5.0
+lid = box("lap_lid", -LW / 2, LW / 2, -LD, 0, 0, LT, M_ALU, bev=2.0, parent=hinge)
+box("lap_bezel", -LW / 2 + 1.2, LW / 2 - 1.2, -LD + 1.2, -1.2, -0.05, 0.4, M_BEZEL, parent=hinge)
+scr = box("lap_screen", -LW / 2 + 9, LW / 2 - 9, -LD + 10, -14, -0.1, 0.0, M_SCREEN, parent=hinge)
+me = scr.data; uv = me.uv_layers.new()
+for poly in me.polygons:
+    for li in poly.loop_indices:
+        co = me.vertices[me.loops[li].vertex_index].co
+        uv.data[li].uv = ((co.x / MM + LW / 2 - 9) / (LW - 18), 1 - (co.y / MM - (-LD + 10)) / (LD - 24))
+hinge.rotation_euler = (math.radians(-110), 0, 0)
+box("lap_foot", lp["x0"] + 20, lp["x1"] - 20, lp["y0"] + 10, lp["y1"] - 10, -0.0, 0.01, M_FELT)
+
+# ------------------------------------------------------------------ insulated bottle with shoulder, cap and loop handle
+bt = BOTTLE; cx, cy, r = bt["cx"], bt["cy"], bt["r"]
+cyl("bottle_body", cx, cy, 0, bt["body_h"], r, r, M_BOTTLE, bev=1.5)
+cyl("bottle_shoulder", cx, cy, bt["body_h"], bt["body_h"] + 13, r, 29.5, M_BOTTLE)
+cyl("bottle_ring", cx, cy, bt["body_h"] + 13, bt["body_h"] + 18, 30.5, 30.5, M_STEEL, bev=0.6)
+cyl("bottle_cap", cx, cy, bt["body_h"] + 18, bt["body_h"] + 44, 31, 31, M_CAPTOP, bev=2.0)
+bpy.ops.mesh.primitive_torus_add(major_radius=16 * MM, minor_radius=3.6 * MM, major_segments=64, minor_segments=24,
+                                 location=(cx * MM, cy * MM, (bt["body_h"] + 52) * MM), rotation=(math.radians(90), 0, math.radians(20)))
+lo = bpy.context.active_object; lo.data.materials.append(M_CAPTOP); lo.data.shade_smooth()
+
+# ------------------------------------------------------------------ books between two steel bookends, spines flush at y = BOOKS_FRONT
+books = json.load(open("books.json")); x = BOOKS_X0
+for i, b in enumerate(books):
+    t, hh, dd = b["t"], b["h"], b["d"]
+    cloth = principled(f"cloth{i}", srgb("#%02x%02x%02x" % tuple(b["rgb"])), 0.7); noise_bump(cloth, 900, 0.18)
+    spine = principled(f"spine{i}", (1, 1, 1), 0.65); image_color(spine, f"{A}/gen/spine{i}.png"); noise_bump(spine, 900, 0.15)
+    top = principled(f"top{i}", srgb("#efe8d8"), 0.85)
+    TN, TL, TP = nodes(top); sx = TN.new("ShaderNodeSeparateXYZ"); TL.new(obj_coords(top), sx.inputs[0])
+    def inside(sock, lo, hi):
+        a_ = TN.new("ShaderNodeMath"); a_.operation = "GREATER_THAN"; TL.new(sock, a_.inputs[0]); a_.inputs[1].default_value = lo * MM
+        b_ = TN.new("ShaderNodeMath"); b_.operation = "LESS_THAN"; TL.new(sock, b_.inputs[0]); b_.inputs[1].default_value = hi * MM
+        m_ = TN.new("ShaderNodeMath"); m_.operation = "MULTIPLY"; TL.new(a_.outputs[0], m_.inputs[0]); TL.new(b_.outputs[0], m_.inputs[1]); return m_.outputs[0]
+    mk = TN.new("ShaderNodeMath"); mk.operation = "MULTIPLY"
+    TL.new(inside(sx.outputs[0], x + 2.6, x + t - 2.6), mk.inputs[0]); TL.new(inside(sx.outputs[1], BOOKS_FRONT + 3.5, BOOKS_FRONT + dd - 2.6), mk.inputs[1])
+    mxn = TN.new("ShaderNodeMix"); mxn.data_type = "RGBA"; TL.new(mk.outputs[0], mxn.inputs["Factor"])
+    mxn.inputs["A"].default_value = (*srgb("#%02x%02x%02x" % tuple(b["rgb"])), 1); mxn.inputs["B"].default_value = (*srgb("#ede5d3"), 1)
+    TL.new(mxn.outputs["Result"], TP.inputs["Base Color"])
+    wv = TN.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "X"; wv.inputs["Scale"].default_value = 1800
+    TL.new(obj_coords(top), wv.inputs["Vector"]); mb = TN.new("ShaderNodeMath"); mb.operation = "MULTIPLY"
+    TL.new(wv.outputs["Fac"], mb.inputs[0]); TL.new(mk.outputs[0], mb.inputs[1]); bump(top, mb.outputs[0], 0.25)
+    o = box(f"book{i}", x, x + t, BOOKS_FRONT, BOOKS_FRONT + dd, 0, hh, [spine, cloth, top])
+    me = o.data; uv = me.uv_layers.new()
+    for poly in me.polygons:
+        n = poly.normal
+        poly.material_index = 0 if n.y < -0.9 else (2 if n.z > 0.9 else 1)
+        for li in poly.loop_indices:
+            co = me.vertices[me.loops[li].vertex_index].co
+            uv.data[li].uv = ((co.x / MM - x) / t, co.z / MM / hh)
+    bevel(o, 1.0, 3); smooth(o)
+    x += t
+for side, xe in ((-1, BOOKS_X0), (1, x)):
+    xa, xb = (xe - 2.0, xe) if side < 0 else (xe, xe + 2.0)
+    box(f"bookend{side}", xa, xb, BOOKS_FRONT + 6, BOOKS_FRONT + 150, 0, 165, M_STEEL, bev=0.6)
+
+# ------------------------------------------------------------------ leather notebook with page block + pen
+nb = NOTEBOOK
+box("nb_back", nb["x0"], nb["x1"], nb["y0"], nb["y1"], 0, 1.4, M_LEATHER, bev=0.6)
+box("nb_pages", nb["x0"] + 1.2, nb["x1"] - 2.5, nb["y0"] + 2.5, nb["y1"] - 2.5, 1.4, nb["h"] - 1.4, M_PAPER)
+box("nb_front", nb["x0"], nb["x1"], nb["y0"], nb["y1"], nb["h"] - 1.4, nb["h"], M_LEATHER, bev=0.6)
+box("nb_band", nb["x1"] - 30, nb["x1"] - 24, nb["y0"] + 0.5, nb["y1"] - 0.5, nb["h"], nb["h"] + 0.8, principled("band", srgb("#1b1c1e"), 0.5))
+pen = link(bpy.data.objects.new("pen", None)); pen.location = Vector((-20, -200, nb["h"] + 0.8 + 5)) * MM
+pen.rotation_euler = (0, 0, math.radians(32))
+rod("pen_body", (-62, 0, 0), (55, 0, 0), 5.0, M_PEN, parent=pen)
+cyl_tip = rod("pen_tip", (55, 0, 0), (68, 0, 0), 3.2, M_CHROME, parent=pen)
+rod("pen_clip", (-55, 0, 5.4), (-20, 0, 5.4), 1.2, M_CHROME, parent=pen)
+
+# ------------------------------------------------------------------ phone, mug, articulated desk lamp
+ph = box("phone", -350, -276, -310, -160, 0.0, 7.6, principled("phone_frame", srgb("#2b2d31"), 0.25, metal=0.9), bev=3.5)
+box("phone_glass", -348.5, -277.5, -308.5, -161.5, 7.6, 7.7, M_GLASS, bev=0.0)
+mx, my = 300.0, -175.0
+cyl("mug", mx, my, 0, 95, 41, 41, M_CERAMIC, bev=1.5, caps=False)
+cyl("mug_in", mx, my, 4, 95, 37.5, 37.5, M_CERAMIC, caps=False)
+cyl("mug_base", mx, my, 0, 4, 41, 41, M_CERAMIC)
+cyl("coffee", mx, my, 70, 71, 37.6, 37.6, M_COFFEE)
+cyl("mug_rim", mx, my, 94, 95, 41, 37.5, M_CERAMIC)
+bpy.ops.mesh.primitive_torus_add(major_radius=24 * MM, minor_radius=5.5 * MM, major_segments=48, minor_segments=20,
+                                 location=((mx + 41) * MM, my * MM, 50 * MM), rotation=(math.radians(90), 0, 0))
+hd = bpy.context.active_object; hd.data.materials.append(M_CERAMIC); hd.data.shade_smooth()
+LB = Vector((520, 150, 0)); J1 = LB + Vector((0, 0, 30)); J2 = Vector((505, 115, 205)); J3 = Vector((440, 30, 228))
+cyl("lamp_base", LB.x, LB.y, 0, 18, 68, 64, M_LAMP, bev=2)
+cyl("lamp_post", LB.x, LB.y, 18, 30, 16, 16, M_LAMP)
+for a_, b_ in ((J1, J2), (J2, J3)):
+    rod("lamp_arm", a_, b_, 6, M_LAMP); rod("lamp_arm2", a_ + Vector((14, 0, 0)), b_ + Vector((14, 0, 0)), 2.2, M_STEEL)
+for j in (J1, J2, J3):
+    sphere("lamp_joint", j, 11, M_STEEL)
+hdir = (Vector((330, -90, 0)) - J3).normalized()
+head = rod("lamp_head", J3 + hdir * 10, J3 + hdir * 85, 30, M_LAMP, seg=64)
+head2 = link(bpy.data.objects.new("lamp_shade", None))
+sh = cyl("lamp_mouth", 0, 0, 0, 30, 30, 56, M_LAMP, seg=96, caps=False)
+sh.location = (J3 + hdir * 85) * MM; sh.rotation_euler = hdir.to_track_quat("Z", "Y").to_euler()
+sphere("lamp_bulb", J3 + hdir * 92, 18, M_BULB)
+spot = bpy.data.lights.new("lampspot", "SPOT"); spot.energy = 9.0; spot.color = (1.0, 0.82, 0.6); spot.spot_size = math.radians(95)
+spot.spot_blend = 0.6; spot.shadow_soft_size = 0.015
+so = link(bpy.data.objects.new("lampspot", spot)); so.location = (J3 + hdir * 100) * MM
+so.rotation_euler = hdir.to_track_quat("-Z", "Y").to_euler()
+
+# ------------------------------------------------------------------ moved box + committed ghost outline
+ROOT, PARTS = build_box()
+B = BOX
+def ghost():
+    w, d = B["w"], B["d"]; dash, gap, t = 9.0, 6.0, 2.2
+    for (ax, ay), (bx, by) in [((-w / 2, -d / 2), (w / 2, -d / 2)), ((w / 2, -d / 2), (w / 2, d / 2)),
+                               ((w / 2, d / 2), (-w / 2, d / 2)), ((-w / 2, d / 2), (-w / 2, -d / 2))]:
+        ln = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / ln, (by - ay) / ln; p = 0.0
+        while p < ln:
+            q = min(p + dash, ln); x0, y0, x1, y1 = ax + ux * p, ay + uy * p, ax + ux * q, ay + uy * q
+            if abs(ux) > abs(uy):
+                box("ghost", min(x0, x1), max(x0, x1), y0 - t / 2, y0 + t / 2, 0.05, 0.35, M_GHOST)
+            else:
+                box("ghost", x0 - t / 2, x0 + t / 2, min(y0, y1), max(y0, y1), 0.05, 0.35, M_GHOST)
+            p += dash + gap
+ghost()
+
+# ------------------------------------------------------------------ camera, lights, world
+cam_d = bpy.data.cameras.new("cam"); cam_d.lens = 40; cam_d.sensor_width = 36
+cam = link(bpy.data.objects.new("cam", cam_d)); sc.camera = cam
+cam.location = Vector((-0.47, -0.86, 0.76)); tgt = Vector((-0.07, 0.0, 0.035))
+cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
+ld = bpy.data.lights.new("key", "AREA"); ld.shape = "RECTANGLE"; ld.size = 1.2; ld.size_y = 0.8; ld.energy = 120; ld.color = (1.0, 0.97, 0.93)
+key = link(bpy.data.objects.new("key", ld)); key.location = (-0.9, -0.35, 1.35)
+key.rotation_euler = (Vector((0, 0, 0)) - key.location).to_track_quat("-Z", "Y").to_euler()
+w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+WN, WL = w.node_tree.nodes, w.node_tree.links
+env = WN.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(f"{A}/studio_small_09_2k.hdr")
+mp = WN.new("ShaderNodeMapping"); tc = WN.new("ShaderNodeTexCoord"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(-60))
+WL.new(tc.outputs["Generated"], mp.inputs["Vector"]); WL.new(mp.outputs["Vector"], env.inputs["Vector"])
+WL.new(env.outputs["Color"], WN["Background"].inputs["Color"]); WN["Background"].inputs["Strength"].default_value = 0.75
+
+sc.render.engine = "CYCLES"
+if os.environ.get("RDEV", "CPU") == "GPU":
+    sc.cycles.device = "GPU"; pr = bpy.context.preferences.addons["cycles"].preferences; pr.compute_device_type = "CUDA"; pr.get_devices()
+    for d_ in pr.devices:
+        d_.use = d_.type == "CUDA"
+else:
+    sc.cycles.device = "CPU"; sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ.get("RTHREADS", "48"))
+sc.cycles.samples = max(SPP, 1); sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.01
+sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
+sc.cycles.max_bounces = 8; sc.cycles.glossy_bounces = 4; sc.cycles.transmission_bounces = 4; sc.cycles.caustics_reflective = False
+sc.cycles.seed = 7
+sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = RX, RY, 100
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = 0.0
+sc.render.image_settings.file_format = "PNG"
+
+proj = {}
+for f in range(F0, F1 + 1):
+    fr = plan["frames"][f]; b = fr["box"]
+    ROOT.location = (b["xc"] * MM, b["yc"] * MM, 0); ROOT.scale = (b["s"],) * 3
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    rec = []
+    for c in fr["checks"]:
+        pts = []
+        for p in (c["p0"], c["p1"]):
+            co = world_to_camera_view(sc, cam, Vector(p) * MM); pts.append((co.x * RX, (1 - co.y) * RY))
+        hidden = 0; P0, P1 = Vector(c["p0"]) * MM, Vector(c["p1"]) * MM
+        if (P1 - P0).length > 1e-6:
+            for k in range(1, 10):
+                q = P0.lerp(P1, k / 10); dv = q - cam.location
+                hit, loc, nrm, idx, ob, mtx = sc.ray_cast(dg, cam.location, dv.normalized(), distance=dv.length - 0.0008)
+                hidden += bool(hit and not ob.name.startswith("ghost"))
+        rec.append(dict(id=c["id"], a=pts[0], b=pts[1], hidden=hidden))
+    proj[f] = dict(segs=rec)
+    if SPP > 0:
+        sc.render.filepath = os.path.join(OUT, f"f{f:04d}.png"); bpy.ops.render.render(write_still=True)
+json.dump(proj, open(os.path.join(OUT, f"proj_{F0:04d}_{F1:04d}.json"), "w"))
+print("DONE", F0, F1)

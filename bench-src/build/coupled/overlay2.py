@@ -16,14 +16,23 @@ f_leg = ImageFont.truetype(FT + "DejaVuSans.ttf", 16 * K)
 COL = {"ok": (34, 197, 94), "bad": (239, 68, 68), "collision": (239, 68, 68), "fitted": (245, 166, 35), "held": (34, 197, 94)}
 CHIP = (17, 20, 25, 228)
 # fixed callout anchors (top-left, 1x px) chosen in the empty table areas around the box
-ANCHOR = {"filebox": ("L", 700, 30), "laptop": ("R", 600, 340), "bottle": ("R", 1418, 196), "width": ("R", 1418, 330), "notebook": ("R", 1418, 452)}
+ANCHOR = {"books": ("L", 950, 24), "laptop": ("L", 30, 722), "bottle": ("R", 1418, 300), "width": ("R", 1418, 545),
+          "notebook": ("R", 1418, 615), "volume": ("R", 1418, 685), "mass": ("R", 1418, 755)}
+
+
+def unit(c, v):
+    if c["id"] == "volume":
+        return f"{v / 1e6:.2f} L  "
+    if c["id"] == "mass":
+        return f"{v:.2f} kg  "
+    return f"{v:.0f} mm  "
 
 
 def fmt(c):
     v, st = c["value"], c["status"]
     if st == "collision":
         return [(c["name"] + "  ", f_name, (205, 212, 220)), (f"overlap {abs(v):.0f} mm  ", f_val, (255, 255, 255)), ("\u2717 collision", f_val, COL[st])]
-    val = f"{v:.0f} mm  "
+    val = unit(c, v)
     if st == "ok":
         return [(c["name"] + "  ", f_name, (205, 212, 220)), (val, f_val, (255, 255, 255)), ("\u2713", f_val, COL[st])]
     if st == "held":
@@ -69,10 +78,11 @@ for f in range(F0, F1 + 1):
     im = Image.open(os.path.join(FD, f"f{f:04d}.png")).convert("RGBA")
     W, H = im.size
     ov = Image.new("RGBA", (W * K, H * K), (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
-    order = ["filebox", "laptop", "notebook", "bottle", "width"]
+    order = ["books", "laptop", "notebook", "bottle", "width", "volume", "mass"]
     checks = {c["id"]: c for c in fr["checks"]}
     for k in order:                                  # segments first, chips on top
-        seg(dr, pj[k]["a"], pj[k]["b"], COL[checks[k]["status"]])
+        if k not in ("volume", "mass"):
+            seg(dr, pj[k]["a"], pj[k]["b"], COL[checks[k]["status"]])
     for k in order:
         c = checks[k]; col = COL[c["status"]]; runs = fmt(c)
         side, ax, ay = ANCHOR[k]
@@ -84,7 +94,7 @@ for f in range(F0, F1 + 1):
         chip(dr, ax * K, ay * K, runs, col)
     # header
     if fr["phase"] == "hold":
-        sub, scol = "All 5 checks pass", COL["ok"]
+        sub, scol = f"All {len(checks)} checks pass", COL["ok"]
     else:
         n = fr["nbad"]; sub = f"{n} of {fr['nother']} other checks fail" if n else f"All {fr['nother']} other checks pass"
         scol = COL["bad"] if n else COL["ok"]
