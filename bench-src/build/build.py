@@ -539,8 +539,8 @@ STYLE = (ROOT / "build" / "style.css").read_text()
 SCRIPT = (ROOT / "build" / "script.js").read_text()
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
-# "Where agents fail" is commented out (Bryan, 2026-12-22): set SHOW_FAILS = True to bring back the section and its list under More examples.
-SHOW_FAILS = False
+# "Where agents fail" is back in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section and its list under More examples.
+SHOW_FAILS = True
 _fails_section = f"""<details class="sub" open><summary>Where agents fail</summary>
 <p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
 {fails_html}
