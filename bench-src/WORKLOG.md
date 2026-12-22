@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Results table (Bryan): accuracy columns back to Scene, Object, Measurement | build.py | done |
 | 2026-12-22 | h100-claude | Results table (Bryan: bigger, more appealing): full width, bars for measurement, object and scene on the same 0-100% scale, agent under the model name, best value of each column in bold, stacked on phones; numbers and row order unchanged | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Section "Protocol" is now "Benchmark Protocol" (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Diversity (Bryan): five vertical videos per row, Studio apartment removed there (still a tab under Results) | build.py, style.css | done |
