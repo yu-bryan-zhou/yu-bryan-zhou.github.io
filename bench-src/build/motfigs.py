@@ -1,6 +1,6 @@
 """Motivation section built in a clean, non-slide editorial layout:
 1. Perception bottleneck: concise prose + unified 4-panel visual strip (stave barrel, coding loop, Real2Sim training, test-time safety).
-2. Asymmetric verification: editorial two-column row (prose above the full-width verification-asymmetry chart).
+2. Asymmetric verification: editorial two-column row (prose left, verification-asymmetry chart right).
 3. Holistic world reconstruction: concise prose + perception-task pills + two looping HD videos (coupled geometry & joint perception skills).
 """
 import math
@@ -206,7 +206,7 @@ def beat_bottleneck():
 </div>"""
 
 
-# ------------------------------------------------------------------ Beat 2: Asymmetric verification (prose above, full-width chart below; its own drawing on phones)
+# ------------------------------------------------------------------ Beat 2: Asymmetric verification (prose left, chart right; its own drawing on phones)
 # Point positions are read from Bryan's slide 13 (ppt points): axes origin (507.3, 700.9), 416.6 wide, 354.8 tall. The slide's
 # "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
 # harder to verify than to generate. Only "Construct scene from
@@ -216,58 +216,65 @@ SLIDE13 = dict(diet=(549.9, 391.8), essay=(720.3, 429.3), code=(655.2, 518.2), m
 
 
 def _verify_svg(phone=False):
-    """The chart at 1:1 page pixels (wide), and a tall redraw for phones so that its text stays readable there."""
-    X0, Y0, W, H, vw, vh, fs = (28, 500, 366, 450, 400, 524, 12) if phone else (98, 470, 898, 440, 1018, 504, 15.5)
+    """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
+    X0, Y0, W, H, vw, vh, fs = (28, 500, 366, 450, 400, 524, 12) if phone else (34, 394, 630, 364, 677, 420, 13)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
-    ex, ey = P["end"]; tx = X0 + W * (.25 if phone else .30); line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
+    ex, ey = P["end"]; tx = X0 + W * (.25 if phone else .27); line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["text"] = (tx, line(tx)); P["recon"] = (tx, P["tests"][1])
-    ink, mut, grn, mag, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "p" if phone else "w"
-    lh = fs * 1.2
-    def t(x, y, lines, c=ink, a="start", w=500, k=1., extra=""):
-        return "".join(f'<text x="{x:.1f}" y="{y + j * lh:.1f}" fill="{c}" font-size="{fs * k:.1f}" font-weight="{w}" text-anchor="{a}"{extra}>{q}</text>' for j, q in enumerate(lines))
+    P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
+    ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
+    lh, R = fs * 1.22, 4.6 if phone else 5.2
+    def t(x, y, lines, c=ink, a="start", w=500, k=1.):
+        return "".join(f'<text x="{x:.1f}" y="{y + j * lh:.1f}" fill="{c}" font-size="{fs * k:.1f}" font-weight="{w}" text-anchor="{a}">{q}</text>' for j, q in enumerate(lines))
     at = lambda n, dx, dy, lines, *r, **kw: t(P[n][0] + dx, P[n][1] + dy, lines, *r, **kw)
-    dot = lambda k, c=mut, r=1.: f'<circle cx="{P[k][0]:.1f}" cy="{P[k][1]:.1f}" r="{(4.6 if phone else 6) * r:.1f}" fill="{c}"/>'
-    def drop(p, q, c=mut, w=1.8, m="g"):
-        return f'<line x1="{P[p][0]:.1f}" y1="{P[p][1] + 10:.1f}" x2="{P[p][0]:.1f}" y2="{P[q][1] - 10:.1f}" stroke="{c}" stroke-width="{w}" stroke-dasharray="5 4" marker-end="url(#v{m}-{i})"/>'
-    mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="{c}"/></marker>'
-    zx, zy = P["tests"][0] - (6 if phone else 20), Y0 - H * (.225 if phone else .275)
+    ring = lambda n, c=mut, r=1., sw=2: f'<circle cx="{P[n][0]:.1f}" cy="{P[n][1]:.1f}" r="{R * r:.1f}" fill="{pap}" stroke="{c}" stroke-width="{sw}"/>'
+    dot = lambda n, c=mut, r=.8: f'<circle cx="{P[n][0]:.1f}" cy="{P[n][1]:.1f}" r="{R * r:.1f}" fill="{c}"/>'
+    def check(n, c=mut, r=1.6):
+        x, y = P[n]; q = R * r
+        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{q:.1f}" fill="{c}"/><path d="M{x - q * .45:.1f},{y + q * .03:.1f} l{q * .32:.1f},{q * .34:.1f} l{q * .56:.1f},{-q * .68:.1f}" fill="none" stroke="{pap}" stroke-width="{q * .24:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+    def drop(p, q, c=mut, w=1.6, m="g", gap=1.6):
+        x, y1, y2 = P[p][0], P[p][1] + R + 3, P[q][1] - R * gap - 4
+        return f'<line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" marker-end="url(#v{m}-{i})"/>'
+    mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
+    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (94, 262) if phone else (122, 176)
+    rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
+    ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.5 if not phone else .53)
     body = [
-        f'<defs>{mark("g", 9 if phone else 11, mut)}{mark("n", 13 if phone else 17, grn)}{mark("a", 9 if phone else 11, ink)}</defs>',
-        f'<rect x="{zx:.1f}" y="{zy:.1f}" width="{X0 + W + 2 - zx:.1f}" height="{Y0 - 5 - zy:.1f}" rx="6" fill="var(--fzone)"/>',
-        f'<line x1="{X0}" y1="{Y0}" x2="{X0}" y2="16" stroke="{ink}" stroke-width="1.6" marker-end="url(#va-{i})"/><line x1="{X0}" y1="{Y0}" x2="{X0 + W + 4}" y2="{Y0}" stroke="{ink}" stroke-width="1.6" marker-end="url(#va-{i})"/>',
-        f'<line x1="{X0}" y1="{Y0}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.4" stroke-dasharray="8 6"/>',
-        t(X0 + 4, Y0 + (18 if phone else 26), ["Easy to generate"], w=700), t(X0 + W, Y0 + (18 if phone else 26), ["Hard to generate"], a="end", w=700),
-        drop("text", "recon"), drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3 if phone else 4, "n"),
-        *(dot(k) for k in ("diet", "essay", "sudoku", "text", "code", "tests", "math", "lean")), dot("percep", ink, 1.1), dot("recon", ink, 1.1), dot("real", ink, 1.25), dot("site", grn, 1.25)]
+        f'<defs>{mark("g", 9, mut)}{mark("n", 13, grn)}<radialGradient id="vz-{i}" gradientUnits="userSpaceOnUse" cx="{X0 + W}" cy="{Y0}" r="{W * .8 if not phone else H * .8:.0f}"><stop offset="0" stop-color="{grn}" stop-opacity=".26"/><stop offset=".55" stop-color="{grn}" stop-opacity=".10"/><stop offset="1" stop-color="{grn}" stop-opacity="0"/></radialGradient></defs>',
+        f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
+        f'<path d="M{X0},{ey - 6:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
+        f'<text transform="translate({mx:.1f} {line(mx) + (24 if phone else 19):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle">Equally hard to verify</text>',
+        rot(Y0, "Easy to verify", "start"), rot(ey - 6, "Hard to verify", "end"),
+        t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
+        drop("text", "recon", gap=1.4), drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
+        dot("diet"), dot("essay"), dot("sudoku"), ring("text"), ring("code"), ring("math"), check("recon", mut, 1.4), check("tests"), check("lean"), dot("percep", ink, 1.15),
+        f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
+        f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
+        f'<rect x="{rx - pw / 2:.1f}" y="{py - 21}" width="{pw}" height="{42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - 4, ["Privileged", "physical access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
-        rot = lambda y, q, a: f'<text transform="translate(17 {y}) rotate(-90)" fill="{ink}" font-size="{fs}" font-weight="700" text-anchor="{a}">{q}</text>'
-        body += [rot(Y0, "Easy to verify", "start"), rot(18, "Hard to verify", "end"),
-                 at("diet", 9, 4, ["Best diet"]), at("essay", -9, 5, ["Factual essay"], a="end"), at("math", -8, 5, ["Research mathematics"], a="end"), at("code", -8, -5, ["Software &amp;", "systems"], a="end"),
-                 at("text", -8, -43, ["Construct", "scene from", "text"], a="end"), at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92), at("recon", -14, 19, ["Existing", "reconstruction"], a="middle", w=700, k=.92),
-                 at("tests", 9, -1, ["Container", "tests"]), at("sudoku", 8, 9, ["Sudoku"]), at("lean", 9, 4, ["Lean"]),
-                 at("real", -10, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), t(P["real"][0] - 11, 248, ["Privileged", "physical", "access"], grn, "end", 600),
-                 at("site", -6, 21, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
+        body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Software &amp;", "systems"], a="end"),
+                 at("text", -9, -43, ["Construct", "scene from", "text"], a="end"), at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92), at("recon", -14, 21, ["Existing", "reconstruction"], a="middle", w=700, k=.92),
+                 at("tests", 11, -1, ["Container", "tests"]), at("sudoku", 8, 9, ["Sudoku"], mut), at("lean", 11, 4, ["Lean"]),
+                 at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
     else:
-        ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * .505
-        body += [t(X0 - 14, 30, ["Hard to", "verify"], a="end", w=700), t(X0 - 14, Y0 - 24, ["Easy to", "verify"], a="end", w=700),
-                 f'<text transform="translate({mx:.1f} {line(mx) + 23:.1f}) rotate({ang:.2f})" fill="{mag}" font-size="14.5" font-weight="600" text-anchor="middle">As hard to verify as to generate</text>',
-                 t(P["tests"][0] + 14, zy + 21, ["Where difficulty can scale"], grn, w=700, k=.94),
-                 at("diet", 13, 5, ["Best diet"]), at("essay", -13, 5, ["Factual essay"], a="end"), at("math", 0, -15, ["Research mathematics"], a="middle"), at("code", -13, 2, ["Software &amp; systems"], a="end"),
-                 at("text", -10, -16, ["Construct scene from text"], a="end"), at("percep", -46, -40, ["Existing perception"], a="middle", w=700), at("percep", -46, -22, ["VQA, grounding"], mut, "middle"),
-                 at("recon", 18, 26, ["Existing reconstruction"], a="end", w=700, k=.95), at("recon", 18, 43, ["Blueprint-Bench, BenchCAD"], mut, "end", k=.92),
-                 at("tests", 14, 4, ["Container tests"]), at("tests", 14, 22, ["TerminalBench"], mut), at("sudoku", 12, 7, ["Sudoku"]), at("lean", 14, 2, ["Lean", "verification"]),
-                 at("real", -18, -16, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.1), t(P["real"][0] - 18, 232, ["Privileged", "physical access"], grn, "end", 600),
-                 at("site", 0, 29, ["On-site physical", "measurements"], grn, "middle", 700, 1.05)]
+        body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"), at("sudoku", 10, 5, ["Sudoku"], mut),
+                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Software &amp; systems"], a="end"), at("text", -11, -28, ["Construct scene", "from text"], a="end"),
+                 t(X0 + 9, P["percep"][1] - 31, ["Existing perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, grounding"], mut, k=.95),
+                 at("recon", 17, 22, ["Existing", "reconstruction"], a="end", w=700, k=.95), at("tests", 14, 1, ["Container tests"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", 14, 4, ["Lean"], w=600),
+                 at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 0 {vw} {vh}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; software and research mathematics sit above it. Container tests, Lean and on-site '
             'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 
 def beat_verify():
-    return f"""<div class="mbeat vstack">
+    return f"""<div class="mbeat vsplit mwide vchart">
   <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
-  <p class="mp">Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.</p>
-  <p class="mp">Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.</p>
+  <div class="vtxt">
+    <p class="mp">Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.</p>
+    <p class="mp">Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.</p>
+  </div>
   <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
 </div>"""
 
