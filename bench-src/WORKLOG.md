@@ -4,7 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
-| 2026-12-22 | h100-claude | Motivation (Bryan): third subtitle is "Precise Scene Reconstruction Requires Consistency Between All Elements"; every subtitle on its own full-width line | motfigs.py, style.css | done |
+| 2026-12-22 | h100-claude | Motivation (Bryan): third subtitle is "Precise Scene Reconstruction Requires Global Consistency Among All Objects"; every subtitle on its own full-width line | motfigs.py, style.css | done |
 | 2026-12-22 | h100-claude | Motivation verification chart (Bryan): points back at the positions of slide 13; Software & systems and Research mathematics above the diagonal, factual essay and Sudoku where the slide has them | motfigs.py | done |
 | 2026-12-22 | h100-claude | Motivation: longer subtitles (first two worded by Bryan, last two proposed in the same style) | motfigs.py | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): new 4th section "All perception tasks in one" with the 12-task clip (now 1080 px) beside the full list of tasks and their usual benchmarks; "Holistic world reconstruction" keeps only the coupled-geometry video, text on the left | motfigs.py, style.css, script.js, tasks12/, bench/media/mot-tasks.* | done |

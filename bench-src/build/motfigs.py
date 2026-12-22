@@ -268,7 +268,7 @@ def beat_verify():
 # ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (coupled-geometry video)
 def beat_holistic():
     return """<div class="mbeat vsplit mwide">
-  <h3 class="mh">Precise Scene Reconstruction Requires Consistency Between All Elements</h3>
+  <h3 class="mh">Precise Scene Reconstruction Requires Global Consistency Among All Objects</h3>
   <div class="vtxt">
     <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
   </div>
