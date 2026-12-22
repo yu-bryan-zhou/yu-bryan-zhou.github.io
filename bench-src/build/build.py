@@ -397,16 +397,22 @@ def _cost_stats(m):
     )
 
 
+# Leaderboard layout (Bryan, 2026-12-22: bigger, more appealing). The bar track is the full 0-100% scale. Best value of each column in bold.
+_cs = {m: _cost_stats(m) for m, *_ in STUDY}
+_top = dict(x=max(r[2] for r in STUDY), o=max(r[3] for r in STUDY), c=min(v[0] for v in _cs.values()), t=min(v[1] for v in _cs.values()), h=min(v[2] for v in _cs.values()))
 unified_rows = []
 for idx, (m, a, x, o) in enumerate(STUDY):
-    c, t, h = _cost_stats(m)
+    c, t, h = _cs[m]
+    b_ = lambda v, k: " best" if v == _top[k] else ""
     unified_rows.append(
-        f'<tr{_fam_cls(idx, STUDY)}><td>{esc(m)}</td><td>{esc(a)}</td><td class="num">0.0%</td><td class="num">{o:.1f}%</td>'
-        f'<td><span class="cb"><span class="trk"><span class="fill" style="width:{x:.1f}%"></span></span><span class="mv">{x:.1f}%</span></span></td>'
-        f'<td class="num sep">${c:,.2f}</td><td class="num">{t / 1e6:,.1f}M</td><td class="num">{h:.1f} h</td></tr>'
+        f'<tr{_fam_cls(idx, STUDY)}><th scope="row"><b>{esc(m)}</b><span>{esc(a)}</span></th>'
+        f'<td class="meas{b_(x, "x")}" data-l="Measurement"><span class="mb"><span class="mt"><span style="width:{x:.1f}%"></span></span><span class="mn">{x:.1f}%</span></span></td>'
+        f'<td class="num{b_(o, "o")}" data-l="Object">{o:.1f}%</td><td class="num" data-l="Scene">0.0%</td>'
+        f'<td class="num sep{b_(c, "c")}" data-l="Cost*">${c:,.2f}</td><td class="num{b_(t, "t")}" data-l="Tokens*">{t / 1e6:,.1f}M</td><td class="num{b_(h, "h")}" data-l="Time*">{h:.1f} h</td></tr>'
     )
-study_table = f"""<div class="tw"><table class="res"><thead><tr><th>Model</th><th>Agent</th><th class="num">Scene</th><th class="num">Object</th><th>Measurement</th><th class="num sep">Cost / run*</th><th class="num">Tokens*</th><th class="num">Time*</th></tr></thead>
-<tbody>{"".join(unified_rows)}</tbody></table></div>"""
+study_table = f"""<table class="lb"><thead><tr class="grp"><td></td><th colspan="3" scope="colgroup">Accuracy</th><th colspan="3" scope="colgroup" class="sep">Average per run*</th></tr>
+<tr><th scope="col">Model</th><th scope="col">Measurement</th><th scope="col" class="num">Object</th><th scope="col" class="num">Scene</th><th scope="col" class="num sep">Cost</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Time</th></tr></thead>
+<tbody>{"".join(unified_rows)}</tbody></table>"""
 # the Scenes grid is built after HERO_SETS, from the same scenes and names (Bryan, 2026-12-22)
 
 

@@ -395,3 +395,33 @@ h3.mh.tdiv{margin:34px 0 10px}
 .dgrid .srow.l3 video{aspect-ratio:16/9}
 .srow figcaption{font-weight:600}
 @media (max-width:760px){.dgrid.scenes{gap:14px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.srow{display:contents}.srow.l3 figure{grid-column:1/-1}}
+
+/* Results leaderboard */
+table.lb{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums;margin:6px 0 16px}
+.lb th,.lb td{text-align:left;padding:15px 0 15px 22px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.lb th:first-child,.lb td:first-child{padding-left:0}
+.lb .num{text-align:right}
+.lb .sep{padding-left:34px}
+.lb thead th{font-size:14.5px;font-weight:600;color:var(--d-muted);padding-top:4px;padding-bottom:9px;border-bottom:1.5px solid var(--d-muted)}
+.lb thead .grp td,.lb thead .grp th{border-bottom:0;padding-top:0;padding-bottom:2px;color:var(--text);font-size:15px}
+.lb thead .grp th.sep{text-align:right}
+.lb tbody th{font-weight:400}
+.lb tbody th b{display:block;font-size:18.5px;font-weight:600;line-height:1.25}
+.lb tbody th span{display:block;font-size:14px;color:var(--d-muted);line-height:1.35}
+.lb tbody tr.fam-sep>*{border-top:2px solid var(--d-stave)}
+.lb .meas{width:36%}
+.mb{display:flex;align-items:center;gap:14px}
+.mt{flex:1;height:14px;border-radius:7px;background:var(--track);overflow:hidden}
+.mt>span{display:block;height:100%;border-radius:7px;background:var(--d-tealf)}
+.mn{min-width:3.2em;text-align:right;font-size:21px;font-weight:600}
+.lb td.best{font-weight:700}
+.lb td.meas.best .mn{color:var(--d-teal);font-weight:700}
+@media (max-width:820px){
+.lb thead{display:none}.lb,.lb tbody{display:block}
+.lb tbody tr{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:10px 8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.lb tbody tr.fam-sep>*{border-top:0}
+.lb tbody th,.lb tbody td{display:block;padding:0;border:0}
+.lb tbody th,.lb tbody .meas{grid-column:1/-1;width:auto}
+.lb tbody .num{text-align:left;font-size:15px}
+.lb tbody .num::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--d-muted)}
+}
