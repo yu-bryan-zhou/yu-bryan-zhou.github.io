@@ -288,7 +288,6 @@ def beat_holistic():
   </div>
   <figure class="mfig">
     <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
-    <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
   </figure>
 </div>"""
 
@@ -316,7 +315,6 @@ def beat_tasks():
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
-      <figcaption><b>One video, one scene, sixteen readouts.</b> Every view is computed from the scene GPT-6.3 Astra rebuilt from this kitchen video. Under each task: a benchmark that tests it alone.</figcaption>
     </figure>
     <div class="mlist">{out}</div>
   </div>
