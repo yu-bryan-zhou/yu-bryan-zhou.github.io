@@ -476,10 +476,11 @@ def hero_set(i, key, models, land):
 
 
 # Domain Diversity (Task section): the input video of every scene, name only. Vertical and horizontal videos never share a row (Bryan, 2026-12-22).
-SCENE_ROWS = [("p4", ("r6989", "r6995", "lab1172", "r6990")), ("p4", ("r6996", "cook", "cat", "yy05")), ("p3", ("s06", "ym04", "courtyard")),
+SCENE_ROWS = [("p5", ("r6989", "r6995", "lab1172", "r6990", "r6996")), ("p5", ("cook", "cat", "ym04", "yy05", "courtyard")),
               ("l3", ("bbq", "garage", "xl06")), ("l3", ("xl08", "xl04", "xl02"))]
+SCENES_OFF = ["s06"]      # Studio apartment: only under Results (Bryan, 2026-12-22)
 _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
-assert sorted(_sc) == sorted(k for _, r_ in SCENE_ROWS for k in r_) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
+assert sorted(_sc) == sorted([k for _, r_ in SCENE_ROWS for k in r_] + SCENES_OFF) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
 grid = "".join(f'<div class="srow {c}">' + "".join(f'''<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
 <figcaption>{esc(_sc[k][0])}</figcaption></figure>''' for k in r_) + "</div>" for c, r_ in SCENE_ROWS)
 hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))

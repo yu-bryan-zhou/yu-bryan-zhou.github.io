@@ -388,11 +388,10 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 /* Scene examples inside the Task section */
 h3.mh.tdiv{margin:34px 0 10px}
 
-/* Domain Diversity: vertical videos four to a row (the last three fill the width at the same height), horizontal ones three to a row */
+/* Diversity: vertical videos five to a row, horizontal ones three to a row */
 .dgrid.scenes{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .srow{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.srow.p4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.dgrid .srow.p3 video{aspect-ratio:76/100}
+.srow.p5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .dgrid .srow.l3 video{aspect-ratio:16/9}
 .srow figcaption{font-weight:600}
-@media (max-width:760px){.dgrid.scenes{gap:14px}.srow,.srow.p4{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.dgrid .srow.p3 video{aspect-ratio:9/16}.srow.p3 figure:last-child,.srow.l3 figure{grid-column:1/-1}.dgrid .srow.p3 figure:last-child video{aspect-ratio:4/3}}
+@media (max-width:760px){.dgrid.scenes{gap:14px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}.srow{display:contents}.srow.l3 figure{grid-column:1/-1}}
