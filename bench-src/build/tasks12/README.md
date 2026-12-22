@@ -1,2 +1,0 @@
-Builds bench/media/mot-tasks.mp4. `prep.sh` cuts the source frames and reads depth, object ids and poses from the submitted scene.blend (Blender 4.5, scripts disabled, no network), then draws one test frame per task.
-`draw.py out LO HI` draws the frames (0-899); encode with `ffmpeg -framerate 30 -i out/%05d.png -an -map_metadata -1 -vf format=yuv420p -c:v libx264 -preset slow -crf 26 -movflags +faststart`. Poster: frame 318.

@@ -12,7 +12,7 @@ if ("IntersectionObserver" in window) {
   grid.forEach(v => io.observe(v));
 } else grid.forEach(v => v.play().catch(() => {}));
 
-// Twelve-task explorer: the list follows the clip; choosing a task jumps to it.
+// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
 document.querySelectorAll(".mtasks").forEach(box => {
   const v = box.querySelector("video"), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
   let cur = -2, raf = 0;
@@ -20,9 +20,8 @@ document.querySelectorAll(".mtasks").forEach(box => {
     const t = v.currentTime + 0.27, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));   // 0.27 s: halfway through the sweep
     if (i !== cur) {
       cur = i;
-      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else { b.removeAttribute("aria-current"); b.style.removeProperty("--p"); } });
+      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     }
-    if (i >= 0) bs[i].style.setProperty("--p", Math.min(1, (t - t0[i]) / step));
     raf = v.paused ? 0 : requestAnimationFrame(paint);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };

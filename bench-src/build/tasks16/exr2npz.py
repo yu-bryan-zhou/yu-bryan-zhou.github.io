@@ -19,8 +19,10 @@ def read(p):
     return res
 if __name__ == "__main__":
     D, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    import json; NEED = set(json.load(open("need.json")))
     for f in range(lo, hi):
+        if f not in NEED or os.path.exists(f"{D}/p{f:05d}.npz"): continue
         p = f"{D}/p{f:05d}.exr"
-        while not (os.path.exists(p) and time.time() - os.path.getmtime(p) > 1.5): time.sleep(0.3)
+        while not (os.path.exists(p) and time.time() - os.path.getmtime(p) > 6): time.sleep(0.3)
         r = read(p); z = next(v for k, v in r.items() if k.endswith("Depth.Z") or k.endswith("Depth.V") or k.endswith(".Z")); i = next(v for k, v in r.items() if "IndexOB" in k or "Object Index" in k)
-        np.savez_compressed(f"{D}/p{f:05d}.npz", z=z.astype(np.float32), id=np.rint(i).astype(np.uint16)); os.remove(p)
+        np.savez_compressed(f"{D}/p{f:05d}.npz", z=z.astype(np.float32), id=np.rint(i).astype(np.uint16), n=np.stack([np.clip(np.rint(next(v for k, v in r.items() if k.endswith("Normal." + a)) * 127), -127, 127).astype(np.int8) for a in "XYZ"], -1)); os.remove(p)

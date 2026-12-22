@@ -363,20 +363,22 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .mfig .vt{left:auto;top:auto;right:8px;bottom:8px}
 .mfig figcaption{font-size:14px;line-height:1.42;color:var(--d-muted);margin-top:6px}
 .mfig figcaption b{color:var(--text);font-weight:600}
-.mtasks{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px 34px;align-items:start}
-.mtasks video{aspect-ratio:1}
+.mtasks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);gap:20px 28px;align-items:start}
+.mtasks video{aspect-ratio:9/16}
 .mlist{min-width:0}
-.mlist p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:0 0 7px;font-size:13px;line-height:1.3;color:var(--d-muted)}
-.mlist ol{list-style:none;margin:0;padding:0}
-.mlist li{margin:0;line-height:1}
-.mlist button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;cursor:pointer;line-height:1.3;padding:11px 0 9px;color:var(--text);border-bottom:2px solid var(--line);background:linear-gradient(var(--d-teal),var(--d-teal)) 0 100%/calc(var(--p,0)*100%) 2px no-repeat;background-origin:border-box;background-clip:border-box}
-.mlist button b{font-size:15.5px;font-weight:500}
-.mlist button span{font-size:13.5px;color:var(--d-muted);text-align:right}
+.mlist h4{font-size:13px;font-weight:600;line-height:1.3;margin:0 0 6px;color:var(--text)}
+.mlist ol{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.mlist ol:last-child{margin-bottom:0}
+.mlist li{margin:0;min-width:0;line-height:1}
+.mlist button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
+.mlist img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px;outline:2.5px solid transparent;outline-offset:1.5px}
+.mlist button b{display:block;font-size:13px;font-weight:600;line-height:1.25;margin-top:6px;color:var(--text);white-space:nowrap}
+.mlist button span{display:block;font-size:12px;line-height:1.3;margin-top:1px;color:var(--d-muted);white-space:nowrap}
 .mlist button:hover b,.mlist button[aria-current] b{color:var(--d-teal)}
-.mlist button[aria-current] b{font-weight:650}
-.mlist button:focus-visible{outline:2px solid var(--d-teal);outline-offset:2px}
+.mlist button[aria-current] img{outline-color:var(--d-teal)}
+.mlist button:focus-visible img{outline-color:var(--text)}
 @media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit,.mbeat.mwide{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.mtasks{grid-template-columns:minmax(0,1fr)}.mlist button{padding:8px 0 6px}}
+@media (max-width:760px){.mtasks{grid-template-columns:minmax(0,1fr)}.mtasks .mfig{max-width:420px;margin:0 auto}.mlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.b4grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap">
@@ -525,16 +527,13 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 </div>
 <div class="mbeat">
   <h3 class="mh">Unifying All Perception Tasks in One Reconstruction</h3>
-  <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all twelve, and the answers must agree with each other and with every frame of the video.</p>
+  <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all sixteen, and the answers must agree with each other and with every frame of the video.</p>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
-      <figcaption><b>One video, one scene, twelve readouts.</b> Every view is computed from the scene GPT-6.3 Astra rebuilt from this kitchen video.</figcaption>
+      <figcaption><b>One video, one scene, sixteen readouts.</b> Every view is computed from the scene GPT-6.3 Astra rebuilt from this kitchen video. Under each task: a benchmark that tests it alone.</figcaption>
     </figure>
-    <div class="mlist">
-      <p><span>Perception task</span><span>Usual benchmark</span></p>
-      <ol><li><button type="button" data-t="2.000"><b>Camera intrinsics</b><span>rarely benchmarked</span></button></li><li><button type="button" data-t="4.333"><b>Camera pose</b><span>KITTI odometry</span></button></li><li><button type="button" data-t="6.667"><b>Object detection</b><span>COCO</span></button></li><li><button type="button" data-t="9.000"><b>Segmentation</b><span>ADE20K</span></button></li><li><button type="button" data-t="11.333"><b>Counting</b><span>TallyQA</span></button></li><li><button type="button" data-t="13.667"><b>Metric size</b><span>Omni3D</span></button></li><li><button type="button" data-t="16.000"><b>Depth</b><span>NYUv2, KITTI</span></button></li><li><button type="button" data-t="18.333"><b>6-DoF object pose</b><span>BOP</span></button></li><li><button type="button" data-t="20.667"><b>Materials</b><span>MINC</span></button></li><li><button type="button" data-t="23.000"><b>Contact and support</b><span>NYUv2 support</span></button></li><li><button type="button" data-t="25.333"><b>Object tracking</b><span>MOT17, TAO</span></button></li><li><button type="button" data-t="27.667"><b>State over time</b><span>Ego4D state change</span></button></li></ol>
-    </div>
+    <div class="mlist"><h4>Camera and geometry</h4><ol><li><button type="button" data-t="2"><img src="media/mt-01.jpg" alt="" width="432" height="324" loading="lazy"><b>Camera intrinsics</b><span>rarely benchmarked</span></button></li><li><button type="button" data-t="4"><img src="media/mt-02.jpg" alt="" width="432" height="324" loading="lazy"><b>Camera pose</b><span>KITTI odometry</span></button></li><li><button type="button" data-t="6"><img src="media/mt-03.jpg" alt="" width="432" height="324" loading="lazy"><b>Depth</b><span>NYUv2, KITTI</span></button></li><li><button type="button" data-t="8"><img src="media/mt-04.jpg" alt="" width="432" height="324" loading="lazy"><b>Surface normals</b><span>NYUv2</span></button></li></ol><h4>Objects</h4><ol><li><button type="button" data-t="10"><img src="media/mt-05.jpg" alt="" width="432" height="324" loading="lazy"><b>Object detection</b><span>COCO</span></button></li><li><button type="button" data-t="12"><img src="media/mt-06.jpg" alt="" width="432" height="324" loading="lazy"><b>Segmentation</b><span>ADE20K</span></button></li><li><button type="button" data-t="14"><img src="media/mt-07.jpg" alt="" width="432" height="324" loading="lazy"><b>Amodal completion</b><span>KINS</span></button></li><li><button type="button" data-t="16"><img src="media/mt-08.jpg" alt="" width="432" height="324" loading="lazy"><b>Counting</b><span>TallyQA</span></button></li></ol><h4>Physical properties</h4><ol><li><button type="button" data-t="18"><img src="media/mt-09.jpg" alt="" width="432" height="324" loading="lazy"><b>Metric size</b><span>Omni3D</span></button></li><li><button type="button" data-t="20"><img src="media/mt-10.jpg" alt="" width="432" height="324" loading="lazy"><b>6-DoF object pose</b><span>BOP</span></button></li><li><button type="button" data-t="22"><img src="media/mt-11.jpg" alt="" width="432" height="324" loading="lazy"><b>Materials</b><span>MINC</span></button></li><li><button type="button" data-t="24"><img src="media/mt-12.jpg" alt="" width="432" height="324" loading="lazy"><b>Contact, support</b><span>NYUv2 support</span></button></li></ol><h4>Motion and views</h4><ol><li><button type="button" data-t="26"><img src="media/mt-13.jpg" alt="" width="432" height="324" loading="lazy"><b>Optical flow</b><span>Sintel, KITTI</span></button></li><li><button type="button" data-t="28"><img src="media/mt-14.jpg" alt="" width="432" height="324" loading="lazy"><b>Object tracking</b><span>MOT17, TAO</span></button></li><li><button type="button" data-t="30"><img src="media/mt-15.jpg" alt="" width="432" height="324" loading="lazy"><b>State over time</b><span>Ego4D</span></button></li><li><button type="button" data-t="32"><img src="media/mt-16.jpg" alt="" width="432" height="324" loading="lazy"><b>Novel views</b><span>RealEstate10K</span></button></li></ol></div>
   </div>
 </div>
 </details>
@@ -627,7 +626,7 @@ if ("IntersectionObserver" in window) {
   grid.forEach(v => io.observe(v));
 } else grid.forEach(v => v.play().catch(() => {}));
 
-// Twelve-task explorer: the list follows the clip; choosing a task jumps to it.
+// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
 document.querySelectorAll(".mtasks").forEach(box => {
   const v = box.querySelector("video"), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
   let cur = -2, raf = 0;
@@ -635,9 +634,8 @@ document.querySelectorAll(".mtasks").forEach(box => {
     const t = v.currentTime + 0.27, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));   // 0.27 s: halfway through the sweep
     if (i !== cur) {
       cur = i;
-      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else { b.removeAttribute("aria-current"); b.style.removeProperty("--p"); } });
+      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     }
-    if (i >= 0) bs[i].style.setProperty("--p", Math.min(1, (t - t0[i]) / step));
     raf = v.paused ? 0 : requestAnimationFrame(paint);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };

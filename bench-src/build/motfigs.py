@@ -281,26 +281,30 @@ def beat_holistic():
 
 # ------------------------------------------------------------------ Beat 4: all perception tasks in one (Bryan, 2026-12-21)
 def beat_tasks():
-    # The 12 perception tasks of deck slide 14 with the benchmarks that test each one alone. The clip (bench-src/build/tasks12)
-    # shows the input for 2 s, then each task for 7/3 s; script.js keeps the list and the clip in step.
-    skills = [
-        ("Camera intrinsics", "rarely benchmarked"), ("Camera pose", "KITTI odometry"), ("Object detection", "COCO"), ("Segmentation", "ADE20K"),
-        ("Counting", "TallyQA"), ("Metric size", "Omni3D"), ("Depth", "NYUv2, KITTI"), ("6-DoF object pose", "BOP"),
-        ("Materials", "MINC"), ("Contact and support", "NYUv2 support"), ("Object tracking", "MOT17, TAO"), ("State over time", "Ego4D state change"),
+    # Sixteen perception tasks (12 of deck slide 14 plus surface normals, amodal completion, optical flow, novel views) with a
+    # benchmark that tests each one alone. The clip (bench-src/build/tasks16) shows the input for 2 s, then each task for 2 s;
+    # script.js keeps the tiles and the clip in step.
+    rows = [
+        ("Camera and geometry", [("Camera intrinsics", "rarely benchmarked"), ("Camera pose", "KITTI odometry"), ("Depth", "NYUv2, KITTI"), ("Surface normals", "NYUv2")]),
+        ("Objects", [("Object detection", "COCO"), ("Segmentation", "ADE20K"), ("Amodal completion", "KINS"), ("Counting", "TallyQA")]),
+        ("Physical properties", [("Metric size", "Omni3D"), ("6-DoF object pose", "BOP"), ("Materials", "MINC"), ("Contact, support", "NYUv2 support")]),
+        ("Motion and views", [("Optical flow", "Sintel, KITTI"), ("Object tracking", "MOT17, TAO"), ("State over time", "Ego4D"), ("Novel views", "RealEstate10K")]),
     ]
-    items = "".join(f'<li><button type="button" data-t="{2 + i * 7 / 3:.3f}"><b>{k}</b><span>{b}</span></button></li>' for i, (k, b) in enumerate(skills))
+    out, i = "", 0
+    for head, ts in rows:
+        out += f"<h4>{head}</h4><ol>"
+        for k, b in ts:
+            out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b><span>{b}</span></button></li>'; i += 1
+        out += "</ol>"
     return f"""<div class="mbeat">
   <h3 class="mh">Unifying All Perception Tasks in One Reconstruction</h3>
-  <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all twelve, and the answers must agree with each other and with every frame of the video.</p>
+  <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all sixteen, and the answers must agree with each other and with every frame of the video.</p>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
-      <figcaption><b>One video, one scene, twelve readouts.</b> Every view is computed from the scene GPT-6.3 Astra rebuilt from this kitchen video.</figcaption>
+      <figcaption><b>One video, one scene, sixteen readouts.</b> Every view is computed from the scene GPT-6.3 Astra rebuilt from this kitchen video. Under each task: a benchmark that tests it alone.</figcaption>
     </figure>
-    <div class="mlist">
-      <p><span>Perception task</span><span>Usual benchmark</span></p>
-      <ol>{items}</ol>
-    </div>
+    <div class="mlist">{out}</div>
   </div>
 </div>"""
 
