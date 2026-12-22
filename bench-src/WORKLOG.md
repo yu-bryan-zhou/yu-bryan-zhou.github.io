@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Results section is now titled "Early Results" (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Motivation now comes before Task (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): fourth subtitle is "All Perception Skills are Required in One Reconstruction Task" | motfigs.py | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan: way too much text): one short line per subsection; the earlier paragraphs are under More examples, "Motivation, full text"; three cut-off photo labels shortened | motfigs.py, build.py | done |
