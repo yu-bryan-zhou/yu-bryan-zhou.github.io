@@ -406,12 +406,12 @@ for idx, (m, a, x, o) in enumerate(STUDY):
     b_ = lambda v, k: " best" if v == _top[k] else ""
     unified_rows.append(
         f'<tr{_fam_cls(idx, STUDY)}><th scope="row"><b>{esc(m)}</b><span>{esc(a)}</span></th>'
-        f'<td class="meas{b_(x, "x")}" data-l="Measurement"><span class="mb"><span class="mt"><span style="width:{x:.1f}%"></span></span><span class="mn">{x:.1f}%</span></span></td>'
-        f'<td class="num{b_(o, "o")}" data-l="Object">{o:.1f}%</td><td class="num" data-l="Scene">0.0%</td>'
+        + "".join(f'<td class="acc{cl}" data-l="{l}"><span class="mn">{v:.1f}%</span><span class="mt"><span style="width:{v:.1f}%"></span></span></td>'
+                  for l, v, cl in (("Measurement", x, b_(x, "x")), ("Object", o, b_(o, "o")), ("Scene", 0.0, ""))) +
         f'<td class="num sep{b_(c, "c")}" data-l="Cost*">${c:,.2f}</td><td class="num{b_(t, "t")}" data-l="Tokens*">{t / 1e6:,.1f}M</td><td class="num{b_(h, "h")}" data-l="Time*">{h:.1f} h</td></tr>'
     )
 study_table = f"""<table class="lb"><thead><tr class="grp"><td></td><th colspan="3" scope="colgroup">Accuracy</th><th colspan="3" scope="colgroup" class="sep">Average per run*</th></tr>
-<tr><th scope="col">Model</th><th scope="col">Measurement</th><th scope="col" class="num">Object</th><th scope="col" class="num">Scene</th><th scope="col" class="num sep">Cost</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Time</th></tr></thead>
+<tr><th scope="col">Model</th><th scope="col">Measurement</th><th scope="col">Object</th><th scope="col">Scene</th><th scope="col" class="num sep">Cost</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Time</th></tr></thead>
 <tbody>{"".join(unified_rows)}</tbody></table>"""
 # the Scenes grid is built after HERO_SETS, from the same scenes and names (Bryan, 2026-12-22)
 
