@@ -539,14 +539,14 @@ STYLE = (ROOT / "build" / "style.css").read_text()
 SCRIPT = (ROOT / "build" / "script.js").read_text()
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
-# "Where agents fail" is back in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section and its list under More examples.
+# "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section and its list under More examples.
 SHOW_FAILS = True
-_fails_section = f"""<details class="sub" open><summary>Where agents fail</summary>
+_fails_section = f"""<details class="sub" open><summary>Failure Modes</summary>
 <p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
 {fails_html}
 </details>
 """
-_fails_appendix = f"""<details class="sub"><summary>Where agents fail ({n_fails_rest})</summary>
+_fails_appendix = f"""<details class="sub"><summary>Failure Modes ({n_fails_rest})</summary>
 {fails_rest_html}
 </details>
 """
@@ -607,10 +607,10 @@ body = f"""<title>{TITLE}</title>
 <details class="sec" id="results" open><summary>Early Results</summary>
 {study_table}
 <p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
-{fails_section}<details class="sub" open><summary>Reconstructions</summary>
+<details class="sub" open><summary>Reconstructions</summary>
 <div id="hero">{hero}</div>
 </details>
-</details>
+{fails_section}</details>
 
 <details class="sec" id="more-examples"><summary>More examples</summary>
 <details class="sub"><summary>3D metrics ({n_gtx_rest})</summary>
