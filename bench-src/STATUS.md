@@ -118,7 +118,7 @@ Made by Bryan on Dec 17, evening ("everything public on my website, fix typos ye
 - **Banner:** the navigation bar and the Expand all / Collapse all buttons are gone. A small theme switch sits in the header.
 
 Still open:
-1. **The benchmark's name.** The page uses the placeholder "Metric Real-to-Sim Reconstruction". The packet's `background/naming/` lists the options.
+1. **The benchmark's name.** The page uses the title "Precise Real-World Scene Reconstruction from Video" (Bryan, 2026-12-22). The packet's `background/naming/` lists the options.
 2. **Who edits.** The laptop agents and the lab-server session both push to this repo. Agree on who owns the restructure in §5 before starting.
 3. **Judging the overnight runs.** Judge the Astra 6.3 and Carbon runs in `runs/` so the four-scene table covers five models.
 

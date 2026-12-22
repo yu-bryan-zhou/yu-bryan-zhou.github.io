@@ -1,15 +1,16 @@
-"""v3 coupled-geometry clip: freely rotated objects, exact shortest gaps, box volume. mm. Needs props.json, books.json.
+"""v4 coupled-geometry clip: freely rotated objects, exact shortest gaps, box volume. mm. Needs props.json, books.json.
 Each object's footprint is a convex polygon grown by a radius (its rounded corners); gaps are exact 2-D distances
 between footprints, drawn at a height where both objects have their full outline."""
 import json, math
-BOX = dict(w=200.0, d=140.0, h=100.0, seam=74.0, bev=2.2, rot=14.0)
-LAPTOP = dict(w=304.0, d=212.0, h=15.0, r=12.0, x=-362.0, y=80.0, rot=16.0)
-PHONE = dict(w=74.0, d=152.0, h=7.8, r=11.0, x=-203.0, y=-187.0, rot=-25.0)
-NOTEBOOK = dict(w=210.0, d=163.0, h=12.0, r=5.0, x=182.0, y=-232.0, rot=-12.0)
-PEN = dict(w=134.0, d=10.0, r=0.8, x=-35.0, y=-187.0, rot=65.0)
-BOTTLE = dict(x=200.0, y=100.0, r=38.0)
-LAMP = dict(x=265.0, y=-45.0, r=62.0)
-BOOKS = dict(x=-125.0, y=178.0, rot=-5.0, n=7, jit=[0, 5, 2, -3, 6, 1, 4])
+BOX = dict(w=200.0, d=140.0, h=100.0, seam=74.0, bev=2.2, rot=9.0)
+X0, Y0 = 208.0, 92.0                                # committed box centre: right of the laptop, off the middle of the picture
+LAPTOP = dict(w=304.0, d=212.0, h=15.0, r=12.0, x=-150.0, y=20.0, rot=5.0)
+PHONE = dict(w=74.0, d=152.0, h=7.8, r=11.0, x=67.0, y=-150.0, rot=-9.0)
+NOTEBOOK = dict(w=210.0, d=163.0, h=12.0, r=5.0, x=268.0, y=-172.0, rot=-7.0)
+PEN = dict(w=134.0, d=10.0, r=0.8, x=290.0, y=-170.0, rot=38.0, z=12.0)
+BOTTLE = dict(x=62.0, y=262.0, r=38.0)
+LAMP = dict(x=452.0, y=250.0, r=62.0)
+BOOKS = dict(x=126.0, y=278.0, rot=-2.0, n=6, jit=[0, 5, 2, -3, 6, 1, 4])
 TOL = 0.10
 V0 = json.load(open("props.json"))["volume_mm3"]
 books = json.load(open("books.json"))[:BOOKS["n"]]
@@ -47,7 +48,7 @@ def gap(A, B):
     return d - r1 - r2, (p[0] + n[0] * r1, p[1] + n[1] * r1), (q[0] - n[0] * r2, q[1] - n[1] * r2)
 
 def flat(o): return rect(o["w"], o["d"], o["r"], o["x"], o["y"], o["rot"])
-OBJ = {"laptop": ([flat(LAPTOP)], 9), "phone": ([flat(PHONE)], 4), "notebook": ([flat(NOTEBOOK)], 11.3), "pen": ([flat(PEN)], 5),
+OBJ = {"laptop": ([flat(LAPTOP)], 9), "phone": ([flat(PHONE)], 4), "notebook": ([flat(NOTEBOOK)], 11.3), "pen": ([flat(PEN)], 17),
        "bottle": ([([(BOTTLE["x"], BOTTLE["y"])], BOTTLE["r"])], None), "lamp": ([([(LAMP["x"], LAMP["y"])], LAMP["r"])], 12)}
 bl, x = [], 0.0
 for b, j in zip(books, BOOKS["jit"]):
@@ -61,6 +62,7 @@ hull = dict(LAPTOP); lean = 78.0; cx = rot((0, lean / 2), LAPTOP["rot"], (LAPTOP
 fp = {k: v[0] for k, v in OBJ.items()}; fp["laptop"] = [flat(hull)]; ks = list(fp)
 for i, a in enumerate(ks):
     for b in ks[i + 1:]:
+        if {a, b} == {"pen", "notebook"}: continue          # the pen lies on the notebook
         g = min(gap(p, q)[0] for p in fp[a] for q in fp[b]); assert g > 8, (a, b, g)
 
 def measures(xc, yc, s):
@@ -72,18 +74,19 @@ def measures(xc, yc, s):
         o[k] = (g, (*p, z), (*q, z))
     c = (xc, yc, h); o["volume"] = (V0 * s ** 3, c, c)
     return o
-TRUTH = {k: v[0] for k, v in measures(0, 0, 1).items()}
+TRUTH = {k: v[0] for k, v in measures(X0, Y0, 1).items()}
 def ease(t): return t * t * (3 - 2 * t)
-C, A_, B_ = (0, 0, 1), (80, 35, 1), (0, 0, 1.4)
+C, A_, B_ = (X0, Y0, 1), (X0 + 78, Y0 + 24, 1), (X0, Y0, 1.4)
 SEG = [(45, "hold", C, C), (75, "A", C, A_), (30, "A", A_, A_), (30, "A", A_, C), (75, "B", C, B_), (30, "B", B_, B_), (30, "B", B_, C),
        (120, "C", 0, 0), (15, "hold", C, C)]
 def phase_c(u):
-    s, y = 1 + 0.33 * math.sin(2 * math.pi * u), 24 * math.sin(math.pi * u); lo, hi = -150, 100
-    for _ in range(60):                             # solve x so the bottle gap keeps its committed value
+    s = 1 + 0.33 * math.sin(2 * math.pi * u); dx, dy = X0 - BOTTLE["x"], Y0 - BOTTLE["y"]
+    a = math.atan2(dy, dx) + math.radians(11) * math.sin(math.pi * u); lo, hi = 0, 600
+    for _ in range(60):                             # slide along a ray from the bottle until its gap has the committed value
         m = (lo + hi) / 2
-        if measures(m, y, s)["bottle"][0] > TRUTH["bottle"]: lo = m
+        if measures(BOTTLE["x"] + m * math.cos(a), BOTTLE["y"] + m * math.sin(a), s)["bottle"][0] < TRUTH["bottle"]: lo = m
         else: hi = m
-    return (m, y, s)
+    return (BOTTLE["x"] + m * math.cos(a), BOTTLE["y"] + m * math.sin(a), s)
 HEAD = {"hold": "Committed scene", "A": "Move the box to fit one query: distance to laptop", "B": "Resize the box to fit one query: box width",
         "C": "Move and resize, holding distance to bottle exact"}
 SP = {"A": ("laptop", "fitted"), "B": ("width", "fitted"), "C": ("bottle", "held")}
@@ -97,6 +100,8 @@ for n, ph, a, b in SEG:
             t = sp[1] if sp and sp[0] == k else "collision" if v < 0 else "ok" if abs(dev) <= TOL + 1e-9 else "bad"
             bad += t in ("bad", "collision"); ch.append(dict(id=k, name=NAMES[k], value=v, truth=TRUTH[k], dev=dev, status=t, p0=p, p1=q))
         out.append(dict(phase=ph, box=dict(xc=st[0], yc=st[1], s=st[2]), head=HEAD[ph], nbad=bad, nother=len(ch) - bool(sp), checks=ch))
-json.dump(dict(layout=dict(BOX=BOX, LAPTOP=LAPTOP, PHONE=PHONE, NOTEBOOK=NOTEBOOK, PEN=PEN, BOTTLE=BOTTLE, LAMP=LAMP, BOOKS=BOOKS), frames=out), open("plan3.json", "w"))
+json.dump(dict(layout=dict(BOX=dict(BOX, x=X0, y=Y0), LAPTOP=LAPTOP, PHONE=PHONE, NOTEBOOK=NOTEBOOK, PEN=PEN, BOTTLE=BOTTLE, LAMP=LAMP, BOOKS=BOOKS), frames=out), open("plan4.json", "w"))
+assert all(abs(c["value"] - c["truth"]) < 1e-3 for f in out if f["phase"] == "C" for c in f["checks"] if c["id"] == "bottle")
+print("smallest gap mm:", min((round(c["value"], 1), c["id"], i) for i, f in enumerate(out) for c in f["checks"]))
 for i in (0, 130, 265, 345, 375, 405):
     f = out[i]; print(i, f["phase"], f["nbad"], "/", f["nother"], {c["id"]: (round(c["value"] / (1e6 if c["id"] == "volume" else 1), 1), c["status"]) for c in f["checks"]})

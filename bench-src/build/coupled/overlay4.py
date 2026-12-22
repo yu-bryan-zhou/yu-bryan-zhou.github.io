@@ -1,5 +1,5 @@
-"""v3 overlay: exact gap lines (dashed where an object hides them), labels beside each neighbour, litre cubes for volume.
-Run: python3 -I overlay3.py plan3.json proj.json frames_dir out_dir first last"""
+"""v4 overlay: exact gap lines (dashed where an object hides them), labels beside each neighbour, litre cubes for volume.
+Run: python3 -I overlay4.py plan4.json proj.json frames_dir out_dir first last"""
 import json, math, os, sys
 from PIL import Image, ImageDraw, ImageFont
 plan = json.load(open(sys.argv[1])); proj = json.load(open(sys.argv[2])); FD, OD = sys.argv[3:5]; F0, F1 = int(sys.argv[5]), int(sys.argv[6])
@@ -8,7 +8,7 @@ F = lambda b, n: ImageFont.truetype(T + ("DejaVuSans-Bold.ttf" if b else "DejaVu
 f_n, f_v, f_h, f_s, f_l = F(0, 19), F(1, 20), F(1, 25), F(0, 20), F(0, 16)
 G, R, AM = (52, 211, 119), (248, 84, 84), (251, 178, 50)
 COL = dict(ok=G, held=G, bad=R, collision=R, fitted=AM); CHIP = (17, 20, 25, 232); GREY = (208, 214, 222); WHITE = (255, 255, 255)
-OFF = json.load(open("chips3.json"))                # label centres (px), fixed for the whole clip
+OFF = json.load(open("chips4.json"))                # label centres (px), fixed for the whole clip
 
 def text(c):
     v, st = c["value"], c["status"]; pct = f"{c['dev'] * 100:+.0f}%".replace("-", "\u2212")
@@ -41,9 +41,8 @@ for f in range(F0, F1 + 1):
     fr = plan["frames"][f]; pr = proj[str(f)]; pj = {s["id"]: s for s in pr["segs"]}; ck = {c["id"]: c for c in fr["checks"]}
     im = Image.open(os.path.join(FD, f"f{SRC[f]:04d}.png")).convert("RGBA"); W, H = im.size; vc = COL[ck["volume"]["status"]]
     v = Image.new("RGBA", (W * K, H * K), (*vc, 0)); d = ImageDraw.Draw(v); S = lambda q: [(x * K, y * K) for x, y in q]
-    for q, al in zip(pr["faces"], (40, 24, 32)): d.polygon(S(q), fill=(*vc, al))
+    for q, al in zip(pr["faces"], (20, 12, 16)): d.polygon(S(q), fill=(*vc, al))
     for q in pr["faces"]: d.line(S(q + q[:1]), fill=(*vc, 190), width=2 * K)
-    for q in pr["grid"]: d.line(S(q), fill=(255, 255, 255, 215), width=2 * K)
     o = Image.new("RGBA", (W * K, H * K), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
     for k, c in ck.items():
         if k != "volume": seg(d, pj[k], COL[c["status"]])
@@ -55,9 +54,9 @@ for f in range(F0, F1 + 1):
         cx, cy = OFF[k]; b = pj[k]["b"]; d.line((cx * K, cy * K, b[0] * K, b[1] * K), fill=(*col, 210), width=2 * K); chip(d, cx, cy, text(c), col, W)
     n = fr["nbad"]; sc = R if n else G                 # header
     sub = f"{n} of {fr['nother']} other checks fail" if n else f"All {fr['nother']}{'' if fr['phase'] == 'hold' else ' other'} checks pass"
-    w = max(d.textlength(fr["head"], font=f_h), 330 * K) + 36 * K
-    d.rounded_rectangle((20 * K, 18 * K, 20 * K + w, 98 * K), 11 * K, fill=CHIP); d.text((38 * K, 44 * K), fr["head"], font=f_h, fill=WHITE, anchor="lm")
-    d.ellipse((38 * K, 69 * K, 50 * K, 81 * K), fill=(*sc, 255)); d.text((60 * K, 75 * K), sub, font=f_s, fill=(*sc, 255), anchor="lm")
+    w = d.textlength(sub, font=f_s) + 58 * K
+    d.rounded_rectangle((20 * K, 18 * K, 20 * K + w, 58 * K), 10 * K, fill=CHIP)
+    d.ellipse((34 * K, 32 * K, 46 * K, 44 * K), fill=(*sc, 255)); d.text((56 * K, 38 * K), sub, font=f_s, fill=(*sc, 255), anchor="lm")
     c = ck["volume"]; lit = c["value"] / 1e6; tr = c["truth"] / 1e6; a = 42 * K; st = 60 * K; x0, y1 = 40 * K, 866 * K      # volume panel
     d.rounded_rectangle((20 * K, 754 * K, 534 * K, 882 * K), 11 * K, fill=CHIP, outline=(*vc, 255), width=2 * K)
     mark = "\u2713" if c["status"] == "ok" else f"{c['dev'] * 100:+.0f}% \u2717".replace("-", "\u2212")
@@ -69,6 +68,4 @@ for f in range(F0, F1 + 1):
         q = min(max(lit - i, 0), 1)
         if q > 0.01: cube(d, x0 + i * st, y1, a, q, vc, (17, 20, 25, 255))
     x = x0 + int(tr) * st + (tr % 1) * a; d.line((x, y1 - a - 18 * K, x, y1 + 6 * K), fill=WHITE, width=3 * K)
-    leg = "\u2713 within 10%    \u2717 off by more than 10%    white mark, dashed outline: committed scene"; w = d.textlength(leg, font=f_l) + 28 * K
-    d.rounded_rectangle((W * K - 20 * K - w, 850 * K, W * K - 20 * K, 882 * K), 9 * K, fill=(255, 255, 255, 220)); d.text((W * K - 6 * K - w, 866 * K), leg, font=f_l, fill=(40, 44, 52, 255), anchor="lm")
     v.alpha_composite(o); im.alpha_composite(v.resize((W, H), Image.LANCZOS)); im.convert("RGB").save(os.path.join(OD, f"o{f:04d}.png"))

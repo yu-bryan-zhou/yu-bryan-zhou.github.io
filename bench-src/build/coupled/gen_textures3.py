@@ -55,7 +55,7 @@ d.line((a, b, c_, e, a, f, g, h, c_), fill=(245, 166, 35), width=5); d.line((b, 
 for i, l in enumerate(["$ python scene.py", "camera solved: 450 frames", "objects placed: 8", "box volume 0.00280 m3", "all checks within tolerance", "$ _"]):
     d.text((vx + 34, 1012 + i * 46), l, font=m, fill=(152, 195, 121) if i == 4 else (190, 196, 208))
 d.rectangle((0, H - 44, W, H), fill=(48, 92, 148)); im.save(O + "/screen3.png")
-# key legends: same row table as render3.py
+# key legends: same row table as render4.py
 ROWS = [[1.0] * 14, [1.0] * 13 + [1.5], [1.5] + [1.0] * 13, [1.75] + [1.0] * 11 + [1.75], [2.25] + [1.0] * 10 + [2.25], [1, 1, 1, 1.25, 5.5, 1.25, 1, 1, 1, 1]]
 LEG = [["esc"] + [f"F{i}" for i in range(1, 13)] + [""], list("`1234567890-=") + ["delete"], ["tab"] + list("QWERTYUIOP[]\\"), ["caps"] + list("ASDFGHJKL;'") + ["return"],
        ["shift"] + list("ZXCVBNM,./") + ["shift"], ["fn", "ctrl", "opt", "cmd", "", "cmd", "opt", "<", "^", ">"]]

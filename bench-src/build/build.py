@@ -523,7 +523,7 @@ pipeline = f"""<div class="pipe">
 <figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
 </div>"""
 
-TITLE = "Metric Real-to-Sim Reconstruction"
+TITLE = "Precise Real-World Scene Reconstruction from Video"
 STYLE = (ROOT / "build" / "style.css").read_text()
 SCRIPT = (ROOT / "build" / "script.js").read_text()
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
@@ -536,13 +536,12 @@ body = f"""<title>{TITLE}</title>
 <header class="hero">
 <button class="theme" aria-label="Toggle light/dark mode">{MOON}</button>
 <h1>{TITLE}</h1>
-<p class="sub">Coding agents rebuild a real scene from one phone video as a metric 3D scene. Hidden on-site measurements score it.</p>
 </header>
 
 <details class="sec" id="task" open><summary>Task</summary>
 {pipeline}
 {figs.levels()}
-<h3 class="mh tdiv">Task Diversity</h3>
+<h3 class="mh tdiv">Scene Diversity</h3>
 <div id="hero">{hero}</div>
 </details>
 

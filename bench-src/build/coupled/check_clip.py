@@ -1,4 +1,4 @@
-"""Runs after render3.py in the same Blender: which visible meshes of different objects touch each other?"""
+"""Runs after render4.py in the same Blender: which visible meshes of different objects touch each other?"""
 import bpy, sys
 from mathutils.bvhtree import BVHTree
 dg = bpy.context.evaluated_depsgraph_get(); G = {}
