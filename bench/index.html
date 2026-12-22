@@ -455,7 +455,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 
 <details class="sec" id="motivation" open><summary>Motivation</summary>
 <div class="mbeat">
-  <h3 class="mh">Perception bottleneck</h3>
+  <h3 class="mh">Perception Bottleneck in Visual Coding and Agentic Robotics</h3>
   <p class="mp">Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.</p>
   <div class="b4grid">
     <div class="bcol"><div class="blab">Capability ceiling</div><svg viewBox="0 0 276 286" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability"><rect x="42.0" y="91.0" width="21" height="185.0" rx="4.5" fill="var(--d-stave)"/><rect x="67.5" y="71.0" width="21" height="205.0" rx="4.5" fill="var(--d-stave)"/><rect x="93.0" y="36.0" width="21" height="240.0" rx="4.5" fill="var(--d-tealf)"/><rect x="118.5" y="81.0" width="21" height="195.0" rx="4.5" fill="var(--d-stave)"/><rect x="144.0" y="61.0" width="21" height="215.0" rx="4.5" fill="var(--d-stave)"/><rect x="169.5" y="98.5" width="21" height="177.5" rx="4.5" fill="var(--d-stave)"/><rect x="195.0" y="76.0" width="21" height="200.0" rx="4.5" fill="var(--d-stave)"/><rect x="220.5" y="93.5" width="21" height="182.5" rx="4.5" fill="var(--d-stave)"/><rect x="246.0" y="173.5" width="21" height="102.5" rx="4.5" fill="var(--d-redf)"/><rect x="42" y="173.5" width="201.8" height="102.5" fill="var(--fwater)"/><line x1="42" x2="243.8" y1="209.4" y2="209.4" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="243.8" y1="244.2" y2="244.2" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="272.0" y1="173.5" y2="173.5" stroke="var(--d-blue)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="277.0" cy="187.5" r="2.8" fill="var(--d-blue)"/><circle cx="281.0" cy="207.5" r="3.1" fill="var(--d-blue)"/><circle cx="278.0" cy="229.5" r="2.6" fill="var(--d-blue)"/><rect x="38" y="274" width="233.0" height="6" rx="3" fill="var(--d-ink)"/><text x="103.5" y="78.0" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 103.5 78.0)">Coding</text><text x="256.5" y="228.8" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle" transform="rotate(-90 256.5 224.8)">Perception</text><text x="49" y="195.5" fill="var(--d-ink)" font-size="13.5" font-weight="600" font-style="italic">Achievable capability</text><path d="M33,38.0 h-6 V171.5 h6" fill="none" stroke="var(--d-faint)" stroke-width="1.4"/><text x="21" y="104.8" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle" transform="rotate(-90 21 104.8)">Unused coding skill</text></svg></div>
@@ -506,7 +506,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 </div>
 <div class="mbeat vsplit">
   <div class="vtxt">
-    <h3 class="mh">Asymmetric verification</h3>
+    <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
     <p class="mp">Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.</p>
     <p class="mp">Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.</p>
   </div>
@@ -588,7 +588,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 </div>
 <div class="mbeat vsplit mwide">
   <div class="vtxt">
-    <h3 class="mh">Holistic world reconstruction</h3>
+    <h3 class="mh">Holistic World Reconstruction under Coupled Geometric Constraints</h3>
     <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
   </div>
   <figure class="mfig">
@@ -597,7 +597,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
   </figure>
 </div>
 <div class="mbeat">
-  <h3 class="mh">All perception tasks in one</h3>
+  <h3 class="mh">Unifying All Perception Tasks in One Reconstruction</h3>
   <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all twelve, and the answers must agree with each other and with every frame of the video.</p>
   <div class="mtasks">
     <figure class="mfig">

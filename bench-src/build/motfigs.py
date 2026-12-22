@@ -194,7 +194,7 @@ def beat_bottleneck():
     )
 
     return f"""<div class="mbeat">
-  <h3 class="mh">Perception bottleneck</h3>
+  <h3 class="mh">Perception Bottleneck in Visual Coding and Agentic Robotics</h3>
   <p class="mp">Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.</p>
   <div class="b4grid">
     <div class="bcol"><div class="blab">Capability ceiling</div>{_barrel_svg()}</div>
@@ -287,7 +287,7 @@ def _verify_svg():
 def beat_verify():
     return f"""<div class="mbeat vsplit">
   <div class="vtxt">
-    <h3 class="mh">Asymmetric verification</h3>
+    <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
     <p class="mp">Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.</p>
     <p class="mp">Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.</p>
   </div>
@@ -299,7 +299,7 @@ def beat_verify():
 def beat_holistic():
     return """<div class="mbeat vsplit mwide">
   <div class="vtxt">
-    <h3 class="mh">Holistic world reconstruction</h3>
+    <h3 class="mh">Holistic World Reconstruction under Coupled Geometric Constraints</h3>
     <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
   </div>
   <figure class="mfig">
@@ -320,7 +320,7 @@ def beat_tasks():
     ]
     items = "".join(f'<li><button type="button" data-t="{2 + i * 7 / 3:.3f}"><b>{k}</b><span>{b}</span></button></li>' for i, (k, b) in enumerate(skills))
     return f"""<div class="mbeat">
-  <h3 class="mh">All perception tasks in one</h3>
+  <h3 class="mh">Unifying All Perception Tasks in One Reconstruction</h3>
   <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all twelve, and the answers must agree with each other and with every frame of the video.</p>
   <div class="mtasks">
     <figure class="mfig">
