@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Sixteen-skills section made more compact (Bryan: a bit too big): narrower video, 16:10 tiles, group names beside the rows | style.css | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): first subtitle is "Perception Bottlenecks Visual Coding and Agentic Robotics" | motfigs.py | done |
 | 2026-12-22 | h100-claude | "Where agents fail" is now "Failure Modes" and comes after Reconstructions (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | "Where agents fail" is back in Early Results, between the table and Reconstructions, with its 17 more under More examples (Bryan) | build.py | done |

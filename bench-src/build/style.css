@@ -429,3 +429,16 @@ details.sub.gtm{margin-top:30px}
 
 /* Motivation: one short line beside each figure, centred on it */
 .mbeat.vsplit>.vtxt{align-self:center}
+
+/* Sixteen skills: compact, the whole section fits one laptop screen; group names sit beside their rows on wide pages */
+.mlist img{aspect-ratio:16/10}
+@media (min-width:961px){
+.mtasks{grid-template-columns:298px minmax(0,1fr);gap:20px 30px}
+.mlist{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px 14px;align-items:start}
+.mlist h4{margin:0}
+.mlist ol{margin:0;gap:10px 14px}
+.mlist button b{margin-top:5px}
+}
+@media (max-width:760px){.mtasks .mfig{max-width:270px}}
+.mlist button[data-t="14"] img,.mlist button[data-t="16"] img{object-position:50% 0}
+@media (min-width:761px) and (max-width:960px){.mtasks{grid-template-columns:220px minmax(0,1fr);gap:20px 22px}.mlist button b{font-size:12px}.mlist button span{font-size:11.5px}}
