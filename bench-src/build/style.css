@@ -383,3 +383,6 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 .vchart .vfig svg{display:block;width:100%;max-width:none;height:auto}
 .vchart .vfig svg.vphone{display:none}
 @media (max-width:600px){.vchart .vfig svg.vwide{display:none}.vchart .vfig svg.vphone{display:block}}
+
+/* Scene examples inside the Task section */
+h3.mh.tdiv{margin:34px 0 10px}

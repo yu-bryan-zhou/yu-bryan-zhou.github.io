@@ -537,12 +537,13 @@ body = f"""<title>{TITLE}</title>
 <button class="theme" aria-label="Toggle light/dark mode">{MOON}</button>
 <h1>{TITLE}</h1>
 <p class="sub">Coding agents rebuild a real scene from one phone video as a metric 3D scene. Hidden on-site measurements score it.</p>
-<div id="hero">{hero}</div>
 </header>
 
 <details class="sec" id="task" open><summary>Task</summary>
 {pipeline}
 {figs.levels()}
+<h3 class="mh tdiv">Task Diversity</h3>
+<div id="hero">{hero}</div>
 </details>
 
 <details class="sec" id="motivation" open><summary>Motivation</summary>

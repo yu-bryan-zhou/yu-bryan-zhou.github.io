@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Bryan: the scene examples (former top strip) now sit in the Task section under "Task Diversity"; the page opens with the title and goes straight to Task | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): captions under the two videos removed | motfigs.py | done |
 | 2026-12-22 | h100-claude | Motivation verification chart (Bryan): Factual essay moved left and down | motfigs.py | done |
 | 2026-12-22 | h100-claude | Motivation verification chart (Bryan: full width was too big; make it reader friendly): back on the right at two thirds, redesigned with task rings, check badges for verifiers, a green easy-to-verify area and our benchmark in green; slide positions kept | motfigs.py, style.css | done |
