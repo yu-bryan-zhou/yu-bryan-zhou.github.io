@@ -208,7 +208,7 @@ def beat_bottleneck():
 # ------------------------------------------------------------------ Beat 2: Asymmetric verification (editorial prose left, spacious chart right)
 # Point positions are read from Bryan's slide 13 (ppt points): axes origin (507.3, 700.9), 416.6 wide, 354.8 tall. The slide's
 # "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
-# harder to verify than to generate. Only "Reconstruction from
+# harder to verify than to generate. Only "Construct scene from
 # text" is not on the slide; it is placed on the diagonal.
 SLIDE13 = dict(diet=(549.9, 391.8), essay=(720.3, 429.3), code=(655.2, 518.2), math=(772.9, 410.0), tests=(655.2, 656.4), lean=(774.2, 649.6),
                sudoku=(742.9, 673.3), percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(917.6, 341.7))
@@ -238,7 +238,7 @@ def _verify_svg():
         dot("sudoku", 4), t(P["sudoku"][0] + 9, P["sudoku"][1] + 8, "Sudoku", 11),
         f'<line x1="{per[0]:.1f}" y1="{per[1] - 27:.1f}" x2="{per[0]:.1f}" y2="{per[1] - 8:.1f}" stroke="{ink}" stroke-width="1.2"/>', dot("percep", 5, ink),
         t(84, per[1] - 47, "Existing perception", 11, ink, w=700), t(84, per[1] - 34, "VQA, grounding", 10.5, mut),
-        dot("text"), t(214, P["text"][1] - 48, "Reconstruction", 11, a="end"), t(214, P["text"][1] - 35, "from text", 11, a="end"), drop("text", "recon"), dot("recon", 4.8, ink),
+        dot("text"), t(214, P["text"][1] - 48, "Construct scene", 11, a="end"), t(214, P["text"][1] - 35, "from text", 11, a="end"), drop("text", "recon"), dot("recon", 4.8, ink),
         t(256, P["recon"][1] + 23, "Existing reconstruction", 10.8, ink, "end", 700), t(256, P["recon"][1] + 35, "Blueprint-Bench, BenchCAD", 10.3, mut, "end"),
         dot("code"), t(code[0], code[1] - 13, "Software &amp; systems", 11.4, a="middle"), drop("code", "tests"), dot("tests"),
         t(code[0] + 10, P["tests"][1] + 1, "Container tests", 10.8), t(code[0] + 10, P["tests"][1] + 14, "(TerminalBench)", 10.8),
