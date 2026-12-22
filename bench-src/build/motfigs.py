@@ -310,7 +310,7 @@ def beat_tasks():
             out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b><span>{b}</span></button></li>'; i += 1
         out += "</ol>"
     return f"""<div class="mbeat">
-  <h3 class="mh">All Perception Tasks in One</h3>
+  <h3 class="mh">All Perception Challenges in One</h3>
   <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all sixteen, and the answers must agree with each other and with every frame of the video.</p>
   <div class="mtasks">
     <figure class="mfig">
