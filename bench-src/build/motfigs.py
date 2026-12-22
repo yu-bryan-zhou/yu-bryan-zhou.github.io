@@ -206,82 +206,52 @@ def beat_bottleneck():
 
 
 # ------------------------------------------------------------------ Beat 2: Asymmetric verification (editorial prose left, spacious chart right)
+# Point positions are read from Bryan's slide 13 (ppt points): axes origin (507.3, 700.9), 416.6 wide, 354.8 tall. The slide's
+# "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
+# harder to verify than to generate. Only "Reconstruction from
+# text" is not on the slide; it is placed on the diagonal.
+SLIDE13 = dict(diet=(549.9, 391.8), essay=(720.3, 429.3), code=(655.2, 518.2), math=(772.9, 410.0), tests=(655.2, 656.4), lean=(774.2, 649.6),
+               sudoku=(742.9, 673.3), percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(917.6, 341.7))
+
+
 def _verify_svg():
-    return """<svg viewBox="0 0 660 340" class="mdraw native-svg" role="img" aria-label="Asymmetry of verification chart: Existing perception sits on the diagonal; Reconstruction from text drops to Existing reconstruction benchmarks (Blueprint-Bench, BenchCAD) at lower difficulty; Software &amp; systems, Research mathematics, and Real-scene reconstruction from video drop into the hard-to-generate, easy-to-verify frontier zone">
-  <defs>
-    <marker id="v-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/>
-    </marker>
-    <marker id="v-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-green2)"/>
-    </marker>
-  </defs>
-
-  <rect x="312" y="168" width="326" height="126" rx="5" fill="var(--fzone)" opacity="0.82"/>
-
-  <line x1="74" y1="16" x2="74" y2="294" stroke="var(--d-ink)" stroke-width="1.5"/>
-  <line x1="74" y1="294" x2="642" y2="294" stroke="var(--d-ink)" stroke-width="1.5"/>
-  <line x1="74" y1="294" x2="530" y2="39.4" stroke="var(--d-magenta)" stroke-width="2" stroke-dasharray="6 5"/>
-
-  <text x="64" y="31" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Hard to</text>
-  <text x="64" y="46" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">verify</text>
-  <text x="64" y="272" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Easy to</text>
-  <text x="64" y="287" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">verify</text>
-  <text x="82" y="316" fill="var(--d-ink)" font-size="13" font-weight="600">Easy to generate</text>
-  <text x="640" y="316" fill="var(--d-ink)" font-size="13" font-weight="600" text-anchor="end">Hard to generate</text>
-
-  <circle cx="114" cy="46" r="4.5" fill="var(--d-dim)"/>
-  <text x="114" y="32" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">Best diet</text>
-
-  <circle cx="188" cy="76" r="4.5" fill="var(--d-dim)"/>
-  <text x="188" y="62" fill="var(--d-dimtext)" font-size="12" text-anchor="middle">Factual essay</text>
-
-  <circle cx="122" cy="267.2" r="5" fill="var(--d-ink)"/>
-  <line x1="122" y1="242" x2="122" y2="260" stroke="var(--d-ink)" stroke-width="1.2"/>
-  <text x="82" y="223" fill="var(--d-ink)" font-size="11" font-weight="700">Existing perception</text>
-  <text x="82" y="236" fill="var(--d-muted)" font-size="10.5">VQA, grounding</text>
-
-  <circle cx="154" cy="282" r="3.8" fill="var(--d-dim)"/>
-  <text x="146" y="286" fill="var(--d-dimtext)" font-size="11" text-anchor="end">Sudoku</text>
-
-  <circle cx="236" cy="203.5" r="4.5" fill="var(--d-dim)"/>
-  <text x="228" y="185" fill="var(--d-dimtext)" font-size="11" text-anchor="end">Reconstruction</text>
-  <text x="228" y="198" fill="var(--d-dimtext)" font-size="11" text-anchor="end">from text</text>
-  <line x1="236" y1="211" x2="236" y2="232" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
-  <circle cx="236" cy="242" r="4.8" fill="var(--d-ink)"/>
-  <text x="236" y="259" fill="var(--d-ink)" font-size="10.8" font-weight="700" text-anchor="middle">Existing reconstruction</text>
-  <text x="236" y="272" fill="var(--d-muted)" font-size="10.3" text-anchor="middle">Blueprint-Bench, BenchCAD</text>
-
-  <circle cx="360" cy="134.3" r="4.5" fill="var(--d-dim)"/>
-  <text x="352" y="116" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">Software &amp;</text>
-  <text x="352" y="129" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">systems</text>
-  <line x1="360" y1="142" x2="360" y2="232" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
-  <circle cx="360" cy="242" r="4.5" fill="var(--d-dim)"/>
-  <text x="360" y="259" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">Container tests</text>
-  <text x="360" y="272" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">(TerminalBench)</text>
-
-  <circle cx="446" cy="86.3" r="4.5" fill="var(--d-dim)"/>
-  <text x="438" y="68" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">Research</text>
-  <text x="438" y="81" fill="var(--d-dimtext)" font-size="11.2" text-anchor="end">mathematics</text>
-  <line x1="446" y1="94" x2="446" y2="232" stroke="var(--d-dim)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#v-gray)"/>
-  <circle cx="446" cy="242" r="4.5" fill="var(--d-dim)"/>
-  <text x="446" y="259" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">Lean</text>
-  <text x="446" y="272" fill="var(--d-dimtext)" font-size="10.8" text-anchor="middle">verification</text>
-
-  <circle cx="536" cy="36" r="5.5" fill="var(--d-ink)"/>
-  <text x="547" y="28" fill="var(--d-ink)" font-size="11.8" font-weight="700">Real-scene</text>
-  <text x="547" y="42" fill="var(--d-ink)" font-size="11.8" font-weight="700">reconstruction</text>
-  <text x="547" y="56" fill="var(--d-ink)" font-size="11.8" font-weight="700">from video</text>
-
-  <line x1="536" y1="45" x2="536" y2="232" stroke="var(--d-green2)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#v-green)"/>
-  <circle cx="536" cy="242" r="5.5" fill="var(--d-green2)"/>
-
-  <text x="547" y="138" fill="var(--d-muted)" font-size="11" font-style="italic">Privileged</text>
-  <text x="547" y="151" fill="var(--d-muted)" font-size="11" font-style="italic">physical access</text>
-
-  <text x="536" y="259" fill="var(--d-green2)" font-size="11.2" font-weight="700" text-anchor="middle">On-site physical</text>
-  <text x="536" y="272" fill="var(--d-green2)" font-size="11.2" font-weight="700" text-anchor="middle">measurements</text>
-</svg>"""
+    X0, Y0, W, H = 74, 334, 568, 318
+    P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
+    ex, ey = P["end"]; P["text"] = (222, Y0 - (222 - X0) * (Y0 - ey) / (ex - X0)); P["recon"] = (222, P["tests"][1])
+    dot = lambda k, r=4.6, c="var(--d-dim)": f'<circle cx="{P[k][0]:.1f}" cy="{P[k][1]:.1f}" r="{r}" fill="{c}"/>'
+    def t(x, y, s, size=11.2, c="var(--d-dimtext)", a="start", w=400, it=False):
+        return f'<text x="{x:.1f}" y="{y:.1f}" fill="{c}" font-size="{size}" font-weight="{w}" text-anchor="{a}"{" font-style=" + chr(34) + "italic" + chr(34) if it else ""}>{s}</text>'
+    def drop(a, b, c="var(--d-dim)", w=1.5, m="v-gray", d="3 3"):
+        return f'<line x1="{P[a][0]:.1f}" y1="{P[a][1] + 8:.1f}" x2="{P[a][0]:.1f}" y2="{P[b][1] - 9:.1f}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d}" marker-end="url(#{m})"/>'
+    ink, mut, grn = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)"
+    ax = dict(size=13, c=ink, w=600)
+    mark = lambda i, w, c: f'<marker id="{i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="{c}"/></marker>'
+    code, math_, real, site, per = P["code"], P["math"], P["real"], P["site"], P["percep"]
+    body = [
+        f'<defs>{mark("v-gray", 6, mut)}{mark("v-green", 7, grn)}</defs>',
+        '<rect x="262" y="234" width="378" height="96" rx="5" fill="var(--fzone)" opacity="0.82"/>',
+        f'<line x1="74" y1="12" x2="74" y2="334" stroke="{ink}" stroke-width="1.5"/><line x1="74" y1="334" x2="642" y2="334" stroke="{ink}" stroke-width="1.5"/>',
+        f'<line x1="74" y1="334" x2="{ex:.1f}" y2="{ey:.1f}" stroke="var(--d-magenta)" stroke-width="2" stroke-dasharray="6 5"/>',
+        t(64, 30, "Hard to", a="end", **ax), t(64, 45, "verify", a="end", **ax), t(64, 312, "Easy to", a="end", **ax), t(64, 327, "verify", a="end", **ax),
+        t(82, 356, "Easy to generate", **ax), t(640, 356, "Hard to generate", a="end", **ax),
+        dot("diet"), t(P["diet"][0], P["diet"][1] - 13, "Best diet", 12, a="middle"), dot("essay"), t(P["essay"][0], P["essay"][1] - 13, "Factual essay", 12, a="middle"),
+        dot("sudoku", 4), t(P["sudoku"][0] + 9, P["sudoku"][1] + 8, "Sudoku", 11),
+        f'<line x1="{per[0]:.1f}" y1="{per[1] - 27:.1f}" x2="{per[0]:.1f}" y2="{per[1] - 8:.1f}" stroke="{ink}" stroke-width="1.2"/>', dot("percep", 5, ink),
+        t(84, per[1] - 47, "Existing perception", 11, ink, w=700), t(84, per[1] - 34, "VQA, grounding", 10.5, mut),
+        dot("text"), t(214, P["text"][1] - 48, "Reconstruction", 11, a="end"), t(214, P["text"][1] - 35, "from text", 11, a="end"), drop("text", "recon"), dot("recon", 4.8, ink),
+        t(256, P["recon"][1] + 23, "Existing reconstruction", 10.8, ink, "end", 700), t(256, P["recon"][1] + 35, "Blueprint-Bench, BenchCAD", 10.3, mut, "end"),
+        dot("code"), t(code[0], code[1] - 13, "Software &amp; systems", 11.4, a="middle"), drop("code", "tests"), dot("tests"),
+        t(code[0] + 10, P["tests"][1] + 1, "Container tests", 10.8), t(code[0] + 10, P["tests"][1] + 14, "(TerminalBench)", 10.8),
+        dot("math"), t(math_[0] + 4, math_[1] - 13, "Research mathematics", 11.4, a="middle"), drop("math", "lean"), dot("lean"),
+        t(math_[0] + 11, P["lean"][1] + 1, "Lean", 10.8), t(math_[0] + 11, P["lean"][1] + 14, "verification", 10.8),
+        dot("real", 5.5, ink), t(real[0] - 13, 22, "Real-scene reconstruction", 11.8, ink, "end", 700), t(real[0] - 13, 37, "from video", 11.8, ink, "end", 700),
+        drop("real", "site", grn, 2.5, "v-green", "5 3"), dot("site", 5.5, grn),
+        t(real[0] - 10, 203, "Privileged", 11, mut, "end", it=True), t(real[0] - 10, 216, "physical access", 11, mut, "end", it=True),
+        t(site[0], site[1] + 19, "On-site physical", 11.2, grn, "middle", 700), t(site[0], site[1] + 32, "measurements", 11.2, grn, "middle", 700),
+    ]
+    return ('<svg viewBox="0 0 660 366" class="mdraw native-svg" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
+            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; software and research mathematics sit above it. Container tests, Lean and on-site '
+            'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 
 def beat_verify():
