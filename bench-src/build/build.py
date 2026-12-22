@@ -463,7 +463,8 @@ HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook",
              ("xl08", "Living room", AC, True),           # xiaoliang-s08 (runs on the collector's GitHub only)
              ("xl06", "Gym studio", AC, True),            # xiaoliang-s06
              ("xl04", "Cubicle office", AC, True),           # xiaoliang-s04
-             ("xl02", "Dorm room", AC, True)]     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
+             ("xl02", "Dorm room", AC, True),     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
+             ("train", "Train table", ["gemini4carbon"], True)]   # 2026-12-21 A6000 run (train-table-gemini-4-carbon-high.tar, no-bound prompt, format_ok 1); only Carbon has run it
 
 
 # runs not directly comparable with the rest of their tab: the note goes in the tile caption
@@ -485,7 +486,7 @@ def hero_set(i, key, models, land):
 # Domain Diversity (Task section): the input video of every scene, name only. Vertical and horizontal videos never share a row (Bryan, 2026-12-22).
 SCENE_ROWS = [("p5", ("r6989", "r6995", "lab1172", "r6990", "r6996")), ("p5", ("cook", "cat", "ym04", "yy05", "courtyard")),
               ("l3", ("bbq", "garage", "xl06")), ("l3", ("xl08", "xl04", "xl02"))]
-SCENES_OFF = ["s06"]      # Studio apartment: only under Results (Bryan, 2026-12-22)
+SCENES_OFF = ["s06", "train"]      # only under Results: Studio apartment (Bryan, 2026-12-22); Train table (would leave a row of one)
 _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
 assert sorted(_sc) == sorted([k for _, r_ in SCENE_ROWS for k in r_] + SCENES_OFF) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
 grid = "".join(f'<div class="srow {c}">' + "".join(f'''<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
