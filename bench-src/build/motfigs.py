@@ -195,7 +195,7 @@ def beat_bottleneck():
     )
 
     return f"""<div class="mbeat">
-  <h3 class="mh">Perception Bottleneck in Visual Coding and Agentic Robotics</h3>
+  <h3 class="mh">Perception Bottlenecks Visual Coding and Agentic Robotics</h3>
   <p class="mp">Coding agents write 3,000-part scenes, yet still misjudge scale, counts and contact.</p>
   <div class="b4grid">
     <div class="bcol"><div class="blab">Capability ceiling</div>{_barrel_svg()}</div>
@@ -322,7 +322,7 @@ def beat_tasks():
 
 # The longer Motivation text, shown under More examples since 2026-12-22 (Bryan: far too much text in the section itself)
 FULL_TEXT = [
-    ('Perception Bottleneck in Visual Coding and Agentic Robotics',
+    ('Perception Bottlenecks Visual Coding and Agentic Robotics',
      ['Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.']),
     ('Leveraging Generation-Verification Asymmetry to Scale Task Difficulty',
      ['Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.', 'Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.']),
