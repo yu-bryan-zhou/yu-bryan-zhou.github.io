@@ -417,10 +417,10 @@ table.lb{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numer
 .lb td.acc.best .mn{color:var(--d-teal);font-weight:700}
 @media (max-width:820px){
 .lb thead{display:none}.lb,.lb tbody{display:block}
-.lb tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lb tbody tr{display:grid;grid-template-columns:3fr 3fr 3.4fr;gap:8px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .lb tbody tr.fam-sep>*{border-top:0}
 .lb tbody th,.lb tbody td{display:block;padding:0;border:0}
 .lb tbody th{grid-column:1/-1}.lb tbody .acc{width:auto}
 .lb tbody .num{text-align:left;padding-left:0;font-size:14.5px}
-.lb tbody td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400;color:var(--d-muted)}
+.lb tbody td::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--d-muted)}
 }
