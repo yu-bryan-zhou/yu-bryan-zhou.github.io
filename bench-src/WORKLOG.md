@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Section "Protocol" is now "Benchmark Protocol" (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Diversity (Bryan): five vertical videos per row, Studio apartment removed there (still a tab under Results) | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Diversity, formerly Domain Diversity (Bryan): vertical and horizontal videos in separate rows, vertical ones nearly twice as large | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Bryan: "Where agents fail" commented out (SHOW_FAILS in build.py; files kept); the model comparison strip moved there, in Results, as "Reconstructions"; the scene grid moved to Task as "Domain Diversity"; the Scenes section is gone | build.py | done |

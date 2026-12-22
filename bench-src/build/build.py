@@ -598,7 +598,7 @@ body = f"""<title>{TITLE}</title>
 </ul>
 </details>
 
-<details class="sec" id="protocol" open><summary>Protocol</summary>
+<details class="sec" id="protocol" open><summary>Benchmark Protocol</summary>
 {protocol_table}
 <pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
 </details>
