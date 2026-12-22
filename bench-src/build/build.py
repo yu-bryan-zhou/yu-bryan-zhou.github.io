@@ -407,11 +407,11 @@ for idx, (m, a, x, o) in enumerate(STUDY):
     unified_rows.append(
         f'<tr{_fam_cls(idx, STUDY)}><th scope="row"><b>{esc(m)}</b><span>{esc(a)}</span></th>'
         + "".join(f'<td class="acc{cl}" data-l="{l}"><span class="mn">{v:.1f}%</span><span class="mt"><span style="width:{v:.1f}%"></span></span></td>'
-                  for l, v, cl in (("Scene", 0.0, ""), ("Object", o, b_(o, "o")), ("Measurement", x, b_(x, "x")))) +
+                  for l, v, cl in (("Scene Acc.", 0.0, ""), ("Object Acc.", o, b_(o, "o")), ("Measurement Acc.", x, b_(x, "x")))) +
         f'<td class="num sep{b_(c, "c")}" data-l="Cost*">${c:,.2f}</td><td class="num{b_(t, "t")}" data-l="Tokens*">{t / 1e6:,.1f}M</td><td class="num{b_(h, "h")}" data-l="Time*">{h:.1f} h</td></tr>'
     )
-study_table = f"""<table class="lb"><thead><tr class="grp"><td></td><th colspan="3" scope="colgroup">Accuracy</th><th colspan="3" scope="colgroup" class="sep">Average per run*</th></tr>
-<tr><th scope="col">Model</th><th scope="col">Scene</th><th scope="col">Object</th><th scope="col">Measurement</th><th scope="col" class="num sep">Cost</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Time</th></tr></thead>
+study_table = f"""<table class="lb"><thead><tr class="grp"><td colspan="4"></td><th colspan="3" scope="colgroup" class="sep">Average per run*</th></tr>
+<tr><th scope="col">Model</th><th scope="col">Scene Acc.</th><th scope="col">Object Acc.</th><th scope="col">Measurement Acc.</th><th scope="col" class="num sep">Cost</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Time</th></tr></thead>
 <tbody>{"".join(unified_rows)}</tbody></table>"""
 # the Scenes grid is built after HERO_SETS, from the same scenes and names (Bryan, 2026-12-22)
 
