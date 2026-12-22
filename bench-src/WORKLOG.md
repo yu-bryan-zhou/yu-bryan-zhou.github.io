@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Motivation verification chart (Bryan: bigger, more readable): full page width below the text, 15 px darker labels, diagonal and green zone labelled, separate drawing for phones; point positions unchanged | motfigs.py, style.css | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): fourth subtitle is "All Perception Tasks in One" | motfigs.py | done |
 | 2026-12-22 | h100-claude | Motivation section 4 (Bryan: zoom out, fill the right side, more tasks): the clip shows the whole camera frame and 16 tasks (new: surface normals, amodal completion, optical flow, novel views); right side is a 4x4 grid of clickable tiles with a benchmark per task | motfigs.py, style.css, script.js, tasks16/, bench/media/mot-tasks.*, mt-*.jpg | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): third subtitle is "Precise Scene Reconstruction Requires Global Consistency Among All Objects"; every subtitle on its own full-width line | motfigs.py, style.css | done |

@@ -378,3 +378,9 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;max-width:64em;color:var(--
 @media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit,.mbeat.mwide{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.mtasks{grid-template-columns:minmax(0,1fr)}.mtasks .mfig{max-width:420px;margin:0 auto}.mlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.b4grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Verification chart: full width, with its own drawing on phones */
+.vstack .vfig { margin-top: 18px; }
+.vstack .vfig svg { display: block; width: 100%; max-width: none; height: auto; }
+.vstack .vfig svg.vphone { display: none; }
+@media (max-width: 700px) { .vstack .vfig svg.vwide { display: none; } .vstack .vfig svg.vphone { display: block; } }
