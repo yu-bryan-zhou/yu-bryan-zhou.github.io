@@ -528,7 +528,7 @@ pipeline = f"""<div class="pipe">
   -m &lt;model&gt;</pre></li>
 <li><a href="#protocol">Full protocol</a></li></ul></figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">3 Metric 3D scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="metadata"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
+<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="metadata"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
 </div>"""
