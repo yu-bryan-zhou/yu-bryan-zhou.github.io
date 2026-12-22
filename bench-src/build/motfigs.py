@@ -295,8 +295,22 @@ def beat_verify():
 </div>"""
 
 
-# ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (coupled-geometry video + the 12-task explorer)
+# ------------------------------------------------------------------ Beat 3: Holistic world reconstruction (coupled-geometry video)
 def beat_holistic():
+    return """<div class="mbeat vsplit mwide">
+  <div class="vtxt">
+    <h3 class="mh">Holistic world reconstruction</h3>
+    <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
+  </div>
+  <figure class="mfig">
+    <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
+    <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
+  </figure>
+</div>"""
+
+
+# ------------------------------------------------------------------ Beat 4: all perception tasks in one (Bryan, 2026-12-21)
+def beat_tasks():
     # The 12 perception tasks of deck slide 14 with the benchmarks that test each one alone. The clip (bench-src/build/tasks12)
     # shows the input for 2 s, then each task for 7/3 s; script.js keeps the list and the clip in step.
     skills = [
@@ -304,21 +318,19 @@ def beat_holistic():
         ("Counting", "TallyQA"), ("Metric size", "Omni3D"), ("Depth", "NYUv2, KITTI"), ("6-DoF object pose", "BOP"),
         ("Materials", "MINC"), ("Contact and support", "NYUv2 support"), ("Object tracking", "MOT17, TAO"), ("State over time", "Ego4D state change"),
     ]
-    items = "".join(f'<li><button type="button" data-t="{2 + i * 7 / 3:.3f}" data-b="{b}">{k}</button></li>' for i, (k, b) in enumerate(skills))
+    items = "".join(f'<li><button type="button" data-t="{2 + i * 7 / 3:.3f}"><b>{k}</b><span>{b}</span></button></li>' for i, (k, b) in enumerate(skills))
     return f"""<div class="mbeat">
-  <h3 class="mh">Holistic world reconstruction</h3>
-  <p class="mp">Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).</p>
-  <div class="mvids">
-    <figure>
-      <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
-      <figcaption><b>Coupled geometry in one committed scene.</b> Scaling or shifting one object to fit a single query immediately alters or collides with surrounding clearances.</figcaption>
-    </figure>
-    <figure class="mtasks">
+  <h3 class="mh">All perception tasks in one</h3>
+  <p class="mp">Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all twelve, and the answers must agree with each other and with every frame of the video.</p>
+  <div class="mtasks">
+    <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
-      <p class="mnow" aria-live="off"><b>Input video</b><span>one phone recording</span></p>
-      <ol>{items}</ol>
-      <figcaption><b>Twelve perception tasks, one answer.</b> All read from one scene that GPT-6.3 Astra rebuilt from the video.</figcaption>
+      <figcaption><b>One video, one scene, twelve readouts.</b> Every view is computed from the scene GPT-6.3 Astra rebuilt from this kitchen video.</figcaption>
     </figure>
+    <div class="mlist">
+      <p><span>Perception task</span><span>Usual benchmark</span></p>
+      <ol>{items}</ol>
+    </div>
   </div>
 </div>"""
 
@@ -326,4 +338,4 @@ def beat_holistic():
 def build_html(img_dir):
     global _img
     _img = Path(img_dir)
-    return "\n".join((beat_bottleneck(), beat_verify(), beat_holistic()))
+    return "\n".join((beat_bottleneck(), beat_verify(), beat_holistic(), beat_tasks()))

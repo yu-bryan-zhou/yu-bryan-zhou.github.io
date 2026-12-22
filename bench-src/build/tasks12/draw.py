@@ -93,7 +93,7 @@ def t_cnt(f, u):
         mm = G == GI[b]
         if mm.sum() < 500: continue
         ys, xs = np.where(mm); c = (float(np.median(xs)), float(np.median(ys))); d.ellipse((c[0] - 29, c[1] - 29, c[0] + 29, c[1] + 29), fill=(*AMB, 255), outline=(20, 22, 26), width=4); d.text(c, str(k + 1), font=font(34), fill=(20, 22, 26), anchor="mm")
-    tag(d, 1056, H - 48, f"{n} bottles and jars", AMB, 42, a="rm"); return im
+    tag(d, 930, H - 48, f"{n} bottles and jars", AMB, 42, a="rm"); return im
 def dimline(d, p, q, t, c=AMB, off=(0, 0)):
     line(d, (p, q), c, 7); v = np.array(q) - p; n = np.array([-v[1], v[0]]) / (np.hypot(*v) + 1e-6) * 20
     for e in (p, q): line(d, (e - n, e + n), c, 7)
@@ -135,7 +135,7 @@ def t_mat(f, u):
         if nl < 2: continue
         j = 1 + int(np.argmax(st[1:, 4]))
         if st[j, 4] < 6000: continue
-        t = cv2.distanceTransform(np.pad((cv2.connectedComponents(m)[1] == j).astype(np.uint8), 1), cv2.DIST_L2, 3)[1:-1, 1:-1]; t[:80] = t[-80:] = 0; t[:, :110] = t[:, -110:] = 0; t[-150:, :460] = 0
+        t = cv2.distanceTransform(np.pad((cv2.connectedComponents(m)[1] == j).astype(np.uint8), 1), cv2.DIST_L2, 3)[1:-1, 1:-1]; t[:80] = t[-80:] = 0; t[:, :110] = t[:, -110:] = 0; t[-150:, :460] = 0; t[-170:, -260:] = 0
         for x0, y0 in used: t[max(0, y0 - 70):y0 + 70, max(0, x0 - 230):x0 + 230] = 0
         y, x = np.unravel_index(np.argmax(t), t.shape)
         if t[y, x] > 6: used.append((x, y)); tag(d, x, y, n, tuple(int(v * .5 + 127) for v in c), 36)
@@ -183,7 +183,7 @@ def frame(i):
     s = 0 if i < INTRO else 1 + (i - INTRO) // SEG; k = i - (0 if s == 0 else INTRO + (s - 1) * SEG); im = view(s, i)
     if s and k < WIPE:
         t = (k + 1) / (WIPE + 1); t = t * t * (3 - 2 * t); x = int(W * t); old = view(s - 1, i); im.paste(old.crop((x, 0, W, H)), (x, 0)); d = ImageDraw.Draw(im, "RGBA"); d.rectangle((x - 14, 0, x + 14, H), fill=(255, 255, 255, 70)); d.rectangle((x - 4, 0, x + 4, H), fill=WH)
-    return im.resize((840, 840), Image.LANCZOS)
+    return im
 if __name__ == "__main__":
     O = sys.argv[1]; os.makedirs(O, exist_ok=True)
     if sys.argv[2] == "test":
