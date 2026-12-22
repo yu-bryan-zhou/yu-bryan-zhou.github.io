@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | New section "Eval Method" between Task and Early Results (Bryan): Benchmark Protocol, then Ground Truth Measurements (moved out of Early Results) | build.py, style.css | done |
 | 2026-12-22 | h100-claude | Results section is now titled "Early Results" (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Motivation now comes before Task (Bryan) | build.py | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): fourth subtitle is "All Perception Skills are Required in One Reconstruction Task" | motfigs.py | done |

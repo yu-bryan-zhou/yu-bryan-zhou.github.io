@@ -574,11 +574,10 @@ body = f"""<title>{TITLE}</title>
 </details>
 </details>
 
-<details class="sec" id="results" open><summary>Early Results</summary>
-{study_table}
-<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
-{fails_section}<details class="sub" open><summary>Reconstructions</summary>
-<div id="hero">{hero}</div>
+<details class="sec" id="eval-method" open><summary>Eval Method</summary>
+<details class="sub" id="protocol" open><summary>Benchmark Protocol</summary>
+{protocol_table}
+<pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
 </details>
 <details class="sub gtm" id="ground-truth" open><summary>Ground Truth Measurements</summary>
 <p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
@@ -605,9 +604,12 @@ body = f"""<title>{TITLE}</title>
 </details>
 </details>
 
-<details class="sec" id="protocol" open><summary>Benchmark Protocol</summary>
-{protocol_table}
-<pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
+<details class="sec" id="results" open><summary>Early Results</summary>
+{study_table}
+<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
+{fails_section}<details class="sub" open><summary>Reconstructions</summary>
+<div id="hero">{hero}</div>
+</details>
 </details>
 
 <details class="sec" id="more-examples"><summary>More examples</summary>
