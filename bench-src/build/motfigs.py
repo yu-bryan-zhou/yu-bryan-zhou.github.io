@@ -189,18 +189,18 @@ def _verify_svg(phone=False):
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "real world", "access"] if phone else ["Privileged", "real world access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
-        body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Software &amp;", "systems"], a="end"),
+        body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Agentic", "programming"], a="end"),
                  at("text", -9, -43, ["Construct", "scene from", "text"], a="end"), at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92), at("recon", -14, 21, ["Existing", "reconstruction"], a="middle", w=700, k=.92),
                  at("tests", 11, 4, ["Test cases"]), at("sudoku", 8, 9, ["Sudoku"], mut), at("lean", 11, 4, ["Lean"]),
                  at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"), at("sudoku", 10, 5, ["Sudoku"], mut),
-                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Software &amp; systems"], a="end"), at("text", -11, -28, ["Construct scene", "from text"], a="end"),
+                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Agentic programming"], a="end"), at("text", -11, -28, ["Construct scene", "from text"], a="end"),
                  t(X0 + 9, P["percep"][1] - 31, ["Existing perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, grounding"], mut, k=.95),
                  at("recon", 17, 22, ["Existing", "reconstruction"], a="end", w=700, k=.95), at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", 14, 4, ["Lean"], w=600),
                  at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 0 {vw} {vh}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
-            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; software and research mathematics sit above it. Test cases, Lean and on-site '
+            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean and on-site '
             'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 

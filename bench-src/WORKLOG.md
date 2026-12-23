@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Asymmetry chart: "Software & systems" is now "Agentic programming" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: "Container tests" is now "Test cases" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: "Privileged physical access" is now "Privileged real world access" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | First Motivation subtitle is now "Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics" (Bryan) | motfigs.py | done |
