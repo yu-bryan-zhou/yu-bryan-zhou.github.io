@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Asymmetry chart less horizontal: 740 x 460 px (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Barrel chart: the two grey hoops removed (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Global-consistency clip: "N of 9 satisfied" with nine segments at top left, all nine measurements at 10% (Bryan) | overlay5.py, media/mot-coupled | done |
 | 2026-12-23 | h100-claude | Global-consistency clip: cube panel and check counter removed, box volume is one label above the box width (Bryan) | overlay5.py, media/mot-coupled | done |
