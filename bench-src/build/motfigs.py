@@ -80,11 +80,11 @@ def _loop_svg():
     """Flat three-step loop, as on slide 7 (Bryan, 2026-12-23)."""
     box = lambda x, w, fill, ink, t: (f'<rect x="{x}" y="1" width="{w}" height="31" rx="6" fill="{fill}"/>'
         f'<text x="{x + w / 2}" y="21.2" fill="{ink}" font-size="13.4" font-weight="700" text-anchor="middle">{t}</text>')
-    return ('<svg viewBox="0 0 286 63" class="mdraw native-svg" role="img" aria-label="Visual coding loop: coding, render, perception, then update code">'
+    return ('<svg viewBox="0 0 286 63" class="mdraw native-svg" role="img" aria-label="Visual coding loop: code, render, perceive, then update code">'
         '<defs><marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/></marker></defs>'
-        + box(0, 73, "var(--d-tealf)", "#ffffff", "Coding") + box(93.5, 74, "var(--d-stave)", "var(--d-ink)", "Render") + box(188, 98, "var(--d-redf)", "#ffffff", "Perception")
-        + '<g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M75.5,16.5 H91.5" marker-end="url(#pl-gray)"/><path d="M170,16.5 H186" marker-end="url(#pl-gray)"/><path d="M237,33 V44 H36.5 V34" marker-end="url(#pl-gray)"/></g>'
-        '<text x="136.75" y="58.5" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle">update code</text></svg>')
+        + box(0, 70, "var(--d-tealf)", "#ffffff", "Code") + box(92, 81, "var(--d-stave)", "var(--d-ink)", "Render") + box(195, 91, "var(--d-redf)", "#ffffff", "Perceive")
+        + '<g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M72.5,16.5 H90" marker-end="url(#pl-gray)"/><path d="M175.5,16.5 H193" marker-end="url(#pl-gray)"/><path d="M240.5,33 V44 H35 V34" marker-end="url(#pl-gray)"/></g>'
+        '<text x="137.75" y="58.5" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle">update code</text></svg>')
 
 
 def beat_bottleneck():
