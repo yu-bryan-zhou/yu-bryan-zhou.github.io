@@ -155,8 +155,7 @@ def _verify_svg(phone=False):
     """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
     X0, Y0, W, H, vw, vh, fs = (28, 500, 366, 450, 400, 524, 12) if phone else (34, 394, 630, 364, 677, 420, 13)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
-    ex, ey = P["end"]; tx = X0 + W * (.25 if phone else .27); line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
-    P["text"] = (tx, line(tx)); P["recon"] = (tx, P["tests"][1])
+    ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
     ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
     lh, R = fs * 1.22, 4.6 if phone else 5.2
@@ -183,21 +182,21 @@ def _verify_svg(phone=False):
         f'<text transform="translate({mx:.1f} {line(mx) + (24 if phone else 19):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle">Equally hard to verify</text>',
         rot(Y0, "Easy to verify", "start"), rot(ey - 6, "Hard to verify", "end"),
         t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
-        drop("text", "recon", gap=1.4), drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
-        dot("diet"), dot("essay"), ring("text"), ring("code"), ring("math"), check("recon", mut, 1.4), check("tests"), check("lean"), dot("percep", ink, 1.15),
+        drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
+        dot("diet"), dot("essay"), ring("code"), ring("math"), check("tests"), check("lean"), dot("percep", ink, 1.15),
         f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "real world", "access"] if phone else ["Privileged", "real world access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
         body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Agentic", "programming"], a="end"),
-                 at("text", -9, -43, ["Construct", "scene from", "text"], a="end"), at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92), at("recon", -14, 21, ["Existing", "reconstruction"], a="middle", w=700, k=.92),
+                 at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92),
                  at("tests", 11, 4, ["Test cases"]), at("lean", -9, -26, ["Lean", "verification"], a="end"),
                  at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"),
-                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Agentic programming"], a="end"), at("text", -11, -28, ["Construct scene", "from text"], a="end"),
+                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Agentic programming"], a="end"),
                  t(X0 + 9, P["percep"][1] - 31, ["Existing perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, grounding"], mut, k=.95),
-                 at("recon", 17, 22, ["Existing", "reconstruction"], a="end", w=700, k=.95), at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", 14, -5, ["Lean", "verification"], w=600),
+                 at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", 14, -5, ["Lean", "verification"], w=600),
                  at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 0 {vw} {vh}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and on-site '
