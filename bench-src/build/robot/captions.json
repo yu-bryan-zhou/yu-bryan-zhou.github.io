@@ -1,0 +1,118 @@
+{
+ "A": {
+  "layout": "wine glass beside a straight path",
+  "exact": {
+   "error": 0
+  },
+  "distance": {
+   "error_mm": 80.0,
+   "what": "the wine glass stands this much closer to the path than in the reconstruction"
+  },
+  "mass": {
+   "error_g": 222.0,
+   "reconstruction_g": 590.0,
+   "real_g": 812.0,
+   "what": "the filled mug is this much heavier than in the reconstruction"
+  },
+  "size": {
+   "error_mm": 16.4,
+   "reconstruction_mm": 82.0,
+   "real_mm": 98.4,
+   "what": "the mug is this much wider than in the reconstruction (whole mug scaled by 1.20)",
+   "handle_width_reconstruction_mm": 14.5,
+   "handle_width_real_mm": 28.8
+  },
+  "parameters_that_differ_from_exact": {
+   "dist": [
+    "gy"
+   ],
+   "mass": [
+    "mass"
+   ],
+   "size": [
+    "MH",
+    "MR",
+    "hw",
+    "sc",
+    "strap"
+   ]
+  }
+ },
+ "B": {
+  "layout": "wine glass in the way, the arm goes around it",
+  "exact": {
+   "error": 0
+  },
+  "distance": {
+   "error_mm": 80.0,
+   "what": "the wine glass stands this much closer to the path than in the reconstruction"
+  },
+  "mass": {
+   "error_g": 150.0,
+   "reconstruction_g": 590.0,
+   "real_g": 740.0,
+   "what": "the filled mug is this much heavier than in the reconstruction"
+  },
+  "size": {
+   "error_mm": 16.4,
+   "reconstruction_mm": 82.0,
+   "real_mm": 98.4,
+   "what": "the mug is this much wider than in the reconstruction (whole mug scaled by 1.20)",
+   "handle_width_reconstruction_mm": 14.5,
+   "handle_width_real_mm": 28.8
+  },
+  "parameters_that_differ_from_exact": {
+   "dist": [
+    "gy"
+   ],
+   "mass": [
+    "mass"
+   ],
+   "size": [
+    "MH",
+    "MR",
+    "hw",
+    "sc",
+    "strap"
+   ]
+  }
+ },
+ "page": {
+  "A": {
+   "ok": {
+    "caption": "Exact Reconstruction",
+    "aria": "A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."
+   },
+   "dist": {
+    "caption": "Distance off 80 mm",
+    "aria": "The wine glass stands 80 mm closer to the path than in the reconstruction. The mug hits the glass, and the glass falls and breaks."
+   },
+   "mass": {
+    "caption": "Mass off 222 g",
+    "aria": "The filled mug weighs 812 g, not 590 g as in the reconstruction. It slips out of the gripper and breaks on the worktop, and the coffee spills."
+   },
+   "size": {
+    "caption": "Width off 16 mm",
+    "aria": "The mug is 98 mm wide, not 82 mm as in the reconstruction, and its handle is wider too. The fingers push against the handle, the mug tips over and the coffee spills."
+   }
+  },
+  "B": {
+   "ok": {
+    "caption": "Exact Reconstruction",
+    "aria": "A robot arm lifts a blue mug of coffee by the handle, carries it around a wine glass that stands in the way and sets it down on a wooden coaster."
+   },
+   "dist": {
+    "caption": "Distance off 80 mm",
+    "aria": "The wine glass stands 80 mm closer to the path than in the reconstruction. The mug hits the glass, and the glass falls and breaks."
+   },
+   "mass": {
+    "caption": "Mass off 150 g",
+    "aria": "The filled mug weighs 740 g, not 590 g as in the reconstruction. It slips out of the gripper and breaks on the worktop, and the coffee spills."
+   },
+   "size": {
+    "caption": "Width off 16 mm",
+    "aria": "The mug is 98 mm wide, not 82 mm as in the reconstruction, and its handle is wider too. The fingers push against the handle, the mug tips over and the coffee spills."
+   }
+  }
+ }
+}
