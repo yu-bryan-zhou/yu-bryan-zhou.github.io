@@ -142,25 +142,25 @@ def _verify_svg(phone=False):
         f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
         f'<path d="M{X0},{ey - 1:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
         f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
-        f'<text transform="translate({mx:.1f} {line(mx) + (25 if phone else 22):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle"><tspan x="0">Equally hard to</tspan><tspan x="0" dy="{fs * 1.2:.1f}">generate and verify</tspan></text>',
-        rot(Y0, "Easy to verify", "start"), rot(ey + 1, "Hard to verify", "end"),
-        t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
+        f'<text transform="translate({mx:.1f} {line(mx) + (25 if phone else 22):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle"><tspan x="0">Equally Hard to</tspan><tspan x="0" dy="{fs * 1.2:.1f}">Generate and Verify</tspan></text>',
+        rot(Y0, "Easy to Verify", "start"), rot(ey + 1, "Hard to Verify", "end"),
+        t(X0, Y0 + 20, ["Easy to Generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to Generate"], mut, "end", 600),
         drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
         dot("diet"), dot("essay"), ring("code"), ring("math"), check("tests"), check("lean"), dot("percep", ink, 1.15),
         f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
-        f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "real world", "access"] if phone else ["Privileged", "real world access"], grn, "middle", 600, .86 if phone else .94)]
+        f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "Real World", "Access"] if phone else ["Privileged", "Real World Access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
-        body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Agentic", "programming"], a="end"),
-                 t(X0 + 7, P["percep"][1] - 66, ["Existing perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, grounding"], mut, k=.95),
-                 at("tests", 11, 1, ["Test cases"], w=600), at("tests", 11, 15, ["TerminalBench"], mut, k=.95), at("lean", -9, -26, ["Lean", "verification"], a="end"),
-                 at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
+        body += [at("diet", 9, 4, ["Best Diet"], mut), at("essay", -9, 5, ["Factual Essay"], mut, "end"), at("math", -10, 4, ["Research Mathematics"], a="end"), at("code", -10, -4, ["Agentic", "Programming"], a="end"),
+                 t(X0 + 7, P["percep"][1] - 66, ["Existing Perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, Grounding"], mut, k=.95),
+                 at("tests", 11, 1, ["Test Cases"], w=600), at("tests", 11, 15, ["TerminalBench"], mut, k=.95), at("lean", -9, -26, ["Lean", "Verification"], a="end"),
+                 at("real", -14, -17, ["Real-Scene Reconstruction", "from Video"], a="end", w=700), at("site", -6, 26, ["On-Site", "Physical", "Measurements"], grn, "middle", 700, .94)]
     else:
-        body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"),
-                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Agentic programming"], a="end"),
-                 t(X0 + 9, P["percep"][1] - 31, ["Existing perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, grounding"], mut, k=.95),
-                 at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "verification"], a="end", w=600),
-                 at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
+        body += [at("diet", 11, 4, ["Best Diet"], mut), at("essay", -11, 4, ["Factual Essay"], mut, "end"),
+                 at("math", -13, 4, ["Research Mathematics"], a="end"), at("code", -13, 4, ["Agentic Programming"], a="end"),
+                 t(X0 + 9, P["percep"][1] - 31, ["Existing Perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, Grounding"], mut, k=.95),
+                 at("tests", 14, 1, ["Test Cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "Verification"], a="end", w=600),
+                 at("real", -19, -18, ["Real-Scene Reconstruction", "from Video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-Site Physical", "Measurements"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and on-site '
             'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")

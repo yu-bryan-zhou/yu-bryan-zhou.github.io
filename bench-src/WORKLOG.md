@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Asymmetry chart: labels in capitals, both the desktop and the phone drawing (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Robot clip sources added; mass and width clips re-rendered (pieces without crack lines, clear glass stem) | build/robot, sim-mass, sim-size | done |
 | 2026-12-23 | h100-claude | Robot clips redone (version A, glass beside a straight path): handle grasp, new mug, new worktop scene, coffee and breakage simulated again. Version B (glass in the way) is on the review page; Bryan picks | sim-ok/dist/mass/size.mp4/.jpg, motfigs.py | done |
 | 2026-12-23 | h100-claude | Skills clip and its 16 tiles redone from a photoreal 3D kitchen aligned to the film; 2.6 s per skill, larger labels (Bryan) | mot-tasks.mp4/.jpg, mt-01..16.jpg, motfigs.py, script.js, style.css, tasks16 | done |
