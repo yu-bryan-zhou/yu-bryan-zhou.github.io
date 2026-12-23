@@ -134,7 +134,7 @@ def beat_bottleneck():
             ("mass", "3. Mass off 207 g", ' class="gate"', "The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"),
             ("size", "4. Width off 22 mm", ' class="gate"', "The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"))) + "</div>"
     return f"""<div class="mbeat">
-  <h3 class="mh">Perception Bottlenecks Visual Coding and Agentic Robotics</h3>
+  <h3 class="mh">Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</h3>
   <div class="b4grid">
     <div class="bcol btwo"><div><div class="blab">Visual coding loop</div>{_loop_svg()}</div><div><div class="blab">Capability ceiling</div>{_barrel_svg()}</div></div>
     <div class="bcol"><div class="blab">Robot failures from small scene errors (training and test time)</div>{train_grid}</div>
@@ -257,7 +257,7 @@ def beat_tasks():
 
 # The longer Motivation text, shown under More examples since 2026-12-22 (Bryan: far too much text in the section itself)
 FULL_TEXT = [
-    ('Perception Bottlenecks Visual Coding and Agentic Robotics',
+    ('Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics',
      ['Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.']),
     ('Leveraging Generation-Verification Asymmetry to Scale Task Difficulty',
      ['Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.', 'Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.']),
