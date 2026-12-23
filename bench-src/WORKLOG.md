@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Motivation: asymmetry chart now shares its row with the perception-skills video; global-consistency video alone in the next row (Bryan). Group headings hidden on wide screens to fit | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Motivation pair: chart narrower, video wider, equal heights (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Motivation: asymmetry chart and global-consistency video in one row, side text removed; chart line at about 40 degrees (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: plot area is now square, at most 548 px wide (Bryan) | motfigs.py, style.css | done |

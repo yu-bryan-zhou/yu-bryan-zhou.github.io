@@ -189,8 +189,8 @@ def _verify_svg(phone=False):
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "real world", "access"] if phone else ["Privileged", "real world access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
         body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Agentic", "programming"], a="end"),
-                 at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92),
-                 at("tests", 11, 4, ["Test cases"]), at("lean", -9, -26, ["Lean", "verification"], a="end"),
+                 t(X0 + 7, P["percep"][1] - 66, ["Existing perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, grounding"], mut, k=.95),
+                 at("tests", 11, 1, ["Test cases"], w=600), at("tests", 11, 15, ["TerminalBench"], mut, k=.95), at("lean", -9, -26, ["Lean", "verification"], a="end"),
                  at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"),
@@ -198,24 +198,17 @@ def _verify_svg(phone=False):
                  t(X0 + 7, P["percep"][1] - 52, ["Existing perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 36, ["VQA, grounding"], mut, k=.95),
                  at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "verification"], a="end", w=600),
                  at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
-    return (f'<svg viewBox="0 0 {vw} {vh}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
+    return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and on-site '
             'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 
-def beat_pair():
-    # Asymmetry chart and coupled-geometry video share one row, without side text (Bryan, 2026-12-23).
-    return f"""<div class="mbeat mpair">
-  <section class="vchart">
-    <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
-    <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
-  </section>
-  <section>
-    <h3 class="mh">Precise Scene Reconstruction Requires Global Consistency Among All Objects</h3>
-    <figure class="mfig">
-      <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
-    </figure>
-  </section>
+def beat_holistic():
+    return """<div class="mbeat">
+  <h3 class="mh">Precise Scene Reconstruction Requires Global Consistency Among All Objects</h3>
+  <figure class="mfig msolo">
+    <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
+  </figure>
 </div>"""
 
 
@@ -236,7 +229,13 @@ def beat_tasks():
         for k, b in ts:
             out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b><span>{b}</span></button></li>'; i += 1
         out += "</ol>"
-    return f"""<div class="mbeat">
+    # The asymmetry chart shares this row (Bryan, 2026-12-23); the tall drawing is used at every width.
+    return f"""<div class="mbeat mpair">
+  <section class="vchart">
+    <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
+    <div class="vfig">{_verify_svg(True)}</div>
+  </section>
+  <section>
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
   <div class="mtasks">
     <figure class="mfig">
@@ -244,6 +243,7 @@ def beat_tasks():
     </figure>
     <div class="mlist">{out}</div>
   </div>
+  </section>
 </div>"""
 
 
@@ -267,4 +267,4 @@ def full_text_html():
 def build_html(img_dir):
     global _img
     _img = Path(img_dir)
-    return "\n".join((beat_bottleneck(), beat_pair(), beat_tasks()))
+    return "\n".join((beat_bottleneck(), beat_tasks(), beat_holistic()))
