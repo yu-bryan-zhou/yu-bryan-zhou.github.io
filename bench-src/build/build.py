@@ -284,6 +284,8 @@ for s, qid, lab in EVID:
     ev_tiles.append(f'<figure><img src="img/{dst.name}" alt="{esc(lab)}" loading="lazy"><figcaption><b>{esc(lab)}</b> {esc(fmt_val(r["gt"], r["unit"]))}</figcaption></figure>')
 
 import gt
+import sys
+sys.dont_write_bytecode = True   # a quick edit and restore of motfigs.py must not be served from an old .pyc
 import motfigs  # noqa: E402
 deck_motivation = motfigs.build_html(IMG)
 mot_full = motfigs.full_text_html()
