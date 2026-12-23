@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Barrel chart: the two grey hoops removed (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Global-consistency clip: "N of 9 satisfied" with nine segments at top left, all nine measurements at 10% (Bryan) | overlay5.py, media/mot-coupled | done |
 | 2026-12-23 | h100-claude | Global-consistency clip: cube panel and check counter removed, box volume is one label above the box width (Bryan) | overlay5.py, media/mot-coupled | done |
 | 2026-12-23 | h100-claude | All four Motivation figures about 460 px tall; global-consistency clip re-cut to 1440 x 762 with the volume panel at top left (overlay5.py) (Bryan) | motfigs.py, style.css, media/mot-coupled | done |

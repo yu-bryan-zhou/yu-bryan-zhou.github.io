@@ -64,8 +64,7 @@ def _barrel_svg():
         fill = "var(--d-tealf)" if k == 2 else "var(--d-redf)" if k == n - 1 else "var(--d-stave)"
         for q in (fill, "url(#bg)"): p.append(f'<rect x="{X(k)}" y="{base - h:.1f}" width="{sw}" height="{h + 8:.1f}" rx="7" fill="{q}"/>')
     xw = X(n - 1) - gap / 2
-    p.append(f'<g clip-path="url(#bs)"><rect x="0" y="{lvl:.1f}" width="{xw}" height="{H[-1]:.1f}" fill="url(#bw)"/>'
-             + "".join(f'<rect x="0" y="{base - y}" width="{xe}" height="5" fill="#0e0f11" fill-opacity=".34"/>' for y in (26, 104)) + '</g></g>')
+    p.append(f'<g clip-path="url(#bs)"><rect x="0" y="{lvl:.1f}" width="{xw}" height="{H[-1]:.1f}" fill="url(#bw)"/></g></g>')
     # water surface, then the spill over the short stave
     p.append(f'<path d="M2,{lvl:.1f} H{xe - 6} C{xe + 9},{lvl:.1f} {xe + 15},{lvl + 14:.1f} {xe + 16},{lvl + 40:.1f}" fill="none" stroke="#7fb1f2" stroke-width="2.5" stroke-linecap="round"/>'
              f'<path d="M{xe + 14.75},{lvl + 38:.1f} h2.5 V{base - 34} h-2.5 z" fill="url(#bf)"/>'
