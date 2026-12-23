@@ -129,10 +129,10 @@ def beat_bottleneck():
     train_grid = '<div class="pg2 simset">' + "".join(
         f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="metadata" aria-label="{escape(alt)}"></video>'
         f'<figcaption{c}>{lab}</figcaption></figure>' for k, lab, c, alt in (
-            ("ok", "1. Exact Reconstruction", "", "Simulated robot arm places a mug of coffee on a coaster"),
-            ("dist", "2. Distance off 70 mm", ' class="gate"', "The wine glass stands 70 mm closer than planned; the gripper knocks it over and it shatters"),
-            ("mass", "3. Mass off 207 g", ' class="gate"', "The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"),
-            ("size", "4. Width off 22 mm", ' class="gate"', "The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"))) + "</div>"
+            ("ok", "Exact Reconstruction", "", "Simulated robot arm places a mug of coffee on a coaster"),
+            ("dist", "Distance off 70 mm", ' class="gate"', "The wine glass stands 70 mm closer than planned; the gripper knocks it over and it shatters"),
+            ("mass", "Mass off 207 g", ' class="gate"', "The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"),
+            ("size", "Width off 22 mm", ' class="gate"', "The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"))) + "</div>"
     return f"""<div class="mbeat">
   <h3 class="mh">Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</h3>
   <div class="b4grid">
@@ -153,7 +153,7 @@ SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), m
 
 def _verify_svg(phone=False):
     """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
-    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (34, 480, 540, 450, 594, 506, 13)
+    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (34, 394, 630, 364, 682, 420, 13)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
@@ -171,7 +171,7 @@ def _verify_svg(phone=False):
         x, y1, y2 = P[p][0], P[p][1] + R + 3, P[q][1] - R * gap - 4
         return f'<line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" marker-end="url(#v{m}-{i})"/>'
     mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
-    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (92, 212) if phone else (140, 226)
+    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (92, 212) if phone else (140, 176)
     rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
     ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.5 if not phone else .53)
     body = [
@@ -179,7 +179,7 @@ def _verify_svg(phone=False):
         f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
         f'<path d="M{X0},{ey - 6:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
         f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
-        f'<text transform="translate({mx:.1f} {line(mx) + (28 if phone else 23):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle">Equally hard to verify</text>',
+        f'<text transform="translate({mx:.1f} {line(mx) + (28 if phone else 19):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle">Equally hard to verify</text>',
         rot(Y0, "Easy to verify", "start"), rot(ey - 6, "Hard to verify", "end"),
         t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
         drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
@@ -194,8 +194,8 @@ def _verify_svg(phone=False):
                  at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"),
-                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -12, -4, ["Agentic", "programming"], a="end"),
-                 t(X0 + 7, P["percep"][1] - 52, ["Existing perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 36, ["VQA, grounding"], mut, k=.95),
+                 at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Agentic programming"], a="end"),
+                 t(X0 + 9, P["percep"][1] - 31, ["Existing perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, grounding"], mut, k=.95),
                  at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "verification"], a="end", w=600),
                  at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '

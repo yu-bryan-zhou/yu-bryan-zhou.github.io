@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Asymmetry chart back to the wide shape (630 x 364); clip captions without numbers (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | First Motivation section: panel headings removed; "Exact simulation" is now "Exact Reconstruction" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Motivation back to four rows: bottleneck, asymmetry chart, global consistency, perception skills with tiles; no side text (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Motivation: asymmetry chart now shares its row with the perception-skills video; global-consistency video alone in the next row (Bryan). Group headings hidden on wide screens to fit | motfigs.py, style.css | done |
