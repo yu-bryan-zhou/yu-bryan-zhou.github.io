@@ -188,18 +188,13 @@ def beat_tasks():
     # Sixteen perception tasks (12 of deck slide 14 plus surface normals, amodal completion, optical flow, novel views). The
     # clip (bench-src/build/tasks16) shows the input for 2 s, then each task for 2 s;
     # script.js keeps the tiles and the clip in step.
-    rows = [
-        ("Camera and geometry", ["Camera intrinsics", "Camera pose", "Depth", "Surface normals"]),
-        ("Objects", ["Object detection", "Segmentation", "Amodal completion", "Counting"]),
-        ("Physical properties", ["Metric size", "6-DoF object pose", "Materials", "Contact, support"]),
-        ("Motion and views", ["Optical flow", "Object tracking", "State over time", "Novel views"]),
-    ]
-    out, i = "", 0
-    for head, ts in rows:
-        out += f"<h4>{head}</h4><ol>"
-        for k in ts:
-            out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b></button></li>'; i += 1
-        out += "</ol>"
+    names = ["Camera intrinsics", "Camera pose", "Depth", "Surface normals",
+             "Object detection", "Segmentation", "Amodal completion", "Counting",
+             "Metric size", "6-DoF object pose", "Materials", "Contact, support",
+             "Optical flow", "Object tracking", "State over time", "Novel views"]
+    out = "<ol>" + "".join(
+        f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b></button></li>'
+        for i, k in enumerate(names)) + "</ol>"
     return f"""<div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
   <div class="mtasks">
