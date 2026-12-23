@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Dark only, content width 1120 px, Inter and Archivo fonts, taken from the bench-v2 pages (Bryan); light mode and its toggle removed | style.css, build.py, script.js | done |
 | 2026-12-22 | h100-claude | New last tab under Reconstructions: Train table, input + Gemini 4 Carbon (A6000 run). Not in the Domain Diversity grid | build.py, media/train-* | done |
 | 2026-12-22 | h100-claude | Sixteen-skills section made more compact (Bryan: a bit too big): narrower video, 16:10 tiles, group names beside the rows | style.css | done |
 | 2026-12-22 | h100-claude | Motivation (Bryan): first subtitle is "Perception Bottlenecks Visual Coding and Agentic Robotics" | motfigs.py | done |

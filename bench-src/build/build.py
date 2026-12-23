@@ -555,11 +555,11 @@ fails_section, fails_appendix = (_fails_section, _fails_appendix) if SHOW_FAILS 
 
 body = f"""<title>{TITLE}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600..700&family=Inter:wght@400;500;600;700&display=swap">
 <style>{STYLE}</style>
 <div class="wrap">
 
 <header class="hero">
-<button class="theme" aria-label="Toggle light/dark mode">{MOON}</button>
 <h1>{TITLE}</h1>
 </header>
 

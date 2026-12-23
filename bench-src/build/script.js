@@ -204,16 +204,3 @@ const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
 document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img, .pg2 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
 lb.addEventListener("click", () => { lb.hidden = true; });
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
-// light/dark toggle, remembered per browser (same behaviour as the personal site)
-(() => {
-  const root = document.documentElement;
-  try { const s = localStorage.getItem("theme"); if (s === "light" || s === "dark") root.setAttribute("data-theme", s); } catch (e) {}
-  const b = document.querySelector("button.theme");
-  if (!b) return;
-  b.addEventListener("click", () => {
-    const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = cur === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("theme", next); } catch (e) {}
-  });
-})();
