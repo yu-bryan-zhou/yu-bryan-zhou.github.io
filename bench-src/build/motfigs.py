@@ -151,18 +151,18 @@ def _verify_svg(phone=False):
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "On-Site", "Physical Access"] if phone else ["Privileged On-Site", "Physical Access"], grn, "middle", 600, .84 if phone else .94)]
     if phone:
-        body += [at("diet", 9, 4, ["Best Diet"], mut), at("essay", -9, 5, ["Factual Essay"], mut, "end"), at("math", -10, 4, ["Research Mathematics"], a="end"), at("code", -10, -4, ["Agentic", "Programming"], a="end"),
-                 t(X0 + 7, P["percep"][1] - 66, ["Existing Perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, Grounding"], mut, k=.95),
+        body += [at("diet", 9, 4, ["Best Diet"], mut), at("essay", -9, 5, ["Factual Essay"], mut, "end"), at("math", -10, 4, ["Research Mathematics"], a="end"), at("code", -10, 4, ["Agentic Coding"], a="end"),
+                 t(X0 + 7, P["percep"][1] - 66 - lh, ["Existing", "Perception Tasks"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, Grounding"], mut, k=.95),
                  at("tests", 11, 1, ["Test Cases"], w=600), at("tests", 11, 15, ["TerminalBench"], mut, k=.95), at("lean", -9, -26, ["Lean", "Verification"], a="end"),
                  at("real", -14, -17, ["Real-Scene Reconstruction", "from Video"], a="end", w=700), at("site", -6, 26, ["Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best Diet"], mut), at("essay", -11, 4, ["Factual Essay"], mut, "end"),
-                 at("math", -13, 4, ["Research Mathematics"], a="end"), at("code", -13, 4, ["Agentic Programming"], a="end"),
-                 t(X0 + 9, P["percep"][1] - 31, ["Existing Perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, Grounding"], mut, k=.95),
+                 at("math", -13, 4, ["Research Mathematics"], a="end"), at("code", -13, 4, ["Agentic Coding"], a="end"),
+                 t(X0 + 9, P["percep"][1] - 34.5, ["Existing Perception Tasks"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 19, ["VQA, Grounding"], mut, k=.95),
                  at("tests", 14, 1, ["Test Cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "Verification"], a="end", w=600),
                  at("real", -19, -18, ["Real-Scene Reconstruction", "from Video"], a="end", w=700, k=1.12), at("site", 0, 32, ["Precise Measurement", "Test Cases"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
-            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and precise '
+            'Existing perception tasks and real-scene reconstruction from video sit on the diagonal; agentic coding and research mathematics sit above it. Test cases, Lean verification and precise '
             'measurement test cases, made with privileged on-site physical access, drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 
