@@ -153,7 +153,7 @@ SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), m
 
 def _verify_svg(phone=False):
     """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
-    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (28, 352, 398, 330, 445, 378, 12)
+    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (34, 480, 540, 450, 594, 506, 13)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
@@ -171,15 +171,15 @@ def _verify_svg(phone=False):
         x, y1, y2 = P[p][0], P[p][1] + R + 3, P[q][1] - R * gap - 4
         return f'<line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" marker-end="url(#v{m}-{i})"/>'
     mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
-    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (92, 212) if phone else (124, 168)
+    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (92, 212) if phone else (140, 226)
     rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
-    ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.5 if not phone else .49)
+    ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.5 if not phone else .53)
     body = [
         f'<defs>{mark("g", 9, mut)}{mark("n", 13, grn)}<radialGradient id="vz-{i}" gradientUnits="userSpaceOnUse" cx="{X0 + W}" cy="{Y0}" r="{W * .8 if not phone else H * .8:.0f}"><stop offset="0" stop-color="{grn}" stop-opacity=".26"/><stop offset=".55" stop-color="{grn}" stop-opacity=".10"/><stop offset="1" stop-color="{grn}" stop-opacity="0"/></radialGradient></defs>',
         f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
         f'<path d="M{X0},{ey - 6:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
         f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
-        f'<text transform="translate({mx:.1f} {line(mx) + (28 if phone else 21):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle">Equally hard to verify</text>',
+        f'<text transform="translate({mx:.1f} {line(mx) + (28 if phone else 23):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle">Equally hard to verify</text>',
         rot(Y0, "Easy to verify", "start"), rot(ey - 6, "Hard to verify", "end"),
         t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
         drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
@@ -201,6 +201,13 @@ def _verify_svg(phone=False):
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and on-site '
             'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
+
+
+def beat_verify():
+    return f"""<div class="mbeat vchart">
+  <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
+  <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
+</div>"""
 
 
 def beat_holistic():
@@ -229,13 +236,7 @@ def beat_tasks():
         for k, b in ts:
             out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b><span>{b}</span></button></li>'; i += 1
         out += "</ol>"
-    # The asymmetry chart shares this row (Bryan, 2026-12-23); the tall drawing is used at every width.
-    return f"""<div class="mbeat mpair">
-  <section class="vchart">
-    <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
-    <div class="vfig">{_verify_svg(True)}</div>
-  </section>
-  <section>
+    return f"""<div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
   <div class="mtasks">
     <figure class="mfig">
@@ -243,7 +244,6 @@ def beat_tasks():
     </figure>
     <div class="mlist">{out}</div>
   </div>
-  </section>
 </div>"""
 
 
@@ -267,4 +267,4 @@ def full_text_html():
 def build_html(img_dir):
     global _img
     _img = Path(img_dir)
-    return "\n".join((beat_bottleneck(), beat_tasks(), beat_holistic()))
+    return "\n".join((beat_bottleneck(), beat_verify(), beat_holistic(), beat_tasks()))
