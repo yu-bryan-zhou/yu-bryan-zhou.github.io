@@ -80,9 +80,9 @@ def _loop_svg():
     """Flat three-step loop, as on slide 7 (Bryan, 2026-12-23)."""
     box = lambda x, w, fill, ink, t: (f'<rect x="{x}" y="1" width="{w}" height="29" rx="6" fill="{fill}"/>'
         f'<text x="{x + w / 2}" y="19.4" fill="{ink}" font-size="11" font-weight="700" text-anchor="middle">{t}</text>')
-    return ('<svg viewBox="0 0 286 60" class="mdraw native-svg" role="img" aria-label="Visual coding loop: generate code, render, perception, then update code">'
+    return ('<svg viewBox="0 0 286 60" class="mdraw native-svg" role="img" aria-label="Visual coding loop: coding, render, perception, then update code">'
         '<defs><marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/></marker></defs>'
-        + box(0, 104, "var(--d-tealf)", "#ffffff", "Generate code") + box(124, 64, "var(--d-stave)", "var(--d-ink)", "Render") + box(208, 78, "var(--d-redf)", "#ffffff", "Perception")
+        + box(0, 104, "var(--d-tealf)", "#ffffff", "Coding") + box(124, 64, "var(--d-stave)", "var(--d-ink)", "Render") + box(208, 78, "var(--d-redf)", "#ffffff", "Perception")
         + '<g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M106,15.5 H122" marker-end="url(#pl-gray)"/><path d="M190,15.5 H206" marker-end="url(#pl-gray)"/><path d="M247,31 V42 H52 V32" marker-end="url(#pl-gray)"/></g>'
         '<text x="149.5" y="55.5" fill="var(--d-muted)" font-size="11" font-style="italic" text-anchor="middle">update code</text></svg>')
 
@@ -111,7 +111,7 @@ def beat_bottleneck():
 # harder to verify than to generate. Only "Construct scene from
 # text" is not on the slide; it is placed on the diagonal. Factual essay is moved left and down from (720.3, 429.3) (Bryan, 2026-12-22).
 SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), math=(772.9, 410.0), tests=(655.2, 656.4), lean=(774.2, 649.6),
-               percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(917.6, 341.7))
+               percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(923.9, 336.2))
 
 
 def _verify_svg(phone=False):
@@ -140,10 +140,10 @@ def _verify_svg(phone=False):
     body = [
         f'<defs>{mark("g", 9, mut)}{mark("n", 13, grn)}<radialGradient id="vz-{i}" gradientUnits="userSpaceOnUse" cx="{X0 + W}" cy="{Y0}" r="{W * .8 if not phone else H * .8:.0f}"><stop offset="0" stop-color="{grn}" stop-opacity=".26"/><stop offset=".55" stop-color="{grn}" stop-opacity=".10"/><stop offset="1" stop-color="{grn}" stop-opacity="0"/></radialGradient></defs>',
         f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
-        f'<path d="M{X0},{ey - 6:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<path d="M{X0},{ey - 1:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
         f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
         f'<text transform="translate({mx:.1f} {line(mx) + (25 if phone else 22):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle"><tspan x="0">Equally hard to</tspan><tspan x="0" dy="{fs * 1.2:.1f}">generate and verify</tspan></text>',
-        rot(Y0, "Easy to verify", "start"), rot(ey - 6, "Hard to verify", "end"),
+        rot(Y0, "Easy to verify", "start"), rot(ey + 1, "Hard to verify", "end"),
         t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
         drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
         dot("diet"), dot("essay"), ring("code"), ring("math"), check("tests"), check("lean"), dot("percep", ink, 1.15),

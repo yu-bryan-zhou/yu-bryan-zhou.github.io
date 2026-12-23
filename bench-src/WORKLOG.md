@@ -4,6 +4,8 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Loop: "Generate code" is now "Coding" (Bryan) | motfigs.py | done |
+| 2026-12-23 | h100-claude | Asymmetry chart: the diagonal now runs to the right edge of the green area (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: diagonal label is now "Equally hard to generate and verify" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart less horizontal: 740 x 460 px (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Barrel chart: the two grey hoops removed (Bryan) | motfigs.py | done |
