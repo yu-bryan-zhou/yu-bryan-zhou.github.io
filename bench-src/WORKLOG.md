@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Global-consistency clip: desk scene rebuilt and re-rendered (real laptop, walnut box, books, lamp), 1740 x 1024 (Bryan) | mot-coupled.mp4/.jpg, style.css, coupled/v6 | done |
 | 2026-12-23 | h100-claude | Global-consistency clip re-cut: less empty desk on the left, taller, 1336 x 786 (Bryan) | mot-coupled.mp4/.jpg, style.css, overlay5.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart back to the shared width, 870 x 460 (Bryan) | motfigs.py, style.css | done |
 | 2026-12-23 | h100-claude | Loop return arrow: "update" (Bryan) | motfigs.py | done |

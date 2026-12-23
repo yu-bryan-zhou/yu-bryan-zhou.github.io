@@ -1,0 +1,5 @@
+"""phone wallpaper: a perspective crop of a CC0 landscape panorama"""
+import cv2, numpy as np, sys
+A = sys.argv[1]; im = cv2.imread(f"{A}/champagne_castle_1/champagne_castle_1_2k.hdr", -1); H, W = im.shape[:2]; w, h = 1014, 2184; az, el, fov = 78.0, 13.0, 84.0
+f = h / 2 / np.tan(np.radians(fov / 2)); x, y = np.meshgrid(np.arange(w) - w / 2, h / 2 - np.arange(h)); d = np.stack([x, y, np.full_like(x, f)], -1).astype(np.float64); e = np.radians(el); d = np.stack([d[..., 0], d[..., 1] * np.cos(e) + d[..., 2] * np.sin(e), d[..., 2] * np.cos(e) - d[..., 1] * np.sin(e)], -1); d /= np.linalg.norm(d, axis=-1, keepdims=True)
+u = ((np.degrees(np.arctan2(d[..., 0], d[..., 2])) + az) % 360) / 360 * W; v = (90 - np.degrees(np.arcsin(d[..., 1]))) / 180 * H; c = cv2.remap(im, u.astype(np.float32), v.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP); s = np.clip(c / np.percentile(c, 60), 0, None); t = np.clip(s / (1 + .75 * s) * 1.45, 0, 1) ** (1 / 2.2); cv2.imwrite(f"{A}/gen/wall.jpg", (t * 255).astype(np.uint8), [1, 94])
