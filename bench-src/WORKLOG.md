@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-22 | h100-claude | Label "Robot test time (world models)" is now "Robot test time (catastrophic failures)" (Bryan) | motfigs.py | done |
 | 2026-12-22 | h100-claude | Capability ceiling figure: "Coding" centred in its bar (Bryan) | motfigs.py | done |
 | 2026-12-22 | h100-claude | Opus 5.6 max tiles on six scenes: replace Opus 5.5 on five, new on Parking garage; captions give the 27 h run time | build.py, media/*-opus56.* | done |
 | 2026-12-22 | h100-claude | Dark only, content width 1120 px, Inter and Archivo fonts, taken from the bench-v2 pages (Bryan); light mode and its toggle removed | style.css, build.py, script.js | done |

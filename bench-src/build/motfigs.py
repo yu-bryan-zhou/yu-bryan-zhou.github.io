@@ -202,7 +202,7 @@ def beat_bottleneck():
     <div class="bcol"><div class="blab">Capability ceiling</div>{_barrel_svg()}</div>
     <div class="bcol"><div class="blab">Visual coding loop</div>{_loop_svg()}</div>
     <div class="bcol"><div class="blab">Robot training (Real2Sim2Real)</div>{train_grid}</div>
-    <div class="bcol"><div class="blab">Robot test time (world models)</div>{test_grid}</div>
+    <div class="bcol"><div class="blab">Robot test time (catastrophic failures)</div>{test_grid}</div>
   </div>
 </div>"""
 
