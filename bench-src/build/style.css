@@ -354,6 +354,11 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 .mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 2px}
 .vtxt p.mp:last-child{margin-bottom:0}
 .vfig{min-width:0}
+.mpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:36px}
+.mpair>section{display:grid;grid-template-rows:subgrid;grid-row:span 2;min-width:0}
+.mpair .vfig,.mpair .mfig{align-self:center}
+.mpair h3.mh{text-wrap:balance}
+@media (max-width:960px){.mpair{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:28px}.mpair>section{display:block;grid-row:auto}}
 .mbeat.mwide{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px 30px;align-items:start}
 .mfig{margin:0;min-width:0}
 .mfig video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--panel)}
@@ -380,7 +385,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 
 /* Verification chart: same split as the desk video, with its own drawing on phones */
 .vchart .vfig svg{display:block;width:100%;max-width:none;height:auto}
-.vchart .vfig svg.vwide{max-width:548px;margin-inline:auto}
+.vchart .vfig svg.vwide{max-width:594px;margin-inline:auto}
 .vchart .vfig svg.vphone{display:none}
 @media (max-width:600px){.vchart .vfig svg.vwide{display:none}.vchart .vfig svg.vphone{display:block}}
 
