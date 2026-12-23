@@ -71,20 +71,20 @@ def _barrel_svg():
              + "".join(f'<circle cx="{xe + x}" cy="{base - y}" r="{r}" fill="#7fb1f2" fill-opacity="{o}"/>' for x, y, r, o in ((16, 22, 2.6, .8), (12, 8, 1.9, .6), (21, 11, 2.1, .6))))
     p.append(f'<rect x="0" y="{base}" width="{xe + 2}" height="5" rx="2.5" fill="var(--d-ink)"/>')
     rot = lambda k, y, t, z: f'<text transform="translate({X(k) + sw / 2 + z * .35:.1f} {y:.1f}) rotate(-90)" fill="#fff" font-size="{z}" font-weight="700" text-anchor="middle">{t}</text>'
-    p.append(rot(2, (base - H[2] + lvl) / 2, "Coding", 16)); p.append(rot(n - 1, base - H[-1] / 2 - 1, "Perception", 16))
-    p.append(f'<text x="{(2 + xw) / 2:.1f}" y="{lvl + 31:.1f}" fill="#fff" font-size="16" font-weight="600" text-anchor="middle">Achievable capability</text></svg>')
+    p.append(rot(2, (base - H[2] + lvl) / 2, "Coding", 18.5)); p.append(rot(n - 1, base - H[-1] / 2 - 1, "Perception", 18.5))
+    p.append(f'<text x="{(2 + xw) / 2:.1f}" y="{lvl + 31:.1f}" fill="#fff" font-size="18.5" font-weight="600" text-anchor="middle">Achievable capability</text></svg>')
     return "".join(p)
 
 
 def _loop_svg():
     """Flat three-step loop, as on slide 7 (Bryan, 2026-12-23)."""
-    box = lambda x, w, fill, ink, t: (f'<rect x="{x}" y="1" width="{w}" height="29" rx="6" fill="{fill}"/>'
-        f'<text x="{x + w / 2}" y="19.4" fill="{ink}" font-size="11" font-weight="700" text-anchor="middle">{t}</text>')
-    return ('<svg viewBox="0 0 286 60" class="mdraw native-svg" role="img" aria-label="Visual coding loop: coding, render, perception, then update code">'
+    box = lambda x, w, fill, ink, t: (f'<rect x="{x}" y="1" width="{w}" height="31" rx="6" fill="{fill}"/>'
+        f'<text x="{x + w / 2}" y="21.2" fill="{ink}" font-size="13.4" font-weight="700" text-anchor="middle">{t}</text>')
+    return ('<svg viewBox="0 0 286 63" class="mdraw native-svg" role="img" aria-label="Visual coding loop: coding, render, perception, then update code">'
         '<defs><marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/></marker></defs>'
-        + box(0, 104, "var(--d-tealf)", "#ffffff", "Coding") + box(124, 64, "var(--d-stave)", "var(--d-ink)", "Render") + box(208, 78, "var(--d-redf)", "#ffffff", "Perception")
-        + '<g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M106,15.5 H122" marker-end="url(#pl-gray)"/><path d="M190,15.5 H206" marker-end="url(#pl-gray)"/><path d="M247,31 V42 H52 V32" marker-end="url(#pl-gray)"/></g>'
-        '<text x="149.5" y="55.5" fill="var(--d-muted)" font-size="11" font-style="italic" text-anchor="middle">update code</text></svg>')
+        + box(0, 73, "var(--d-tealf)", "#ffffff", "Coding") + box(93.5, 74, "var(--d-stave)", "var(--d-ink)", "Render") + box(188, 98, "var(--d-redf)", "#ffffff", "Perception")
+        + '<g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M75.5,16.5 H91.5" marker-end="url(#pl-gray)"/><path d="M170,16.5 H186" marker-end="url(#pl-gray)"/><path d="M237,33 V44 H36.5 V34" marker-end="url(#pl-gray)"/></g>'
+        '<text x="136.75" y="58.5" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle">update code</text></svg>')
 
 
 def beat_bottleneck():
