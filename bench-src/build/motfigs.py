@@ -185,14 +185,14 @@ def beat_holistic():
 # ------------------------------------------------------------------ Beat 4: all perception tasks in one (Bryan, 2026-12-21)
 def beat_tasks():
     # Sixteen perception tasks (12 of deck slide 14 plus surface normals, amodal completion, optical flow, novel views). The
-    # clip (bench-src/build/tasks16) shows the input for 2 s, then each task for 2 s;
+    # clip (bench-src/build/tasks16) shows the input for 2 s, then each skill for 2.6 s;
     # script.js keeps the tiles and the clip in step.
     names = ["Camera intrinsics", "Camera pose", "Depth", "Surface normals",
              "Object detection", "Segmentation", "Amodal completion", "Counting",
-             "Metric size", "6-DoF object pose", "Materials", "Contact, support",
+             "Metric size", "6-DoF object pose", "Materials", "Contact and support",
              "Optical flow", "Object tracking", "State over time", "Novel views"]
     out = "<ol>" + "".join(
-        f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b></button></li>'
+        f'<li><button type="button" data-t="{2 + i * 2.6:g}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="480" height="320" loading="lazy"><b>{k}</b></button></li>'
         for i, k in enumerate(names)) + "</ol>"
     return f"""<div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>

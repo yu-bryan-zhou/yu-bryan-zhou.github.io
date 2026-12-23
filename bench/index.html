@@ -438,7 +438,6 @@ details.sub.gtm{margin-top:30px}
 .mlist button b{margin-top:5px}
 }
 @media (max-width:760px){.mtasks .mfig{max-width:270px}}
-.mlist button[data-t="14"] img,.mlist button[data-t="16"] img{object-position:50% 0}
 @media (min-width:761px) and (max-width:960px){.mtasks{grid-template-columns:220px minmax(0,1fr);gap:20px 22px}.mlist button b{font-size:12px}}
 
 h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
@@ -481,7 +480,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
     </figure>
-    <div class="mlist"><ol><li><button type="button" data-t="2"><img src="media/mt-01.jpg" alt="" width="432" height="324" loading="lazy"><b>Camera intrinsics</b></button></li><li><button type="button" data-t="4"><img src="media/mt-02.jpg" alt="" width="432" height="324" loading="lazy"><b>Camera pose</b></button></li><li><button type="button" data-t="6"><img src="media/mt-03.jpg" alt="" width="432" height="324" loading="lazy"><b>Depth</b></button></li><li><button type="button" data-t="8"><img src="media/mt-04.jpg" alt="" width="432" height="324" loading="lazy"><b>Surface normals</b></button></li><li><button type="button" data-t="10"><img src="media/mt-05.jpg" alt="" width="432" height="324" loading="lazy"><b>Object detection</b></button></li><li><button type="button" data-t="12"><img src="media/mt-06.jpg" alt="" width="432" height="324" loading="lazy"><b>Segmentation</b></button></li><li><button type="button" data-t="14"><img src="media/mt-07.jpg" alt="" width="432" height="324" loading="lazy"><b>Amodal completion</b></button></li><li><button type="button" data-t="16"><img src="media/mt-08.jpg" alt="" width="432" height="324" loading="lazy"><b>Counting</b></button></li><li><button type="button" data-t="18"><img src="media/mt-09.jpg" alt="" width="432" height="324" loading="lazy"><b>Metric size</b></button></li><li><button type="button" data-t="20"><img src="media/mt-10.jpg" alt="" width="432" height="324" loading="lazy"><b>6-DoF object pose</b></button></li><li><button type="button" data-t="22"><img src="media/mt-11.jpg" alt="" width="432" height="324" loading="lazy"><b>Materials</b></button></li><li><button type="button" data-t="24"><img src="media/mt-12.jpg" alt="" width="432" height="324" loading="lazy"><b>Contact, support</b></button></li><li><button type="button" data-t="26"><img src="media/mt-13.jpg" alt="" width="432" height="324" loading="lazy"><b>Optical flow</b></button></li><li><button type="button" data-t="28"><img src="media/mt-14.jpg" alt="" width="432" height="324" loading="lazy"><b>Object tracking</b></button></li><li><button type="button" data-t="30"><img src="media/mt-15.jpg" alt="" width="432" height="324" loading="lazy"><b>State over time</b></button></li><li><button type="button" data-t="32"><img src="media/mt-16.jpg" alt="" width="432" height="324" loading="lazy"><b>Novel views</b></button></li></ol></div>
+    <div class="mlist"><ol><li><button type="button" data-t="2"><img src="media/mt-01.jpg" alt="" width="480" height="320" loading="lazy"><b>Camera intrinsics</b></button></li><li><button type="button" data-t="4.6"><img src="media/mt-02.jpg" alt="" width="480" height="320" loading="lazy"><b>Camera pose</b></button></li><li><button type="button" data-t="7.2"><img src="media/mt-03.jpg" alt="" width="480" height="320" loading="lazy"><b>Depth</b></button></li><li><button type="button" data-t="9.8"><img src="media/mt-04.jpg" alt="" width="480" height="320" loading="lazy"><b>Surface normals</b></button></li><li><button type="button" data-t="12.4"><img src="media/mt-05.jpg" alt="" width="480" height="320" loading="lazy"><b>Object detection</b></button></li><li><button type="button" data-t="15"><img src="media/mt-06.jpg" alt="" width="480" height="320" loading="lazy"><b>Segmentation</b></button></li><li><button type="button" data-t="17.6"><img src="media/mt-07.jpg" alt="" width="480" height="320" loading="lazy"><b>Amodal completion</b></button></li><li><button type="button" data-t="20.2"><img src="media/mt-08.jpg" alt="" width="480" height="320" loading="lazy"><b>Counting</b></button></li><li><button type="button" data-t="22.8"><img src="media/mt-09.jpg" alt="" width="480" height="320" loading="lazy"><b>Metric size</b></button></li><li><button type="button" data-t="25.4"><img src="media/mt-10.jpg" alt="" width="480" height="320" loading="lazy"><b>6-DoF object pose</b></button></li><li><button type="button" data-t="28"><img src="media/mt-11.jpg" alt="" width="480" height="320" loading="lazy"><b>Materials</b></button></li><li><button type="button" data-t="30.6"><img src="media/mt-12.jpg" alt="" width="480" height="320" loading="lazy"><b>Contact and support</b></button></li><li><button type="button" data-t="33.2"><img src="media/mt-13.jpg" alt="" width="480" height="320" loading="lazy"><b>Optical flow</b></button></li><li><button type="button" data-t="35.8"><img src="media/mt-14.jpg" alt="" width="480" height="320" loading="lazy"><b>Object tracking</b></button></li><li><button type="button" data-t="38.4"><img src="media/mt-15.jpg" alt="" width="480" height="320" loading="lazy"><b>State over time</b></button></li><li><button type="button" data-t="41"><img src="media/mt-16.jpg" alt="" width="480" height="320" loading="lazy"><b>Novel views</b></button></li></ol></div>
   </div>
 </div>
 </details>
@@ -666,7 +665,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
   const v = box.querySelector("video"), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
   let cur = -2, raf = 0;
   const paint = () => {
-    const t = v.currentTime + 0.27, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));   // 0.27 s: halfway through the sweep
+    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
     if (i !== cur) {
       cur = i;
       bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
@@ -675,7 +674,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
   ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
-  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + 0.6; }));
+  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + (v.paused ? step - 0.2 : 0.2); }));   // paused: the finished labels
 });
 
 // Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.

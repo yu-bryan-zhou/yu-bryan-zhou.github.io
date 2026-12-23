@@ -17,7 +17,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
   const v = box.querySelector("video"), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
   let cur = -2, raf = 0;
   const paint = () => {
-    const t = v.currentTime + 0.27, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));   // 0.27 s: halfway through the sweep
+    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
     if (i !== cur) {
       cur = i;
       bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
@@ -26,7 +26,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
   ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
-  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + 0.6; }));
+  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + (v.paused ? step - 0.2 : 0.2); }));   // paused: the finished labels
 });
 
 // Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.

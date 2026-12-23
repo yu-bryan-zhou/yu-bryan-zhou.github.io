@@ -435,7 +435,6 @@ details.sub.gtm{margin-top:30px}
 .mlist button b{margin-top:5px}
 }
 @media (max-width:760px){.mtasks .mfig{max-width:270px}}
-.mlist button[data-t="14"] img,.mlist button[data-t="16"] img{object-position:50% 0}
 @media (min-width:761px) and (max-width:960px){.mtasks{grid-template-columns:220px minmax(0,1fr);gap:20px 22px}.mlist button b{font-size:12px}}
 
 h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
