@@ -134,7 +134,7 @@ def _verify_svg(phone=False):
         x, y1, y2 = P[p][0], P[p][1] + R + 3, P[q][1] - R * gap - 4
         return f'<line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" marker-end="url(#v{m}-{i})"/>'
     mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
-    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (92, 212) if phone else (130, 150)
+    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (94, 212) if phone else (130, 150)
     rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
     ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.505 if not phone else .485)
     body = [
@@ -149,21 +149,21 @@ def _verify_svg(phone=False):
         dot("diet"), dot("essay"), ring("code"), ring("math"), check("tests"), check("lean"), dot("percep", ink, 1.15),
         f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
-        f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "Real World", "Access"] if phone else ["Privileged", "Real World Access"], grn, "middle", 600, .86 if phone else .94)]
+        f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "On-Site", "Physical Access"] if phone else ["Privileged On-Site", "Physical Access"], grn, "middle", 600, .84 if phone else .94)]
     if phone:
         body += [at("diet", 9, 4, ["Best Diet"], mut), at("essay", -9, 5, ["Factual Essay"], mut, "end"), at("math", -10, 4, ["Research Mathematics"], a="end"), at("code", -10, -4, ["Agentic", "Programming"], a="end"),
                  t(X0 + 7, P["percep"][1] - 66, ["Existing Perception"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, Grounding"], mut, k=.95),
                  at("tests", 11, 1, ["Test Cases"], w=600), at("tests", 11, 15, ["TerminalBench"], mut, k=.95), at("lean", -9, -26, ["Lean", "Verification"], a="end"),
-                 at("real", -14, -17, ["Real-Scene Reconstruction", "from Video"], a="end", w=700), at("site", -6, 26, ["On-Site", "Physical", "Measurements"], grn, "middle", 700, .94)]
+                 at("real", -14, -17, ["Real-Scene Reconstruction", "from Video"], a="end", w=700), at("site", -6, 26, ["Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best Diet"], mut), at("essay", -11, 4, ["Factual Essay"], mut, "end"),
                  at("math", -13, 4, ["Research Mathematics"], a="end"), at("code", -13, 4, ["Agentic Programming"], a="end"),
                  t(X0 + 9, P["percep"][1] - 31, ["Existing Perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, Grounding"], mut, k=.95),
                  at("tests", 14, 1, ["Test Cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "Verification"], a="end", w=600),
-                 at("real", -19, -18, ["Real-Scene Reconstruction", "from Video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-Site Physical", "Measurements"], grn, "middle", 700, 1.04)]
+                 at("real", -19, -18, ["Real-Scene Reconstruction", "from Video"], a="end", w=700, k=1.12), at("site", 0, 32, ["Precise Measurement", "Test Cases"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
-            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and on-site '
-            'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
+            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and precise '
+            'measurement test cases, made with privileged on-site physical access, drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 
 def beat_verify():
