@@ -352,7 +352,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 .blab{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
 .b4grid .pg2{margin-bottom:0}
 .simset .scrub{display:none}
-.simset video{aspect-ratio:16/10;object-position:50% 70%}
+.simset video{cursor:pointer;aspect-ratio:16/10;object-position:50% 70%}
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
 .mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 2px}
 .vtxt p.mp:last-child{margin-bottom:0}
@@ -639,7 +639,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 </details>
 </details>
 </div>
-<div id="lb" hidden><img alt=""><video muted loop playsinline controls hidden></video></div>
+<div id="lb" hidden><img alt=""></div>
 <script>const ICON = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
@@ -842,21 +842,17 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
 }));
 
 // Click a photo to see it large.
-const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbVid = lb.querySelector("video");
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
 document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img, .pg2 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
-const lbClose = () => { lb.hidden = true; lbVid.pause(); lbVid.hidden = true; lbImg.hidden = false; };
-lb.addEventListener("click", e => { if (e.target !== lbVid) lbClose(); });
+const lbClose = () => { lb.hidden = true; };
+lb.addEventListener("click", lbClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape") lbClose(); });
 
-// Four simulated clips: loop in sync while on screen; click one to see it large.
+// Four simulated clips: loop in sync while on screen; a click pauses or resumes all four.
 const simset = document.querySelector(".simset");
 if (simset) {
-  const lead = loopGroup(simset);
-  whileOnScreen(simset, () => lead.play().catch(() => {}), () => lead.pause());
-  simset.querySelectorAll("video").forEach(v => v.addEventListener("click", () => {
-    lbVid.src = v.currentSrc || v.src; lbVid.setAttribute("aria-label", v.getAttribute("aria-label"));
-    lbImg.hidden = true; lbVid.hidden = false; lb.hidden = false; lbVid.play().catch(() => {});
-  }));
+  const lead = loopGroup(simset), st = pauseControl([...simset.querySelectorAll("video")], lead);
+  whileOnScreen(simset, () => { if (!st.user) lead.play().catch(() => {}); }, () => lead.pause());
 }
 </script>
 </body></html>

@@ -349,7 +349,7 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 .blab{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
 .b4grid .pg2{margin-bottom:0}
 .simset .scrub{display:none}
-.simset video{aspect-ratio:16/10;object-position:50% 70%}
+.simset video{cursor:pointer;aspect-ratio:16/10;object-position:50% 70%}
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
 .mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 2px}
 .vtxt p.mp:last-child{margin-bottom:0}
