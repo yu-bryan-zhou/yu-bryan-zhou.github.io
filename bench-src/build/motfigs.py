@@ -125,32 +125,6 @@ def _loop_svg():
 
 
 def beat_bottleneck():
-    root, media = deck().slide(8)
-    pics, heads = [], []
-    for el in P.q(root, ".//p:spTree"):
-        tag = el.tag.split("}")[1]
-        if tag not in ("sp", "pic"):
-            continue
-        nm = el.find("./*/{%s}cNvPr" % P.P).get("name")
-        off = P.q(el, "p:spPr/a:xfrm/a:off")
-        y, x = int(off.get("y")), int(off.get("x"))
-        if tag == "pic":
-            pics.append((y, x, nm, el))
-        elif nm == "Panel heading":
-            heads.append((y, nm))
-    heads.sort()
-    split = heads[1][0]
-    train_rows = sorted([p for p in pics if p[0] < split], key=lambda r: r[1])
-    test_rows = sorted([p for p in pics if p[0] >= split], key=lambda r: r[1])
-
-    def photo_grid(hy_key, rows, labels):
-        tiles = []
-        for k, ((_, _, nm, el), (lab, cls)) in enumerate(zip(rows, labels)):
-            href, _ = pic(el, media, f"m8-{hy_key}-{k}.jpg")
-            c_attr = f' class="{cls}"' if cls else ""
-            tiles.append(f'<figure><img src="{href}" alt="{escape(nm)}" loading="lazy"><figcaption{c_attr}>{lab}</figcaption></figure>')
-        return f'<div class="pg2">{"".join(tiles)}</div>'
-
     # Four simulated clips of one planned motion (Bryan, 2026-12-22): one wrong property each in clips 2 to 4.
     train_grid = '<div class="pg2 simset">' + "".join(
         f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="metadata" aria-label="{escape(alt)}"></video>'
@@ -159,18 +133,11 @@ def beat_bottleneck():
             ("dist", "2. Distance off 70 mm", ' class="gate"', "The wine glass stands 70 mm closer than planned; the gripper knocks it over and it shatters"),
             ("mass", "3. Mass off 207 g", ' class="gate"', "The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"),
             ("size", "4. Width off 22 mm", ' class="gate"', "The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"))) + "</div>"
-    test_grid = photo_grid(
-        heads[1][0] % 1000,
-        test_rows,
-        [("1. Workspace", ""), ("2. Test-time sim", "gate"), ("3. High-stakes act", ""), ("4. Irreversible", "gate")],
-    )
-
     return f"""<div class="mbeat">
   <h3 class="mh">Perception Bottlenecks Visual Coding and Agentic Robotics</h3>
   <div class="b4grid">
     <div class="bcol btwo"><div><div class="blab">Visual coding loop</div>{_loop_svg()}</div><div><div class="blab">Capability ceiling</div>{_barrel_svg()}</div></div>
-    <div class="bcol"><div class="blab">Robot training (Real2Sim2Real)</div>{train_grid}</div>
-    <div class="bcol"><div class="blab">Robot test time (catastrophic failures)</div>{test_grid}</div>
+    <div class="bcol"><div class="blab">Robot failures from small scene errors (training and test time)</div>{train_grid}</div>
   </div>
 </div>"""
 
