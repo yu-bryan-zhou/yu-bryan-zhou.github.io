@@ -92,7 +92,7 @@ def beat_bottleneck():
     train_grid = '<div class="pg2 simset">' + "".join(
         f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="metadata" aria-label="{escape(alt)}"></video>'
         f'<figcaption{c}>{lab}</figcaption></figure>' for k, lab, c, alt in (
-            ("ok", "Exact Reconstruction", "", "A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."),
+            ("ok", "Precise Reconstruction", "", "A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."),
             ("dist", "Distance off 80 mm", ' class="gate"', "The wine glass stands 80 mm closer to the path than in the reconstruction. The mug hits the glass, and the glass falls and breaks."),
             ("mass", "Mass off 222 g", ' class="gate"', "The filled mug weighs 812 g, not 590 g as in the reconstruction. It slips out of the gripper and breaks on the worktop, and the coffee spills."),
             ("size", "Width off 16 mm", ' class="gate"', "The mug is 98 mm wide, not 82 mm as in the reconstruction, and its handle is wider too. The fingers push against the handle, the mug tips over and the coffee spills."))) + "</div>"

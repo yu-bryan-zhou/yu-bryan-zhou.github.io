@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | First robot clip: "Exact Reconstruction" is now "Precise Reconstruction" (Bryan) | motfigs.py, robot/captions | done |
 | 2026-12-23 | h100-claude | Motivation layout: titles, dividers and figures share one 920 px column; robot clips at full 4:3 with labels on the clips (captions under them on phones); playback bar on the video edge (Bryan picked the proposal) | style.css | done |
 | 2026-12-23 | h100-claude | Robot clips: Bryan picked version A (glass beside the path), already live; version B is not used | none | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: labels in capitals, both the desktop and the phone drawing (Bryan) | motfigs.py | done |
