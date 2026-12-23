@@ -117,7 +117,7 @@ SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), m
 
 def _verify_svg(phone=False):
     """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
-    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (22, 401, 658, 389, 682, 426.25, 13)
+    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (22, 401, 658, 389, 682, 426.25, 12)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
