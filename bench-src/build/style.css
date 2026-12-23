@@ -430,8 +430,8 @@ details.sub.gtm{margin-top:30px}
 /* Sixteen skills: compact, the whole section fits one laptop screen; group names sit beside their rows on wide pages */
 .mlist img{aspect-ratio:16/10}
 @media (min-width:961px){
-.mtasks{grid-template-columns:318px minmax(0,1fr);gap:20px 30px}
-.mlist ol{margin:0;gap:12px 14px}
+.mtasks{grid-template-columns:280px minmax(0,1fr);gap:20px 28px;max-width:960px;margin-inline:auto}
+.mlist ol{margin:0;gap:11px 12px}
 .mlist button b{margin-top:5px}
 }
 @media (max-width:760px){.mtasks .mfig{max-width:270px}}
