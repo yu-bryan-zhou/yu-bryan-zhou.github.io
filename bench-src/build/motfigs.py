@@ -129,15 +129,15 @@ def beat_bottleneck():
     train_grid = '<div class="pg2 simset">' + "".join(
         f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="metadata" aria-label="{escape(alt)}"></video>'
         f'<figcaption{c}>{lab}</figcaption></figure>' for k, lab, c, alt in (
-            ("ok", "1. Exact simulation", "", "Simulated robot arm places a mug of coffee on a coaster"),
+            ("ok", "1. Exact Reconstruction", "", "Simulated robot arm places a mug of coffee on a coaster"),
             ("dist", "2. Distance off 70 mm", ' class="gate"', "The wine glass stands 70 mm closer than planned; the gripper knocks it over and it shatters"),
             ("mass", "3. Mass off 207 g", ' class="gate"', "The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"),
             ("size", "4. Width off 22 mm", ' class="gate"', "The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"))) + "</div>"
     return f"""<div class="mbeat">
   <h3 class="mh">Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</h3>
   <div class="b4grid">
-    <div class="bcol btwo"><div><div class="blab">Visual coding loop</div>{_loop_svg()}</div><div><div class="blab">Capability ceiling</div>{_barrel_svg()}</div></div>
-    <div class="bcol"><div class="blab">Robot failures from small scene errors (training and test time)</div>{train_grid}</div>
+    <div class="bcol btwo"><div>{_loop_svg()}</div><div>{_barrel_svg()}</div></div>
+    <div class="bcol">{train_grid}</div>
   </div>
 </div>"""
 
