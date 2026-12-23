@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | All four Motivation figures about 460 px tall; global-consistency clip re-cut to 1440 x 762 with the volume panel at top left (overlay5.py) (Bryan) | motfigs.py, style.css, media/mot-coupled | done |
 | 2026-12-23 | h100-claude | All four Motivation figures share one width, 870 px, centred (Bryan) | style.css | done |
 | 2026-12-23 | h100-claude | Perception skills row slightly smaller: 960 px wide, centred (Bryan) | style.css | done |
 | 2026-12-23 | h100-claude | Robot clips: a click pauses or resumes all four instead of opening large (Bryan) | script.js, style.css, build.py | done |
