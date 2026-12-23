@@ -634,7 +634,7 @@ body = f"""<title>{TITLE}</title>
 </details>
 </details>
 </div>
-<div id="lb" hidden><img alt=""></div>
+<div id="lb" hidden><img alt=""><video muted loop playsinline controls hidden></video></div>
 <script>{SCRIPT}</script>
 """
 _nodeck = re.sub(r'<details class="sec" id="motivation".*?</details>', "", body, flags=re.S)   # the slides keep the deck's own wording

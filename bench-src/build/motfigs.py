@@ -49,8 +49,8 @@ def pic(el, media, out_name):
 # ------------------------------------------------------------------ Beat 1: Perception bottleneck (Barrel + Loop + Robot Training + Test-Time)
 def _barrel_svg():
     staves = [0.74, 0.82, 0.96, 0.78, 0.86, 0.71, 0.80, 0.73, 0.41]
-    base_y = 276
-    max_h = 250
+    base_y = 188
+    max_h = 186
     x0, sw, gap = 42, 21, 4.5
     total_w = len(staves) * (sw + gap) - gap
     xe = x0 + total_w
@@ -59,7 +59,7 @@ def _barrel_svg():
     cod_top = base_y - staves[2] * max_h
 
     parts = [
-        '<svg viewBox="0 0 286 286" class="mdraw native-svg" role="img" '
+        '<svg viewBox="0 0 286 196" class="mdraw native-svg" role="img" '
         'aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability">'
     ]
     for i, frac in enumerate(staves):
@@ -71,7 +71,7 @@ def _barrel_svg():
 
     water_w = total_w - sw - gap / 2
     parts.append(f'<rect x="{x0}" y="{lvl_y:.1f}" width="{water_w:.1f}" height="{perc_h:.1f}" fill="var(--fwater)"/>')
-    for hy in (lvl_y + perc_h * 0.35, lvl_y + perc_h * 0.69):
+    for hy in (lvl_y + perc_h * 0.47, lvl_y + perc_h * 0.76):
         parts.append(
             f'<line x1="{x0}" x2="{x0 + water_w:.1f}" y1="{hy:.1f}" y2="{hy:.1f}" '
             'stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/>'
@@ -80,7 +80,7 @@ def _barrel_svg():
         f'<line x1="{x0}" x2="{xe + 5:.1f}" y1="{lvl_y:.1f}" y2="{lvl_y:.1f}" '
         'stroke="var(--d-blue)" stroke-width="2" stroke-dasharray="4 3"/>'
     )
-    for dx, dy, r in ((xe + 10, lvl_y + 14, 2.8), (xe + 14, lvl_y + 34, 3.1), (xe + 11, lvl_y + 56, 2.6)):
+    for dx, dy, r in ((xe + 10, lvl_y + 14, 2.8), (xe + 14, lvl_y + 34, 3.1), (xe + 11, lvl_y + 53, 2.6)):
         parts.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{r}" fill="var(--d-blue)"/>')
 
     parts.append(f'<rect x="{x0 - 4}" y="{base_y - 2}" width="{total_w + 8:.1f}" height="6" rx="3" fill="var(--d-ink)"/>')
@@ -94,7 +94,7 @@ def _barrel_svg():
     )
     cy_per = lvl_y + perc_h / 2
     parts.append(
-        f'<text x="{cx_per:.1f}" y="{cy_per + 4.7:.1f}" fill="#ffffff" font-size="13.5" font-weight="700" '
+        f'<text x="{cx_per:.1f}" y="{cy_per + 4.2:.1f}" fill="#ffffff" font-size="12" font-weight="700" '
         f'text-anchor="middle" transform="rotate(-90 {cx_per:.1f} {cy_per:.1f})">Perception</text>'
     )
     parts.append(
@@ -106,7 +106,7 @@ def _barrel_svg():
     mid_unused = (cod_top + lvl_y) / 2
     parts.append(
         f'<path d="M{bx},{cod_top + 2:.1f} h-6 V{lvl_y - 2:.1f} h6" fill="none" stroke="var(--d-faint)" stroke-width="1.4"/>'
-        f'<text x="{bx - 12}" y="{mid_unused:.1f}" fill="var(--d-muted)" font-size="13" font-style="italic" '
+        f'<text x="{bx - 12}" y="{mid_unused:.1f}" fill="var(--d-muted)" font-size="11.2" font-style="italic" '
         f'text-anchor="middle" transform="rotate(-90 {bx - 12} {mid_unused:.1f})">Unused coding skill</text>'
     )
     parts.append("</svg>")
@@ -114,47 +114,14 @@ def _barrel_svg():
 
 
 def _loop_svg():
-    return """<svg viewBox="0 0 280 284" class="mdraw native-svg" role="img" aria-label="Visual coding loop: perceiving the input video and verifying renders against the video are the two perception bottlenecks">
-  <defs>
-    <marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/>
-    </marker>
-    <marker id="pl-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-red)"/>
-    </marker>
-  </defs>
-  <rect x="74" y="6" width="132" height="34" rx="7" fill="var(--panel)" stroke="var(--d-faint)" stroke-width="1.3"/>
-  <text x="140" y="28" fill="var(--d-ink)" font-size="14" font-weight="700" text-anchor="middle">Input video</text>
-
-  <line x1="106" y1="40" x2="106" y2="82" stroke="var(--d-red)" stroke-width="1.9" marker-end="url(#pl-red)"/>
-  <text x="115" y="59" fill="var(--d-red)" font-size="13" font-weight="700">1. Perceive scene</text>
-  <text x="115" y="74" fill="var(--d-muted)" font-size="12">scale, counts, poses</text>
-
-  <path d="M74,23 H12 V216 H26" fill="none" stroke="var(--d-faint)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#pl-gray)"/>
-
-  <rect x="24" y="88" width="152" height="52" rx="9" fill="var(--d-tealf)"/>
-  <text x="100" y="111" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Write scene code</text>
-  <text x="100" y="128" fill="#e2f5f3" font-size="11.5" text-anchor="middle">3,000+ parts (strong)</text>
-
-  <line x1="178" y1="114" x2="196" y2="114" stroke="var(--d-muted)" stroke-width="1.7" marker-end="url(#pl-gray)"/>
-
-  <rect x="200" y="88" width="74" height="52" rx="9" fill="var(--d-stave)"/>
-  <text x="237" y="119" fill="var(--d-ink)" font-size="14" font-weight="700" text-anchor="middle">Render</text>
-
-  <path d="M237,140 V216 H228" fill="none" stroke="var(--d-muted)" stroke-width="1.7" marker-end="url(#pl-gray)"/>
-
-  <rect x="28" y="190" width="198" height="52" rx="9" fill="var(--d-redf)"/>
-  <text x="127" y="213" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">2. Verify by perception</text>
-  <text x="127" y="230" fill="#fde8e6" font-size="11.8" text-anchor="middle">compare render vs. video</text>
-
-  <line x1="100" y1="190" x2="100" y2="144" stroke="var(--d-red)" stroke-width="1.9" marker-end="url(#pl-red)"/>
-  <text x="109" y="171" fill="var(--d-muted)" font-size="12.2" font-style="italic">fix code &amp; repeat</text>
-
-  <circle cx="34" cy="268" r="4.8" fill="var(--d-tealf)"/>
-  <text x="45" y="272" fill="var(--d-muted)" font-size="12.2">Coding: strong</text>
-  <circle cx="146" cy="268" r="4.8" fill="var(--d-redf)"/>
-  <text x="157" y="272" fill="var(--d-muted)" font-size="12.2">Perception: gate</text>
-</svg>"""
+    """Flat three-step loop, as on slide 7 (Bryan, 2026-12-23)."""
+    box = lambda x, w, fill, ink, t: (f'<rect x="{x}" y="1" width="{w}" height="29" rx="6" fill="{fill}"/>'
+        f'<text x="{x + w / 2}" y="19.4" fill="{ink}" font-size="11" font-weight="700" text-anchor="middle">{t}</text>')
+    return ('<svg viewBox="0 0 286 60" class="mdraw native-svg" role="img" aria-label="Visual coding loop: generate code, render, perception, then update code">'
+        '<defs><marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/></marker></defs>'
+        + box(0, 104, "var(--d-tealf)", "#ffffff", "Generate code") + box(124, 64, "var(--d-stave)", "var(--d-ink)", "Render") + box(208, 78, "var(--d-redf)", "#ffffff", "Perception")
+        + '<g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M106,15.5 H122" marker-end="url(#pl-gray)"/><path d="M190,15.5 H206" marker-end="url(#pl-gray)"/><path d="M247,31 V42 H52 V32" marker-end="url(#pl-gray)"/></g>'
+        '<text x="149.5" y="55.5" fill="var(--d-muted)" font-size="11" font-style="italic" text-anchor="middle">update code</text></svg>')
 
 
 def beat_bottleneck():
@@ -184,11 +151,14 @@ def beat_bottleneck():
             tiles.append(f'<figure><img src="{href}" alt="{escape(nm)}" loading="lazy"><figcaption{c_attr}>{lab}</figcaption></figure>')
         return f'<div class="pg2">{"".join(tiles)}</div>'
 
-    train_grid = photo_grid(
-        heads[0][0] % 1000,
-        train_rows,
-        [("1. Real capture", ""), ("2. Real2Sim", "gate"), ("3. Parallel sim", ""), ("4. Real deployment", "")],
-    )
+    # Four simulated clips of one planned motion (Bryan, 2026-12-22): one wrong property each in clips 2 to 4.
+    train_grid = '<div class="pg2 simset">' + "".join(
+        f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="metadata" aria-label="{escape(alt)}"></video>'
+        f'<figcaption{c}>{lab}</figcaption></figure>' for k, lab, c, alt in (
+            ("ok", "1. Exact simulation", "", "Simulated robot arm places a mug of coffee on a coaster"),
+            ("dist", "2. Distance off 70 mm", ' class="gate"', "The wine glass stands 70 mm closer than planned; the gripper knocks it over and it shatters"),
+            ("mass", "3. Mass off 207 g", ' class="gate"', "The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"),
+            ("size", "4. Width off 22 mm", ' class="gate"', "The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"))) + "</div>"
     test_grid = photo_grid(
         heads[1][0] % 1000,
         test_rows,
@@ -197,10 +167,8 @@ def beat_bottleneck():
 
     return f"""<div class="mbeat">
   <h3 class="mh">Perception Bottlenecks Visual Coding and Agentic Robotics</h3>
-  <p class="mp">Coding agents write 3,000-part scenes, yet still misjudge scale, counts and contact.</p>
   <div class="b4grid">
-    <div class="bcol"><div class="blab">Capability ceiling</div>{_barrel_svg()}</div>
-    <div class="bcol"><div class="blab">Visual coding loop</div>{_loop_svg()}</div>
+    <div class="bcol btwo"><div><div class="blab">Visual coding loop</div>{_loop_svg()}</div><div><div class="blab">Capability ceiling</div>{_barrel_svg()}</div></div>
     <div class="bcol"><div class="blab">Robot training (Real2Sim2Real)</div>{train_grid}</div>
     <div class="bcol"><div class="blab">Robot test time (catastrophic failures)</div>{test_grid}</div>
   </div>
@@ -311,7 +279,6 @@ def beat_tasks():
         out += "</ol>"
     return f"""<div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
-  <p class="mp">One submitted scene answers all sixteen.</p>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>

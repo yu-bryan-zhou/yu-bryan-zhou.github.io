@@ -91,7 +91,7 @@ svg .axis{stroke:var(--axis);stroke-width:1}
 .egrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .egrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;cursor:zoom-in}
 #lb{position:fixed;inset:0;background:var(--shade);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-#lb img{max-width:100%;max-height:100%;border-radius:4px}
+#lb img,#lb video{max-width:100%;max-height:100%;border-radius:4px}
 @media (max-width:1000px){.dgrid,.egrid{grid-template-columns:repeat(3,minmax(0,1fr))}.row.n4,.row.n5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.dgrid,.row.n3,.row.n4,.row.n5,.egrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .two{grid-template-columns:minmax(0,1fr);gap:20px}.qimgs{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -209,7 +209,7 @@ table.kv td{overflow-wrap:anywhere}
 /* motivation figures rebuilt from the deck: page text sizes, theme colours, no slide frames */
 figure.mf.mfig h4{margin-bottom:12px;white-space:normal;text-wrap:balance}
 .mdraw{display:block;width:100%;height:auto;overflow:hidden}
-.native-svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.native-svg text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .m7l,.m7r,.m14-frames{contain:paint}
 .m7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px;align-items:center}
 .m7l .mdraw{max-width:460px}
@@ -338,20 +338,22 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 /* Non-slide editorial Motivation subsections */
 .pg2{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px;margin-bottom:10px}
 .pg2 figure{margin:0;min-width:0}
-.pg2 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in;background:var(--panel)}
+.pg2 img,.pg2 video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in;background:var(--panel)}
 .pg2 figcaption{font-size:12px;color:var(--d-muted);margin-top:3px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg2 figcaption.gate{color:var(--d-red);font-weight:700}
 .mbeat{padding:18px 0 22px;border-bottom:1px solid var(--line)}
 .mbeat:first-child{padding-top:4px}
 .mbeat:last-child{border-bottom:0;padding-bottom:4px}
-h3.mh{font-size:17.5px;font-weight:600;line-height:1.3;margin:0 0 6px;color:var(--text)}
+h3.mh{font-size:17.5px;font-weight:600;line-height:1.3;margin:0 0 20px;color:var(--text)}
 p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
-.b4grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:18px 20px;align-items:start;margin-top:14px}
+.b4grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1.16fr);gap:18px 28px;align-items:start;margin-top:0}
 .bcol{min-width:0}
+.btwo{display:grid;gap:12px}
 .blab{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
 .b4grid .pg2{margin-bottom:0}
+.simset .scrub{display:none}
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
-.mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 -10px}
+.mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 2px}
 .vtxt p.mp:last-child{margin-bottom:0}
 .vfig{min-width:0}
 .mbeat.mwide{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px 30px;align-items:start}
@@ -374,9 +376,9 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 .mlist button:hover b,.mlist button[aria-current] b{color:var(--d-teal)}
 .mlist button[aria-current] img{outline-color:var(--d-teal)}
 .mlist button:focus-visible img{outline-color:var(--text)}
-@media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit,.mbeat.mwide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.btwo{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}.mbeat.vsplit,.mbeat.mwide{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.mtasks{grid-template-columns:minmax(0,1fr)}.mtasks .mfig{max-width:420px;margin:0 auto}.mlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.b4grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.b4grid,.btwo{grid-template-columns:minmax(0,1fr)}}
 
 /* Verification chart: same split as the desk video, with its own drawing on phones */
 .vchart .vfig svg{display:block;width:100%;max-width:none;height:auto}
@@ -452,51 +454,9 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 <details class="sec" id="motivation" open><summary>Motivation</summary>
 <div class="mbeat">
   <h3 class="mh">Perception Bottlenecks Visual Coding and Agentic Robotics</h3>
-  <p class="mp">Coding agents write 3,000-part scenes, yet still misjudge scale, counts and contact.</p>
   <div class="b4grid">
-    <div class="bcol"><div class="blab">Capability ceiling</div><svg viewBox="0 0 286 286" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability"><rect x="42.0" y="91.0" width="21" height="185.0" rx="4.5" fill="var(--d-stave)"/><rect x="67.5" y="71.0" width="21" height="205.0" rx="4.5" fill="var(--d-stave)"/><rect x="93.0" y="36.0" width="21" height="240.0" rx="4.5" fill="var(--d-tealf)"/><rect x="118.5" y="81.0" width="21" height="195.0" rx="4.5" fill="var(--d-stave)"/><rect x="144.0" y="61.0" width="21" height="215.0" rx="4.5" fill="var(--d-stave)"/><rect x="169.5" y="98.5" width="21" height="177.5" rx="4.5" fill="var(--d-stave)"/><rect x="195.0" y="76.0" width="21" height="200.0" rx="4.5" fill="var(--d-stave)"/><rect x="220.5" y="93.5" width="21" height="182.5" rx="4.5" fill="var(--d-stave)"/><rect x="246.0" y="173.5" width="21" height="102.5" rx="4.5" fill="var(--d-redf)"/><rect x="42" y="173.5" width="201.8" height="102.5" fill="var(--fwater)"/><line x1="42" x2="243.8" y1="209.4" y2="209.4" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="243.8" y1="244.2" y2="244.2" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="272.0" y1="173.5" y2="173.5" stroke="var(--d-blue)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="277.0" cy="187.5" r="2.8" fill="var(--d-blue)"/><circle cx="281.0" cy="207.5" r="3.1" fill="var(--d-blue)"/><circle cx="278.0" cy="229.5" r="2.6" fill="var(--d-blue)"/><rect x="38" y="274" width="233.0" height="6" rx="3" fill="var(--d-ink)"/><text x="103.5" y="109.7" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 103.5 104.8)">Coding</text><text x="256.5" y="229.4" fill="#ffffff" font-size="13.5" font-weight="700" text-anchor="middle" transform="rotate(-90 256.5 224.8)">Perception</text><text x="49" y="195.5" fill="var(--d-ink)" font-size="13.5" font-weight="600" font-style="italic">Achievable capability</text><path d="M33,38.0 h-6 V171.5 h6" fill="none" stroke="var(--d-faint)" stroke-width="1.4"/><text x="21" y="104.8" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle" transform="rotate(-90 21 104.8)">Unused coding skill</text></svg></div>
-    <div class="bcol"><div class="blab">Visual coding loop</div><svg viewBox="0 0 280 284" class="mdraw native-svg" role="img" aria-label="Visual coding loop: perceiving the input video and verifying renders against the video are the two perception bottlenecks">
-  <defs>
-    <marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/>
-    </marker>
-    <marker id="pl-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,1 L10,5 L0,9 z" fill="var(--d-red)"/>
-    </marker>
-  </defs>
-  <rect x="74" y="6" width="132" height="34" rx="7" fill="var(--panel)" stroke="var(--d-faint)" stroke-width="1.3"/>
-  <text x="140" y="28" fill="var(--d-ink)" font-size="14" font-weight="700" text-anchor="middle">Input video</text>
-
-  <line x1="106" y1="40" x2="106" y2="82" stroke="var(--d-red)" stroke-width="1.9" marker-end="url(#pl-red)"/>
-  <text x="115" y="59" fill="var(--d-red)" font-size="13" font-weight="700">1. Perceive scene</text>
-  <text x="115" y="74" fill="var(--d-muted)" font-size="12">scale, counts, poses</text>
-
-  <path d="M74,23 H12 V216 H26" fill="none" stroke="var(--d-faint)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#pl-gray)"/>
-
-  <rect x="24" y="88" width="152" height="52" rx="9" fill="var(--d-tealf)"/>
-  <text x="100" y="111" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Write scene code</text>
-  <text x="100" y="128" fill="#e2f5f3" font-size="11.5" text-anchor="middle">3,000+ parts (strong)</text>
-
-  <line x1="178" y1="114" x2="196" y2="114" stroke="var(--d-muted)" stroke-width="1.7" marker-end="url(#pl-gray)"/>
-
-  <rect x="200" y="88" width="74" height="52" rx="9" fill="var(--d-stave)"/>
-  <text x="237" y="119" fill="var(--d-ink)" font-size="14" font-weight="700" text-anchor="middle">Render</text>
-
-  <path d="M237,140 V216 H228" fill="none" stroke="var(--d-muted)" stroke-width="1.7" marker-end="url(#pl-gray)"/>
-
-  <rect x="28" y="190" width="198" height="52" rx="9" fill="var(--d-redf)"/>
-  <text x="127" y="213" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">2. Verify by perception</text>
-  <text x="127" y="230" fill="#fde8e6" font-size="11.8" text-anchor="middle">compare render vs. video</text>
-
-  <line x1="100" y1="190" x2="100" y2="144" stroke="var(--d-red)" stroke-width="1.9" marker-end="url(#pl-red)"/>
-  <text x="109" y="171" fill="var(--d-muted)" font-size="12.2" font-style="italic">fix code &amp; repeat</text>
-
-  <circle cx="34" cy="268" r="4.8" fill="var(--d-tealf)"/>
-  <text x="45" y="272" fill="var(--d-muted)" font-size="12.2">Coding: strong</text>
-  <circle cx="146" cy="268" r="4.8" fill="var(--d-redf)"/>
-  <text x="157" y="272" fill="var(--d-muted)" font-size="12.2">Perception: gate</text>
-</svg></div>
-    <div class="bcol"><div class="blab">Robot training (Real2Sim2Real)</div><div class="pg2"><figure><img src="img/m8-975-0.jpg" alt="Real TV bench" loading="lazy"><figcaption>1. Real capture</figcaption></figure><figure><img src="img/m8-975-1.jpg" alt="Reconstructed TV bench" loading="lazy"><figcaption class="gate">2. Real2Sim</figcaption></figure><figure><img src="img/m8-975-2.jpg" alt="Training in simulation" loading="lazy"><figcaption>3. Parallel sim</figcaption></figure><figure><img src="img/m8-975-3.jpg" alt="Deployment on real robots" loading="lazy"><figcaption>4. Real deployment</figcaption></figure></div></div>
+    <div class="bcol btwo"><div><div class="blab">Visual coding loop</div><svg viewBox="0 0 286 60" class="mdraw native-svg" role="img" aria-label="Visual coding loop: generate code, render, perception, then update code"><defs><marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/></marker></defs><rect x="0" y="1" width="104" height="29" rx="6" fill="var(--d-tealf)"/><text x="52.0" y="19.4" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Generate code</text><rect x="124" y="1" width="64" height="29" rx="6" fill="var(--d-stave)"/><text x="156.0" y="19.4" fill="var(--d-ink)" font-size="11" font-weight="700" text-anchor="middle">Render</text><rect x="208" y="1" width="78" height="29" rx="6" fill="var(--d-redf)"/><text x="247.0" y="19.4" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Perception</text><g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M106,15.5 H122" marker-end="url(#pl-gray)"/><path d="M190,15.5 H206" marker-end="url(#pl-gray)"/><path d="M247,31 V42 H52 V32" marker-end="url(#pl-gray)"/></g><text x="149.5" y="55.5" fill="var(--d-muted)" font-size="11" font-style="italic" text-anchor="middle">update code</text></svg></div><div><div class="blab">Capability ceiling</div><svg viewBox="0 0 286 196" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability"><rect x="42.0" y="50.4" width="21" height="137.6" rx="4.5" fill="var(--d-stave)"/><rect x="67.5" y="35.5" width="21" height="152.5" rx="4.5" fill="var(--d-stave)"/><rect x="93.0" y="9.4" width="21" height="178.6" rx="4.5" fill="var(--d-tealf)"/><rect x="118.5" y="42.9" width="21" height="145.1" rx="4.5" fill="var(--d-stave)"/><rect x="144.0" y="28.0" width="21" height="160.0" rx="4.5" fill="var(--d-stave)"/><rect x="169.5" y="55.9" width="21" height="132.1" rx="4.5" fill="var(--d-stave)"/><rect x="195.0" y="39.2" width="21" height="148.8" rx="4.5" fill="var(--d-stave)"/><rect x="220.5" y="52.2" width="21" height="135.8" rx="4.5" fill="var(--d-stave)"/><rect x="246.0" y="111.7" width="21" height="76.3" rx="4.5" fill="var(--d-redf)"/><rect x="42" y="111.7" width="201.8" height="76.3" fill="var(--fwater)"/><line x1="42" x2="243.8" y1="147.6" y2="147.6" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="243.8" y1="169.7" y2="169.7" stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/><line x1="42" x2="272.0" y1="111.7" y2="111.7" stroke="var(--d-blue)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="277.0" cy="125.7" r="2.8" fill="var(--d-blue)"/><circle cx="281.0" cy="145.7" r="3.1" fill="var(--d-blue)"/><circle cx="278.0" cy="164.7" r="2.6" fill="var(--d-blue)"/><rect x="38" y="186" width="233.0" height="6" rx="3" fill="var(--d-ink)"/><text x="103.5" y="65.5" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 103.5 60.6)">Coding</text><text x="256.5" y="154.1" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 256.5 149.9)">Perception</text><text x="49" y="133.7" fill="var(--d-ink)" font-size="13.5" font-weight="600" font-style="italic">Achievable capability</text><path d="M33,11.4 h-6 V109.7 h6" fill="none" stroke="var(--d-faint)" stroke-width="1.4"/><text x="21" y="60.6" fill="var(--d-muted)" font-size="11.2" font-style="italic" text-anchor="middle" transform="rotate(-90 21 60.6)">Unused coding skill</text></svg></div></div>
+    <div class="bcol"><div class="blab">Robot training (Real2Sim2Real)</div><div class="pg2 simset"><figure><video src="media/sim-ok.mp4" poster="media/sim-ok.jpg" muted playsinline preload="metadata" aria-label="Simulated robot arm places a mug of coffee on a coaster"></video><figcaption>1. Exact simulation</figcaption></figure><figure><video src="media/sim-dist.mp4" poster="media/sim-dist.jpg" muted playsinline preload="metadata" aria-label="The wine glass stands 70 mm closer than planned; the gripper knocks it over and it shatters"></video><figcaption class="gate">2. Distance off 70 mm</figcaption></figure><figure><video src="media/sim-mass.mp4" poster="media/sim-mass.jpg" muted playsinline preload="metadata" aria-label="The mug weighs 507 g, not 300 g; it slips out of the gripper and breaks"></video><figcaption class="gate">3. Mass off 207 g</figcaption></figure><figure><video src="media/sim-size.mp4" poster="media/sim-size.jpg" muted playsinline preload="metadata" aria-label="The mug is 88 mm wide, not 66 mm; the gripper knocks it over and the coffee spills"></video><figcaption class="gate">4. Width off 22 mm</figcaption></figure></div></div>
     <div class="bcol"><div class="blab">Robot test time (catastrophic failures)</div><div class="pg2"><figure><img src="img/m8-125-0.jpg" alt="Robot reaching near a vase" loading="lazy"><figcaption>1. Workspace</figcaption></figure><figure><img src="img/m8-125-1.jpg" alt="Reconstruction of the drawer, vase and gripper" loading="lazy"><figcaption class="gate">2. Test-time sim</figcaption></figure><figure><img src="img/m8-125-2.jpg" alt="Robot holding the pan" loading="lazy"><figcaption>3. High-stakes act</figcaption></figure><figure><img src="img/m8-125-3.jpg" alt="Dropped pan" loading="lazy"><figcaption class="gate">4. Irreversible</figcaption></figure></div></div>
   </div>
 </div>
@@ -518,7 +478,6 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 </div>
 <div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
-  <p class="mp">One submitted scene answers all sixteen.</p>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
@@ -688,7 +647,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 </details>
 </details>
 </div>
-<div id="lb" hidden><img alt=""></div>
+<div id="lb" hidden><img alt=""><video muted loop playsinline controls hidden></video></div>
 <script>const ICON = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
@@ -891,9 +850,21 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
 }));
 
 // Click a photo to see it large.
-const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbVid = lb.querySelector("video");
 document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid img, .tools img, .m8 img, .pg2 img").forEach(i => i.addEventListener("click", () => { lbImg.src = i.src; lbImg.alt = i.alt; lb.hidden = false; }));
-lb.addEventListener("click", () => { lb.hidden = true; });
-document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+const lbClose = () => { lb.hidden = true; lbVid.pause(); lbVid.hidden = true; lbImg.hidden = false; };
+lb.addEventListener("click", e => { if (e.target !== lbVid) lbClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") lbClose(); });
+
+// Four simulated clips: loop in sync while on screen; click one to see it large.
+const simset = document.querySelector(".simset");
+if (simset) {
+  const lead = loopGroup(simset);
+  whileOnScreen(simset, () => lead.play().catch(() => {}), () => lead.pause());
+  simset.querySelectorAll("video").forEach(v => v.addEventListener("click", () => {
+    lbVid.src = v.currentSrc || v.src; lbVid.setAttribute("aria-label", v.getAttribute("aria-label"));
+    lbImg.hidden = true; lbVid.hidden = false; lb.hidden = false; lbVid.play().catch(() => {});
+  }));
+}
 </script>
 </body></html>

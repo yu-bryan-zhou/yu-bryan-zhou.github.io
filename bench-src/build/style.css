@@ -88,7 +88,7 @@ svg .axis{stroke:var(--axis);stroke-width:1}
 .egrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .egrid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;cursor:zoom-in}
 #lb{position:fixed;inset:0;background:var(--shade);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-#lb img{max-width:100%;max-height:100%;border-radius:4px}
+#lb img,#lb video{max-width:100%;max-height:100%;border-radius:4px}
 @media (max-width:1000px){.dgrid,.egrid{grid-template-columns:repeat(3,minmax(0,1fr))}.row.n4,.row.n5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.dgrid,.row.n3,.row.n4,.row.n5,.egrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .two{grid-template-columns:minmax(0,1fr);gap:20px}.qimgs{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -206,7 +206,7 @@ table.kv td{overflow-wrap:anywhere}
 /* motivation figures rebuilt from the deck: page text sizes, theme colours, no slide frames */
 figure.mf.mfig h4{margin-bottom:12px;white-space:normal;text-wrap:balance}
 .mdraw{display:block;width:100%;height:auto;overflow:hidden}
-.native-svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.native-svg text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .m7l,.m7r,.m14-frames{contain:paint}
 .m7{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 44px;align-items:center}
 .m7l .mdraw{max-width:460px}
@@ -335,20 +335,22 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 /* Non-slide editorial Motivation subsections */
 .pg2{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px;margin-bottom:10px}
 .pg2 figure{margin:0;min-width:0}
-.pg2 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in;background:var(--panel)}
+.pg2 img,.pg2 video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in;background:var(--panel)}
 .pg2 figcaption{font-size:12px;color:var(--d-muted);margin-top:3px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg2 figcaption.gate{color:var(--d-red);font-weight:700}
 .mbeat{padding:18px 0 22px;border-bottom:1px solid var(--line)}
 .mbeat:first-child{padding-top:4px}
 .mbeat:last-child{border-bottom:0;padding-bottom:4px}
-h3.mh{font-size:17.5px;font-weight:600;line-height:1.3;margin:0 0 6px;color:var(--text)}
+h3.mh{font-size:17.5px;font-weight:600;line-height:1.3;margin:0 0 20px;color:var(--text)}
 p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
-.b4grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:18px 20px;align-items:start;margin-top:14px}
+.b4grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1.16fr);gap:18px 28px;align-items:start;margin-top:0}
 .bcol{min-width:0}
+.btwo{display:grid;gap:12px}
 .blab{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
 .b4grid .pg2{margin-bottom:0}
+.simset .scrub{display:none}
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
-.mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 -10px}
+.mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 2px}
 .vtxt p.mp:last-child{margin-bottom:0}
 .vfig{min-width:0}
 .mbeat.mwide{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px 30px;align-items:start}
@@ -371,9 +373,9 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 .mlist button:hover b,.mlist button[aria-current] b{color:var(--d-teal)}
 .mlist button[aria-current] img{outline-color:var(--d-teal)}
 .mlist button:focus-visible img{outline-color:var(--text)}
-@media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mbeat.vsplit,.mbeat.mwide{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px){.b4grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.btwo{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}.mbeat.vsplit,.mbeat.mwide{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.mtasks{grid-template-columns:minmax(0,1fr)}.mtasks .mfig{max-width:420px;margin:0 auto}.mlist ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.b4grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.b4grid,.btwo{grid-template-columns:minmax(0,1fr)}}
 
 /* Verification chart: same split as the desk video, with its own drawing on phones */
 .vchart .vfig svg{display:block;width:100%;max-width:none;height:auto}
