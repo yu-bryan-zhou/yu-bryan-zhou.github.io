@@ -87,13 +87,14 @@ def _barrel_svg():
 
     cx_cod = x0 + 2 * (sw + gap) + sw / 2
     cx_per = x0 + 8 * (sw + gap) + sw / 2
+    cy_cod = (cod_top + lvl_y) / 2
     parts.append(
-        f'<text x="{cx_cod:.1f}" y="{cod_top + 42:.1f}" fill="#ffffff" font-size="14" font-weight="700" '
-        f'text-anchor="middle" transform="rotate(-90 {cx_cod:.1f} {cod_top + 42:.1f})">Coding</text>'
+        f'<text x="{cx_cod:.1f}" y="{cy_cod + 4.9:.1f}" fill="#ffffff" font-size="14" font-weight="700" '
+        f'text-anchor="middle" transform="rotate(-90 {cx_cod:.1f} {cy_cod:.1f})">Coding</text>'
     )
     cy_per = lvl_y + perc_h / 2
     parts.append(
-        f'<text x="{cx_per:.1f}" y="{cy_per + 4:.1f}" fill="#ffffff" font-size="13.5" font-weight="700" '
+        f'<text x="{cx_per:.1f}" y="{cy_per + 4.7:.1f}" fill="#ffffff" font-size="13.5" font-weight="700" '
         f'text-anchor="middle" transform="rotate(-90 {cx_per:.1f} {cy_per:.1f})">Perception</text>'
     )
     parts.append(
