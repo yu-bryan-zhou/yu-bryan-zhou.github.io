@@ -48,69 +48,33 @@ def pic(el, media, out_name):
 
 # ------------------------------------------------------------------ Beat 1: Perception bottleneck (Barrel + Loop + Robot Training + Test-Time)
 def _barrel_svg():
-    staves = [0.74, 0.82, 0.96, 0.78, 0.86, 0.71, 0.80, 0.73, 0.41]
-    base_y = 188
-    max_h = 186
-    x0, sw, gap = 42, 21, 4.5
-    total_w = len(staves) * (sw + gap) - gap
-    xe = x0 + total_w
-    perc_h = staves[-1] * max_h
-    lvl_y = base_y - perc_h
-    cod_top = base_y - staves[2] * max_h
-
-    parts = [
-        '<svg viewBox="0 0 286 196" class="mdraw native-svg" role="img" '
-        'aria-label="Barrel diagram: coding is the tallest stave, perception is the shortest stave capping agent capability">'
-    ]
-    for i, frac in enumerate(staves):
-        sh = frac * max_h
-        x = x0 + i * (sw + gap)
-        y = base_y - sh
-        fill = "var(--d-tealf)" if i == 2 else ("var(--d-redf)" if i == 8 else "var(--d-stave)")
-        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{sw}" height="{sh:.1f}" rx="4.5" fill="{fill}"/>')
-
-    water_w = total_w - sw - gap / 2
-    parts.append(f'<rect x="{x0}" y="{lvl_y:.1f}" width="{water_w:.1f}" height="{perc_h:.1f}" fill="var(--fwater)"/>')
-    for hy in (lvl_y + perc_h * 0.47, lvl_y + perc_h * 0.76):
-        parts.append(
-            f'<line x1="{x0}" x2="{x0 + water_w:.1f}" y1="{hy:.1f}" y2="{hy:.1f}" '
-            'stroke="var(--d-blue)" stroke-opacity="0.55" stroke-width="2.8"/>'
-        )
-    parts.append(
-        f'<line x1="{x0}" x2="{xe + 5:.1f}" y1="{lvl_y:.1f}" y2="{lvl_y:.1f}" '
-        'stroke="var(--d-blue)" stroke-width="2" stroke-dasharray="4 3"/>'
-    )
-    for dx, dy, r in ((xe + 10, lvl_y + 14, 2.8), (xe + 14, lvl_y + 34, 3.1), (xe + 11, lvl_y + 53, 2.6)):
-        parts.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="{r}" fill="var(--d-blue)"/>')
-
-    parts.append(f'<rect x="{x0 - 4}" y="{base_y - 2}" width="{total_w + 8:.1f}" height="6" rx="3" fill="var(--d-ink)"/>')
-
-    cx_cod = x0 + 2 * (sw + gap) + sw / 2
-    cx_per = x0 + 8 * (sw + gap) + sw / 2
-    cy_cod = (cod_top + lvl_y) / 2
-    parts.append(
-        f'<text x="{cx_cod:.1f}" y="{cy_cod + 4.9:.1f}" fill="#ffffff" font-size="14" font-weight="700" '
-        f'text-anchor="middle" transform="rotate(-90 {cx_cod:.1f} {cy_cod:.1f})">Coding</text>'
-    )
-    cy_per = lvl_y + perc_h / 2
-    parts.append(
-        f'<text x="{cx_per:.1f}" y="{cy_per + 4.2:.1f}" fill="#ffffff" font-size="12" font-weight="700" '
-        f'text-anchor="middle" transform="rotate(-90 {cx_per:.1f} {cy_per:.1f})">Perception</text>'
-    )
-    parts.append(
-        f'<text x="{x0 + 7}" y="{lvl_y + 22:.1f}" fill="var(--d-ink)" font-size="13.5" font-weight="600" '
-        'font-style="italic">Achievable capability</text>'
-    )
-
-    bx = x0 - 9
-    mid_unused = (cod_top + lvl_y) / 2
-    parts.append(
-        f'<path d="M{bx},{cod_top + 2:.1f} h-6 V{lvl_y - 2:.1f} h6" fill="none" stroke="var(--d-faint)" stroke-width="1.4"/>'
-        f'<text x="{bx - 12}" y="{mid_unused:.1f}" fill="var(--d-muted)" font-size="11.2" font-style="italic" '
-        f'text-anchor="middle" transform="rotate(-90 {bx - 12} {mid_unused:.1f})">Unused coding skill</text>'
-    )
-    parts.append("</svg>")
-    return "".join(parts)
+    """Barrel at 1:1 page pixels: the shortest stave (perception) sets the water level and the rest spills over it."""
+    staves, sw, gap, base, top = [.76, .84, 1., .80, .90, .73, .83, .75, .42], 39, 4, 326, 318
+    n, X = len(staves), lambda k: 2 + k * (sw + gap)
+    H = [round(v * top, 1) for v in staves]; lvl, xe = base - H[-1], X(n - 1) + sw
+    clip = "".join(f'<rect x="{X(k)}" y="{base - h:.1f}" width="{sw}" height="{h + 8:.1f}" rx="7"/>' for k, h in enumerate(H))
+    p = ['<svg viewBox="0 0 420 336" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave; perception is the shortest and caps the achievable capability">'
+         f'<defs><clipPath id="bs"><g>{clip}</g></clipPath><clipPath id="bb"><rect x="0" y="0" width="{xe}" height="{base}"/></clipPath>'
+         '<linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea6ee" stop-opacity=".62"/><stop offset="1" stop-color="#3f74bd" stop-opacity=".42"/></linearGradient>'
+         '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+         '<linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb1f2" stop-opacity=".95"/><stop offset="1" stop-color="#7fb1f2" stop-opacity=".15"/></linearGradient></defs>'
+         '<g clip-path="url(#bb)">']
+    p[0] = p[0].replace("<clipPath id=\"bs\"><g>", '<clipPath id="bs">').replace("</g></clipPath><clipPath id=\"bb\">", '</clipPath><clipPath id="bb">')
+    for k, h in enumerate(H):
+        fill = "var(--d-tealf)" if k == 2 else "var(--d-redf)" if k == n - 1 else "var(--d-stave)"
+        for q in (fill, "url(#bg)"): p.append(f'<rect x="{X(k)}" y="{base - h:.1f}" width="{sw}" height="{h + 8:.1f}" rx="7" fill="{q}"/>')
+    xw = X(n - 1) - gap / 2
+    p.append(f'<g clip-path="url(#bs)"><rect x="0" y="{lvl:.1f}" width="{xw}" height="{H[-1]:.1f}" fill="url(#bw)"/>'
+             + "".join(f'<rect x="0" y="{base - y}" width="{xe}" height="5" fill="#0e0f11" fill-opacity=".34"/>' for y in (22, 92)) + '</g></g>')
+    # water surface, then the spill over the short stave
+    p.append(f'<path d="M2,{lvl:.1f} H{xe - 6} C{xe + 9},{lvl:.1f} {xe + 15},{lvl + 14:.1f} {xe + 16},{lvl + 40:.1f}" fill="none" stroke="#7fb1f2" stroke-width="2.5" stroke-linecap="round"/>'
+             f'<path d="M{xe + 14.75},{lvl + 38:.1f} h2.5 V{base - 34} h-2.5 z" fill="url(#bf)"/>'
+             + "".join(f'<circle cx="{xe + x}" cy="{base - y}" r="{r}" fill="#7fb1f2" fill-opacity="{o}"/>' for x, y, r, o in ((16, 22, 2.6, .8), (12, 8, 1.9, .6), (21, 11, 2.1, .6))))
+    p.append(f'<rect x="0" y="{base}" width="{xe + 2}" height="5" rx="2.5" fill="var(--d-ink)"/>')
+    rot = lambda k, y, t, z: f'<text transform="translate({X(k) + sw / 2 + z * .35:.1f} {y:.1f}) rotate(-90)" fill="#fff" font-size="{z}" font-weight="700" text-anchor="middle">{t}</text>'
+    p.append(rot(2, (base - H[2] + lvl) / 2, "Coding", 19)); p.append(rot(n - 1, base - H[-1] / 2 - 1, "Perception", 18))
+    p.append(f'<text x="{(2 + xw) / 2:.1f}" y="{lvl + 31:.1f}" fill="#fff" font-size="18" font-weight="600" text-anchor="middle">Achievable capability</text></svg>')
+    return "".join(p)
 
 
 def _loop_svg():
@@ -153,7 +117,7 @@ SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), m
 
 def _verify_svg(phone=False):
     """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
-    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (34, 394, 630, 364, 682, 420, 13)
+    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (22, 401, 658, 389, 682, 426.25, 13)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
@@ -221,20 +185,20 @@ def beat_holistic():
 
 # ------------------------------------------------------------------ Beat 4: all perception tasks in one (Bryan, 2026-12-21)
 def beat_tasks():
-    # Sixteen perception tasks (12 of deck slide 14 plus surface normals, amodal completion, optical flow, novel views) with a
-    # benchmark that tests each one alone. The clip (bench-src/build/tasks16) shows the input for 2 s, then each task for 2 s;
+    # Sixteen perception tasks (12 of deck slide 14 plus surface normals, amodal completion, optical flow, novel views). The
+    # clip (bench-src/build/tasks16) shows the input for 2 s, then each task for 2 s;
     # script.js keeps the tiles and the clip in step.
     rows = [
-        ("Camera and geometry", [("Camera intrinsics", "rarely benchmarked"), ("Camera pose", "KITTI odometry"), ("Depth", "NYUv2, KITTI"), ("Surface normals", "NYUv2")]),
-        ("Objects", [("Object detection", "COCO"), ("Segmentation", "ADE20K"), ("Amodal completion", "KINS"), ("Counting", "TallyQA")]),
-        ("Physical properties", [("Metric size", "Omni3D"), ("6-DoF object pose", "BOP"), ("Materials", "MINC"), ("Contact, support", "NYUv2 support")]),
-        ("Motion and views", [("Optical flow", "Sintel, KITTI"), ("Object tracking", "MOT17, TAO"), ("State over time", "Ego4D"), ("Novel views", "RealEstate10K")]),
+        ("Camera and geometry", ["Camera intrinsics", "Camera pose", "Depth", "Surface normals"]),
+        ("Objects", ["Object detection", "Segmentation", "Amodal completion", "Counting"]),
+        ("Physical properties", ["Metric size", "6-DoF object pose", "Materials", "Contact, support"]),
+        ("Motion and views", ["Optical flow", "Object tracking", "State over time", "Novel views"]),
     ]
     out, i = "", 0
     for head, ts in rows:
         out += f"<h4>{head}</h4><ol>"
-        for k, b in ts:
-            out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b><span>{b}</span></button></li>'; i += 1
+        for k in ts:
+            out += f'<li><button type="button" data-t="{2 + i * 2}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="432" height="324" loading="lazy"><b>{k}</b></button></li>'; i += 1
         out += "</ol>"
     return f"""<div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
