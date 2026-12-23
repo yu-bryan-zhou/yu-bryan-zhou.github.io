@@ -172,7 +172,7 @@ def _verify_svg(phone=False):
         x, y1, y2 = P[p][0], P[p][1] + R + 3, P[q][1] - R * gap - 4
         return f'<line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" marker-end="url(#v{m}-{i})"/>'
     mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
-    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (94, 262) if phone else (122, 176)
+    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (92, 262) if phone else (140, 176)
     rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
     ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.5 if not phone else .53)
     body = [
@@ -187,7 +187,7 @@ def _verify_svg(phone=False):
         dot("diet"), dot("essay"), dot("sudoku"), ring("text"), ring("code"), ring("math"), check("recon", mut, 1.4), check("tests"), check("lean"), dot("percep", ink, 1.15),
         f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
-        f'<rect x="{rx - pw / 2:.1f}" y="{py - 21}" width="{pw}" height="{42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - 4, ["Privileged", "physical access"], grn, "middle", 600, .86 if phone else .94)]
+        f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "real world", "access"] if phone else ["Privileged", "real world access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
         body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Software &amp;", "systems"], a="end"),
                  at("text", -9, -43, ["Construct", "scene from", "text"], a="end"), at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92), at("recon", -14, 21, ["Existing", "reconstruction"], a="middle", w=700, k=.92),
