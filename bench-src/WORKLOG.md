@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Asymmetry chart: "Container tests" is now "Test cases" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: "Privileged physical access" is now "Privileged real world access" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | First Motivation subtitle is now "Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics" (Bryan) | motfigs.py | done |
 | 2026-12-23 | h100-claude | First Motivation section: two panels; Robot test time pictures removed (saved on the H100 in bench-site/dropped-panels, and in commit 3bee907); clips panel retitled "Robot failures from small scene errors (training and test time)" (Bryan) | motfigs.py, style.css | done |
