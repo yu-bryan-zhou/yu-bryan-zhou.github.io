@@ -55,4 +55,11 @@ for f in range(F0, F1 + 1):
     c = ck["volume"]; p = pj["width"]                   # one label for the volume, right above the box-width label
     mark = "\u2713" if c["status"] == "ok" else f"{c['dev'] * 100:+.0f}% \u2717".replace("-", "\u2212")
     chip(d, (p["a"][0] + p["b"][0]) / 2, (p["a"][1] + p["b"][1]) / 2 - 82, [("box volume  ", f_n, GREY), (f"{c['value'] / 1e6:.2f} L  ", f_v, WHITE), (mark, f_v, vc)], vc, W)
+    ns = sum(abs(q["dev"]) <= .10 for q in fr["checks"]); nt = len(fr["checks"])      # status: one segment per measurement within 10%
+    sc = G if ns == nt else R; r = [(f"{ns} of {nt}", F(1, 27), sc), ("  satisfied", F(0, 25), WHITE)]
+    x, y, h, sw, g = 24, 48, 60, 17, 5; mw = nt * (sw + g) - g; w = 20 + mw + 18 + tw(d, [("9 of 9", F(1, 27), 0), ("  satisfied", F(0, 25), 0)]) / K + 20
+    d.rounded_rectangle((x * K, y * K, (x + w) * K, (y + h) * K), 12 * K, fill=(17, 20, 25, 242), outline=(*sc, 255), width=int(2.5 * K))
+    for i in range(nt):
+        u = x + 20 + i * (sw + g); d.rounded_rectangle((u * K, (y + 17) * K, (u + sw) * K, (y + h - 17) * K), 4 * K, fill=(*(G if i < ns else R), 255 if i < ns else 235))
+    runs(d, (x + 20 + mw + 18) * K, (y + h / 2) * K, r)
     v.alpha_composite(o); im.alpha_composite(v.resize((W, H), Image.LANCZOS)); im.convert("RGB").crop((0, 26, W, 788)).save(os.path.join(OD, f"o{f:04d}.png"))
