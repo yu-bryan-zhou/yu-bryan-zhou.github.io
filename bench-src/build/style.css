@@ -378,7 +378,6 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 
 /* Verification chart: same split as the desk video, with its own drawing on phones */
 .vchart .vfig svg{display:block;width:100%;max-width:none;height:auto}
-.vchart .vfig svg.vwide{max-width:870px;margin-inline:auto}
 .vchart .vfig svg.vphone{display:none}
 @media (max-width:600px){.vchart .vfig svg.vwide{display:none}.vchart .vfig svg.vphone{display:block}}
 
@@ -429,20 +428,37 @@ details.sub.gtm{margin-top:30px}
 
 /* Sixteen skills: compact, the whole section fits one laptop screen; group names sit beside their rows on wide pages */
 .mlist img{aspect-ratio:16/10}
-@media (min-width:961px){
-.mtasks{grid-template-columns:264px minmax(0,1fr);gap:20px 24px;max-width:870px;margin-inline:auto}
-.mlist ol{margin:0;gap:12px}
-.mlist button b{margin-top:5px}
-}
 @media (max-width:760px){.mtasks .mfig{max-width:270px}}
 @media (min-width:761px) and (max-width:960px){.mtasks{grid-template-columns:220px minmax(0,1fr);gap:20px 22px}.mlist button b{font-size:12px}}
 
 h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
-.msolo{max-width:870px;margin-inline:auto}
-/* The four Motivation figures share one width (Bryan, 2026-12-23). */
-.b4grid{max-width:870px;margin-inline:auto}
-/* ... and one height, about 460 px, on wide screens; clips are cropped a little to fit. */
 .msolo video{aspect-ratio:1740/1024;object-fit:cover}
-@media (min-width:961px){.b4grid{grid-template-columns:330px minmax(0,1fr);gap:18px 28px}.btwo{gap:15px}.simset video{aspect-ratio:252/207;object-position:100% 60%}
-.mtasks{grid-template-columns:259px minmax(0,1fr)}.mtasks .mlist img{aspect-ratio:138/84.5}}
 @media (max-width:960px){.btwo>div:last-child svg{max-width:300px;margin-inline:auto}}
+
+/* Motivation layout (Bryan, 2026-12-23): titles, dividers and figures share one 920 px column; robot clips show their full 4:3 frame,
+   named by labels on the clips on wide screens and by captions under them on phones; the playback bar sits on the bottom edge of the video. */
+#motivation .simset{gap:10px}
+#motivation .simset video{aspect-ratio:4/3;object-position:50% 50%}
+#motivation .mfig{position:relative}
+#motivation .mfig .scrub{position:absolute;left:0;right:0;bottom:0;height:14px;margin:0;z-index:1}
+#motivation .mfig .scrub::before,#motivation .mfig .scrub i{top:auto;bottom:0;height:3px;border-radius:0}
+#motivation .mfig .scrub::before{background:rgba(255,255,255,.22);border-radius:0 0 6px 6px}
+#motivation .mfig .scrub i{background:#fff;border-radius:0 0 0 6px}
+#motivation .mfig .scrub b{top:auto;bottom:-3px}
+#motivation .mfig .vt{bottom:14px;right:10px}
+@media (min-width:961px){
+#motivation .mbeat{max-width:920px;margin-inline:auto;padding:30px 0 40px}
+#motivation .mbeat:first-of-type{padding-top:14px}
+#motivation h3.mh{margin:0 0 18px;font-size:18px}
+#motivation .b4grid{grid-template-columns:304px minmax(0,1fr);gap:0 30px;align-items:stretch}
+#motivation .btwo{display:flex;flex-direction:column;justify-content:space-between;gap:0;height:100%}
+#motivation .btwo svg{display:block;width:100%;height:auto;max-width:none}
+#motivation .simset figure{position:relative}
+#motivation .simset figcaption{position:absolute;left:8px;top:8px;margin:0;padding:3px 8px 3px 7px;border-radius:5px;background:rgba(16,18,22,.82);border:1px solid rgba(76,196,106,.9);color:#fff;font-size:12.5px;font-weight:600;line-height:1.3;letter-spacing:0;pointer-events:none}
+#motivation .simset figcaption.gate{border-color:rgba(255,107,98,.95);color:#fff}
+#motivation .simset .vt{left:auto;top:auto;right:8px;bottom:8px}
+#motivation .mtasks{grid-template-columns:290px minmax(0,1fr);gap:0 28px;align-items:stretch}
+#motivation .mlist ol{margin:0;gap:0 12px;height:100%;align-content:space-between}
+#motivation .mtasks .mlist img{aspect-ratio:142/96}
+#motivation .mlist button b{margin-top:6px;font-size:13px}
+}
