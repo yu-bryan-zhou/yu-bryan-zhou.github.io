@@ -1,4 +1,4 @@
-"""v5 overlay (cropped to 1440 x 762, status and volume together at top left): exact gap lines (dashed where an object hides them), labels beside each neighbour, litre cubes for volume.
+"""v5 overlay (cropped to 1440 x 762, volume as one label above the box width): exact gap lines (dashed where an object hides them), labels beside each neighbour.
 Run: python3 -I overlay4.py plan4.json proj.json frames_dir out_dir first last"""
 import json, math, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -52,20 +52,7 @@ for f in range(F0, F1 + 1):
         if k == "width":
             chip(d, (pj[k]["a"][0] + pj[k]["b"][0]) / 2, (pj[k]["a"][1] + pj[k]["b"][1]) / 2 - 38, text(c), col, W); continue
         cx, cy = OFF[k]; b = pj[k]["b"]; d.line((cx * K, cy * K, b[0] * K, b[1] * K), fill=(*col, 210), width=2 * K); chip(d, cx, cy, text(c), col, W)
-    n = fr["nbad"]; sc = R if n else G                 # header
-    sub = f"{n} of {fr['nother']} other checks fail" if n else f"All {fr['nother']}{'' if fr['phase'] == 'hold' else ' other'} checks pass"
-    w = d.textlength(sub, font=f_s) + 58 * K
-    d.rounded_rectangle((20 * K, 44 * K, 20 * K + w, 84 * K), 10 * K, fill=CHIP)
-    d.ellipse((34 * K, 58 * K, 46 * K, 70 * K), fill=(*sc, 255)); d.text((56 * K, 64 * K), sub, font=f_s, fill=(*sc, 255), anchor="lm")
-    c = ck["volume"]; lit = c["value"] / 1e6; tr = c["truth"] / 1e6; a = 40 * K; st = 56 * K; x0, y1 = 40 * K, 206 * K      # volume panel
-    d.rounded_rectangle((20 * K, 94 * K, 504 * K, 220 * K), 11 * K, fill=CHIP, outline=(*vc, 255), width=2 * K)
+    c = ck["volume"]; p = pj["width"]                   # one label for the volume, right above the box-width label
     mark = "\u2713" if c["status"] == "ok" else f"{c['dev'] * 100:+.0f}% \u2717".replace("-", "\u2212")
-    runs(d, 38 * K, 119 * K, [("box volume  ", f_n, GREY), (f"{lit:.2f} L  ", f_v, WHITE), (mark, f_v, vc)])
-    d.text((488 * K, 119 * K), "1 cube = 1 litre", font=f_l, fill=(170, 178, 188, 255), anchor="rm")
-    for i in range(8):
-        x = x0 + i * st; d.rectangle((x, y1 - a, x + a, y1), outline=(92, 99, 110, 255), width=K)
-    for i in range(8):
-        q = min(max(lit - i, 0), 1)
-        if q > 0.01: cube(d, x0 + i * st, y1, a, q, vc, (17, 20, 25, 255))
-    x = x0 + int(tr) * st + (tr % 1) * a; d.line((x, y1 - a - 18 * K, x, y1 + 6 * K), fill=WHITE, width=3 * K)
+    chip(d, (p["a"][0] + p["b"][0]) / 2, (p["a"][1] + p["b"][1]) / 2 - 82, [("box volume  ", f_n, GREY), (f"{c['value'] / 1e6:.2f} L  ", f_v, WHITE), (mark, f_v, vc)], vc, W)
     v.alpha_composite(o); im.alpha_composite(v.resize((W, H), Image.LANCZOS)); im.convert("RGB").crop((0, 26, W, 788)).save(os.path.join(OD, f"o{f:04d}.png"))
