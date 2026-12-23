@@ -148,7 +148,7 @@ def beat_bottleneck():
 # harder to verify than to generate. Only "Construct scene from
 # text" is not on the slide; it is placed on the diagonal. Factual essay is moved left and down from (720.3, 429.3) (Bryan, 2026-12-22).
 SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), math=(772.9, 410.0), tests=(655.2, 656.4), lean=(774.2, 649.6),
-               sudoku=(742.9, 673.3), percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(917.6, 341.7))
+               percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(917.6, 341.7))
 
 
 def _verify_svg(phone=False):
@@ -184,23 +184,23 @@ def _verify_svg(phone=False):
         rot(Y0, "Easy to verify", "start"), rot(ey - 6, "Hard to verify", "end"),
         t(X0, Y0 + 20, ["Easy to generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to generate"], mut, "end", 600),
         drop("text", "recon", gap=1.4), drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
-        dot("diet"), dot("essay"), dot("sudoku"), ring("text"), ring("code"), ring("math"), check("recon", mut, 1.4), check("tests"), check("lean"), dot("percep", ink, 1.15),
+        dot("diet"), dot("essay"), ring("text"), ring("code"), ring("math"), check("recon", mut, 1.4), check("tests"), check("lean"), dot("percep", ink, 1.15),
         f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "real world", "access"] if phone else ["Privileged", "real world access"], grn, "middle", 600, .86 if phone else .94)]
     if phone:
         body += [at("diet", 9, 4, ["Best diet"], mut), at("essay", -9, 5, ["Factual essay"], mut, "end"), at("math", -10, 4, ["Research mathematics"], a="end"), at("code", -10, -4, ["Agentic", "programming"], a="end"),
                  at("text", -9, -43, ["Construct", "scene from", "text"], a="end"), at("percep", 11, -36, ["Existing", "perception"], a="end", w=700, k=.92), at("recon", -14, 21, ["Existing", "reconstruction"], a="middle", w=700, k=.92),
-                 at("tests", 11, 4, ["Test cases"]), at("sudoku", 8, 9, ["Sudoku"], mut), at("lean", 11, 4, ["Lean"]),
+                 at("tests", 11, 4, ["Test cases"]), at("lean", -9, -26, ["Lean", "verification"], a="end"),
                  at("real", -14, -17, ["Real-scene reconstruction", "from video"], a="end", w=700), at("site", -6, 26, ["On-site", "physical", "measurements"], grn, "middle", 700, .94)]
     else:
-        body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"), at("sudoku", 10, 5, ["Sudoku"], mut),
+        body += [at("diet", 11, 4, ["Best diet"], mut), at("essay", -11, 4, ["Factual essay"], mut, "end"),
                  at("math", -13, 4, ["Research mathematics"], a="end"), at("code", -13, 4, ["Agentic programming"], a="end"), at("text", -11, -28, ["Construct scene", "from text"], a="end"),
                  t(X0 + 9, P["percep"][1] - 31, ["Existing perception"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 15.5, ["VQA, grounding"], mut, k=.95),
-                 at("recon", 17, 22, ["Existing", "reconstruction"], a="end", w=700, k=.95), at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", 14, 4, ["Lean"], w=600),
+                 at("recon", 17, 22, ["Existing", "reconstruction"], a="end", w=700, k=.95), at("tests", 14, 1, ["Test cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", 14, -5, ["Lean", "verification"], w=600),
                  at("real", -19, -18, ["Real-scene reconstruction", "from video"], a="end", w=700, k=1.12), at("site", 0, 32, ["On-site physical", "measurements"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 0 {vw} {vh}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
-            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean and on-site '
+            'Existing perception benchmarks and real-scene reconstruction from video sit on the diagonal; agentic programming and research mathematics sit above it. Test cases, Lean verification and on-site '
             'physical measurements drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
 
 
