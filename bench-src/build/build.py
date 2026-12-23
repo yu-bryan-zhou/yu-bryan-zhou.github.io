@@ -610,7 +610,7 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="results" open><summary>Early Results</summary>
 {study_table}
-<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps; exact for counts). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
+<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
 <details class="sub" open><summary>Reconstructions</summary>
 <div id="hero">{hero}</div>
 </details>

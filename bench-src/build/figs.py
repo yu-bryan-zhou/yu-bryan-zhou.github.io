@@ -32,7 +32,7 @@ def levels():
 </svg>"""
     defs = (
         '<div class="lv-defs">'
-        "<div><b>Measurement</b> — within ±10% of physical truth (minimum floor on tiny gaps; exact for counts).</div>"
+        "<div><b>Measurement</b> — within ±10% of physical truth (minimum floor on tiny gaps).</div>"
         "<div><b>Object</b> — passes only when every measurement on that object passes.</div>"
         "<div><b>Scene</b> — passes only when every measurement across the scene passes.</div>"
         "</div>"
