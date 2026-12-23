@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-23 | h100-claude | Scoring levels: "only" removed from the Object and Scene lines (Bryan) | figs.py | done |
 | 2026-12-23 | h100-claude | Scoring levels: Measurement line is now "within ±10% of physical truth / minimum floor on small gaps" (Bryan) | figs.py | done |
 | 2026-12-23 | h100-claude | "exact for counts" removed from the page text (Eval Method, protocol table, results caption); the scoring rule itself is unchanged (Bryan) | figs.py, gt.py, build.py | done |
 | 2026-12-23 | h100-claude | Asymmetry chart: "Agentic Programming" is now "Agentic Coding", "Existing Perception" is now "Existing Perception Tasks" (Bryan) | motfigs.py | done |

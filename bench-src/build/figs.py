@@ -33,8 +33,8 @@ def levels():
     defs = (
         '<div class="lv-defs">'
         "<div><b>Measurement</b> — within ±10% of physical truth / minimum floor on small gaps.</div>"
-        "<div><b>Object</b> — passes only when every measurement on that object passes.</div>"
-        "<div><b>Scene</b> — passes only when every measurement across the scene passes.</div>"
+        "<div><b>Object</b> — passes when every measurement on that object passes.</div>"
+        "<div><b>Scene</b> — passes when every measurement across the scene passes.</div>"
         "</div>"
     )
     return f'<div class="lv-wrap">{diagram}{defs}</div>'
