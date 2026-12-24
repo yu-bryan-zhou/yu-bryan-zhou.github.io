@@ -477,9 +477,9 @@ CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ("bbq", "garage", "co
 def hero_set(i, key, models, land):
     cols = [("input", "Input video", None)] + [(m, MODELS[m][0], None) if isinstance(m, str) else (m[0], MODELS[m[0]][0], m[1]) for m in models]
     cols = [(k, f"{c} ({CAPTION_NOTE[key, k]})" if (key, k) in CAPTION_NOTE else c, ph) for k, c, ph in cols]
-    pre = "auto" if i == 0 else "none"
+    pre = "none"   # script.js loads a scene when it is near the screen
     figs_ = "".join(
-        (f'<figure><video src="media/{key}-{k}.mp4" poster="media/{key}-{k}.jpg" muted playsinline preload="{pre}"></video>' if ph is None else
+        (f'<figure><video src="media/{key}-{k}.mp4" data-poster="media/{key}-{k}.jpg" muted playsinline preload="{pre}"></video>' if ph is None else
          f'<figure><div class="hph" style="background-image:url(media/{key}-input.jpg)" role="img" aria-label="{esc(c)}: {esc(ph)}"><span>{esc(ph)}</span></div>')
         + f'<figcaption>{esc(c)}</figcaption></figure>' for k, c, ph in cols)
     cls = ("herov land n4" if len(cols) == 4 else "herov land") if land else ("herov n5" if len(cols) == 5 else "herov")   # five portrait tiles: one row of five
@@ -492,7 +492,7 @@ SCENE_ROWS = [("p5", ("r6989", "r6995", "lab1172", "r6990", "r6996")), ("p5", ("
 SCENES_OFF = ["s06", "train"]      # only under Results: Studio apartment (Bryan, 2026-12-22); Train table (would leave a row of one)
 _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
 assert sorted(_sc) == sorted([k for _, r_ in SCENE_ROWS for k in r_] + SCENES_OFF) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
-grid = "".join(f'<div class="srow {c}">' + "".join(f'''<figure class="dv"><video src="media/{k}-input.mp4" poster="media/{k}-input.jpg" muted loop playsinline preload="metadata"></video>
+grid = "".join(f'<div class="srow {c}">' + "".join(f'''<figure class="dv"><video src="media/{k}-input.mp4" data-poster="media/{k}-input.jpg" muted loop playsinline preload="none"></video>
 <figcaption>{esc(_sc[k][0])}</figcaption></figure>''' for k in r_) + "</div>" for c, r_ in SCENE_ROWS)
 hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))
 hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, m, land) for i, (k, _, m, land) in enumerate(HERO_SETS))
@@ -519,7 +519,7 @@ TREE_NARROW = esc("""output/
 ├ src/  all code
 └ NOTES.md""")
 pipeline = f"""<div class="pipe">
-<figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="metadata"></video><figcaption>one phone video</figcaption></figure>
+<figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="none"></video><figcaption>one phone video</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code tree wide">{TREE_WIDE}</pre><pre class="code tree narrow">{TREE_NARROW}</pre><figcaption><ul class="spec">
 <li><b>Task:</b> Harbor, Terminal-Bench format</li>
@@ -533,7 +533,7 @@ pipeline = f"""<div class="pipe">
   -m &lt;model&gt;</pre></li>
 <li><a href="#protocol">Full protocol</a></li></ul></figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="metadata"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
+<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
 </div>"""

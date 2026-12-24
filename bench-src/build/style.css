@@ -291,8 +291,11 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 .scrub{position:relative;height:16px;margin-top:2px;cursor:pointer;touch-action:none;--p:0;-webkit-user-select:none;user-select:none}
 .scrub::before,.scrub i{content:"";position:absolute;left:0;top:6px;height:4px;border-radius:2px}
 .scrub::before{right:0;background:var(--line)}
-.scrub i{width:calc(var(--p) * 100%);background:var(--text)}
-.scrub b{position:absolute;top:3px;left:calc(var(--p) * 100% - 5px);width:10px;height:10px;border-radius:50%;background:var(--text);opacity:0;transition:opacity .15s}
+/* the bar moves by transforms only: no new layout for every step */
+.scrub{container-type:inline-size}
+.scrub i{width:100%;background:var(--text);transform:scaleX(var(--p));transform-origin:0 50%}
+.scrub b{position:absolute;top:3px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--text);opacity:0;transition:opacity .15s;transform:translateX(calc(var(--p) * 100cqw))}
+@supports not (width:1cqw){.scrub b{left:calc(var(--p) * 100% - 5px);transform:none}}
 .scrub:hover b,.scrub.on b,.scrub:focus-visible b{opacity:1}
 .scrub:focus{outline:none}.scrub:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
 @media (hover:none){.scrub b{opacity:1}}
@@ -315,7 +318,7 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 @media (max-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 .vw{position:relative}
 .vw video.tap,video.tap{cursor:pointer}
-.vt{position:absolute;left:8px;top:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,24,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s}
+.vt{position:absolute;left:8px;top:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,24,.66);color:#fff;cursor:pointer;transition:opacity .15s,background .15s}
 .vt svg{width:14px;height:14px;fill:currentColor}
 .vt:hover{background:rgba(18,20,24,.8)}
 .vt:focus{outline:none}.vt:focus-visible{outline:2px solid #fff;outline-offset:2px}

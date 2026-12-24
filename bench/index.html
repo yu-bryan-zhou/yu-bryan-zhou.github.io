@@ -294,8 +294,11 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 .scrub{position:relative;height:16px;margin-top:2px;cursor:pointer;touch-action:none;--p:0;-webkit-user-select:none;user-select:none}
 .scrub::before,.scrub i{content:"";position:absolute;left:0;top:6px;height:4px;border-radius:2px}
 .scrub::before{right:0;background:var(--line)}
-.scrub i{width:calc(var(--p) * 100%);background:var(--text)}
-.scrub b{position:absolute;top:3px;left:calc(var(--p) * 100% - 5px);width:10px;height:10px;border-radius:50%;background:var(--text);opacity:0;transition:opacity .15s}
+/* the bar moves by transforms only: no new layout for every step */
+.scrub{container-type:inline-size}
+.scrub i{width:100%;background:var(--text);transform:scaleX(var(--p));transform-origin:0 50%}
+.scrub b{position:absolute;top:3px;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--text);opacity:0;transition:opacity .15s;transform:translateX(calc(var(--p) * 100cqw))}
+@supports not (width:1cqw){.scrub b{left:calc(var(--p) * 100% - 5px);transform:none}}
 .scrub:hover b,.scrub.on b,.scrub:focus-visible b{opacity:1}
 .scrub:focus{outline:none}.scrub:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
 @media (hover:none){.scrub b{opacity:1}}
@@ -318,7 +321,7 @@ h4.rh{font-size:16px;font-weight:600;margin:30px 0 10px}
 @media (max-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 .vw{position:relative}
 .vw video.tap,video.tap{cursor:pointer}
-.vt{position:absolute;left:8px;top:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,24,.55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .15s,background .15s}
+.vt{position:absolute;left:8px;top:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,20,24,.66);color:#fff;cursor:pointer;transition:opacity .15s,background .15s}
 .vt svg{width:14px;height:14px;fill:currentColor}
 .vt:hover{background:rgba(18,20,24,.8)}
 .vt:focus{outline:none}.vt:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -477,7 +480,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
   <h3 class="mh">Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</h3>
   <div class="b4grid">
     <div class="bcol btwo"><div><svg viewBox="0 0 286 63" class="mdraw native-svg" role="img" aria-label="Visual coding loop: code, render, perceive, then update"><defs><marker id="pl-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="var(--d-muted)"/></marker></defs><rect x="0" y="1" width="70" height="31" rx="6" fill="var(--d-tealf)"/><text x="35.0" y="21.2" fill="#ffffff" font-size="13.4" font-weight="700" text-anchor="middle">Code</text><rect x="92" y="1" width="81" height="31" rx="6" fill="var(--d-stave)"/><text x="132.5" y="21.2" fill="var(--d-ink)" font-size="13.4" font-weight="700" text-anchor="middle">Render</text><rect x="195" y="1" width="91" height="31" rx="6" fill="var(--d-redf)"/><text x="240.5" y="21.2" fill="#ffffff" font-size="13.4" font-weight="700" text-anchor="middle">Perceive</text><g fill="none" stroke="var(--d-muted)" stroke-width="1.5"><path d="M72.5,16.5 H90" marker-end="url(#pl-gray)"/><path d="M175.5,16.5 H193" marker-end="url(#pl-gray)"/><path d="M240.5,33 V44 H35 V34" marker-end="url(#pl-gray)"/></g><text x="137.75" y="58.5" fill="var(--d-muted)" font-size="13" font-style="italic" text-anchor="middle">update</text></svg></div><div><svg viewBox="0 0 330 376" class="mdraw native-svg" role="img" aria-label="Barrel diagram: coding is the tallest stave; perception is the shortest and caps the achievable capability"><defs><clipPath id="bs"><rect x="2" y="94.2" width="31" height="280.8" rx="7"/><rect x="36" y="65.4" width="31" height="309.6" rx="7"/><rect x="70" y="8.0" width="31" height="367.0" rx="7"/><rect x="104" y="79.8" width="31" height="295.2" rx="7"/><rect x="138" y="43.9" width="31" height="331.1" rx="7"/><rect x="172" y="104.9" width="31" height="270.1" rx="7"/><rect x="206" y="69.0" width="31" height="306.0" rx="7"/><rect x="240" y="97.8" width="31" height="277.2" rx="7"/><rect x="274" y="216.2" width="31" height="158.8" rx="7"/></clipPath><clipPath id="bb"><rect x="0" y="0" width="305" height="367"/></clipPath><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ea6ee" stop-opacity=".62"/><stop offset="1" stop-color="#3f74bd" stop-opacity=".42"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb1f2" stop-opacity=".95"/><stop offset="1" stop-color="#7fb1f2" stop-opacity=".15"/></linearGradient></defs><g clip-path="url(#bb)"><rect x="2" y="94.2" width="31" height="280.8" rx="7" fill="var(--d-stave)"/><rect x="2" y="94.2" width="31" height="280.8" rx="7" fill="url(#bg)"/><rect x="36" y="65.4" width="31" height="309.6" rx="7" fill="var(--d-stave)"/><rect x="36" y="65.4" width="31" height="309.6" rx="7" fill="url(#bg)"/><rect x="70" y="8.0" width="31" height="367.0" rx="7" fill="var(--d-tealf)"/><rect x="70" y="8.0" width="31" height="367.0" rx="7" fill="url(#bg)"/><rect x="104" y="79.8" width="31" height="295.2" rx="7" fill="var(--d-stave)"/><rect x="104" y="79.8" width="31" height="295.2" rx="7" fill="url(#bg)"/><rect x="138" y="43.9" width="31" height="331.1" rx="7" fill="var(--d-stave)"/><rect x="138" y="43.9" width="31" height="331.1" rx="7" fill="url(#bg)"/><rect x="172" y="104.9" width="31" height="270.1" rx="7" fill="var(--d-stave)"/><rect x="172" y="104.9" width="31" height="270.1" rx="7" fill="url(#bg)"/><rect x="206" y="69.0" width="31" height="306.0" rx="7" fill="var(--d-stave)"/><rect x="206" y="69.0" width="31" height="306.0" rx="7" fill="url(#bg)"/><rect x="240" y="97.8" width="31" height="277.2" rx="7" fill="var(--d-stave)"/><rect x="240" y="97.8" width="31" height="277.2" rx="7" fill="url(#bg)"/><rect x="274" y="216.2" width="31" height="158.8" rx="7" fill="var(--d-redf)"/><rect x="274" y="216.2" width="31" height="158.8" rx="7" fill="url(#bg)"/><g clip-path="url(#bs)"><rect x="0" y="216.2" width="272.5" height="150.8" fill="url(#bw)"/></g></g><path d="M2,216.2 H299 C314,216.2 320,230.2 321,256.2" fill="none" stroke="#7fb1f2" stroke-width="2.5" stroke-linecap="round"/><path d="M319.75,254.2 h2.5 V333 h-2.5 z" fill="url(#bf)"/><circle cx="321" cy="345" r="2.6" fill="#7fb1f2" fill-opacity="0.8"/><circle cx="317" cy="359" r="1.9" fill="#7fb1f2" fill-opacity="0.6"/><circle cx="326" cy="356" r="2.1" fill="#7fb1f2" fill-opacity="0.6"/><rect x="0" y="367" width="307" height="5" rx="2.5" fill="var(--d-ink)"/><text transform="translate(92.0 112.1) rotate(-90)" fill="#fff" font-size="18.5" font-weight="700" text-anchor="middle">Coding</text><text transform="translate(296.0 290.6) rotate(-90)" fill="#fff" font-size="18.5" font-weight="700" text-anchor="middle">Perception</text><text x="137.2" y="247.2" fill="#fff" font-size="18.5" font-weight="600" text-anchor="middle">Achievable capability</text></svg></div></div>
-    <div class="bcol"><div class="pg2 simset"><figure><video src="media/sim-ok.mp4" poster="media/sim-ok.jpg" muted playsinline preload="metadata" aria-label="A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."></video><figcaption>Precise Reconstruction</figcaption></figure><figure><video src="media/sim-dist.mp4" poster="media/sim-dist.jpg" muted playsinline preload="metadata" aria-label="The wine glass stands 80 mm closer to the path than in the reconstruction. The mug hits the glass, and the glass falls and breaks."></video><figcaption class="gate">Distance off 80 mm</figcaption></figure><figure><video src="media/sim-mass.mp4" poster="media/sim-mass.jpg" muted playsinline preload="metadata" aria-label="The filled mug weighs 812 g, not 590 g as in the reconstruction. It slips out of the gripper and breaks on the worktop, and the coffee spills."></video><figcaption class="gate">Mass off 222 g</figcaption></figure><figure><video src="media/sim-size.mp4" poster="media/sim-size.jpg" muted playsinline preload="metadata" aria-label="The mug is 98 mm wide, not 82 mm as in the reconstruction, and its handle is wider too. The fingers push against the handle, the mug tips over and the coffee spills."></video><figcaption class="gate">Width off 16 mm</figcaption></figure></div></div>
+    <div class="bcol"><div class="pg2 simset"><figure><video src="media/sim-ok.mp4" poster="media/sim-ok.jpg" muted playsinline preload="auto" aria-label="A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."></video><figcaption>Precise Reconstruction</figcaption></figure><figure><video src="media/sim-dist.mp4" poster="media/sim-dist.jpg" muted playsinline preload="auto" aria-label="The wine glass stands 80 mm closer to the path than in the reconstruction. The mug hits the glass, and the glass falls and breaks."></video><figcaption class="gate">Distance off 80 mm</figcaption></figure><figure><video src="media/sim-mass.mp4" poster="media/sim-mass.jpg" muted playsinline preload="auto" aria-label="The filled mug weighs 812 g, not 590 g as in the reconstruction. It slips out of the gripper and breaks on the worktop, and the coffee spills."></video><figcaption class="gate">Mass off 222 g</figcaption></figure><figure><video src="media/sim-size.mp4" poster="media/sim-size.jpg" muted playsinline preload="auto" aria-label="The mug is 98 mm wide, not 82 mm as in the reconstruction, and its handle is wider too. The fingers push against the handle, the mug tips over and the coffee spills."></video><figcaption class="gate">Width off 16 mm</figcaption></figure></div></div>
   </div>
 </div>
 <div class="mbeat vchart">
@@ -487,14 +490,14 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 <div class="mbeat">
   <h3 class="mh">Precise Scene Reconstruction Requires Global Consistency Among All Objects</h3>
   <figure class="mfig msolo">
-    <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
+    <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="none"></video>
   </figure>
 </div>
 <div class="mbeat">
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
   <div class="mtasks">
     <figure class="mfig">
-      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
+      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="none"></video>
     </figure>
     <div class="mlist"><ol><li><button type="button" data-t="2"><img src="media/mt-01.jpg" alt="" width="480" height="320" loading="lazy"><b>Camera intrinsics</b></button></li><li><button type="button" data-t="4.6"><img src="media/mt-02.jpg" alt="" width="480" height="320" loading="lazy"><b>Camera pose</b></button></li><li><button type="button" data-t="7.2"><img src="media/mt-03.jpg" alt="" width="480" height="320" loading="lazy"><b>Depth</b></button></li><li><button type="button" data-t="9.8"><img src="media/mt-04.jpg" alt="" width="480" height="320" loading="lazy"><b>Surface normals</b></button></li><li><button type="button" data-t="12.4"><img src="media/mt-05.jpg" alt="" width="480" height="320" loading="lazy"><b>Object detection</b></button></li><li><button type="button" data-t="15"><img src="media/mt-06.jpg" alt="" width="480" height="320" loading="lazy"><b>Segmentation</b></button></li><li><button type="button" data-t="17.6"><img src="media/mt-07.jpg" alt="" width="480" height="320" loading="lazy"><b>Amodal completion</b></button></li><li><button type="button" data-t="20.2"><img src="media/mt-08.jpg" alt="" width="480" height="320" loading="lazy"><b>Counting</b></button></li><li><button type="button" data-t="22.8"><img src="media/mt-09.jpg" alt="" width="480" height="320" loading="lazy"><b>Metric size</b></button></li><li><button type="button" data-t="25.4"><img src="media/mt-10.jpg" alt="" width="480" height="320" loading="lazy"><b>6-DoF object pose</b></button></li><li><button type="button" data-t="28"><img src="media/mt-11.jpg" alt="" width="480" height="320" loading="lazy"><b>Materials</b></button></li><li><button type="button" data-t="30.6"><img src="media/mt-12.jpg" alt="" width="480" height="320" loading="lazy"><b>Contact and support</b></button></li><li><button type="button" data-t="33.2"><img src="media/mt-13.jpg" alt="" width="480" height="320" loading="lazy"><b>Optical flow</b></button></li><li><button type="button" data-t="35.8"><img src="media/mt-14.jpg" alt="" width="480" height="320" loading="lazy"><b>Object tracking</b></button></li><li><button type="button" data-t="38.4"><img src="media/mt-15.jpg" alt="" width="480" height="320" loading="lazy"><b>State over time</b></button></li><li><button type="button" data-t="41"><img src="media/mt-16.jpg" alt="" width="480" height="320" loading="lazy"><b>Novel views</b></button></li></ol></div>
   </div>
@@ -503,7 +506,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 
 <details class="sec" id="task" open><summary>Task</summary>
 <div class="pipe">
-<figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="metadata"></video><figcaption>one phone video</figcaption></figure>
+<figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="none"></video><figcaption>one phone video</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code tree wide">output/
 ├ scene.blend   # or .usd / .glb
@@ -534,7 +537,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
   -m &lt;model&gt;</pre></li>
 <li><a href="#protocol">Full protocol</a></li></ul></figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="metadata"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
+<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real 973.1 mm<br>built 642 mm, <span class="bad">−34%</span></figcaption></figure>
 </div>
@@ -566,22 +569,22 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
   <circle cx="464" cy="76" r="9.5" class="f-mok"/><text x="464" y="80" class="fmark" text-anchor="middle">✓</text>
 </svg><div class="lv-defs"><div><b>Measurement</b> — within ±10% of physical truth / minimum floor on small gaps.</div><div><b>Object</b> — passes when every measurement on that object passes.</div><div><b>Scene</b> — passes when every measurement across the scene passes.</div></div></div>
 <details class="sub" open><summary>Diversity</summary>
-<div class="dgrid scenes"><div class="srow p5"><figure class="dv"><video src="media/r6989-input.mp4" poster="media/r6989-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Lab automation cell</figcaption></figure><figure class="dv"><video src="media/r6995-input.mp4" poster="media/r6995-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Engineering lab</figcaption></figure><figure class="dv"><video src="media/lab1172-input.mp4" poster="media/lab1172-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Biology lab</figcaption></figure><figure class="dv"><video src="media/r6990-input.mp4" poster="media/r6990-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Humanoid robot</figcaption></figure><figure class="dv"><video src="media/r6996-input.mp4" poster="media/r6996-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Robot arms</figcaption></figure></div><div class="srow p5"><figure class="dv"><video src="media/cook-input.mp4" poster="media/cook-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Kitchen</figcaption></figure><figure class="dv"><video src="media/cat-input.mp4" poster="media/cat-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Cat corner</figcaption></figure><figure class="dv"><video src="media/ym04-input.mp4" poster="media/ym04-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Bathroom</figcaption></figure><figure class="dv"><video src="media/yy05-input.mp4" poster="media/yy05-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Sidewalk café</figcaption></figure><figure class="dv"><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Night courtyard</figcaption></figure></div><div class="srow l3"><figure class="dv"><video src="media/bbq-input.mp4" poster="media/bbq-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Barbecue area</figcaption></figure><figure class="dv"><video src="media/garage-input.mp4" poster="media/garage-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Parking garage</figcaption></figure><figure class="dv"><video src="media/xl06-input.mp4" poster="media/xl06-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Gym studio</figcaption></figure></div><div class="srow l3"><figure class="dv"><video src="media/xl08-input.mp4" poster="media/xl08-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Living room</figcaption></figure><figure class="dv"><video src="media/xl04-input.mp4" poster="media/xl04-input.jpg" muted loop playsinline preload="metadata"></video>
-<figcaption>Cubicle office</figcaption></figure><figure class="dv"><video src="media/xl02-input.mp4" poster="media/xl02-input.jpg" muted loop playsinline preload="metadata"></video>
+<div class="dgrid scenes"><div class="srow p5"><figure class="dv"><video src="media/r6989-input.mp4" data-poster="media/r6989-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Lab automation cell</figcaption></figure><figure class="dv"><video src="media/r6995-input.mp4" data-poster="media/r6995-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Engineering lab</figcaption></figure><figure class="dv"><video src="media/lab1172-input.mp4" data-poster="media/lab1172-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Biology lab</figcaption></figure><figure class="dv"><video src="media/r6990-input.mp4" data-poster="media/r6990-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Humanoid robot</figcaption></figure><figure class="dv"><video src="media/r6996-input.mp4" data-poster="media/r6996-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Robot arms</figcaption></figure></div><div class="srow p5"><figure class="dv"><video src="media/cook-input.mp4" data-poster="media/cook-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Kitchen</figcaption></figure><figure class="dv"><video src="media/cat-input.mp4" data-poster="media/cat-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Cat corner</figcaption></figure><figure class="dv"><video src="media/ym04-input.mp4" data-poster="media/ym04-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Bathroom</figcaption></figure><figure class="dv"><video src="media/yy05-input.mp4" data-poster="media/yy05-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Sidewalk café</figcaption></figure><figure class="dv"><video src="media/courtyard-input.mp4" data-poster="media/courtyard-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Night courtyard</figcaption></figure></div><div class="srow l3"><figure class="dv"><video src="media/bbq-input.mp4" data-poster="media/bbq-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Barbecue area</figcaption></figure><figure class="dv"><video src="media/garage-input.mp4" data-poster="media/garage-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Parking garage</figcaption></figure><figure class="dv"><video src="media/xl06-input.mp4" data-poster="media/xl06-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Gym studio</figcaption></figure></div><div class="srow l3"><figure class="dv"><video src="media/xl08-input.mp4" data-poster="media/xl08-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Living room</figcaption></figure><figure class="dv"><video src="media/xl04-input.mp4" data-poster="media/xl04-input.jpg" muted loop playsinline preload="none"></video>
+<figcaption>Cubicle office</figcaption></figure><figure class="dv"><video src="media/xl02-input.mp4" data-poster="media/xl02-input.jpg" muted loop playsinline preload="none"></video>
 <figcaption>Dorm room</figcaption></figure></div></div>
 </details>
 </details>
@@ -622,7 +625,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 <tbody><tr><th scope="row"><b>GPT-6.2 Astra</b><span>Codex, max</span></th><td class="acc" data-l="Scene Acc."><span class="mn">0.0%</span><span class="mt"><span style="width:0.0%"></span></span></td><td class="acc best" data-l="Object Acc."><span class="mn">3.7%</span><span class="mt"><span style="width:3.7%"></span></span></td><td class="acc best" data-l="Measurement Acc."><span class="mn">21.3%</span><span class="mt"><span style="width:21.3%"></span></span></td><td class="num sep" data-l="Cost*">$19.14</td><td class="num best" data-l="Tokens*">25.5M</td><td class="num" data-l="Time*">1.6 h</td></tr><tr><th scope="row"><b>GPT-6.2 Sol</b><span>Codex, max</span></th><td class="acc" data-l="Scene Acc."><span class="mn">0.0%</span><span class="mt"><span style="width:0.0%"></span></span></td><td class="acc" data-l="Object Acc."><span class="mn">2.0%</span><span class="mt"><span style="width:2.0%"></span></span></td><td class="acc" data-l="Measurement Acc."><span class="mn">14.6%</span><span class="mt"><span style="width:14.6%"></span></span></td><td class="num sep best" data-l="Cost*">$6.74</td><td class="num" data-l="Tokens*">28.4M</td><td class="num best" data-l="Time*">1.1 h</td></tr><tr class="fam-sep"><th scope="row"><b>Gemini 4 Carbon</b><span>Antigravity, high</span></th><td class="acc" data-l="Scene Acc."><span class="mn">0.0%</span><span class="mt"><span style="width:0.0%"></span></span></td><td class="acc" data-l="Object Acc."><span class="mn">3.1%</span><span class="mt"><span style="width:3.1%"></span></span></td><td class="acc" data-l="Measurement Acc."><span class="mn">20.3%</span><span class="mt"><span style="width:20.3%"></span></span></td><td class="num sep" data-l="Cost*">$15.65</td><td class="num" data-l="Tokens*">26.1M</td><td class="num" data-l="Time*">2.1 h</td></tr><tr><th scope="row"><b>Gemini 4 Neon</b><span>Antigravity, xhigh</span></th><td class="acc" data-l="Scene Acc."><span class="mn">0.0%</span><span class="mt"><span style="width:0.0%"></span></span></td><td class="acc" data-l="Object Acc."><span class="mn">2.8%</span><span class="mt"><span style="width:2.8%"></span></span></td><td class="acc" data-l="Measurement Acc."><span class="mn">16.9%</span><span class="mt"><span style="width:16.9%"></span></span></td><td class="num sep" data-l="Cost*">$14.29</td><td class="num" data-l="Tokens*">32.9M</td><td class="num" data-l="Time*">2.1 h</td></tr><tr class="fam-sep"><th scope="row"><b>Claude Fable 5.2</b><span>Claude Code, max</span></th><td class="acc" data-l="Scene Acc."><span class="mn">0.0%</span><span class="mt"><span style="width:0.0%"></span></span></td><td class="acc" data-l="Object Acc."><span class="mn">2.2%</span><span class="mt"><span style="width:2.2%"></span></span></td><td class="acc" data-l="Measurement Acc."><span class="mn">17.4%</span><span class="mt"><span style="width:17.4%"></span></span></td><td class="num sep" data-l="Cost*">$142.74</td><td class="num" data-l="Tokens*">277.8M</td><td class="num" data-l="Time*">5.3 h</td></tr><tr><th scope="row"><b>Claude Opus 5.5</b><span>Claude Code, max</span></th><td class="acc" data-l="Scene Acc."><span class="mn">0.0%</span><span class="mt"><span style="width:0.0%"></span></span></td><td class="acc" data-l="Object Acc."><span class="mn">0.5%</span><span class="mt"><span style="width:0.5%"></span></span></td><td class="acc" data-l="Measurement Acc."><span class="mn">10.8%</span><span class="mt"><span style="width:10.8%"></span></span></td><td class="num sep" data-l="Cost*">$47.54</td><td class="num" data-l="Tokens*">127.1M</td><td class="num" data-l="Time*">2.6 h</td></tr></tbody></table>
 <p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps). *Resource columns averaged over 71 completed runs across 20 scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
 <details class="sub" open><summary>Reconstructions</summary>
-<div id="hero"><div class="hsw" role="group" aria-label="Scene"><button type="button" data-k="r6989" aria-pressed="true">Lab automation cell</button><button type="button" data-k="cook" aria-pressed="false">Kitchen</button><button type="button" data-k="r6995" aria-pressed="false">Engineering lab</button><button type="button" data-k="lab1172" aria-pressed="false">Biology lab</button><button type="button" data-k="bbq" aria-pressed="false">Barbecue area</button><button type="button" data-k="garage" aria-pressed="false">Parking garage</button><button type="button" data-k="courtyard" aria-pressed="false">Night courtyard</button><button type="button" data-k="r6990" aria-pressed="false">Humanoid robot</button><button type="button" data-k="r6996" aria-pressed="false">Robot arms</button><button type="button" data-k="s06" aria-pressed="false">Studio apartment</button><button type="button" data-k="cat" aria-pressed="false">Cat corner</button><button type="button" data-k="yy05" aria-pressed="false">Sidewalk café</button><button type="button" data-k="ym04" aria-pressed="false">Bathroom</button><button type="button" data-k="xl08" aria-pressed="false">Living room</button><button type="button" data-k="xl06" aria-pressed="false">Gym studio</button><button type="button" data-k="xl04" aria-pressed="false">Cubicle office</button><button type="button" data-k="xl02" aria-pressed="false">Dorm room</button><button type="button" data-k="train" aria-pressed="false">Train table</button></div><div class="herov" data-k="r6989"><figure><video src="media/r6989-input.mp4" poster="media/r6989-input.jpg" muted playsinline preload="auto"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6989-astra63.mp4" poster="media/r6989-astra63.jpg" muted playsinline preload="auto"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6989-gemini4carbon.mp4" poster="media/r6989-gemini4carbon.jpg" muted playsinline preload="auto"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6989-fable52.mp4" poster="media/r6989-fable52.jpg" muted playsinline preload="auto"></video><figcaption>Claude Fable 5.2</figcaption></figure></div><div class="herov" data-k="cook" hidden><figure><video src="media/cook-input.mp4" poster="media/cook-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/cook-astra63.mp4" poster="media/cook-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/cook-gemini4carbon.mp4" poster="media/cook-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/cook-fable52.mp4" poster="media/cook-fable52.jpg" muted playsinline preload="none"></video><figcaption>Claude Fable 5.2</figcaption></figure></div><div class="herov" data-k="r6995" hidden><figure><video src="media/r6995-input.mp4" poster="media/r6995-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6995-astra63.mp4" poster="media/r6995-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6995-gemini4carbon.mp4" poster="media/r6995-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6995-gemini4neon.mp4" poster="media/r6995-gemini4neon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Neon</figcaption></figure></div><div class="herov" data-k="lab1172" hidden><figure><video src="media/lab1172-input.mp4" poster="media/lab1172-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/lab1172-astra63.mp4" poster="media/lab1172-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/lab1172-gemini4carbon.mp4" poster="media/lab1172-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/lab1172-opus56.mp4" poster="media/lab1172-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run, unbounded prompt)</figcaption></figure></div><div class="herov land n4" data-k="bbq" hidden><figure><video src="media/bbq-input.mp4" poster="media/bbq-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/bbq-astra63.mp4" poster="media/bbq-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/bbq-gemini4carbon.mp4" poster="media/bbq-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/bbq-opus56.mp4" poster="media/bbq-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov land n4" data-k="garage" hidden><figure><video src="media/garage-input.mp4" poster="media/garage-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/garage-astra63.mp4" poster="media/garage-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/garage-gemini4carbon.mp4" poster="media/garage-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/garage-opus56.mp4" poster="media/garage-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="courtyard" hidden><figure><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/courtyard-gemini4carbon.mp4" poster="media/courtyard-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/courtyard-opus56.mp4" poster="media/courtyard-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="r6990" hidden><figure><video src="media/r6990-input.mp4" poster="media/r6990-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6990-astra63.mp4" poster="media/r6990-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6990-gemini4carbon.mp4" poster="media/r6990-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6990-gemini4neon.mp4" poster="media/r6990-gemini4neon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Neon</figcaption></figure></div><div class="herov" data-k="r6996" hidden><figure><video src="media/r6996-input.mp4" poster="media/r6996-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6996-astra63.mp4" poster="media/r6996-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6996-gemini4carbon.mp4" poster="media/r6996-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6996-gemini4neon.mp4" poster="media/r6996-gemini4neon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Neon</figcaption></figure></div><div class="herov" data-k="s06" hidden><figure><video src="media/s06-input.mp4" poster="media/s06-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/s06-astra63.mp4" poster="media/s06-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/s06-gemini4carbon.mp4" poster="media/s06-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/s06-fable52.mp4" poster="media/s06-fable52.jpg" muted playsinline preload="none"></video><figcaption>Claude Fable 5.2</figcaption></figure></div><div class="herov" data-k="cat" hidden><figure><video src="media/cat-input.mp4" poster="media/cat-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/cat-astra63.mp4" poster="media/cat-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/cat-gemini4carbon.mp4" poster="media/cat-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/cat-opus56.mp4" poster="media/cat-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="yy05" hidden><figure><video src="media/yy05-input.mp4" poster="media/yy05-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/yy05-astra63.mp4" poster="media/yy05-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/yy05-gemini4carbon.mp4" poster="media/yy05-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/yy05-opus56.mp4" poster="media/yy05-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="ym04" hidden><figure><video src="media/ym04-input.mp4" poster="media/ym04-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/ym04-astra63.mp4" poster="media/ym04-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/ym04-gemini4carbon.mp4" poster="media/ym04-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl08" hidden><figure><video src="media/xl08-input.mp4" poster="media/xl08-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl08-astra63.mp4" poster="media/xl08-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl08-gemini4carbon.mp4" poster="media/xl08-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl06" hidden><figure><video src="media/xl06-input.mp4" poster="media/xl06-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl06-astra63.mp4" poster="media/xl06-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl06-gemini4carbon.mp4" poster="media/xl06-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl04" hidden><figure><video src="media/xl04-input.mp4" poster="media/xl04-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl04-astra63.mp4" poster="media/xl04-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl04-gemini4carbon.mp4" poster="media/xl04-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl02" hidden><figure><video src="media/xl02-input.mp4" poster="media/xl02-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl02-astra63.mp4" poster="media/xl02-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl02-gemini4carbon.mp4" poster="media/xl02-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="train" hidden><figure><video src="media/train-input.mp4" poster="media/train-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/train-gemini4carbon.mp4" poster="media/train-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div></div>
+<div id="hero"><div class="hsw" role="group" aria-label="Scene"><button type="button" data-k="r6989" aria-pressed="true">Lab automation cell</button><button type="button" data-k="cook" aria-pressed="false">Kitchen</button><button type="button" data-k="r6995" aria-pressed="false">Engineering lab</button><button type="button" data-k="lab1172" aria-pressed="false">Biology lab</button><button type="button" data-k="bbq" aria-pressed="false">Barbecue area</button><button type="button" data-k="garage" aria-pressed="false">Parking garage</button><button type="button" data-k="courtyard" aria-pressed="false">Night courtyard</button><button type="button" data-k="r6990" aria-pressed="false">Humanoid robot</button><button type="button" data-k="r6996" aria-pressed="false">Robot arms</button><button type="button" data-k="s06" aria-pressed="false">Studio apartment</button><button type="button" data-k="cat" aria-pressed="false">Cat corner</button><button type="button" data-k="yy05" aria-pressed="false">Sidewalk café</button><button type="button" data-k="ym04" aria-pressed="false">Bathroom</button><button type="button" data-k="xl08" aria-pressed="false">Living room</button><button type="button" data-k="xl06" aria-pressed="false">Gym studio</button><button type="button" data-k="xl04" aria-pressed="false">Cubicle office</button><button type="button" data-k="xl02" aria-pressed="false">Dorm room</button><button type="button" data-k="train" aria-pressed="false">Train table</button></div><div class="herov" data-k="r6989"><figure><video src="media/r6989-input.mp4" data-poster="media/r6989-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6989-astra63.mp4" data-poster="media/r6989-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6989-gemini4carbon.mp4" data-poster="media/r6989-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6989-fable52.mp4" data-poster="media/r6989-fable52.jpg" muted playsinline preload="none"></video><figcaption>Claude Fable 5.2</figcaption></figure></div><div class="herov" data-k="cook" hidden><figure><video src="media/cook-input.mp4" data-poster="media/cook-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/cook-astra63.mp4" data-poster="media/cook-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/cook-gemini4carbon.mp4" data-poster="media/cook-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/cook-fable52.mp4" data-poster="media/cook-fable52.jpg" muted playsinline preload="none"></video><figcaption>Claude Fable 5.2</figcaption></figure></div><div class="herov" data-k="r6995" hidden><figure><video src="media/r6995-input.mp4" data-poster="media/r6995-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6995-astra63.mp4" data-poster="media/r6995-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6995-gemini4carbon.mp4" data-poster="media/r6995-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6995-gemini4neon.mp4" data-poster="media/r6995-gemini4neon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Neon</figcaption></figure></div><div class="herov" data-k="lab1172" hidden><figure><video src="media/lab1172-input.mp4" data-poster="media/lab1172-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/lab1172-astra63.mp4" data-poster="media/lab1172-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/lab1172-gemini4carbon.mp4" data-poster="media/lab1172-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/lab1172-opus56.mp4" data-poster="media/lab1172-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run, unbounded prompt)</figcaption></figure></div><div class="herov land n4" data-k="bbq" hidden><figure><video src="media/bbq-input.mp4" data-poster="media/bbq-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/bbq-astra63.mp4" data-poster="media/bbq-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/bbq-gemini4carbon.mp4" data-poster="media/bbq-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/bbq-opus56.mp4" data-poster="media/bbq-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov land n4" data-k="garage" hidden><figure><video src="media/garage-input.mp4" data-poster="media/garage-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/garage-astra63.mp4" data-poster="media/garage-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/garage-gemini4carbon.mp4" data-poster="media/garage-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/garage-opus56.mp4" data-poster="media/garage-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="courtyard" hidden><figure><video src="media/courtyard-input.mp4" data-poster="media/courtyard-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/courtyard-astra63.mp4" data-poster="media/courtyard-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/courtyard-gemini4carbon.mp4" data-poster="media/courtyard-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/courtyard-opus56.mp4" data-poster="media/courtyard-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="r6990" hidden><figure><video src="media/r6990-input.mp4" data-poster="media/r6990-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6990-astra63.mp4" data-poster="media/r6990-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6990-gemini4carbon.mp4" data-poster="media/r6990-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6990-gemini4neon.mp4" data-poster="media/r6990-gemini4neon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Neon</figcaption></figure></div><div class="herov" data-k="r6996" hidden><figure><video src="media/r6996-input.mp4" data-poster="media/r6996-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/r6996-astra63.mp4" data-poster="media/r6996-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/r6996-gemini4carbon.mp4" data-poster="media/r6996-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/r6996-gemini4neon.mp4" data-poster="media/r6996-gemini4neon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Neon</figcaption></figure></div><div class="herov" data-k="s06" hidden><figure><video src="media/s06-input.mp4" data-poster="media/s06-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/s06-astra63.mp4" data-poster="media/s06-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/s06-gemini4carbon.mp4" data-poster="media/s06-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/s06-fable52.mp4" data-poster="media/s06-fable52.jpg" muted playsinline preload="none"></video><figcaption>Claude Fable 5.2</figcaption></figure></div><div class="herov" data-k="cat" hidden><figure><video src="media/cat-input.mp4" data-poster="media/cat-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/cat-astra63.mp4" data-poster="media/cat-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/cat-gemini4carbon.mp4" data-poster="media/cat-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/cat-opus56.mp4" data-poster="media/cat-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="yy05" hidden><figure><video src="media/yy05-input.mp4" data-poster="media/yy05-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/yy05-astra63.mp4" data-poster="media/yy05-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/yy05-gemini4carbon.mp4" data-poster="media/yy05-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure><figure><video src="media/yy05-opus56.mp4" data-poster="media/yy05-opus56.jpg" muted playsinline preload="none"></video><figcaption>Claude Opus 5.6 (27 h run)</figcaption></figure></div><div class="herov" data-k="ym04" hidden><figure><video src="media/ym04-input.mp4" data-poster="media/ym04-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/ym04-astra63.mp4" data-poster="media/ym04-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/ym04-gemini4carbon.mp4" data-poster="media/ym04-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl08" hidden><figure><video src="media/xl08-input.mp4" data-poster="media/xl08-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl08-astra63.mp4" data-poster="media/xl08-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl08-gemini4carbon.mp4" data-poster="media/xl08-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl06" hidden><figure><video src="media/xl06-input.mp4" data-poster="media/xl06-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl06-astra63.mp4" data-poster="media/xl06-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl06-gemini4carbon.mp4" data-poster="media/xl06-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl04" hidden><figure><video src="media/xl04-input.mp4" data-poster="media/xl04-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl04-astra63.mp4" data-poster="media/xl04-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl04-gemini4carbon.mp4" data-poster="media/xl04-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="xl02" hidden><figure><video src="media/xl02-input.mp4" data-poster="media/xl02-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/xl02-astra63.mp4" data-poster="media/xl02-astra63.jpg" muted playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure><figure><video src="media/xl02-gemini4carbon.mp4" data-poster="media/xl02-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div><div class="herov land" data-k="train" hidden><figure><video src="media/train-input.mp4" data-poster="media/train-input.jpg" muted playsinline preload="none"></video><figcaption>Input video</figcaption></figure><figure><video src="media/train-gemini4carbon.mp4" data-poster="media/train-gemini4carbon.jpg" muted playsinline preload="none"></video><figcaption>Gemini 4 Carbon</figcaption></figure></div></div>
 </details>
 <details class="sub" open><summary>Failure Modes</summary>
 <p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. 17 more are at the end of the page.</p>
@@ -665,55 +668,114 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 <script>const ICON = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
-// Scene grid: play a clip only while it is on screen.
-const grid = [...document.querySelectorAll(".dgrid video, .mfig video")];
-grid.forEach(v => scrubbers([v], v));
-const gridState = new Map(grid.map(v => [v, pauseControl([v], v, true)]));
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { if (!gridState.get(e.target).user) e.target.play().catch(() => {}); } else e.target.pause();
-  }), { threshold: 0.25 });
-  grid.forEach(v => io.observe(v));
-} else grid.forEach(v => v.play().catch(() => {}));
+// ---------- Smooth playback ----------
+// A clip, or a group of clips that play together, starts only when every video in it has a few seconds loaded, so it never
+// starts, stops and catches up. If one video runs dry, the whole group waits and goes on together.
+const AHEAD = 4;   // seconds to have loaded before starting; less when the browser itself expects no stop
+const ahead = v => { const t = v.currentTime, b = v.buffered; for (let i = 0; i < b.length; i++) if (b.start(i) <= t + 0.1 && b.end(i) > t) return b.end(i) - t; return 0; };
+const isFull = v => v.readyState > 0 && v.buffered.length === 1 && v.buffered.start(0) < 0.1 && v.buffered.end(0) > v.duration - 0.3;
+const isReady = v => !v.seeking && v.readyState >= 3 && ahead(v) >= Math.min(v.readyState === 4 ? 1.5 : AHEAD, v.duration - v.currentTime - 0.3);
+const playerOf = new WeakMap(), pending = new Set();   // pending: players on screen that are still loading
+// Loading ahead of time: one group after another, and only while nothing on screen is still waiting.
+const soon = []; let last = null, lastAt = 0;
+setInterval(() => {
+  if (pending.size || !soon.length || (last && performance.now() - lastAt < 3000 && !last.vids.every(v => v.error || isReady(v)))) return;
+  const [now, near] = soon.shift(); if (near()) { last = now(); lastAt = performance.now(); last.load(); }
+}, 200);
 
-// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
-document.querySelectorAll(".mtasks").forEach(box => {
-  const v = box.querySelector("video"), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
-  let cur = -2, raf = 0;
-  const paint = () => {
-    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
-    if (i !== cur) {
-      cur = i;
-      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-    }
-    raf = v.paused ? 0 : requestAnimationFrame(paint);
+function player(vids, { loop = true } = {}) {
+  const lead = vids[0], rest = vids.slice(1), subs = [];
+  let want = false, on = false, held = false, rate = 1, since = 0, timer = 0, dry = 0;
+  const changed = () => subs.forEach(f => f());
+  const stills = () => vids.forEach(v => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } });
+  const load = () => { stills(); vids.forEach(v => {
+    if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+    if (v.preload !== "auto") v.preload = "auto";
+    if (v.readyState === 0 && v.networkState !== 2) v.load();
+  }); };
+  const stop = () => { on = false; pending.delete(P); clearTimeout(timer); clearTimeout(dry); timer = dry = 0; vids.forEach(v => { if (!v.paused) v.pause(); }); };
+  const go = () => {
+    on = true; pending.delete(P);
+    vids.forEach(v => { v.playbackRate = rate; const p = v.play(); if (p) p.catch(e => { if (v === lead && e.name === "NotAllowedError") { want = false; stop(); changed(); } }); });
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
-  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + (v.paused ? step - 0.2 : 0.2); }));   // paused: the finished labels
-});
+  const tick = () => {
+    timer = 0;
+    if (!want || on || held) return;
+    const t = lead.currentTime, waited = performance.now() - since;
+    rest.forEach(v => { if (!v.seeking && v.readyState > 0 && Math.abs(v.currentTime - t) > 0.08) v.currentTime = Math.min(t, Math.max(0, v.duration - 0.05)); });
+    // a file that failed must not block the others; some phones load nothing until play() is called
+    const giveUp = v => v.error || v.networkState === 3 || (v.networkState === 1 && !v.seeking && waited > 1000);
+    if (vids.every(v => isReady(v) || giveUp(v)) || waited > 12000) go(); else { pending.add(P); timer = setTimeout(tick, 50); }
+  };
+  const wait = () => { stop(); since = performance.now(); load(); tick(); };
+  const toStart = () => vids.forEach(v => { if (v.readyState > 0) v.currentTime = 0; });
+  const P = {
+    vids, lead, load, stills,
+    get want() { return want; },
+    play() { if (!want) { want = true; if (lead.ended) toStart(); changed(); } if (!on && !timer) wait(); },
+    pause() { stop(); if (want) { want = false; changed(); } },
+    // While the bar is dragged the group stands still, then goes on from the new place.
+    hold(h) { held = h; if (h) { stop(); if (P.onhold) P.onhold(); } else if (want) wait(); },
+    jump(t) { const set = v => { v.currentTime = Math.min(t, v.duration - 0.05); }; stop(); load(); vids.forEach(v => { if (v.readyState > 0) set(v); else v.addEventListener("loadedmetadata", () => set(v), { once: true }); }); if (want && !held) wait(); },
+    setRate(r) { rate = r; vids.forEach(v => { v.playbackRate = r; }); },
+    // Drop videos that are not shown, so that their downloads do not slow down the ones on screen.
+    release() { P.pause(); vids.forEach(v => { const u = v.getAttribute("src"); if (u) { v.dataset.src = u; v.removeAttribute("src"); v.load(); } }); },
+    onchange(f) { subs.push(f); }
+  };
+  vids.forEach(v => {
+    playerOf.set(v, P);
+    v.addEventListener("waiting", () => { if (on && !dry) dry = setTimeout(() => { dry = 0; if (on && vids.some(x => x.readyState < 3 && !x.ended)) wait(); }, 200); });
+  });
+  if (rest.length) {
+    vids.forEach(v => { v.loop = false; });
+    lead.addEventListener("ended", () => { if (!loop) P.pause(); else { stop(); toStart(); if (want && !held) wait(); } });
+    // Videos that start together stay together. Only a gap one can see is closed, by a small change of speed.
+    lead.addEventListener("timeupdate", () => { if (on) rest.forEach(v => {
+      if (v.seeking || v.ended || v.readyState < 2) return;
+      const d = v.currentTime - lead.currentTime, a = Math.abs(d);
+      if (a > 1) wait(); else if (a > 0.12) v.playbackRate = rate * (d > 0 ? 0.92 : 1.08); else if (a < 0.03 && v.playbackRate !== rate) v.playbackRate = rate;
+    }); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && want && !held) wait(); });
+  }
+  return P;
+}
+
+// Load a little before a clip scrolls into view, play it while it is on screen.
+function whileOnScreen(box, now, st, threshold = 0.2) {
+  if (!("IntersectionObserver" in window)) { now().play(); return; }
+  const watch = (f, o) => new IntersectionObserver(es => f(es[es.length - 1].isIntersecting), o).observe(box);
+  let near = false;
+  watch(n => { near = n; if (n) { now().stills(); soon.push([now, () => near]); } }, { rootMargin: "700px 0px" });
+  watch(on => { if (!on) now().pause(); else if (!st().user) now().play(); }, { threshold });
+}
 
 // Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.
 // A pause made by the viewer sticks: scrolling away and back does not restart those videos.
-function pauseControl(vids, lead, single) {
-  const st = { user: false };
+function pauseControl(P, single) {
+  const { vids } = P, st = { user: false };
   const w = document.createElement("div"); w.className = single ? "vw one" : "vw";
   vids[0].before(w); w.append(vids[0]);
   const b = document.createElement("button"); b.type = "button"; b.className = "vt"; w.append(b);
   let raf = 0;
-  const paint = () => { raf = 0; const p = lead.paused;
+  const paint = () => { raf = 0; const p = !P.want;
     b.innerHTML = p ? ICON.play : ICON.pause; b.classList.toggle("off", p);
     b.setAttribute("aria-label", p ? (single ? "Play video" : "Play these videos") : (single ? "Pause video" : "Pause these videos")); };
-  ["play", "pause"].forEach(e => lead.addEventListener(e, () => { if (!raf) raf = requestAnimationFrame(paint); }));
+  P.onchange(() => { if (!raf) raf = requestAnimationFrame(paint); });
   paint();
-  const toggle = () => { if (lead.paused) { st.user = false; lead.play().catch(() => {}); } else { st.user = true; lead.pause(); } };
+  const toggle = () => {
+    if (P.want) { st.user = true; P.pause(); return; }
+    st.user = false;
+    vids.forEach(v => { if (v.readyState < 3) { v.play().catch(() => {}); v.pause(); } });   // some phones allow and load a video only from a tap
+    P.play();
+  };
   b.addEventListener("click", e => { e.stopPropagation(); toggle(); });
   vids.forEach(v => { v.classList.add("tap"); v.addEventListener("click", toggle); });
   return st;
 }
 
 // Progress bars: one under each video. Dragging (or clicking) any bar moves every video of its group to the same moment.
-function scrubbers(vids, lead) {
+function scrubbers(P) {
+  const { vids, lead } = P;
   const bars = vids.map(v => {
     const s = document.createElement("div");
     s.className = "scrub"; s.tabIndex = 0;
@@ -725,9 +787,16 @@ function scrubbers(vids, lead) {
     return s;
   });
   const frac = () => (isFinite(lead.duration) && lead.duration > 0 ? Math.min(1, lead.currentTime / lead.duration) : 0);
-  let drag = null, raf = 0, want = null, resume = false;
-  const paint = f => bars.forEach(s => { s.style.setProperty("--p", f); s.setAttribute("aria-valuenow", String(Math.round(f * 100))); });
-  const loop = () => { paint(drag ?? frac()); raf = (!lead.paused || drag !== null) ? requestAnimationFrame(loop) : 0; };
+  let drag = null, raf = 0, want = null, shown = -1, pct = -1, last = 0;
+  const paint = f => {
+    if (Math.abs(f - shown) > 0.0003) { shown = f; bars.forEach(s => s.style.setProperty("--p", f.toFixed(4))); }
+    const p = Math.round(f * 100); if (p !== pct) { pct = p; bars.forEach(s => s.setAttribute("aria-valuenow", String(p))); }
+  };
+  const loop = t => {   // about 30 times a second
+    raf = 0;
+    if (drag !== null || t - last > 28) { last = t; paint(drag ?? frac()); }
+    if (!lead.paused || drag !== null) raf = requestAnimationFrame(loop); else paint(drag ?? frac());
+  };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   ["play", "pause", "seeked", "timeupdate", "loadedmetadata"].forEach(e => lead.addEventListener(e, kick));
   // Seek all videos to the latest wanted position; while one seek is running, only the newest request is kept.
@@ -738,118 +807,107 @@ function scrubbers(vids, lead) {
     const t = Math.min(lead.duration - 0.05, Math.max(0, want * lead.duration)); want = null;
     vids.forEach(v => { v.currentTime = t; });
   };
-  const seekTo = f => {
-    want = f;
-    vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } });
-    requestAnimationFrame(apply);
-  };
+  const seekTo = f => { want = f; P.load(); requestAnimationFrame(apply); };
   bars.forEach(s => {
     const at = e => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
     s.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
       e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.add("on");
-      resume = !lead.paused; lead.pause();
+      P.hold(true);
       drag = at(e); kick(); seekTo(drag);
     });
     s.addEventListener("pointermove", e => { if (drag === null) return; drag = at(e); seekTo(drag); });
     const end = () => {
       if (drag === null) return;
       drag = null; s.classList.remove("on"); kick();
-      if (resume) lead.play().catch(() => {});
+      requestAnimationFrame(() => requestAnimationFrame(() => P.hold(false)));   // after the last seek has been asked for
     };
     s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end);
     s.addEventListener("keydown", e => {
       const step = { ArrowRight: 2, ArrowLeft: -2 }[e.key];
       if (!step || !isFinite(lead.duration)) return;
-      e.preventDefault(); seekTo(Math.min(1, Math.max(0, (lead.currentTime + step) / lead.duration))); kick();
+      e.preventDefault(); P.jump(Math.min(lead.duration - 0.05, Math.max(0, lead.currentTime + step))); kick();
     });
   });
 }
 
-// Synced players: the first video leads; the others follow it. Small drift is corrected by nudging speed.
-function syncGroup(vids) {
-  const lead = vids[0], rest = vids.slice(1);
-  const snap = () => rest.forEach(v => { if (!v.seeking && Math.abs(v.currentTime - lead.currentTime) > 0.04) v.currentTime = lead.currentTime; });
-  const follow = () => {
-    const base = lead.playbackRate;
-    rest.forEach(v => {
-      if (v.seeking || v.readyState < 2) return;
-      const d = v.currentTime - lead.currentTime;
-      if (Math.abs(d) > 1) { v.currentTime = lead.currentTime; v.playbackRate = base; }
-      else if (Math.abs(d) > 0.06) v.playbackRate = base * Math.min(1.25, Math.max(0.75, 1 - d));
-      else if (v.playbackRate !== base) v.playbackRate = base;
-    });
+// Single clips (scene grid, Motivation figures).
+document.querySelectorAll(".dgrid video, .mfig video").forEach(v => {
+  if (v.closest(".simset")) return;
+  const P = player([v]); scrubbers(P);
+  const st = pauseControl(P, true);
+  whileOnScreen(v, () => P, () => st, 0.25);
+});
+
+// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
+document.querySelectorAll(".mtasks").forEach(box => {
+  const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
+  let cur = -2, raf = 0;
+  const paint = () => {
+    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
+    if (i !== cur) {
+      cur = i;
+      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    }
+    raf = v.paused ? 0 : requestAnimationFrame(paint);
   };
-  const startRest = () => rest.forEach(v => { v.playbackRate = lead.playbackRate; v.play().catch(() => {}); });
-  lead.addEventListener("play", () => { snap(); startRest(); });
-  lead.addEventListener("playing", startRest);
-  lead.addEventListener("waiting", () => rest.forEach(v => v.pause()));
-  lead.addEventListener("pause", () => { rest.forEach(v => v.pause()); snap(); });
-  lead.addEventListener("seeked", snap);
-  lead.addEventListener("ratechange", () => rest.forEach(v => { v.playbackRate = lead.playbackRate; }));
-  lead.addEventListener("timeupdate", () => { if (!lead.paused) follow(); });
-  lead.addEventListener("ended", () => rest.forEach(v => v.pause()));
-  scrubbers(vids, lead);
-  return lead;
-}
+  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
+  bs.forEach((b, i) => b.addEventListener("click", () => P.jump(t0[i] + (P.want ? 0.2 : step - 0.2))));   // paused: the finished labels
+});
 
-// A synced group that loops: returns its lead video.
-function loopGroup(box) {
-  const vids = [...box.querySelectorAll("video")];
-  vids.forEach(v => { v.loop = false; });
-  const lead = syncGroup(vids);
-  lead.addEventListener("ended", () => { lead.currentTime = 0; lead.play().catch(() => {}); });
-  return lead;
-}
-function whileOnScreen(box, play, pause) {
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(); else pause(); }), { threshold: 0.2 }).observe(box);
-  } else play();
-}
+// Groups that play in step: the pipeline and the four robot clips.
+document.querySelectorAll(".pipe, .simset").forEach(box => {
+  const P = player([...box.querySelectorAll("video")]); scrubbers(P);
+  const st = pauseControl(P);
+  whileOnScreen(box, () => P, () => st);
+});
 
-// Pipeline: loop in sync while on screen.
-const pipe = document.querySelector(".pipe");
-if (pipe) {
-  const lead = loopGroup(pipe), st = pauseControl([...pipe.querySelectorAll("video")], lead);
-  whileOnScreen(pipe, () => { if (!st.user) lead.play().catch(() => {}); }, () => lead.pause());
-}
-
-// Opening strip: one scene at a time; the tabs switch all four videos together.
+// Opening strip: one scene at a time; the tabs switch all its videos together.
 const heroBox = document.getElementById("hero");
 if (heroBox) {
-  const sets = [...heroBox.querySelectorAll(".herov")];
-  const leads = new Map(sets.map(s => [s, loopGroup(s)]));
-  const states = new Map(sets.map(s => [s, pauseControl([...s.querySelectorAll("video")], leads.get(s))]));
-  let cur = sets.find(s => !s.hidden) || sets[0], seen = false;
-  const playCur = () => { seen = true; if (!states.get(cur).user) leads.get(cur).play().catch(() => {}); };
-  whileOnScreen(heroBox, playCur, () => { seen = false; leads.get(cur).pause(); });
-  heroBox.querySelectorAll(".hsw button").forEach(b => b.addEventListener("click", () => {
-    const next = sets.find(s => s.dataset.k === b.dataset.k);
-    if (!next || next === cur) return;
-    leads.get(cur).pause();
-    cur.hidden = true; next.hidden = false; cur = next; states.get(cur).user = false;
-    heroBox.querySelectorAll(".hsw button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    const strip = b.parentElement;   // on phones the tabs scroll sideways: bring the chosen one into view
-    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});
-    const vids = [...next.querySelectorAll("video")];
-    vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.currentTime = 0; });
-    if (seen) playCur();
-  }));
+  const sets = [...heroBox.querySelectorAll(".herov")], bs = [...heroBox.querySelectorAll(".hsw button")];
+  const P = new Map(sets.map(s => { const p = player([...s.querySelectorAll("video")]); scrubbers(p); return [s, p]; }));
+  const st = new Map(sets.map(s => [s, pauseControl(P.get(s))]));
+  const setOf = b => sets.find(s => s.dataset.k === b.dataset.k);
+  let cur = sets.find(s => !s.hidden) || sets[0], recent = [cur], seen = false;
+  // Keep the last few finished scenes in memory; stop the downloads of every other one.
+  const tidy = keep => sets.forEach(s => { if (s === cur || s === keep) return; const p = P.get(s), i = recent.indexOf(s); if (i < 0 || i > 3 || !p.vids.every(isFull)) p.release(); });
+  P.forEach(p => { p.onhold = () => tidy(); });   // a new position needs the connection for itself
+  // Once the scene on screen has loaded, load the next one, so that its tab opens at once.
+  setInterval(() => {
+    if (!seen || document.hidden || (navigator.connection && navigator.connection.saveData)) return;
+    const next = sets[(sets.indexOf(cur) + 1) % sets.length];
+    if (!pending.size && P.get(cur).vids.every(v => isFull(v) || ahead(v) > 15)) P.get(next).load();
+  }, 1000);
+  whileOnScreen(heroBox, () => P.get(cur), () => st.get(cur), 0.1);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.1 }).observe(heroBox); else seen = true;
+  bs.forEach(b => {
+    b.addEventListener("pointerenter", () => { const s = setOf(b); if (s && s !== cur) P.get(s).load(); });
+    b.addEventListener("click", () => {
+      const next = setOf(b);
+      if (!next || next === cur) return;
+      P.get(cur).pause();
+      cur.hidden = true; next.hidden = false; cur = next; st.get(cur).user = false;
+      recent = [cur, ...recent.filter(s => s !== cur)];
+      bs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const strip = b.parentElement;   // on phones the tabs scroll sideways: bring the chosen one into view
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});
+      tidy();
+      P.get(cur).jump(0); P.get(cur).play();
+    });
+  });
 }
 
 // Reconstructions: play with buttons; load only when opened.
 document.querySelectorAll("details.rp").forEach(sec => {
-  const vids = [...sec.querySelectorAll(".row video")];
-  const lead = syncGroup(vids);
-  const play = sec.querySelector(".play"), rate = sec.querySelector(".rate");
-  const load = () => vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } });
-  sec.addEventListener("toggle", () => { if (sec.open) load(); else vids.forEach(v => v.pause()); });
-  const label = () => { play.textContent = lead.paused ? "Play all" : "Pause all"; };
-  play.addEventListener("click", () => { load(); if (lead.paused) lead.play().catch(() => {}); else lead.pause(); });
-  sec.querySelector(".restart").addEventListener("click", () => vids.forEach(v => { v.currentTime = 0; }));
-  rate.addEventListener("change", () => { lead.playbackRate = +rate.value; });
-  ["play", "pause", "ended"].forEach(ev => lead.addEventListener(ev, label));
-  lead.addEventListener("ratechange", () => { rate.value = String(lead.playbackRate); });
+  const P = player([...sec.querySelectorAll(".row video")], { loop: false }), play = sec.querySelector(".play"), rate = sec.querySelector(".rate");
+  scrubbers(P);
+  sec.addEventListener("toggle", () => { if (sec.open) P.load(); else P.pause(); });
+  play.addEventListener("click", () => { if (P.want) P.pause(); else P.play(); });
+  sec.querySelector(".restart").addEventListener("click", () => P.jump(0));
+  rate.addEventListener("change", () => P.setRate(+rate.value));
+  P.onchange(() => { play.textContent = P.want ? "Pause all" : "Play all"; });
 });
 
 // "play at m:ss" in a worked example: open that scene's videos and start just before the moment.
@@ -857,10 +915,9 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
   e.preventDefault();
   const sec = document.getElementById(a.dataset.scene);
   for (let p = sec; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
-  const lead = sec.querySelector(".row video");
+  const P = playerOf.get(sec.querySelector(".row video"));
   sec.scrollIntoView({ behavior: "smooth", block: "start" });
-  const go = () => { lead.currentTime = Math.max(0, +a.dataset.t - 1.5); lead.play().catch(() => {}); };
-  if (lead.readyState >= 1) go(); else lead.addEventListener("loadedmetadata", go, { once: true });
+  P.jump(Math.max(0, +a.dataset.t - 1.5)); P.play();
 }));
 
 // Click a photo to see it large.
@@ -869,12 +926,5 @@ document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid
 const lbClose = () => { lb.hidden = true; };
 lb.addEventListener("click", lbClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape") lbClose(); });
-
-// Four simulated clips: loop in sync while on screen; a click pauses or resumes all four.
-const simset = document.querySelector(".simset");
-if (simset) {
-  const lead = loopGroup(simset), st = pauseControl([...simset.querySelectorAll("video")], lead);
-  whileOnScreen(simset, () => { if (!st.user) lead.play().catch(() => {}); }, () => lead.pause());
-}
 </script>
 </body></html>

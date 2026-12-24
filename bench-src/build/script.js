@@ -1,55 +1,114 @@
 const ICON = {
   pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3v9.4c0 .5.5.8.9.5l7.3-4.7c.4-.2.4-.8 0-1L5.9 2.8c-.4-.3-.9 0-.9.5z"/></svg>'};
-// Scene grid: play a clip only while it is on screen.
-const grid = [...document.querySelectorAll(".dgrid video, .mfig video")];
-grid.forEach(v => scrubbers([v], v));
-const gridState = new Map(grid.map(v => [v, pauseControl([v], v, true)]));
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { if (!gridState.get(e.target).user) e.target.play().catch(() => {}); } else e.target.pause();
-  }), { threshold: 0.25 });
-  grid.forEach(v => io.observe(v));
-} else grid.forEach(v => v.play().catch(() => {}));
+// ---------- Smooth playback ----------
+// A clip, or a group of clips that play together, starts only when every video in it has a few seconds loaded, so it never
+// starts, stops and catches up. If one video runs dry, the whole group waits and goes on together.
+const AHEAD = 4;   // seconds to have loaded before starting; less when the browser itself expects no stop
+const ahead = v => { const t = v.currentTime, b = v.buffered; for (let i = 0; i < b.length; i++) if (b.start(i) <= t + 0.1 && b.end(i) > t) return b.end(i) - t; return 0; };
+const isFull = v => v.readyState > 0 && v.buffered.length === 1 && v.buffered.start(0) < 0.1 && v.buffered.end(0) > v.duration - 0.3;
+const isReady = v => !v.seeking && v.readyState >= 3 && ahead(v) >= Math.min(v.readyState === 4 ? 1.5 : AHEAD, v.duration - v.currentTime - 0.3);
+const playerOf = new WeakMap(), pending = new Set();   // pending: players on screen that are still loading
+// Loading ahead of time: one group after another, and only while nothing on screen is still waiting.
+const soon = []; let last = null, lastAt = 0;
+setInterval(() => {
+  if (pending.size || !soon.length || (last && performance.now() - lastAt < 3000 && !last.vids.every(v => v.error || isReady(v)))) return;
+  const [now, near] = soon.shift(); if (near()) { last = now(); lastAt = performance.now(); last.load(); }
+}, 200);
 
-// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
-document.querySelectorAll(".mtasks").forEach(box => {
-  const v = box.querySelector("video"), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
-  let cur = -2, raf = 0;
-  const paint = () => {
-    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
-    if (i !== cur) {
-      cur = i;
-      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-    }
-    raf = v.paused ? 0 : requestAnimationFrame(paint);
+function player(vids, { loop = true } = {}) {
+  const lead = vids[0], rest = vids.slice(1), subs = [];
+  let want = false, on = false, held = false, rate = 1, since = 0, timer = 0, dry = 0;
+  const changed = () => subs.forEach(f => f());
+  const stills = () => vids.forEach(v => { if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; } });
+  const load = () => { stills(); vids.forEach(v => {
+    if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+    if (v.preload !== "auto") v.preload = "auto";
+    if (v.readyState === 0 && v.networkState !== 2) v.load();
+  }); };
+  const stop = () => { on = false; pending.delete(P); clearTimeout(timer); clearTimeout(dry); timer = dry = 0; vids.forEach(v => { if (!v.paused) v.pause(); }); };
+  const go = () => {
+    on = true; pending.delete(P);
+    vids.forEach(v => { v.playbackRate = rate; const p = v.play(); if (p) p.catch(e => { if (v === lead && e.name === "NotAllowedError") { want = false; stop(); changed(); } }); });
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
-  bs.forEach((b, i) => b.addEventListener("click", () => { v.currentTime = t0[i] + (v.paused ? step - 0.2 : 0.2); }));   // paused: the finished labels
-});
+  const tick = () => {
+    timer = 0;
+    if (!want || on || held) return;
+    const t = lead.currentTime, waited = performance.now() - since;
+    rest.forEach(v => { if (!v.seeking && v.readyState > 0 && Math.abs(v.currentTime - t) > 0.08) v.currentTime = Math.min(t, Math.max(0, v.duration - 0.05)); });
+    // a file that failed must not block the others; some phones load nothing until play() is called
+    const giveUp = v => v.error || v.networkState === 3 || (v.networkState === 1 && !v.seeking && waited > 1000);
+    if (vids.every(v => isReady(v) || giveUp(v)) || waited > 12000) go(); else { pending.add(P); timer = setTimeout(tick, 50); }
+  };
+  const wait = () => { stop(); since = performance.now(); load(); tick(); };
+  const toStart = () => vids.forEach(v => { if (v.readyState > 0) v.currentTime = 0; });
+  const P = {
+    vids, lead, load, stills,
+    get want() { return want; },
+    play() { if (!want) { want = true; if (lead.ended) toStart(); changed(); } if (!on && !timer) wait(); },
+    pause() { stop(); if (want) { want = false; changed(); } },
+    // While the bar is dragged the group stands still, then goes on from the new place.
+    hold(h) { held = h; if (h) { stop(); if (P.onhold) P.onhold(); } else if (want) wait(); },
+    jump(t) { const set = v => { v.currentTime = Math.min(t, v.duration - 0.05); }; stop(); load(); vids.forEach(v => { if (v.readyState > 0) set(v); else v.addEventListener("loadedmetadata", () => set(v), { once: true }); }); if (want && !held) wait(); },
+    setRate(r) { rate = r; vids.forEach(v => { v.playbackRate = r; }); },
+    // Drop videos that are not shown, so that their downloads do not slow down the ones on screen.
+    release() { P.pause(); vids.forEach(v => { const u = v.getAttribute("src"); if (u) { v.dataset.src = u; v.removeAttribute("src"); v.load(); } }); },
+    onchange(f) { subs.push(f); }
+  };
+  vids.forEach(v => {
+    playerOf.set(v, P);
+    v.addEventListener("waiting", () => { if (on && !dry) dry = setTimeout(() => { dry = 0; if (on && vids.some(x => x.readyState < 3 && !x.ended)) wait(); }, 200); });
+  });
+  if (rest.length) {
+    vids.forEach(v => { v.loop = false; });
+    lead.addEventListener("ended", () => { if (!loop) P.pause(); else { stop(); toStart(); if (want && !held) wait(); } });
+    // Videos that start together stay together. Only a gap one can see is closed, by a small change of speed.
+    lead.addEventListener("timeupdate", () => { if (on) rest.forEach(v => {
+      if (v.seeking || v.ended || v.readyState < 2) return;
+      const d = v.currentTime - lead.currentTime, a = Math.abs(d);
+      if (a > 1) wait(); else if (a > 0.12) v.playbackRate = rate * (d > 0 ? 0.92 : 1.08); else if (a < 0.03 && v.playbackRate !== rate) v.playbackRate = rate;
+    }); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && want && !held) wait(); });
+  }
+  return P;
+}
+
+// Load a little before a clip scrolls into view, play it while it is on screen.
+function whileOnScreen(box, now, st, threshold = 0.2) {
+  if (!("IntersectionObserver" in window)) { now().play(); return; }
+  const watch = (f, o) => new IntersectionObserver(es => f(es[es.length - 1].isIntersecting), o).observe(box);
+  let near = false;
+  watch(n => { near = n; if (n) { now().stills(); soon.push([now, () => near]); } }, { rootMargin: "700px 0px" });
+  watch(on => { if (!on) now().pause(); else if (!st().user) now().play(); }, { threshold });
+}
 
 // Pause / resume: a small round button on the first video of each group; clicking any video of the group does the same.
 // A pause made by the viewer sticks: scrolling away and back does not restart those videos.
-function pauseControl(vids, lead, single) {
-  const st = { user: false };
+function pauseControl(P, single) {
+  const { vids } = P, st = { user: false };
   const w = document.createElement("div"); w.className = single ? "vw one" : "vw";
   vids[0].before(w); w.append(vids[0]);
   const b = document.createElement("button"); b.type = "button"; b.className = "vt"; w.append(b);
   let raf = 0;
-  const paint = () => { raf = 0; const p = lead.paused;
+  const paint = () => { raf = 0; const p = !P.want;
     b.innerHTML = p ? ICON.play : ICON.pause; b.classList.toggle("off", p);
     b.setAttribute("aria-label", p ? (single ? "Play video" : "Play these videos") : (single ? "Pause video" : "Pause these videos")); };
-  ["play", "pause"].forEach(e => lead.addEventListener(e, () => { if (!raf) raf = requestAnimationFrame(paint); }));
+  P.onchange(() => { if (!raf) raf = requestAnimationFrame(paint); });
   paint();
-  const toggle = () => { if (lead.paused) { st.user = false; lead.play().catch(() => {}); } else { st.user = true; lead.pause(); } };
+  const toggle = () => {
+    if (P.want) { st.user = true; P.pause(); return; }
+    st.user = false;
+    vids.forEach(v => { if (v.readyState < 3) { v.play().catch(() => {}); v.pause(); } });   // some phones allow and load a video only from a tap
+    P.play();
+  };
   b.addEventListener("click", e => { e.stopPropagation(); toggle(); });
   vids.forEach(v => { v.classList.add("tap"); v.addEventListener("click", toggle); });
   return st;
 }
 
 // Progress bars: one under each video. Dragging (or clicking) any bar moves every video of its group to the same moment.
-function scrubbers(vids, lead) {
+function scrubbers(P) {
+  const { vids, lead } = P;
   const bars = vids.map(v => {
     const s = document.createElement("div");
     s.className = "scrub"; s.tabIndex = 0;
@@ -61,9 +120,16 @@ function scrubbers(vids, lead) {
     return s;
   });
   const frac = () => (isFinite(lead.duration) && lead.duration > 0 ? Math.min(1, lead.currentTime / lead.duration) : 0);
-  let drag = null, raf = 0, want = null, resume = false;
-  const paint = f => bars.forEach(s => { s.style.setProperty("--p", f); s.setAttribute("aria-valuenow", String(Math.round(f * 100))); });
-  const loop = () => { paint(drag ?? frac()); raf = (!lead.paused || drag !== null) ? requestAnimationFrame(loop) : 0; };
+  let drag = null, raf = 0, want = null, shown = -1, pct = -1, last = 0;
+  const paint = f => {
+    if (Math.abs(f - shown) > 0.0003) { shown = f; bars.forEach(s => s.style.setProperty("--p", f.toFixed(4))); }
+    const p = Math.round(f * 100); if (p !== pct) { pct = p; bars.forEach(s => s.setAttribute("aria-valuenow", String(p))); }
+  };
+  const loop = t => {   // about 30 times a second
+    raf = 0;
+    if (drag !== null || t - last > 28) { last = t; paint(drag ?? frac()); }
+    if (!lead.paused || drag !== null) raf = requestAnimationFrame(loop); else paint(drag ?? frac());
+  };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   ["play", "pause", "seeked", "timeupdate", "loadedmetadata"].forEach(e => lead.addEventListener(e, kick));
   // Seek all videos to the latest wanted position; while one seek is running, only the newest request is kept.
@@ -74,118 +140,107 @@ function scrubbers(vids, lead) {
     const t = Math.min(lead.duration - 0.05, Math.max(0, want * lead.duration)); want = null;
     vids.forEach(v => { v.currentTime = t; });
   };
-  const seekTo = f => {
-    want = f;
-    vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } });
-    requestAnimationFrame(apply);
-  };
+  const seekTo = f => { want = f; P.load(); requestAnimationFrame(apply); };
   bars.forEach(s => {
     const at = e => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
     s.addEventListener("pointerdown", e => {
       if (e.button !== 0) return;
       e.preventDefault(); s.setPointerCapture(e.pointerId); s.classList.add("on");
-      resume = !lead.paused; lead.pause();
+      P.hold(true);
       drag = at(e); kick(); seekTo(drag);
     });
     s.addEventListener("pointermove", e => { if (drag === null) return; drag = at(e); seekTo(drag); });
     const end = () => {
       if (drag === null) return;
       drag = null; s.classList.remove("on"); kick();
-      if (resume) lead.play().catch(() => {});
+      requestAnimationFrame(() => requestAnimationFrame(() => P.hold(false)));   // after the last seek has been asked for
     };
     s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end);
     s.addEventListener("keydown", e => {
       const step = { ArrowRight: 2, ArrowLeft: -2 }[e.key];
       if (!step || !isFinite(lead.duration)) return;
-      e.preventDefault(); seekTo(Math.min(1, Math.max(0, (lead.currentTime + step) / lead.duration))); kick();
+      e.preventDefault(); P.jump(Math.min(lead.duration - 0.05, Math.max(0, lead.currentTime + step))); kick();
     });
   });
 }
 
-// Synced players: the first video leads; the others follow it. Small drift is corrected by nudging speed.
-function syncGroup(vids) {
-  const lead = vids[0], rest = vids.slice(1);
-  const snap = () => rest.forEach(v => { if (!v.seeking && Math.abs(v.currentTime - lead.currentTime) > 0.04) v.currentTime = lead.currentTime; });
-  const follow = () => {
-    const base = lead.playbackRate;
-    rest.forEach(v => {
-      if (v.seeking || v.readyState < 2) return;
-      const d = v.currentTime - lead.currentTime;
-      if (Math.abs(d) > 1) { v.currentTime = lead.currentTime; v.playbackRate = base; }
-      else if (Math.abs(d) > 0.06) v.playbackRate = base * Math.min(1.25, Math.max(0.75, 1 - d));
-      else if (v.playbackRate !== base) v.playbackRate = base;
-    });
+// Single clips (scene grid, Motivation figures).
+document.querySelectorAll(".dgrid video, .mfig video").forEach(v => {
+  if (v.closest(".simset")) return;
+  const P = player([v]); scrubbers(P);
+  const st = pauseControl(P, true);
+  whileOnScreen(v, () => P, () => st, 0.25);
+});
+
+// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
+document.querySelectorAll(".mtasks").forEach(box => {
+  const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
+  let cur = -2, raf = 0;
+  const paint = () => {
+    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
+    if (i !== cur) {
+      cur = i;
+      bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    }
+    raf = v.paused ? 0 : requestAnimationFrame(paint);
   };
-  const startRest = () => rest.forEach(v => { v.playbackRate = lead.playbackRate; v.play().catch(() => {}); });
-  lead.addEventListener("play", () => { snap(); startRest(); });
-  lead.addEventListener("playing", startRest);
-  lead.addEventListener("waiting", () => rest.forEach(v => v.pause()));
-  lead.addEventListener("pause", () => { rest.forEach(v => v.pause()); snap(); });
-  lead.addEventListener("seeked", snap);
-  lead.addEventListener("ratechange", () => rest.forEach(v => { v.playbackRate = lead.playbackRate; }));
-  lead.addEventListener("timeupdate", () => { if (!lead.paused) follow(); });
-  lead.addEventListener("ended", () => rest.forEach(v => v.pause()));
-  scrubbers(vids, lead);
-  return lead;
-}
+  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
+  bs.forEach((b, i) => b.addEventListener("click", () => P.jump(t0[i] + (P.want ? 0.2 : step - 0.2))));   // paused: the finished labels
+});
 
-// A synced group that loops: returns its lead video.
-function loopGroup(box) {
-  const vids = [...box.querySelectorAll("video")];
-  vids.forEach(v => { v.loop = false; });
-  const lead = syncGroup(vids);
-  lead.addEventListener("ended", () => { lead.currentTime = 0; lead.play().catch(() => {}); });
-  return lead;
-}
-function whileOnScreen(box, play, pause) {
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(); else pause(); }), { threshold: 0.2 }).observe(box);
-  } else play();
-}
+// Groups that play in step: the pipeline and the four robot clips.
+document.querySelectorAll(".pipe, .simset").forEach(box => {
+  const P = player([...box.querySelectorAll("video")]); scrubbers(P);
+  const st = pauseControl(P);
+  whileOnScreen(box, () => P, () => st);
+});
 
-// Pipeline: loop in sync while on screen.
-const pipe = document.querySelector(".pipe");
-if (pipe) {
-  const lead = loopGroup(pipe), st = pauseControl([...pipe.querySelectorAll("video")], lead);
-  whileOnScreen(pipe, () => { if (!st.user) lead.play().catch(() => {}); }, () => lead.pause());
-}
-
-// Opening strip: one scene at a time; the tabs switch all four videos together.
+// Opening strip: one scene at a time; the tabs switch all its videos together.
 const heroBox = document.getElementById("hero");
 if (heroBox) {
-  const sets = [...heroBox.querySelectorAll(".herov")];
-  const leads = new Map(sets.map(s => [s, loopGroup(s)]));
-  const states = new Map(sets.map(s => [s, pauseControl([...s.querySelectorAll("video")], leads.get(s))]));
-  let cur = sets.find(s => !s.hidden) || sets[0], seen = false;
-  const playCur = () => { seen = true; if (!states.get(cur).user) leads.get(cur).play().catch(() => {}); };
-  whileOnScreen(heroBox, playCur, () => { seen = false; leads.get(cur).pause(); });
-  heroBox.querySelectorAll(".hsw button").forEach(b => b.addEventListener("click", () => {
-    const next = sets.find(s => s.dataset.k === b.dataset.k);
-    if (!next || next === cur) return;
-    leads.get(cur).pause();
-    cur.hidden = true; next.hidden = false; cur = next; states.get(cur).user = false;
-    heroBox.querySelectorAll(".hsw button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    const strip = b.parentElement;   // on phones the tabs scroll sideways: bring the chosen one into view
-    if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});
-    const vids = [...next.querySelectorAll("video")];
-    vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.currentTime = 0; });
-    if (seen) playCur();
-  }));
+  const sets = [...heroBox.querySelectorAll(".herov")], bs = [...heroBox.querySelectorAll(".hsw button")];
+  const P = new Map(sets.map(s => { const p = player([...s.querySelectorAll("video")]); scrubbers(p); return [s, p]; }));
+  const st = new Map(sets.map(s => [s, pauseControl(P.get(s))]));
+  const setOf = b => sets.find(s => s.dataset.k === b.dataset.k);
+  let cur = sets.find(s => !s.hidden) || sets[0], recent = [cur], seen = false;
+  // Keep the last few finished scenes in memory; stop the downloads of every other one.
+  const tidy = keep => sets.forEach(s => { if (s === cur || s === keep) return; const p = P.get(s), i = recent.indexOf(s); if (i < 0 || i > 3 || !p.vids.every(isFull)) p.release(); });
+  P.forEach(p => { p.onhold = () => tidy(); });   // a new position needs the connection for itself
+  // Once the scene on screen has loaded, load the next one, so that its tab opens at once.
+  setInterval(() => {
+    if (!seen || document.hidden || (navigator.connection && navigator.connection.saveData)) return;
+    const next = sets[(sets.indexOf(cur) + 1) % sets.length];
+    if (!pending.size && P.get(cur).vids.every(v => isFull(v) || ahead(v) > 15)) P.get(next).load();
+  }, 1000);
+  whileOnScreen(heroBox, () => P.get(cur), () => st.get(cur), 0.1);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, { threshold: 0.1 }).observe(heroBox); else seen = true;
+  bs.forEach(b => {
+    b.addEventListener("pointerenter", () => { const s = setOf(b); if (s && s !== cur) P.get(s).load(); });
+    b.addEventListener("click", () => {
+      const next = setOf(b);
+      if (!next || next === cur) return;
+      P.get(cur).pause();
+      cur.hidden = true; next.hidden = false; cur = next; st.get(cur).user = false;
+      recent = [cur, ...recent.filter(s => s !== cur)];
+      bs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const strip = b.parentElement;   // on phones the tabs scroll sideways: bring the chosen one into view
+      if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({left: b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: "smooth"});
+      tidy();
+      P.get(cur).jump(0); P.get(cur).play();
+    });
+  });
 }
 
 // Reconstructions: play with buttons; load only when opened.
 document.querySelectorAll("details.rp").forEach(sec => {
-  const vids = [...sec.querySelectorAll(".row video")];
-  const lead = syncGroup(vids);
-  const play = sec.querySelector(".play"), rate = sec.querySelector(".rate");
-  const load = () => vids.forEach(v => { if (v.preload === "none") { v.preload = "auto"; v.load(); } });
-  sec.addEventListener("toggle", () => { if (sec.open) load(); else vids.forEach(v => v.pause()); });
-  const label = () => { play.textContent = lead.paused ? "Play all" : "Pause all"; };
-  play.addEventListener("click", () => { load(); if (lead.paused) lead.play().catch(() => {}); else lead.pause(); });
-  sec.querySelector(".restart").addEventListener("click", () => vids.forEach(v => { v.currentTime = 0; }));
-  rate.addEventListener("change", () => { lead.playbackRate = +rate.value; });
-  ["play", "pause", "ended"].forEach(ev => lead.addEventListener(ev, label));
-  lead.addEventListener("ratechange", () => { rate.value = String(lead.playbackRate); });
+  const P = player([...sec.querySelectorAll(".row video")], { loop: false }), play = sec.querySelector(".play"), rate = sec.querySelector(".rate");
+  scrubbers(P);
+  sec.addEventListener("toggle", () => { if (sec.open) P.load(); else P.pause(); });
+  play.addEventListener("click", () => { if (P.want) P.pause(); else P.play(); });
+  sec.querySelector(".restart").addEventListener("click", () => P.jump(0));
+  rate.addEventListener("change", () => P.setRate(+rate.value));
+  P.onchange(() => { play.textContent = P.want ? "Pause all" : "Play all"; });
 });
 
 // "play at m:ss" in a worked example: open that scene's videos and start just before the moment.
@@ -193,10 +248,9 @@ document.querySelectorAll("a.seek").forEach(a => a.addEventListener("click", e =
   e.preventDefault();
   const sec = document.getElementById(a.dataset.scene);
   for (let p = sec; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
-  const lead = sec.querySelector(".row video");
+  const P = playerOf.get(sec.querySelector(".row video"));
   sec.scrollIntoView({ behavior: "smooth", block: "start" });
-  const go = () => { lead.currentTime = Math.max(0, +a.dataset.t - 1.5); lead.play().catch(() => {}); };
-  if (lead.readyState >= 1) go(); else lead.addEventListener("loadedmetadata", go, { once: true });
+  P.jump(Math.max(0, +a.dataset.t - 1.5)); P.play();
 }));
 
 // Click a photo to see it large.
@@ -205,10 +259,3 @@ document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid
 const lbClose = () => { lb.hidden = true; };
 lb.addEventListener("click", lbClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape") lbClose(); });
-
-// Four simulated clips: loop in sync while on screen; a click pauses or resumes all four.
-const simset = document.querySelector(".simset");
-if (simset) {
-  const lead = loopGroup(simset), st = pauseControl([...simset.querySelectorAll("video")], lead);
-  whileOnScreen(simset, () => { if (!st.user) lead.play().catch(() => {}); }, () => lead.pause());
-}

@@ -90,7 +90,7 @@ def _loop_svg():
 def beat_bottleneck():
     # Four simulated clips of one planned motion (Bryan, 2026-12-22): one wrong property each in clips 2 to 4.
     train_grid = '<div class="pg2 simset">' + "".join(
-        f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="metadata" aria-label="{escape(alt)}"></video>'
+        f'<figure><video src="media/sim-{k}.mp4" poster="media/sim-{k}.jpg" muted playsinline preload="auto" aria-label="{escape(alt)}"></video>'
         f'<figcaption{c}>{lab}</figcaption></figure>' for k, lab, c, alt in (
             ("ok", "Precise Reconstruction", "", "A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."),
             ("dist", "Distance off 80 mm", ' class="gate"', "The wine glass stands 80 mm closer to the path than in the reconstruction. The mug hits the glass, and the glass falls and breaks."),
@@ -177,7 +177,7 @@ def beat_holistic():
     return """<div class="mbeat">
   <h3 class="mh">Precise Scene Reconstruction Requires Global Consistency Among All Objects</h3>
   <figure class="mfig msolo">
-    <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="metadata"></video>
+    <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="none"></video>
   </figure>
 </div>"""
 
@@ -198,7 +198,7 @@ def beat_tasks():
   <h3 class="mh">All Perception Skills are Required in One Reconstruction Task</h3>
   <div class="mtasks">
     <figure class="mfig">
-      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="metadata"></video>
+      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="none"></video>
     </figure>
     <div class="mlist">{out}</div>
   </div>
