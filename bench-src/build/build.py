@@ -466,12 +466,13 @@ HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook",
              ("xl06", "Gym studio", AC, True),            # xiaoliang-s06
              ("xl04", "Cubicle office", AC, True),           # xiaoliang-s04
              ("xl02", "Dorm room", AC, True),     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
-             ("train", "Train table", ["gemini4carbon"], True)]   # 2026-12-21 A6000 run (train-table-gemini-4-carbon-high.tar, no-bound prompt, format_ok 1); only Carbon has run it
+             ("train", "Train table", ["astra63", "gemini4carbon", "opus56"], True)]   # 2026-12-21 A6000 run (train-table-gemini-4-carbon-high.tar, no-bound prompt, format_ok 1); only Carbon has run it
 
 
 # runs not directly comparable with the rest of their tab: the note goes in the tile caption
-# Opus 5.6 (2026-12-21/22, H100, max) replaced the Opus 5.5 tiles; the 5.5 media are in git history (up to 5a386c0). No time limit at first, then told to finish: all six ran about 27 h.
-CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ("bbq", "garage", "courtyard", "cat", "yy05")}, ("lab1172", "opus56"): "27\u00a0h run, unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
+# Opus 5.6 (H100, max). Cat corner and Parking garage: 2026-12-24 runs with the 6 h limit stated in the prompt (5 h 47 and 5 h 48 used, format_ok 1); no run-time note in their captions (Bryan).
+# Barbecue area, Night courtyard, Sidewalk café, Biology lab: 2026-12-24 runs with the same 6 h limit replace the 27 h runs of 2026-12-21/22 (Bryan). The 5.5 tiles are in git history (up to 5a386c0).
+CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ()}, ("lab1172", "opus56"): "unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
 
 
 def hero_set(i, key, models, land):
