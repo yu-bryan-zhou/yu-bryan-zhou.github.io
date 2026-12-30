@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-30 | h100-claude | Failure Modes: air fryer drawer opening removed (Bryan), and every example that two or more models get right (tongs to cutting board, bag of grapes weight) | bench-src/src/fm.json, bench/media/fm | live |
 | 2026-12-29 | h100-claude | Page look B (one block style for the whole page, blue) is now the page itself, in theme.css after style.css (Bryan) | bench-src/build/theme.css, build.py | live |
 | 2026-12-29 | h100-claude | Results table: Claude Opus 5.6 row (3.8 % objects, 21.6 % measurements from Bryan; cost, tokens, time = average of our 18 finished one-hour runs at max effort, one per scene), scene accuracy 0 % for Opus 5.6 and GPT-6.3 Astra (Bryan) | bench-src/build/build.py, bench-src/src/costs/runs.csv | live |
 | 2026-12-29 | h100-claude | Pipeline row captions: "one phone video" is now "Real World Video", "GPT-6.3 Astra" is now "GPT 6.3 Astra (Max)" (Bryan); step 1 title is now "1 Input Video"; harbor command above the protocol table; caption "GPT 6.3 Astra (Max) in Codex"; title "... in One Precise Reconstruction Task"; chart label "Precise Scene Reconstruction from Real Video"; title "... Requires Exact Global Consistency Among All Objects"; fourth panel is now the clip media/bench-metric.mp4 (3d/bench-v2/metric-panel, version A without the top labels) | bench-src/build/build.py, script.js | live |
