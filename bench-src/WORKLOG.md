@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-30 | h100-claude | "Leveraging Generation-Verification Asymmetry to Scale Perception Task Difficulty" is now the first part of Motivation (Bryan) | bench-src/build/motfigs.py | live |
 | 2026-12-30 | h100-claude | Page title is now "Precise Real Scene Reconstruction from Video" (Bryan) | bench-src/build/build.py | live |
 | 2026-12-30 | h100-claude | First Motivation figure: loop, capability bars and error chart are one panel without a gap (Bryan) | bench-src/build/theme.css | live |
 | 2026-12-30 | h100-claude | The four parts of Motivation open and close one by one, open by default (Bryan) | bench-src/build/motfigs.py, theme.css, build.py | live |

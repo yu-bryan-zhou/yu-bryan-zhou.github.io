@@ -285,4 +285,4 @@ def full_text_html():
 def build_html(img_dir):
     global _img
     _img = Path(img_dir)
-    return "\n".join((beat_bottleneck(), beat_verify(), beat_holistic(), beat_tasks()))
+    return "\n".join((beat_verify(), beat_bottleneck(), beat_holistic(), beat_tasks()))
