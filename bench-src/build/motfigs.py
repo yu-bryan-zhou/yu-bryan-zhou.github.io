@@ -232,7 +232,7 @@ def _verify_svg(phone=False):
 
 def beat_verify():
     return f"""<div class="mbeat vchart">
-  <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Task Difficulty</h3>
+  <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Perception Task Difficulty</h3>
   <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
 </div>"""
 
@@ -273,7 +273,7 @@ def beat_tasks():
 FULL_TEXT = [
     ('Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics',
      ['Coding agents already write and debug 3,000+-part scenes in Blender, OpenUSD, and MuJoCo, yet misjudge metric scale, counts, clearances, and contact — both when reading the video and when inspecting their own renders. The same bottleneck gates agentic robotics, where 10–40% dimensional errors break Real2Sim policy transfer and trigger unrecoverable test-time failures.']),
-    ('Leveraging Generation-Verification Asymmetry to Scale Task Difficulty',
+    ('Leveraging Generation-Verification Asymmetry to Scale Perception Task Difficulty',
      ['Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.', 'Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.']),
     ('Precise Scene Reconstruction Requires Exact Global Consistency Among All Objects',
      ['Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).']),
