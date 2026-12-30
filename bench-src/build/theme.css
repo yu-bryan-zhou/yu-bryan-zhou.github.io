@@ -278,3 +278,7 @@ html:root .pipe .pv>figcaption,html:root .pipe .pv:last-child>figcaption{top:100
 html:root .pipe .pc>pre.code.tree{margin-top:0}
 /* the harbor command stands above the protocol table */
 html:root pre.code:has(+table.kv){margin:0 0 var(--g)}
+/* the four Motivation parts open and close one by one (Bryan, 2026-12-30) */
+html:root #motivation details.mbeat>summary{white-space:normal;text-wrap:balance}
+html:root #motivation details.mbeat:not([open])>summary{margin-bottom:0}
+html:root #motivation details.mbeat:not([open])+details.mbeat{margin-top:20px}

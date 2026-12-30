@@ -160,13 +160,12 @@ def beat_bottleneck():
             ("dist", "Distance off 80 mm", ' class="gate"', "The wine glass stands 80 mm closer to the path than in the baseline. With the same robot motion, the mug hits the glass, and the glass falls and breaks."),
             ("mass", "Mass off 222 g", ' class="gate"', "The filled mug weighs 812 g, not 590 g as in the baseline. With the same robot motion, it tips over in the gripper, pours out its coffee, falls on the worktop and cracks."),
             ("size", "Width off 16 mm", ' class="gate"', "The mug is 98 mm wide, not 82 mm as in the baseline, and its handle is wider too. With the same robot motion, the fingers push against the handle, the mug tips over and the coffee spills."))) + "</div>"
-    return f"""<div class="mbeat">
-  <h3 class="mh">Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</h3>
+    return f"""<details class="sub mbeat" id="mot-why" open><summary>Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</summary>
   <div class="b4grid">
     <div class="bcol btwo"><div>{_loop_svg()}</div><div>{_barrel_svg()}</div><div>{_strength_svg(os.environ.get("STRENGTH", "G3"))}</div></div>
     <div class="bcol">{train_grid}</div>
   </div>
-</div>"""
+</details>"""
 
 
 # ------------------------------------------------------------------ Beat 2: Asymmetric verification (prose left, chart right; its own drawing on phones)
@@ -231,19 +230,17 @@ def _verify_svg(phone=False):
 
 
 def beat_verify():
-    return f"""<div class="mbeat vchart">
-  <h3 class="mh">Leveraging Generation-Verification Asymmetry to Scale Perception Task Difficulty</h3>
+    return f"""<details class="sub mbeat vchart" id="mot-verify" open><summary>Leveraging Generation-Verification Asymmetry to Scale Perception Task Difficulty</summary>
   <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
-</div>"""
+</details>"""
 
 
 def beat_holistic():
-    return """<div class="mbeat">
-  <h3 class="mh">Precise Scene Reconstruction Requires Exact Global Consistency Among All Objects</h3>
+    return """<details class="sub mbeat" id="mot-consistency" open><summary>Precise Scene Reconstruction Requires Exact Global Consistency Among All Objects</summary>
   <figure class="mfig msolo">
     <video src="media/mot-coupled.mp4" poster="media/mot-coupled.jpg" muted loop playsinline preload="none"></video>
   </figure>
-</div>"""
+</details>"""
 
 
 # ------------------------------------------------------------------ Beat 4: all perception tasks in one (Bryan, 2026-12-21)
@@ -258,15 +255,14 @@ def beat_tasks():
     out = "<ol>" + "".join(
         f'<li><button type="button" data-t="{2 + i * 2.6:g}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="480" height="320" loading="lazy"><b>{k}</b></button></li>'
         for i, k in enumerate(names)) + "</ol>"
-    return f"""<div class="mbeat">
-  <h3 class="mh">All Perception Skills are Required in One Precise Reconstruction Task</h3>
+    return f"""<details class="sub mbeat" id="mot-skills" open><summary>All Perception Skills are Required in One Precise Reconstruction Task</summary>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="none"></video>
     </figure>
     <div class="mlist">{out}</div>
   </div>
-</div>"""
+</details>"""
 
 
 # The longer Motivation text, shown under More examples since 2026-12-22 (Bryan: far too much text in the section itself)

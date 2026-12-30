@@ -641,7 +641,7 @@ body = f"""<title>{TITLE}</title>
 <div id="lb" hidden><img alt=""></div>
 <script>{SCRIPT}</script>
 """
-_nodeck = re.sub(r'<details class="sec" id="motivation".*?</details>', "", body, flags=re.S)   # the slides keep the deck's own wording
+_nodeck = re.sub(r'<details class="sec" id="motivation".*?(?=<details class="sec" id="task")', "", body, flags=re.S)   # the slides keep the deck's own wording
 assert "·" not in _nodeck, [l for l in body.splitlines() if "·" in l][:5]
 
 if PREV:
