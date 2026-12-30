@@ -586,14 +586,14 @@ body = f"""<title>{TITLE}</title>
 </details>
 <details class="sub gtm" id="ground-truth" open><summary>Ground Truth Measurements</summary>
 {gt_tools}
+<details class="sub" open><summary>Evidence photos</summary>
+{evx_html}
+</details>
 <details class="sub" open><summary>3D metrics</summary>
 {gtx_html}
 </details>
 <details class="sub" open><summary>2D metrics</summary>
 {g2d_html}
-</details>
-<details class="sub" open><summary>Evidence photos</summary>
-{evx_html}
 </details>
 </details>
 </details>
