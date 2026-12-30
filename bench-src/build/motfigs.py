@@ -184,6 +184,7 @@ def _verify_svg(phone=False):
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
     ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
+    bt, bm = "#87909b", "#5d6671"   # text and marks of the tasks that are not perception: background (Bryan, 2026-12-30)
     lh, R = fs * 1.22, 4.6 if phone else 5.2
     def t(x, y, lines, c=ink, a="start", w=500, k=1.):
         return "".join(f'<text x="{x:.1f}" y="{y + j * lh:.1f}" fill="{c}" font-size="{fs * k:.1f}" font-weight="{w}" text-anchor="{a}">{q}</text>' for j, q in enumerate(lines))
@@ -201,28 +202,28 @@ def _verify_svg(phone=False):
     rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
     ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.505 if not phone else .485)
     body = [
-        f'<defs>{mark("g", 9, mut)}{mark("n", 13, grn)}<radialGradient id="vz-{i}" gradientUnits="userSpaceOnUse" cx="{X0 + W}" cy="{Y0}" r="{W * .8 if not phone else H * .8:.0f}"><stop offset="0" stop-color="{grn}" stop-opacity=".26"/><stop offset=".55" stop-color="{grn}" stop-opacity=".10"/><stop offset="1" stop-color="{grn}" stop-opacity="0"/></radialGradient></defs>',
+        f'<defs>{mark("g", 9, bm)}{mark("n", 13, grn)}<radialGradient id="vz-{i}" gradientUnits="userSpaceOnUse" cx="{X0 + W}" cy="{Y0}" r="{W * .8 if not phone else H * .8:.0f}"><stop offset="0" stop-color="{grn}" stop-opacity=".26"/><stop offset=".55" stop-color="{grn}" stop-opacity=".10"/><stop offset="1" stop-color="{grn}" stop-opacity="0"/></radialGradient></defs>',
         f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
         f'<path d="M{X0},{ey - 1:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
         f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
         f'<text transform="translate({mx:.1f} {line(mx) + (25 if phone else 22):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle"><tspan x="0">Equally Hard to</tspan><tspan x="0" dy="{fs * 1.2:.1f}">Generate and Verify</tspan></text>',
         rot(Y0, "Easy to Verify", "start"), rot(ey + 1, "Hard to Verify", "end"),
         t(X0, Y0 + 20, ["Easy to Generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to Generate"], mut, "end", 600),
-        drop("code", "tests"), drop("math", "lean"), drop("real", "site", grn, 3.4, "n", 2.5),
-        dot("diet"), dot("essay"), ring("code"), ring("math"), check("tests"), check("lean"), dot("percep", ink, 1.15),
+        drop("code", "tests", bm), drop("math", "lean", bm), drop("real", "site", grn, 3.4, "n", 2.5),
+        dot("diet", bm), dot("essay", bm), ring("code", bm), ring("math", bm), check("tests", bm), check("lean", bm), f'<circle cx="{P["percep"][0]:.1f}" cy="{P["percep"][1]:.1f}" r="{R * 2.05:.1f}" fill="{pap}"/>', dot("percep", grn, 1.45),
         f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "On-Site", "Physical Access"] if phone else ["Privileged On-Site", "Physical Access"], grn, "middle", 600, .84 if phone else .94)]
     if phone:
-        body += [at("diet", 9, 4, ["Best Diet"], mut), at("essay", -9, 5, ["Factual Essay"], mut, "end"), at("math", -10, 4, ["Research Mathematics"], a="end"), at("code", -10, 4, ["Agentic Coding"], a="end"),
-                 t(X0 + 7, P["percep"][1] - 66 - lh, ["Existing", "Perception Tasks"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, Grounding"], mut, k=.95),
-                 at("tests", 11, 1, ["Test Cases"], w=600), at("tests", 11, 15, ["TerminalBench"], mut, k=.95), at("lean", -9, -26, ["Lean", "Verification"], a="end"),
+        body += [at("diet", 9, 4, ["Best Diet"], bt), at("essay", -9, 5, ["Factual Essay"], bt, "end"), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
+                 t(X0 + 7, P["percep"][1] - 66 - lh, ["Existing", "Perception Tasks"], w=700, k=.95), t(X0 + 7, P["percep"][1] - 51, ["VQA, Grounding"], grn, w=600, k=.95),
+                 at("tests", 11, 1, ["Test Cases"], bt), at("tests", 11, 15, ["TerminalBench"], bt, k=.95), at("lean", -9, -26, ["Lean", "Verification"], bt, "end"),
                  at("real", -14, -17, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700), at("site", -6, 26, ["Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
     else:
-        body += [at("diet", 11, 4, ["Best Diet"], mut), at("essay", -11, 4, ["Factual Essay"], mut, "end"),
-                 at("math", -13, 4, ["Research Mathematics"], a="end"), at("code", -13, 4, ["Agentic Coding"], a="end"),
-                 t(X0 + 9, P["percep"][1] - 34.5, ["Existing Perception Tasks"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 19, ["VQA, Grounding"], mut, k=.95),
-                 at("tests", 14, 1, ["Test Cases"], w=600), at("tests", 14, 17, ["TerminalBench"], mut, k=.95), at("lean", -11, -26, ["Lean", "Verification"], a="end", w=600),
+        body += [at("diet", 11, 4, ["Best Diet"], bt), at("essay", -11, 4, ["Factual Essay"], bt, "end"),
+                 at("math", -13, 4, ["Research Mathematics"], bt, "end"), at("code", -13, 4, ["Agentic Coding"], bt, "end"),
+                 t(X0 + 9, P["percep"][1] - 34.5, ["Existing Perception Tasks"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 19, ["VQA, Grounding"], grn, w=600, k=.95),
+                 at("tests", 14, 1, ["Test Cases"], bt), at("tests", 14, 17, ["TerminalBench"], bt, k=.95), at("lean", -11, -26, ["Lean", "Verification"], bt, "end"),
                  at("real", -19, -18, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700, k=1.12), at("site", 0, 32, ["Precise Measurement", "Test Cases"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception tasks and real-scene reconstruction from video sit on the diagonal; agentic coding and research mathematics sit above it. Test cases, Lean verification and precise '
