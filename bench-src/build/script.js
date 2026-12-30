@@ -292,12 +292,12 @@ document.querySelectorAll(".lpx").forEach(s => {
 
 // Failure Modes: one row per measurement, the film and the rebuilds as one synchronous strip (media/fm/<key>.mp4), drawn into one canvas per panel.
 // The strip stops at the measured frame, where one line (or outline) per picture shows the measurement: white in the film, red (outside the tolerance) or green (within) in the rebuilds.
-// A model tab keeps the measurements this model got wrong. #failures-astra, #failures-opus and #failures-carbon open the page on one model.
+// #failures opens the page here.
 (() => {
   const box = document.getElementById("failure-modes"), data = document.getElementById("fm-data"); if (!box || !data) return;
   const X = JSON.parse(data.textContent), NAME = { astra: "GPT-6.3 Astra", opus: "Claude Opus 5.6", carbon: "Gemini 4 Carbon" }, H = 360, NUM = 6, STOP = 3000;
-  const grid = box.querySelector(".fmg"), tabs = [...box.querySelectorAll(".fmm button")], more = box.querySelector(".fmore"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let model = "all", shown = NUM, drawn = false, rows = [];
+  const grid = box.querySelector(".fmg"), more = box.querySelector(".fmore"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let shown = NUM, drawn = false, rows = [];
   const pairs = a => a.reduce((r, v, i) => (i % 2 ? r[r.length - 1].push(v) : r.push([v]), r), []), str = L => L.map(p => p.map(v => +v.toFixed(1)).join()).join(" ");
   const two = (el, a, b, w, extra = "") => `<${el} points="${a}" stroke="#000" stroke-opacity=".55" stroke-width="${w * 1.8}"/><${el} points="${a}" stroke="${b}" stroke-width="${w}"${extra}/>`;
   const marks = (p, i) => {
@@ -310,7 +310,7 @@ document.querySelectorAll(".lpx").forEach(s => {
     return `<svg viewBox="0 0 ${p.w} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linejoin="round">${s}</g></svg>`;
   };
   const html = c => {
-    const P = c.p.map((p, i) => i).sort((a, b) => (c.p[b].m === model) - (c.p[a].m === model)), order = [0, ...P.filter(i => i)];
+    const order = c.p.map((p, i) => i);
     const text = i => { const p = c.p[i]; return i ? [NAME[p.m], `${p.v}${p.e ? ", " + p.e : ""}`] : [c.l, `Real: ${p.v}`]; };
     return `<div class="fr n${order.length}" data-k="${c.k}" role="img" aria-label="${order.map(i => text(i).join(", ")).join("; ")}"><video muted playsinline preload="none"></video>${order.map(i =>
       `<figure style="flex-grow:${c.p[i].w};aspect-ratio:${c.p[i].w}/${H}"><canvas width="${c.p[i].w}" height="${H}" data-i="${i}"></canvas>${marks(c.p[i], i)}<figcaption class="${i ? (c.p[i].ok ? "ok" : "bad") : ""}">${text(i).join("<br>")}</figcaption></figure>`).join("")}</div>`;
@@ -339,15 +339,13 @@ document.querySelectorAll(".lpx").forEach(s => {
     return () => { near.disconnect(); see.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); };
   }
   function draw(keep) {
-    const L = X.filter(c => c.p.some(p => p.m && !p.ok && (model === "all" || p.m === model))), from = keep ? rows.length : 0;
+    const L = X.filter(c => c.p.some(p => p.m && !p.ok)), from = keep ? rows.length : 0;
     if (!keep) { rows.forEach(f => f()); rows = []; grid.innerHTML = ""; }
-    tabs.forEach(b => { const on = b.dataset.m === model; b.setAttribute("aria-pressed", on); if (on) b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.offsetLeft - 60; });
     grid.insertAdjacentHTML("beforeend", L.slice(from, shown).map(html).join("")); rows.push(...[...grid.children].slice(from).map(Row)); more.hidden = L.length <= shown;
   }
-  const pick = m => { model = m; shown = NUM; drawn = true; draw(); };
-  tabs.forEach(b => b.addEventListener("click", () => { pick(b.dataset.m); try { history.replaceState(null, "", model === "all" ? "#failure-modes" : "#failures-" + model); } catch (e) {} }));
+  const start = () => { drawn = true; draw(); };
   more.addEventListener("click", () => { shown += NUM; draw(true); });
-  const go = () => { const m = (location.hash.match(/^#failures-(astra|opus|carbon)$/) || [])[1]; if (!m) return false; for (let d = box; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true; pick(m); requestAnimationFrame(() => box.scrollIntoView()); return true; };
+  const go = () => { if (!/^#failures/.test(location.hash)) return false; for (let d = box; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true; if (!drawn) start(); requestAnimationFrame(() => box.scrollIntoView()); return true; };
   addEventListener("hashchange", go);
-  if (!go()) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!drawn) pick("all"); } }, { rootMargin: "900px 0px" }); io.observe(box); }
+  if (!go()) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!drawn) start(); } }, { rootMargin: "900px 0px" }); io.observe(box); }
 })();

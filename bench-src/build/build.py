@@ -543,13 +543,12 @@ STYLE = (ROOT / "build" / "style.css").read_text() + "\n" + (ROOT / "build" / "t
 SCRIPT = (ROOT / "build" / "script.js").read_text()
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
-# "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section and its list under More examples.
+# "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section.
+# BEFORE RELEASE: remove the section More examples (id more-examples) entirely (Bryan, 2026-12-30: keep it for now, remove it before the page goes to others).
 SHOW_FAILS = True
-# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py writes src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models, a selector per model).
+# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py writes src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models; no selectors since 2026-12-30).
 _fm = json.loads((ROOT / "src" / "fm.json").read_text())
-_FMM = [("all", "All Three Models"), ("astra", "GPT-6.3 Astra"), ("opus", "Claude Opus 5.6"), ("carbon", "Gemini 4 Carbon")]
 _fails_section = f"""<details class="sub" id="failure-modes" open><summary>Failure Modes</summary>
-<div class="hsw fmm" role="group" aria-label="Model">{"".join(f'<button type="button" data-m="{m}" aria-pressed="{"true" if m == "all" else "false"}">{n}</button>' for m, n in _FMM)}</div>
 <div class="fmg"></div>
 <button type="button" class="fmore" hidden>Show More</button>
 <script type="application/json" id="fm-data">{json.dumps(_fm, separators=(",", ":"), ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>
@@ -586,27 +585,16 @@ body = f"""<title>{TITLE}</title>
 {protocol_table}
 </details>
 <details class="sub gtm" id="ground-truth" open><summary>Ground Truth Measurements</summary>
-<p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
 {gt_tools}
 <details class="sub" open><summary>3D metrics</summary>
-<p class="cap0">Labelled questions, each drawn on a frame of its input video: yellow marks what is measured, the label is the measured value. {n_gtx_rest} more are at the end of the page.</p>
 {gtx_html}
 </details>
 <details class="sub" open><summary>2D metrics</summary>
-<p class="cap0">Measured on one frame of the input video, in pixels or colour: yellow marks what is measured, the label is the value on the real frame. {n_g2d_rest} more are at the end of the page.</p>
 {g2d_html}
 </details>
 <details class="sub" open><summary>Evidence photos</summary>
-<p class="cap0">Photos taken on site while measuring. All {n_evx} are at the end of the page.</p>
 {evx_html}
 </details>
-<ul class="gt">
-<li>Every answer is measured on site and photographed.</li>
-<li>Queries stay hidden until the reconstruction is final.</li>
-<li>Judges read values from the submitted geometry, in absolute units: 126 of 127 readings matched an exact geometry script within 0.1%.</li>
-<li>Queries two judges read differently are dropped ({removed_total} of {written_total}).</li>
-<li>Release 1.0: 50–100 scenes, selected from about ten times as many.</li>
-</ul>
 </details>
 </details>
 
