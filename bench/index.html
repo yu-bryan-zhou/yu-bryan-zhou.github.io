@@ -769,6 +769,10 @@ html:root pre.code:has(+table.kv){margin:0 0 var(--g)}
 html:root #motivation details.mbeat>summary{white-space:normal;text-wrap:balance}
 html:root #motivation details.mbeat:not([open])>summary{margin-bottom:0}
 html:root #motivation details.mbeat:not([open])+details.mbeat{margin-top:20px}
+/* loop, capability bars and error chart are one panel without a gap (Bryan, 2026-12-30) */
+html:root #motivation .btwo>div:nth-child(2){border-radius:0;margin-bottom:0;padding-bottom:10px}
+html:root #motivation .btwo>div:nth-child(3){border-radius:0 0 var(--r) var(--r);padding-top:8px}
+@media (min-width:641px) and (max-width:960px){html:root #motivation .btwo{gap:0}html:root #motivation .btwo>div:nth-child(1){border-radius:var(--r) 0 0 0}html:root #motivation .btwo>div:nth-child(2){border-radius:0 0 0 var(--r)}html:root #motivation .btwo>div:nth-child(3){border-radius:0 var(--r) var(--r) 0;padding-top:20px}}
 </style>
 <div class="wrap">
 
