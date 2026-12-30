@@ -1,6 +1,6 @@
 # Benchmark page: guide for agents that work on it
 
-Updated 2026-12-25. Replaces the guide of December 17. `WORKLOG.md` lists every change since.
+Updated 2026-12-29. Replaces the guide of December 17. `WORKLOG.md` lists every change since.
 
 - **Live page**: https://yu-bryan-zhou.github.io/bench/
 - **Source**: `bench-src/` (edit this). **Built page**: `bench/` (generated, never edit by hand).
@@ -25,10 +25,11 @@ git pull --rebase && git push           # if bench-src changed upstream, build a
 
 | File in `bench-src/build/` | Content |
 |---|---|
-| `build.py` | Page, results table (`STUDY`), scene tabs (`HERO_SETS`), failure cases |
+| `build.py` | Page, results table (`STUDY`), scene tabs (`HERO_SETS`) |
+| `../src/fm.json`, `bench/media/fm/` | Failure Modes: values and marks per example, one clip per row |
 | `motfigs.py` | The four Motivation figures |
 | `gt.py`, `figs.py`, `pptx2svg.py` | Ground truth section, scoring levels, drawings from slides |
-| `style.css`, `script.js` | Look, video playback in step |
+| `style.css`, `theme.css`, `script.js` | Look (`theme.css` is loaded last and wins: colours, blocks, widths), video playback in step |
 | `robot/`, `coupled/` | Scripts that render the robot clips and the desk clip |
 
 ## Look

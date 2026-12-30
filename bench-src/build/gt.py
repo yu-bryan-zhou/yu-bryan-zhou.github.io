@@ -271,7 +271,7 @@ def protocol_html(input_line):
         ("Input", esc(input_line)),
         ("Prompt", "Identical for every scene. Queries are hidden until the run ends."),
         ("Output", "Blender or OpenUSD scene, <code>manifest.json</code> (every object, with mass), camera for every frame, <code>render.mp4</code>."),
-        ("Time", "6 h per run."),
+        ("Time", "1 hour per run."),
         ("Hardware", "1 NVIDIA H100 80 GB, 16 CPUs, 64 GB RAM, 100 GB disk."),
         ("Image", f'Public, pinned by digest: <code>{IMAGE}@{DIGEST[:19]}…</code><br>Ubuntu 24.04, Blender 4.5.3, MuJoCo 3.17.0, PyTorch 2.7.1 (CUDA 12.6).'),
         ("Network", "Allow-list only: PyPI, GitHub, download.blender.org, and the model's own API."),

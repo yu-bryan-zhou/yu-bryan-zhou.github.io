@@ -165,7 +165,7 @@ function scrubbers(P) {
 }
 
 // Single clips (scene grid, Motivation figures).
-document.querySelectorAll(".dgrid video, .mfig video").forEach(v => {
+document.querySelectorAll(".dgrid video, .mfig video, .pipe video.solo").forEach(v => {
   if (v.closest(".simset")) return;
   const P = player([v]); scrubbers(P);
   const st = pauseControl(P, true);
@@ -191,7 +191,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
 
 // Groups that play in step: the pipeline and the four robot clips.
 document.querySelectorAll(".pipe, .simset").forEach(box => {
-  const P = player([...box.querySelectorAll("video")]); scrubbers(P);
+  const P = player([...box.querySelectorAll("video:not(.solo)")]); scrubbers(P);
   const st = pauseControl(P);
   whileOnScreen(box, () => P, () => st);
 });
@@ -259,3 +259,95 @@ document.querySelectorAll(".egrid img, .pipe img, .kgrid img, .xgrid img, .wgrid
 const lbClose = () => { lb.hidden = true; };
 lb.addEventListener("click", lbClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape") lbClose(); });
+
+// LPIPS chart: plays the six hours at a constant speed while it is on screen, holds the end, starts again. A click pauses it.
+document.querySelectorAll(".lpx").forEach(s => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const [x0, x1] = s.dataset.x.split(",").map(Number), clip = s.querySelector("clipPath rect"), now = s.querySelector(".now"), RUN = +s.dataset.run || 13, HOLD = 4;
+  const L = [...s.querySelectorAll(".ag")].map((g, i) => {
+    const h = s.querySelectorAll(".hd")[i];
+    return { k: [...g.querySelectorAll("path")].flatMap(p => p.getAttribute("d").slice(1).split("L").map(q => q.split(",").map(Number))), h, c: h.firstChild, t: h.lastChild, w: 0, y: null };
+  });
+  const val = (k, x) => { let i = 1; while (i < k.length - 1 && k[i][0] < x) i++; const [a, u] = k[i - 1], [b, v] = k[i]; return b > a ? u + (v - u) * Math.min(1, (x - a) / (b - a)) : v; };
+  let T = 0, last = 0, raf = 0, on = false, held = false;
+  const draw = dt => {
+    const x = x0 + (x1 - x0) * Math.min(1, T / RUN);
+    clip.setAttribute("width", x); if (now) { now.setAttribute("x1", x); now.setAttribute("x2", x); now.setAttribute("visibility", T < RUN ? "visible" : "hidden"); }
+    const V = L.filter(l => { const v = x >= l.k[0][0]; l.h.setAttribute("visibility", v ? "visible" : "hidden"); if (!v) l.y = null; return v; });
+    V.forEach(l => {
+      const e = Math.min(x, l.k[l.k.length - 1][0]), y = val(l.k, e); l.w = l.w || l.t.getComputedTextLength();
+      l.c.setAttribute("cx", e); l.c.setAttribute("cy", y);
+      const r = Math.min(x1, e + 9 + l.w), up = Math.min(1, Math.max(0, (e + 9 + l.w - x1) / 30)); l.t.setAttribute("x", r); l.a = y + 4.3 + (l.h.dataset.y ? l.h.dataset.y - y - 4.3 : -13.3) * up;
+    });
+    V.sort((a, b) => a.a - b.a);                                       // names keep 14 px between them
+    for (let n = 0; n < 4; n++) for (let i = 1; i < V.length; i++) { const d = 14 - (V[i].a - V[i - 1].a); if (d > 0) { V[i].a += d / 2; V[i - 1].a -= d / 2; } }
+    V.forEach(l => { l.y = l.y === null ? l.a : l.y + (l.a - l.y) * Math.min(1, dt * 14); l.t.setAttribute("y", l.y); });
+  };
+  const step = ms => { const dt = last ? Math.min(0.1, (ms - last) / 1000) : 0; last = ms; T += dt; if (T > RUN + HOLD) { T = 0; L.forEach(l => { l.y = null; }); } draw(dt); raf = requestAnimationFrame(step); };
+  const run = () => { const go = on && !held; if (go && !raf) { last = 0; raf = requestAnimationFrame(step); } if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
+  s.addEventListener("click", () => { held = !held; run(); });
+  new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; run(); }, { threshold: 0.3 }).observe(s);
+  s.seek = t => { held = true; run(); T = t; L.forEach(l => { l.y = null; }); draw(1); };
+});
+
+// Failure Modes: one row per measurement, the film and the rebuilds as one synchronous strip (media/fm/<key>.mp4), drawn into one canvas per panel.
+// The strip stops at the measured frame, where one line (or outline) per picture shows the measurement: white in the film, red (outside the tolerance) or green (within) in the rebuilds.
+// A model tab keeps the measurements this model got wrong. #failures-astra, #failures-opus and #failures-carbon open the page on one model.
+(() => {
+  const box = document.getElementById("failure-modes"), data = document.getElementById("fm-data"); if (!box || !data) return;
+  const X = JSON.parse(data.textContent), NAME = { astra: "GPT-6.3 Astra", opus: "Claude Opus 5.6", carbon: "Gemini 4 Carbon" }, H = 360, NUM = 6, STOP = 3000;
+  const grid = box.querySelector(".fmg"), tabs = [...box.querySelectorAll(".fmm button")], more = box.querySelector(".fmore"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let model = "all", shown = NUM, drawn = false, rows = [];
+  const pairs = a => a.reduce((r, v, i) => (i % 2 ? r[r.length - 1].push(v) : r.push([v]), r), []), str = L => L.map(p => p.map(v => +v.toFixed(1)).join()).join(" ");
+  const two = (el, a, b, w, extra = "") => `<${el} points="${a}" stroke="#000" stroke-opacity=".55" stroke-width="${w * 1.8}"/><${el} points="${a}" stroke="${b}" stroke-width="${w}"${extra}/>`;
+  const marks = (p, i) => {
+    const col = i ? (p.ok ? "#46d36a" : "#ff5a4f") : "#fff"; let s = "";
+    for (const q of p.poly || []) s += two("polygon", str(pairs(q)), col, 3);
+    if (p.line) {                                                              // one solid line with a small mark across each end
+      const [a, b] = pairs(p.line), x = b[0] - a[0], y = b[1] - a[1], n = Math.hypot(x, y) || 1, d = Math.min(7, 3 + n / 10), u = -y / n * d, v = x / n * d, E = [[a, b], ...[a, b].map(q => [[q[0] - u, q[1] - v], [q[0] + u, q[1] + v]])];
+      for (const [c, w, o] of [["#000", 5.2, ".55"], [col, 2.8, "1"]]) s += E.map(l => `<polyline points="${str(l)}" stroke="${c}" stroke-opacity="${o}" stroke-width="${w}"/>`).join("");
+    }
+    return `<svg viewBox="0 0 ${p.w} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linejoin="round">${s}</g></svg>`;
+  };
+  const html = c => {
+    const P = c.p.map((p, i) => i).sort((a, b) => (c.p[b].m === model) - (c.p[a].m === model)), order = [0, ...P.filter(i => i)];
+    const text = i => { const p = c.p[i]; return i ? [NAME[p.m], `${p.v}${p.e ? ", " + p.e : ""}`] : [c.l, `Real: ${p.v}`]; };
+    return `<div class="fr n${order.length}" data-k="${c.k}" role="img" aria-label="${order.map(i => text(i).join(", ")).join("; ")}"><video muted playsinline preload="none"></video>${order.map(i =>
+      `<figure style="flex-grow:${c.p[i].w};aspect-ratio:${c.p[i].w}/${H}"><canvas width="${c.p[i].w}" height="${H}" data-i="${i}"></canvas>${marks(c.p[i], i)}<figcaption class="${i ? (c.p[i].ok ? "ok" : "bad") : ""}">${text(i).join("<br>")}</figcaption></figure>`).join("")}</div>`;
+  };
+  function Row(el) {
+    const c = X.find(q => q.k === el.dataset.k), v = el.querySelector("video"), cv = [...el.querySelectorAll("canvas")].map(a => [a.getContext("2d"), c.p[+a.dataset.i]]), tk = (c.t + 0.5) / c.f;
+    let on = false, held = false, phase = 0, timer = 0, raf = 0, loaded = false;                        // phase 0: before the stop, 1: at the stop, 2: after it
+    const paint = () => { if (v.readyState > 1) for (const [g, p] of cv) g.drawImage(v, p.x, 0, p.w, H, 0, 0, p.w, H); };
+    const mark = b => el.classList.toggle("mk", b);
+    const still = () => { phase = 1; v.pause(); v.currentTime = tk; mark(true); };
+    const wait = (f, ms) => { clearTimeout(timer); timer = setTimeout(f, ms); };
+    const play = () => { const r = v.play(); if (r) r.catch(e => { if (e.name === "NotAllowedError") still(); }); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+    const leave = () => { mark(false); phase = 2; wait(play, 280); };                          // the lines fade before the picture moves
+    const tick = () => { paint(); if (phase === 0 && v.currentTime >= tk - 0.5 / c.f) { v.pause(); phase = 1; v.currentTime = tk; mark(true); wait(leave, STOP); return; } if (!v.paused) raf = requestAnimationFrame(tick); };
+    const load = () => { if (!loaded) { loaded = true; v.preload = "auto"; v.src = `media/fm/${c.s || c.k}.mp4`; } };
+    const run = () => {
+      const go = on && !held; if (!go) { clearTimeout(timer); v.pause(); return; }
+      load(); if (calm) { still(); return; } if (phase === 1) wait(leave, STOP); else play();
+    };
+    v.addEventListener("loadeddata", paint); v.addEventListener("seeked", paint);
+    v.addEventListener("ended", () => { paint(); wait(() => { phase = 0; v.currentTime = 0; play(); }, 500); });
+    el.addEventListener("click", () => { held = !held; run(); });
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: "500px 0px" }), see = new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; run(); }, { threshold: 0.55 });
+    near.observe(el); see.observe(el);
+    el.still = () => { load(); held = true; clearTimeout(timer); still(); };
+    return () => { near.disconnect(); see.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); };
+  }
+  function draw(keep) {
+    const L = X.filter(c => c.p.some(p => p.m && !p.ok && (model === "all" || p.m === model))), from = keep ? rows.length : 0;
+    if (!keep) { rows.forEach(f => f()); rows = []; grid.innerHTML = ""; }
+    tabs.forEach(b => { const on = b.dataset.m === model; b.setAttribute("aria-pressed", on); if (on) b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.offsetLeft - 60; });
+    grid.insertAdjacentHTML("beforeend", L.slice(from, shown).map(html).join("")); rows.push(...[...grid.children].slice(from).map(Row)); more.hidden = L.length <= shown;
+  }
+  const pick = m => { model = m; shown = NUM; drawn = true; draw(); };
+  tabs.forEach(b => b.addEventListener("click", () => { pick(b.dataset.m); try { history.replaceState(null, "", model === "all" ? "#failure-modes" : "#failures-" + model); } catch (e) {} }));
+  more.addEventListener("click", () => { shown += NUM; draw(true); });
+  const go = () => { const m = (location.hash.match(/^#failures-(astra|opus|carbon)$/) || [])[1]; if (!m) return false; for (let d = box; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true; pick(m); requestAnimationFrame(() => box.scrollIntoView()); return true; };
+  addEventListener("hashchange", go);
+  if (!go()) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!drawn) pick("all"); } }, { rootMargin: "900px 0px" }); io.observe(box); }
+})();

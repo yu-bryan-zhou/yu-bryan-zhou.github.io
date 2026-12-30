@@ -28,7 +28,8 @@ esc = html.escape
 
 # ---------------------------------------------------------------- models and scenes
 MODELS = {
-    "opus56": ("Claude Opus 5.6", "--m1"), "opus55": ("Claude Opus 5.5", "--m1"), "fable52": ("Claude Fable 5.2", "--m3"), "sol62": ("GPT-6.2 Sol", "--m2"),
+    "opus56": ("Claude Opus 5.6", "--m1"), "opus56h1": ("Claude Opus 5.6", "--m1"),   # 1-hour runs of 2026-12-28
+    "opus55": ("Claude Opus 5.5", "--m1"), "fable52": ("Claude Fable 5.2", "--m3"), "sol62": ("GPT-6.2 Sol", "--m2"),
     "astra63": ("GPT-6.3 Astra", None), "gemini4carbon": ("Gemini 4 Carbon", None), "gemini4neon": ("Gemini 4 Neon", None),
 }
 # (key, title, kind, frames, [(model, settings line)])
@@ -309,12 +310,7 @@ evx_html = gt.evx_html(_evx, _evx_sel, cls="xgrid full")
 evx_all_html = gt.evx_html(_evx, list(_evx))
 n_evx = len(_evx)
 hard_html = gt.hard_html(IMG)
-_fails = json.loads((ROOT / "src" / "fails.json").read_text())
-fails_html = gt.fails_html(_fails, _fails["featured"], cls="xgrid fgrid full")
-fails_rest = [k for k in _fails["examples"] if k not in _fails["featured"]]
-fails_rest_html = gt.fails_html(_fails, fails_rest)
 fails_old_html = gt.fails_old_html(IMG)
-n_fails_rest = len(fails_rest)
 protocol_table = gt.protocol_html("One phone video, input.mp4: rotation applied, constant frame rate, SDR, audio and metadata removed.")
 
 # one full measurement record
@@ -368,12 +364,14 @@ def dur(frames):
     return f"{round(frames / 30)} s"
 
 
-# six agents on the same 20 scenes, each in its own harness (ICML 2027 submission, Table 1; deck slide 27 notes)
-STUDY = [("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigravity, high", 20.3, 3.1),
+# From Bryan, 2026-12-29: GPT-6.3 Astra 4.1 % objects, 22.1 % measurements; Claude Opus 5.6 3.8 % objects, 21.6 % measurements; scenes 0 % for both
+# the other six agents on the same 20 scenes, each in its own harness (ICML 2027 submission, Table 1; deck slide 27 notes)
+STUDY = [("GPT-6.3 Astra", "Codex, max", 22.1, 4.1), ("Claude Opus 5.6", "Claude Code, max", 21.6, 3.8), ("GPT-6.2 Astra", "Codex, max", 21.3, 3.7), ("Gemini 4 Carbon", "Antigravity, high", 20.3, 3.1),
          ("Claude Fable 5.2", "Claude Code, max", 17.4, 2.2), ("Gemini 4 Neon", "Antigravity, xhigh", 16.9, 2.8),
          ("GPT-6.2 Sol", "Codex, max", 14.6, 2.0), ("Claude Opus 5.5", "Claude Code, max", 10.8, 0.5)]
+SCENE_ACC = {}   # every agent: 0.0
 # Same model family together (Bryan, 2026-12-18): families in order of their best measurement score, then by score
-_fam = lambda m: m.split()[0]
+_fam = lambda m: re.split(r"[ -]", m)[0]
 _best = {f: max(x for m, _, x, _ in STUDY if _fam(m) == f) for f in {_fam(m) for m, *_ in STUDY}}
 STUDY.sort(key=lambda r: (-_best[_fam(r[0])], -r[2]))
 
@@ -382,10 +380,11 @@ def _fam_cls(idx, items):
     return ' class="fam-sep"' if idx > 0 and _fam(items[idx][0]) != _fam(items[idx - 1][0]) else ""
 
 
-# Average cost per finished run for the same six agents, from our own runs (bench-src/src/costs/runs.csv: every finished,
+# Average cost per finished run for the same agents, from our own runs (bench-src/src/costs/runs.csv: every finished,
 # fully counted run on this server at the study's settings; list prices from the kit's harbor/prices.json, 2026-12-17)
 COSTRUNS = list(csv.DictReader(open(ROOT / "src" / "costs" / "runs.csv")))
-COST_EFFORT = {"GPT-6.2 Astra": "max", "Gemini 4 Carbon": "high", "Claude Fable 5.2": "max", "Gemini 4 Neon": "xhigh", "GPT-6.2 Sol": "max", "Claude Opus 5.5": "max"}
+COST_EFFORT = {"GPT-6.3 Astra": "max", "GPT-6.2 Astra": "max", "Gemini 4 Carbon": "high", "Claude Fable 5.2": "max", "Gemini 4 Neon": "xhigh", "GPT-6.2 Sol": "max", "Claude Opus 5.5": "max",
+               "Claude Opus 5.6": "max"}   # Opus 5.6: the 18 one-hour runs of 2026-12-28 (the page says 1 h per run); its 6 h and 27 h runs are not counted
 assert len(COSTRUNS) == sum(1 for r in COSTRUNS if r["model"] in COST_EFFORT and r["effort"] == COST_EFFORT[r["model"]])
 n_cost_runs, n_cost_scenes = len(COSTRUNS), len({r["scene"] for r in COSTRUNS})
 
@@ -400,20 +399,20 @@ def _cost_stats(m):
     )
 
 
-# Leaderboard layout (Bryan, 2026-12-22: bigger, more appealing). The bar track is the full 0-100% scale. Best value of each column in bold.
+# Leaderboard layout (Bryan, 2026-12-22: bigger, more appealing). The bar track is the full 0-100% scale. Best accuracy in bold; cost, tokens and time without a highlight (Bryan, 2026-12-29).
 _cs = {m: _cost_stats(m) for m, *_ in STUDY}
-_top = dict(x=max(r[2] for r in STUDY), o=max(r[3] for r in STUDY), c=min(v[0] for v in _cs.values()), t=min(v[1] for v in _cs.values()), h=min(v[2] for v in _cs.values()))
+_top = dict(x=max(r[2] for r in STUDY), o=max(r[3] for r in STUDY))
 unified_rows = []
 for idx, (m, a, x, o) in enumerate(STUDY):
     c, t, h = _cs[m]
     b_ = lambda v, k: " best" if v == _top[k] else ""
     unified_rows.append(
         f'<tr{_fam_cls(idx, STUDY)}><th scope="row"><b>{esc(m)}</b><span>{esc(a)}</span></th>'
-        + "".join(f'<td class="acc{cl}" data-l="{l}"><span class="mn">{v:.1f}%</span><span class="mt"><span style="width:{v:.1f}%"></span></span></td>'
-                  for l, v, cl in (("Scene Acc.", 0.0, ""), ("Object Acc.", o, b_(o, "o")), ("Measurement Acc.", x, b_(x, "x")))) +
-        f'<td class="num sep{b_(c, "c")}" data-l="Cost*">${c:,.2f}</td><td class="num{b_(t, "t")}" data-l="Tokens*">{t / 1e6:,.1f}M</td><td class="num{b_(h, "h")}" data-l="Time*">{h:.1f} h</td></tr>'
+        + "".join(f'<td class="acc{cl}" data-l="{l}"><span class="mn">{"–" if v is None else f"{v:.1f}%"}</span><span class="mt"><span style="width:{v or 0:.1f}%"></span></span></td>'
+                  for l, v, cl in (("Scene Acc.", SCENE_ACC.get(m, 0.0), ""), ("Object Acc.", o, b_(o, "o")), ("Measurement Acc.", x, b_(x, "x")))) +
+        f'<td class="num sep" data-l="Cost">${c:,.2f}</td><td class="num" data-l="Tokens">{t / 1e6:,.1f}M</td><td class="num" data-l="Time">{h:.1f} h</td></tr>'
     )
-study_table = f"""<table class="lb"><thead><tr class="grp"><td colspan="4"></td><th colspan="3" scope="colgroup" class="sep">Average per run*</th></tr>
+study_table = f"""<table class="lb"><thead><tr class="grp"><td colspan="4"></td><th colspan="3" scope="colgroup" class="sep">Average per run</th></tr>
 <tr><th scope="col">Model</th><th scope="col">Scene Acc.</th><th scope="col">Object Acc.</th><th scope="col">Measurement Acc.</th><th scope="col" class="num sep">Cost</th><th scope="col" class="num">Tokens</th><th scope="col" class="num">Time</th></tr></thead>
 <tbody>{"".join(unified_rows)}</tbody></table>"""
 # the Scenes grid is built after HERO_SETS, from the same scenes and names (Bryan, 2026-12-22)
@@ -450,29 +449,29 @@ def soon(*models):
 TIMEOUT = "Timed out at 6\u00a0h"   # agent hit the 6 h cap before writing render.mp4
 
 
-HERO_SETS = [("r6989", "Lab automation cell", AC + ["fable52"], False), ("cook", "Kitchen", AC + ["fable52"], False),
-             ("r6995", "Engineering lab", AC + ["gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
-             ("lab1172", "Biology lab", AC + ["opus56"], False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 = 2026-12-21 12 h-limit run on the H100 (IMG_1172-opus55-12h.tar, finished in 3.9 h)
-             ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus56"], True),  # xiaoliang-s07; Sol removed (Bryan 2026-12-18)
-             ("garage", "Parking garage", ["astra63", "gemini4carbon", "opus56"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
-             ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus56"], False),  # Sol removed (Bryan 2026-12-18)  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
-             ("r6990", "Humanoid robot", AC + ["gemini4neon"], False),
-             ("r6996", "Robot arms", AC + ["gemini4neon"], False),
-             ("s06", "Studio apartment", AC + ["fable52"], False),   # moved later, Bryan 2026-12-18; Carbon = 2026-12-18 rerun (s06-gemini-4-carbon-high-rerun.tar); sink (Meal prep) tab removed
-             ("cat", "Cat corner", AC + ["opus56"], False),   # Bryan's video; Carbon = 2026-12-21 rerun on the A6000 (cat-corner-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (cat-corner-opus55-12h.tar, 4.7 h)
-             ("yy05", "Sidewalk café", ["astra63", "gemini4carbon", "opus56"], False),  # yuanyuan-s05; Carbon = 2026-12-21 A6000 run (yuanyuan-s05-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (yuanyuan-s05-opus55-12h.tar, 4.4 h; format_ok 0 only because scene_path has a leading "/"); Astra = 2026-12-21 H100 Harbor run (yuanyuan-s05-astra63.tar, 0.55 h, format_ok 1)
-             ("ym04", "Bathroom", AC, False),  # yiminwang-s04; A6000 batch 2026-12-18
-             ("xl08", "Living room", AC, True),           # xiaoliang-s08 (runs on the collector's GitHub only)
-             ("xl06", "Gym studio", AC, True),            # xiaoliang-s06
-             ("xl04", "Cubicle office", AC, True),           # xiaoliang-s04
-             ("xl02", "Dorm room", AC, True),     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
-             ("train", "Train table", ["astra63", "gemini4carbon", "opus56"], True)]   # 2026-12-21 A6000 run (train-table-gemini-4-carbon-high.tar, no-bound prompt, format_ok 1); only Carbon has run it
+HERO_SETS = [("r6989", "Lab automation cell", AC + ["opus56h1", "fable52"], False), ("cook", "Kitchen", AC + ["opus56h1", "fable52"], False),
+             ("r6995", "Engineering lab", AC + ["opus56h1", "gemini4neon"], False),     # IMG_6995; Astra = GPU rerun
+             ("lab1172", "Biology lab", AC + ["opus56h1"], False),   # IMG_1172; Sol removed (Bryan 2026-12-18); Opus 5.5 = 2026-12-21 12 h-limit run on the H100 (IMG_1172-opus55-12h.tar, finished in 3.9 h)
+             ("bbq", "Barbecue area", ["astra63", "gemini4carbon", "opus56h1"], True),  # xiaoliang-s07; Sol removed (Bryan 2026-12-18)
+             ("garage", "Parking garage", ["astra63", "gemini4carbon", "opus56h1"], True),   # Opus/Sol removed, Bryan 2026-12-18  # xiaoliang-s03; plates pre-blurred by the collector; Carbon running
+             ("courtyard", "Night courtyard", ["astra63", "gemini4carbon", "opus56h1"], False),  # Sol removed (Bryan 2026-12-18)  # yuanguo-s11; Carbon = 2026-12-18 rerun (s11-gemini-4-carbon-high-rerun.tar)
+             ("r6990", "Humanoid robot", AC + ["opus56h1", "gemini4neon"], False),
+             ("r6996", "Robot arms", AC + ["opus56h1", "gemini4neon"], False),
+             ("s06", "Studio apartment", AC + ["opus56h1", "fable52"], False),   # moved later, Bryan 2026-12-18; Carbon = 2026-12-18 rerun (s06-gemini-4-carbon-high-rerun.tar); sink (Meal prep) tab removed
+             ("cat", "Cat corner", AC + ["opus56h1"], False),   # Bryan's video; Carbon = 2026-12-21 rerun on the A6000 (cat-corner-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (cat-corner-opus55-12h.tar, 4.7 h)
+             ("yy05", "Sidewalk café", ["astra63", "gemini4carbon", "opus56h1"], False),  # yuanyuan-s05; Carbon = 2026-12-21 A6000 run (yuanyuan-s05-carbon4.tar, no-bound prompt); Opus 5.5 = 2026-12-21 12 h-limit H100 run (yuanyuan-s05-opus55-12h.tar, 4.4 h; format_ok 0 only because scene_path has a leading "/"); Astra = 2026-12-21 H100 Harbor run (yuanyuan-s05-astra63.tar, 0.55 h, format_ok 1)
+             ("ym04", "Bathroom", AC + ["opus56"], False),  # yiminwang-s04; A6000 batch 2026-12-18
+             ("xl08", "Living room", AC + ["opus56"], True),           # xiaoliang-s08 (runs on the collector's GitHub only)
+             ("xl06c", "Gym studio", AC + ["opus56"], True),            # xiaoliang-s06; xl06c = the same three clips from 5.4 s on: before that the collector pixelated the bottom left of the film
+             ("xl04", "Cubicle office", AC + ["opus56"], True),           # xiaoliang-s04
+             ("xl02", "Dorm room", AC + ["opus56"], True),     # xiaoliang-s02; bathroom mirror at 57-66 s blurred
+             ("train", "Train table", ["astra63", "gemini4carbon", "opus56h1"], True)]   # 2026-12-21 A6000 run (train-table-gemini-4-carbon-high.tar, no-bound prompt, format_ok 1); only Carbon has run it
 
 
 # runs not directly comparable with the rest of their tab: the note goes in the tile caption
 # Opus 5.6 (H100, max). Cat corner and Parking garage: 2026-12-24 runs with the 6 h limit stated in the prompt (5 h 47 and 5 h 48 used, format_ok 1); no run-time note in their captions (Bryan).
 # Barbecue area, Night courtyard, Sidewalk café, Biology lab: 2026-12-24 runs with the same 6 h limit replace the 27 h runs of 2026-12-21/22 (Bryan). The 5.5 tiles are in git history (up to 5a386c0).
-CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ()}, ("lab1172", "opus56"): "unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
+CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ()}, ("lab1172", "opus56h1"): "unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
 
 
 def hero_set(i, key, models, land):
@@ -489,7 +488,7 @@ def hero_set(i, key, models, land):
 
 # Domain Diversity (Task section): the input video of every scene, name only. Vertical and horizontal videos never share a row (Bryan, 2026-12-22).
 SCENE_ROWS = [("p5", ("r6989", "r6995", "lab1172", "r6990", "r6996")), ("p5", ("cook", "cat", "ym04", "yy05", "courtyard")),
-              ("l3", ("bbq", "garage", "xl06")), ("l3", ("xl08", "xl04", "xl02"))]
+              ("l3", ("bbq", "garage", "xl06c")), ("l3", ("xl08", "xl04", "xl02"))]
 SCENES_OFF = ["s06", "train"]      # only under Results: Studio apartment (Bryan, 2026-12-22); Train table (would leave a row of one)
 _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
 assert sorted(_sc) == sorted([k for _, r_ in SCENE_ROWS for k in r_] + SCENES_OFF) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
@@ -520,12 +519,12 @@ TREE_NARROW = esc("""output/
 ├ src/  all code
 └ NOTES.md""")
 pipeline = f"""<div class="pipe">
-<figure class="pv"><div class="pl">1 Input</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="none"></video><figcaption>one phone video</figcaption></figure>
+<figure class="pv"><div class="pl">1 Input Video</div><video src="media/courtyard-input.mp4" poster="media/courtyard-input.jpg" muted loop playsinline preload="none"></video><figcaption>Real World Video</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
 <figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code tree wide">{TREE_WIDE}</pre><pre class="code tree narrow">{TREE_NARROW}</pre><figcaption><ul class="spec">
 <li><b>Task:</b> Harbor, Terminal-Bench format</li>
 <li><b>Sandbox:</b> public Docker image, pinned</li>
-<li><b>Compute:</b> 1 H100, 6 h, 100 GB disk</li>
+<li><b>Compute:</b> 1 H100, 1 h, 100 GB disk</li>
 <li><b>Network:</b> allow-list only</li>
 <li><b>Output:</b> Blender, OpenUSD or glTF</li>
 <li><pre class="code cmd">harbor run \\
@@ -534,28 +533,30 @@ pipeline = f"""<div class="pipe">
   -m &lt;model&gt;</pre></li>
 <li><a href="#protocol">Full protocol</a></li></ul></figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="none"></video><figcaption>GPT-6.3 Astra</figcaption></figure>
+<figure class="pv"><div class="pl">3 Reconstructed Scene</div><video src="media/courtyard-astra63.mp4" poster="media/courtyard-astra63.jpg" muted loop playsinline preload="none"></video><figcaption>GPT 6.3 Astra (Max) in&nbsp;Codex</figcaption></figure>
 <div class="pa" aria-hidden="true">→</div>
-<figure class="pv"><div class="pl">4 Real-world metric</div><img src="img/hero-tape.jpg" alt="Tape measure across the bench top"><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
+<figure class="pv"><div class="pl">4 Real-world metric</div><video class="solo" src="media/bench-metric.mp4" poster="media/bench-metric.jpg" muted loop playsinline preload="none" aria-label="The bench outlined in the reconstruction, then measured beside the tape photo at the same scale"></video><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
 </div>"""
 
 TITLE = "Precise Real-World Scene Reconstruction from Video"
-STYLE = (ROOT / "build" / "style.css").read_text()
+STYLE = (ROOT / "build" / "style.css").read_text() + "\n" + (ROOT / "build" / "theme.css").read_text()   # theme.css = page look B in blue (Bryan, 2026-12-29); it comes last and wins
 SCRIPT = (ROOT / "build" / "script.js").read_text()
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
 # "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section and its list under More examples.
 SHOW_FAILS = True
-_fails_section = f"""<details class="sub" open><summary>Failure Modes</summary>
-<p class="cap0">Real frame (left or top) and the agent's rebuild, rendered from the same camera at the same moment. {n_fails_rest} more are at the end of the page.</p>
-{fails_html}
+# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py writes src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models, a selector per model).
+_fm = json.loads((ROOT / "src" / "fm.json").read_text())
+_FMM = [("all", "All Three Models"), ("astra", "GPT-6.3 Astra"), ("opus", "Claude Opus 5.6"), ("carbon", "Gemini 4 Carbon")]
+_fails_section = f"""<details class="sub" id="failure-modes" open><summary>Failure Modes</summary>
+<div class="hsw fmm" role="group" aria-label="Model">{"".join(f'<button type="button" data-m="{m}" aria-pressed="{"true" if m == "all" else "false"}">{n}</button>' for m, n in _FMM)}</div>
+<div class="fmg"></div>
+<button type="button" class="fmore" hidden>Show More</button>
+<script type="application/json" id="fm-data">{json.dumps(_fm, separators=(",", ":"), ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>
 </details>
 """
-_fails_appendix = f"""<details class="sub"><summary>Failure Modes ({n_fails_rest})</summary>
-{fails_rest_html}
-</details>
-"""
-fails_section, fails_appendix = (_fails_section, _fails_appendix) if SHOW_FAILS else ("", "")
+_fails_appendix = "".join(f'<video src="media/fm/{c.get("s", c["k"])}.mp4"></video>' for c in _fm)   # only for the list of files the page needs
+fails_section = _fails_section if SHOW_FAILS else ""
 
 body = f"""<title>{TITLE}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -581,8 +582,8 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="eval-method" open><summary>Eval Method</summary>
 <details class="sub" id="protocol" open><summary>Benchmark Protocol</summary>
-{protocol_table}
 <pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
+{protocol_table}
 </details>
 <details class="sub gtm" id="ground-truth" open><summary>Ground Truth Measurements</summary>
 <p class="cap0">Every value is measured on site with tools that cost about $10 each, and recorded with its method and uncertainty.</p>
@@ -611,7 +612,7 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="results" open><summary>Early Results</summary>
 {study_table}
-<p class="cap1">Accuracy on 20 held-out scenes (±10% tolerance, minimum floor on small gaps). *Resource columns averaged over {n_cost_runs} completed runs across {n_cost_scenes} scenes at API list prices (including cached input and reasoning tokens) and active agent wall-time.</p>
+<p class="cap1">Accuracy on 20 scenes (±10% tolerance, minimum floor on small gaps).</p>
 <details class="sub" open><summary>Reconstructions</summary>
 <div id="hero">{hero}</div>
 </details>
@@ -627,7 +628,7 @@ body = f"""<title>{TITLE}</title>
 <details class="sub"><summary>Evidence photos ({n_evx})</summary>
 {evx_all_html}
 </details>
-{fails_appendix}<details class="sub"><summary>Motivation, full text</summary>
+<details class="sub"><summary>Motivation, full text</summary>
 {mot_full}
 </details>
 <details class="sub"><summary>Earlier slide examples</summary>
@@ -656,7 +657,7 @@ full = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
 if not IN_REPO:
     (SITE / ".nojekyll").write_text("")
 else:   # keep bench/ to what the page uses
-    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?]+)"', full + _fails_section + _fails_appendix))   # files of the commented-out section stay
+    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?$]+)"', full + _fails_section + _fails_appendix))   # files of the commented-out section stay
     _missing = [r for r in _refs if not (SITE / r).exists()]
     assert not _missing, _missing
     for _p in [p for d in ("img", "media") for p in (SITE / d).rglob("*") if p.is_file()]:
