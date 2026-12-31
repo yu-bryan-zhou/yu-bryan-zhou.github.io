@@ -1352,7 +1352,7 @@
  "yuanguo-s06-q9": {
   "scene": "yuanguo-s06",
   "kind": "height_above",
-  "label": "can above sink",
+  "label": "Can Height",
   "value": "331.8 mm",
   "definition": "Height of the top of the cylindrical cleanser can standing on the back edge of a sink basin, against the wall and next to the dish soap bottle, above the bottom of the sink basin whose back edge the can stands on, in millimetres (mm).",
   "frame": 33,
