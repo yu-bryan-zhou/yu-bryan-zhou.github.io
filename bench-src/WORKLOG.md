@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | 3D Measurements: caption "Mandarins" is now "Mandarins Count" (Bryan) | bench-src/src/gtx/index.json | done, this commit |
 | 2026-12-31 | h100-claude | "Benchmark Protocol" is now "Evaluation Protocol" (Bryan) | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | Section "Eval Method" is now "Method" (Bryan) | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | Benchmark Protocol: time is 2 hours per run (was 1 hour; Bryan) | bench-src/build/gt.py | done, this commit |

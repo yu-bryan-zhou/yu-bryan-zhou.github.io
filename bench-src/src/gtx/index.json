@@ -1062,7 +1062,7 @@
  "xiaoliang-s07-q21": {
   "scene": "xiaoliang-s07",
   "kind": "count",
-  "label": "mandarins",
+  "label": "Mandarins Count",
   "value": "8",
   "definition": "Number of mandarins inside the red mesh bag on table B. Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 36,
