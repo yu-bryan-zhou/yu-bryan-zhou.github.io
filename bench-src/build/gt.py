@@ -149,6 +149,21 @@ GTX_NAMES = {"xiaoliang-s02": "Dorm room", "xiaoliang-s03": "Parking garage", "x
 GTX_SHORT = {"xiaoliang": "xl", "yuanguo": "yg", "yuanyuan": "yy", "yiminwang": "ym"}
 
 
+def type_name(v):
+    """Caption of a picture: the type of measurement only (Bryan, 2026-12-31: "Volume Capacity", "Exact Count", "3D Distance", "Diameter").
+    The object's own name stays in `label`, which is the picture's alt text."""
+    k, w = v["kind"], v["label"].split()
+    if k == "extent":   # its label ends in the measured size
+        return {"Circumference": "Circumference", "Diameter": "Diameter", "Thickness": "Thickness", "Width": "Width"}.get(w[-1], "Length")
+    if k == "volume":
+        return "Volume Capacity" if w[-1] == "Capacity" else "Volume"
+    if k == "height_above" and w[-1] == "Difference":
+        return "Height Difference"
+    return {"count": "Exact Count", "mass": "Mass", "gap": "2D Distance" if v.get("unit") else "3D Distance", "distance": "3D Distance",
+            "height_above": "Height", "height": "Height", "width": "Width", "length": "Length", "diameter": "Diameter", "perimeter": "Perimeter",
+            "area": "Mask Area", "edge": "2D Distance to Edge", "corner": "2D Distance to Corner", "colour": "Mask Colour", "patch": "Patch Colour"}[k]
+
+
 def gtx_html(index, site, keep=None, order=None, cls="xgrid"):
     """One grid, no headings. Neighbours differ: a greedy order that keeps repeats of a scene, and of a kind
     (GTX_GROUPS), far apart; portrait frames are then spread evenly among the landscape ones."""
@@ -173,7 +188,7 @@ def gtx_html(index, site, keep=None, order=None, cls="xgrid"):
     for k in items:
         v = index[k]; w, h = _I.open(site / "img" / "gtx" / v["img"]).size
         fig = (f'<figure style="--a:{w / h:.4f}"><img src="img/gtx/{esc(v["img"])}" alt="{esc(v["label"])}: {esc(v["value"])}. {esc(v["definition"])}" '
-               f'title="{esc(v["definition"])}" loading="lazy"><figcaption>{esc(v["label"][:1].upper() + v["label"][1:])}'
+               f'title="{esc(v["definition"])}" loading="lazy"><figcaption>{esc(type_name(v))}'
                f'</figcaption></figure>')
         (port if h > w else land).append(fig); built.append(fig)
     keyed = [((n + .5) / len(land), f) for n, f in enumerate(land)] + [((n + .5) / len(port), f) for n, f in enumerate(port)]
@@ -301,5 +316,5 @@ def g2d_html(index, site, keys, cls="xgrid"):
     for k in keys:
         v = index[k]; w, h = Image.open(site / "img" / "g2d" / v["img"]).size
         figs.append(f'<figure style="--a:{w / h:.4f}"><img src="img/g2d/{esc(v["img"])}" alt="{esc(v["label"])}" loading="lazy">'
-                    f'<figcaption>{esc(v["label"])}</figcaption></figure>')
+                    f'<figcaption>{esc(type_name(v))}</figcaption></figure>')
     return f'<div class="{cls}">{"".join(figs)}</div>'
