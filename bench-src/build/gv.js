@@ -1,6 +1,6 @@
 /* gv.js : generation-verification chart as a loop. GV.svg(t, option) -> SVG string. Color schemes in PAL, flat colors only; hollow = not solvable yet, solid = verified and solvable. Times in seconds. */
 const GV=(()=>{
-const T=18,X0=26,LH=15;
+const T=18,X0=29,LH=15;
 const PT={diet:[.17,.925],essay:[.31,.835],code:[.41,.515],math:[.637,.745],tests:[.41,.175],lean:[.637,.175],per:[.167,.172],real:[.838,.842],site:[.838,.175]};
 const C={ink:'#eceef1',mut:'#aab3be',dim:'#87909b',mark:'#5d6671',bg:'#111316',blue:'#8dbbf5'};
 const K={ctx:.3,code:[.8,1.2,2.2],math:[2.3,2.7,3.8],per:4.9,ours:[6.1,7,7.6,9.2],end:17.2},KF={ctx:.2,code:[.6,1,2.2],math:[.6,1,2.2],per:3.4,ours:[4.6,5.5,6.1,7.7],end:15.2};
@@ -30,9 +30,9 @@ function svg(t,o={}){
  if(Z.ground)b.push(`<path d="M${X0},${Y0} L${X0+W},${n(Tt)} V${Y0} z" fill="${mix(C.bg,RA[0],.085)}"/><path d="M${X0},${Y0} L${X0+W},${n(Tt)} H${X0} z" fill="${mix(C.bg,RA[2],.06)}"/>`);
  b.push(`<path d="M${X0},${n(Tt)} V${Y0} H${X0+W}" fill="none" stroke="#6f7986" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="${X0+3}" y1="${Y0-3}" x2="${X0+W}" y2="${n(Tt)}" stroke="${C.mut}" stroke-opacity="${o.climb?.4:.75}" stroke-width="1.8" stroke-dasharray=".1 6" stroke-linecap="round"/>`);
  if(Z.axis){b.push(`<linearGradient id="${i}ax" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${Y0}" y2="${n(Tt)}">${RA.map((c,j)=>`<stop offset="${j/2}" stop-color="${c}"/>`).join('')}</linearGradient><rect x="${X0-2.5}" y="${n(Tt)}" width="5" height="${n(Y0-Tt)}" rx="1" fill="url(#${i}ax)"/>`)}
- const an=-Math.atan2(Y0-Tt,W)*180/Math.PI,mx=X0+W*.497;b.push(`<text transform="translate(${n(mx)} ${n(Y0-H*.497+23)}) rotate(${n(an)})" fill="${C.dim}" font-size="12" font-weight="600" text-anchor="middle"><tspan x="0">Equally Hard to</tspan><tspan x="0" dy="14.5">Generate and Verify</tspan></text>`);
- const ax=(y,q,a)=>`<text transform="translate(${X0-11} ${n(y)}) rotate(-90)" fill="${C.mut}" font-size="12" font-weight="600" text-anchor="${a}">${q}</text>`;
- b.push(ax(Y0,'Easy to Verify','start'),ax(Tt+1,'Hard to Verify','end'),text(X0,Y0+20,['Easy to Generate'],{c:C.mut,w:600,s:12}),text(X0+W,Y0+20,['Hard to Generate'],{c:C.mut,w:600,s:12,a:'end'}));
+ const an=-Math.atan2(Y0-Tt,W)*180/Math.PI,mx=X0+W*.505;b.push(`<text transform="translate(${n(mx)} ${n(Y0-H*.505+25)}) rotate(${n(an)})" fill="${C.dim}" font-size="14" font-weight="600" text-anchor="middle"><tspan x="0">Equally Hard to</tspan><tspan x="0" dy="16.5">Generate and Verify</tspan></text>`);
+ const ax=(y,q,a)=>`<text transform="translate(${X0-10.5} ${n(y)}) rotate(-90)" fill="${C.mut}" font-size="16" font-weight="600" text-anchor="${a}">${q}</text>`;
+ b.push(ax(Y0,'Easy to Verify','start'),ax(Tt+1,'Hard to Verify','end'),text(X0,Y0+22.5,['Easy to Generate'],{c:C.mut,w:600,s:16}),text(X0+W,Y0+22.5,['Hard to Generate'],{c:C.mut,w:600,s:16,a:'end'}));
  
  // tasks without a verifier stay hollow and dim
  const c0=z(k.ctx)*out;[['diet','Best Diet',-11,'end'],['essay','Book Worth Reading',-11,'end']].forEach(([q,s,d,a])=>b.push(`<circle cx="${n(Q[q][0])}" cy="${n(Q[q][1])}" r="4.8" fill="${C.bg}" stroke="${col(0,Q[q][0],Q[q][1],false)}" stroke-width="2" opacity="${c0.toFixed(3)}"/>`,text(Q[q][0]+d,Q[q][1]+4,[s],{c:C.dim,a,o:c0})));
@@ -54,10 +54,10 @@ function svg(t,o={}){
   if(o.link){const u=z(r0+.2,.6)*out;if(u>0)b.push(`<path d="M${n(x+10)},${n(y1)} H${n(x+10+(VW+16-x-10)*u)}" fill="none" stroke="${END}" stroke-width="1.8" stroke-linecap="round"/>`)}
   drop('real','site',2,[r0+(o.climb?.3:0),s0,e0],'o',(x,y1,y2,a,l)=>{b.push(text(x-19,y1-18,['Precise Complex Scene','Reconstruction'],{a:'end',w:700,s:13.2,lh:16,o:a}),text(x,y2+(wide?30:28.5)+og,wide||one?['Sparse Precise','Measurement Test Cases']:['Sparse Precise','Measurement','Test Cases'],{a:'middle',w:700,c:END,o:l}))});
   const a=z(pl,.5)*out,bc=Z.box?END:col(1,x,yp,true);if(a>0)b.push(`<rect x="${n(x-66)}" y="${n(yp-22)}" width="132" height="44" rx="9" fill="${C.bg}" stroke="${bc}" stroke-width="1.5" opacity="${a.toFixed(3)}"/>`,text(x,yp-4,['Privileged On-Site','Physical Access'],{a:'middle',w:600,s:12.2,c:bc,o:a}))}
- const top=Tt-.7,bot=Y0+23.4;  // the drawing fills its box: top of the plot and bottom of the axis labels line up with the photos
+ const top=Tt-.7,bot=Y0+27;  // the drawing fills its box: top of the plot and bottom of the axis labels line up with the photos
  return `<svg viewBox="5 ${n(top)} ${VW-5} ${n(bot-top)}" role="img" aria-label="How hard a task is to generate against how hard it is to verify. Coding and mathematics get a verifier and become solvable at scale; existing perception tasks stay on the diagonal; scene reconstruction from video becomes easy to verify, and so solvable at scale, through on-site measurements">${b.join('')}</svg>`}
 return svg}
-const GE={w:mk(934,907,362,1),m:mk(640,611,481.3,0,1),f:mk(672,643,485.2,0,1),n:mk(564,537,430,0)},svg=(t,o={})=>GE[o.geo||'w'](t,o);
+const GE={w:mk(934,904,358.4,1),m:mk(640,608,477.7,0,1),f:mk(672,640,481.6,0,1),n:mk(564,534,426.4,0)},svg=(t,o={})=>GE[o.geo||'w'](t,o);
 const len=o=>o&&o.fast?16:T;
 return {svg,len,T,K,C}})();
 
