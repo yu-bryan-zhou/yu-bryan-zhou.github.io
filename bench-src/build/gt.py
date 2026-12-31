@@ -103,7 +103,7 @@ def _photo(n, img, max_w=400):
 def tools_html(img):
     # Photos only under one plain subtitle (Bryan, 2026-12-18); each tool's name stays as alt text
     tiles = [f'<figure><img src="img/{_photo(n, img)}" alt="{esc(name)}" loading="lazy"></figure>' for n, name, _ in TOOLS]
-    return f'<details class="sub" open><summary>Real-world measurement tools</summary>\n<div class="tools">{"".join(tiles)}</div>\n</details>'
+    return f'<details class="sub" open><summary>Measurement Tools</summary>\n<div class="tools">{"".join(tiles)}</div>\n</details>'
 
 
 # ------------------------------------------------------------------ what is measured (slides 18-23)
