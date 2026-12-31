@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | Verification chart: the two top-left labels are now "Design Best Diet" and "Write Good Book"; their dots moved slightly right so the longer label clears the axis | bench-src/build/gv.js | done, this commit |
 | 2026-12-30 | h100-claude | Verification chart: larger "Easy / Hard to Generate / Verify" labels, diagonal label too | bench-src/build/gv.js | done, this commit |
 | 2026-12-30 | h100-claude | Verification chart: "Research Mathematics" is now "Theorem Proving" | bench-src/build/gv.js | done, this commit |
 | 2026-12-30 | h100-claude | Verification chart: "Software Test Case (TB4.1)" is now "Software Test Cases (TB4.1)", broken after "Test" | bench-src/build/gv.js | done, this commit |

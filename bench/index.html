@@ -963,7 +963,7 @@ html:root .pcr p{margin:8px 0 0;font-size:13.5px;color:var(--d-muted)}
 <script>/* gv.js : generation-verification chart as a loop. GV.svg(t, option) -> SVG string. Color schemes in PAL, flat colors only; hollow = not solvable yet, solid = verified and solvable. Times in seconds. */
 const GV=(()=>{
 const T=18,X0=29,LH=15;
-const PT={diet:[.17,.925],essay:[.31,.835],code:[.41,.515],math:[.637,.745],tests:[.41,.175],lean:[.637,.175],per:[.167,.172],real:[.838,.842],site:[.838,.175]};
+const PT={diet:[.225,.925],essay:[.335,.835],code:[.41,.515],math:[.637,.745],tests:[.41,.175],lean:[.637,.175],per:[.167,.172],real:[.838,.842],site:[.838,.175]};
 const C={ink:'#eceef1',mut:'#aab3be',dim:'#87909b',mark:'#5d6671',bg:'#111316',blue:'#8dbbf5'};
 const K={ctx:.3,code:[.8,1.2,2.2],math:[2.3,2.7,3.8],per:4.9,ours:[6.1,7,7.6,9.2],end:17.2},KF={ctx:.2,code:[.6,1,2.2],math:[.6,1,2.2],per:3.4,ours:[4.6,5.5,6.1,7.7],end:15.2};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,sg=(t,a,b)=>E(cl((t-a)/(b-a))),lin=(t,a,b)=>cl((t-a)/(b-a));
@@ -997,7 +997,7 @@ function svg(t,o={}){
  b.push(ax(Y0,'Easy to Verify','start'),ax(Tt+1,'Hard to Verify','end'),text(X0,Y0+22.5,['Easy to Generate'],{c:C.mut,w:600,s:16}),text(X0+W,Y0+22.5,['Hard to Generate'],{c:C.mut,w:600,s:16,a:'end'}));
  
  // tasks without a verifier stay hollow and dim
- const c0=z(k.ctx)*out;[['diet','Best Diet',-11,'end'],['essay','Book Worth Reading',-11,'end']].forEach(([q,s,d,a])=>b.push(`<circle cx="${n(Q[q][0])}" cy="${n(Q[q][1])}" r="4.8" fill="${C.bg}" stroke="${col(0,Q[q][0],Q[q][1],false)}" stroke-width="2" opacity="${c0.toFixed(3)}"/>`,text(Q[q][0]+d,Q[q][1]+4,[s],{c:C.dim,a,o:c0})));
+ const c0=z(k.ctx)*out;[['diet','Design Best Diet',-11,'end'],['essay','Write Good Book',-11,'end']].forEach(([q,s,d,a])=>b.push(`<circle cx="${n(Q[q][0])}" cy="${n(Q[q][1])}" r="4.8" fill="${C.bg}" stroke="${col(0,Q[q][0],Q[q][1],false)}" stroke-width="2" opacity="${c0.toFixed(3)}"/>`,text(Q[q][0]+d,Q[q][1]+4,[s],{c:C.dim,a,o:c0})));
  const drop=(p,q,g,key,id,a)=>{const [r0,s0,e0]=key,[x,y1]=Q[p],y2=Q[q][1],R=g?11:8,rr=g?7:5.2,u=sg(t,s0,e0),A=z(r0)*out,c1=col(g,x,y1,false),c2=col(g,x,y2,true),ln=line(i+'l'+id,g,x,y1,y2,Y0-H*.6),w=g?3.4:1.9,op=act(g);if(A<=0)return;
   const arrow=(ye,head,o1)=>{if(ye-y1-rr-3<3)return;const h=g?7.5:5;b.push(`<g opacity="${(o1*out).toFixed(3)}" fill="none" stroke="${ln}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><line x1="${n(x)}" y1="${n(y1+rr+3)}" x2="${n(x+.01)}" y2="${n(ye)}"/></g>${head?`<path d="M${n(x-h)},${n(ye-h)} L${n(x)},${n(ye)} L${n(x+h)},${n(ye-h)}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${(o1*out).toFixed(3)}"/>`:''}`)};
   if(o.travel){const ym=y1+(y2-y1)*u,r=rr+(R-rr)*u,cm=col(g,x,ym,Z.box&&g?ym>Y0-H*.6:u>.5),f=sg(t,s0+.15*(e0-s0),e0);if(u>0){arrow(o.ring?Math.min(ym-r-1,y2-R-(g?11:9)):ym-r-1,0,op*.8);b.push(`<circle cx="${n(x)}" cy="${n(y1)}" r="${rr}" fill="${C.bg}" stroke="${c1}" stroke-width="1.6" stroke-dasharray="2.6 2.6" opacity="${(A*op).toFixed(3)}"/>`)}
