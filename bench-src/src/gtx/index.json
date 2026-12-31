@@ -2,7 +2,7 @@
  "xiaoliang-s02-q1": {
   "scene": "xiaoliang-s02",
   "kind": "count",
-  "label": "items on vanity",
+  "label": "Vanity Items Count",
   "value": "9",
   "definition": "Number of separate objects standing or lying on the bathroom vanity countertop around the sink, not counting the faucet. Count each object once (a toothbrush is one object, a tube is one object); objects seen only in the mirror are not extra objects.",
   "frame": 25,
@@ -12,7 +12,7 @@
  "xiaoliang-s02-q2": {
   "scene": "xiaoliang-s02",
   "kind": "extent",
-  "label": "sink width",
+  "label": "Sink Width",
   "value": "480 mm",
   "definition": "Largest left-to-right width of the sink basin opening, measured across the top of the basin at its rim, in millimetres (mm).",
   "frame": 105,
@@ -22,7 +22,7 @@
  "xiaoliang-s02-q3": {
   "scene": "xiaoliang-s02",
   "kind": "height_above",
-  "label": "countertop height",
+  "label": "Countertop Height",
   "value": "870 mm",
   "definition": "Height of the top surface of the bathroom vanity countertop above the bathroom floor, measured at the countertop's front edge, in millimetres (mm).",
   "frame": 76,
@@ -32,7 +32,7 @@
  "xiaoliang-s02-q5": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "spout to mirror",
+  "label": "Spout to Mirror Distance",
   "value": "170 mm",
   "definition": "Shortest horizontal distance from the tip of the bathroom faucet's spout (the end where the water comes out) to the mirror surface behind it, in millimetres (mm).",
   "frame": 111,
@@ -42,7 +42,7 @@
  "xiaoliang-s02-q6": {
   "scene": "xiaoliang-s02",
   "kind": "count",
-  "label": "bottles and cans",
+  "label": "Bottles and Cans Count",
   "value": "5",
   "definition": "Number of bottles and cans standing in the black wire basket on top of the toilet tank.",
   "frame": 142,
@@ -52,7 +52,7 @@
  "xiaoliang-s02-q9": {
   "scene": "xiaoliang-s02",
   "kind": "volume",
-  "label": "cup capacity",
+  "label": "Cup Capacity",
   "value": "510 mL",
   "definition": "Capacity of the light-blue frosted cup standing on the bathroom vanity countertop next to the electric toothbrush: the volume of water it holds when filled to the brim, in millilitres (mL).",
   "frame": 112,
@@ -62,7 +62,7 @@
  "xiaoliang-s02-q10": {
   "scene": "xiaoliang-s02",
   "kind": "height_above",
-  "label": "basket height difference",
+  "label": "Basket Height Difference",
   "value": "192 mm",
   "definition": "Vertical height difference between the bottom of the black wall-mounted basket that holds the pink patterned tissue box and the bottom of the black wire basket on the toilet tank, in millimetres (mm).",
   "frame": 136,
@@ -72,7 +72,7 @@
  "xiaoliang-s02-q12": {
   "scene": "xiaoliang-s02",
   "kind": "extent",
-  "label": "towel bar length",
+  "label": "Towel Bar Length",
   "value": "612 mm",
   "definition": "Length of the towel bar beside the bathtub, from the outer edge of one wall mount to the outer edge of the other, in millimetres (mm).",
   "frame": 157,
@@ -82,7 +82,7 @@
  "xiaoliang-s02-q13": {
   "scene": "xiaoliang-s02",
   "kind": "height_above",
-  "label": "towel bar height",
+  "label": "Towel Bar Height",
   "value": "1090 mm",
   "definition": "Height of the centre of the towel bar beside the bathtub above the bathroom floor, in millimetres (mm).",
   "frame": 158,
@@ -92,7 +92,7 @@
  "xiaoliang-s02-q15": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "holder to toilet",
+  "label": "Holder to Toilet Distance",
   "value": "21.5 mm",
   "definition": "Horizontal distance, measured along the wall that the toilet paper holder is mounted on, from the toilet paper holder's mounting bracket nearer the toilet to the vertical plane perpendicular to that wall through the toilet's outermost point on the holder's side, in millimetres (mm).",
   "frame": 78,
@@ -102,7 +102,7 @@
  "xiaoliang-s02-q16": {
   "scene": "xiaoliang-s02",
   "kind": "height_above",
-  "label": "monitor above desk",
+  "label": "Monitor Height",
   "value": "28 mm",
   "definition": "Height of the bottom edge of the portrait-oriented (vertical) monitor's frame above the bedroom desk surface, in millimetres (mm).",
   "frame": 36,
@@ -112,7 +112,7 @@
  "xiaoliang-s02-q17": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "monitor gap",
+  "label": "Monitor Gap",
   "value": "22 mm",
   "definition": "Narrowest gap between the landscape (horizontal) monitor and the portrait (vertical) monitor on the bedroom desk, in millimetres (mm).",
   "frame": 48,
@@ -122,7 +122,7 @@
  "xiaoliang-s02-q18": {
   "scene": "xiaoliang-s02",
   "kind": "extent",
-  "label": "towel roll diameter",
+  "label": "Towel Roll Diameter",
   "value": "182 mm",
   "definition": "Current outer diameter of the white paper towel roll standing alone on the carpet in front of the open shelf next to the nightstand (not the rolls against the wall), in millimetres (mm).",
   "frame": 12,
@@ -132,7 +132,7 @@
  "xiaoliang-s02-q19": {
   "scene": "xiaoliang-s02",
   "kind": "mass",
-  "label": "tumbler mass",
+  "label": "Tumbler Mass",
   "value": "65 g",
   "definition": "Mass of the empty green plastic tumbler on the bedroom desk, including its lid and straw, in grams (g).",
   "frame": 19,
@@ -142,7 +142,7 @@
  "xiaoliang-s02-q20": {
   "scene": "xiaoliang-s02",
   "kind": "height_above",
-  "label": "lamp rim above desk",
+  "label": "Lamp Rim Height",
   "value": "434 mm",
   "definition": "Height of the bottom rim of the silver desk lamp's shade above the bedroom desk surface, in millimetres (mm).",
   "frame": 26,
@@ -152,7 +152,7 @@
  "xiaoliang-s02-q21": {
   "scene": "xiaoliang-s02",
   "kind": "extent",
-  "label": "doorway width",
+  "label": "Doorway Width",
   "value": "905 mm",
   "definition": "Clear width of the bathroom doorway, from the inside face of one side of the door frame to the inside face of the other side, in millimetres (mm).",
   "frame": 77,
@@ -162,7 +162,7 @@
  "xiaoliang-s02-q23": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "door frame gap",
+  "label": "Door Frame Gap",
   "value": "1170 mm",
   "definition": "Shortest horizontal distance along the wall between the bedroom door frame and the bathroom door frame, measured between the outermost edges of their trim boards (casings), so the trim itself is not included, in millimetres (mm).",
   "frame": 86,
@@ -172,7 +172,7 @@
  "xiaoliang-s02-q24": {
   "scene": "xiaoliang-s02",
   "kind": "count",
-  "label": "shoes",
+  "label": "Shoes Count",
   "value": "9",
   "definition": "Number of individual shoes (count each shoe, so a pair is two) in the group on the hallway carpet next to the dark-blue suitcase.",
   "frame": 94,
@@ -182,7 +182,7 @@
  "xiaoliang-s02-q25": {
   "scene": "xiaoliang-s02",
   "kind": "height_above",
-  "label": "nightstand height",
+  "label": "Nightstand Height",
   "value": "501 mm",
   "definition": "Height of the top surface of the two-drawer wooden nightstand that touches the bed (the one with the black tablet on top) above the bedroom floor, in millimetres (mm).",
   "frame": 8,
@@ -192,7 +192,7 @@
  "xiaoliang-s03-q1": {
   "scene": "xiaoliang-s03",
   "kind": "height_above",
-  "label": "door edge above floor",
+  "label": "Door Edge Height",
   "value": "324 mm",
   "definition": "Height above the garage floor of the lower edge of the open driver door at its rear end (the end farthest from the hinges), in millimeters (mm).",
   "frame": 58,
@@ -202,7 +202,7 @@
  "xiaoliang-s03-q2": {
   "scene": "xiaoliang-s03",
   "kind": "height_above",
-  "label": "sill height",
+  "label": "Sill Height",
   "value": "332 mm",
   "definition": "Height above the garage floor of the outermost point of the side sill (rocker panel) below the middle of the driver door opening: the horizontal ridge where the sill sticks out farthest sideways from the car, in millimeters (mm).",
   "frame": 16,
@@ -212,7 +212,7 @@
  "xiaoliang-s03-q3": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "door opening",
+  "label": "Door Opening Distance",
   "value": "793.5 mm",
   "definition": "Horizontal distance from the outermost corner of the open driver door (the corner farthest from the hinges) to the nearest point of the side of the car body, in millimeters (mm). It reflects how far the door is open.",
   "frame": 54,
@@ -222,7 +222,7 @@
  "xiaoliang-s03-q4": {
   "scene": "xiaoliang-s03",
   "kind": "height_above",
-  "label": "mirror height",
+  "label": "Mirror Height",
   "value": "921 mm",
   "definition": "Height above the garage floor of the lowest point of the driver-side exterior mirror housing (mirror unfolded), in millimeters (mm).",
   "frame": 59,
@@ -232,7 +232,7 @@
  "xiaoliang-s03-q5": {
   "scene": "xiaoliang-s03",
   "kind": "count",
-  "label": "door pocket items",
+  "label": "Door Pocket Items Count",
   "value": "3",
   "definition": "Number of separate items lying in the storage pocket on the inside of the open driver door.",
   "frame": 119,
@@ -242,7 +242,7 @@
  "xiaoliang-s03-q6": {
   "scene": "xiaoliang-s03",
   "kind": "height_above",
-  "label": "bumper height",
+  "label": "Bumper Height",
   "value": "571 mm",
   "definition": "Height above the garage floor of the rear-most point of the rear bumper at the left-right center of the car: the point where the painted bumper sticks out farthest backward (the horizontal crease below the trunk opening, where the bumper turns from bulging outward to sloping back under the car), in millimeters (mm).",
   "frame": 60,
@@ -252,7 +252,7 @@
  "xiaoliang-s03-q7": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "tire to line",
+  "label": "Tire to Line Distance",
   "value": "275 mm",
   "definition": "Shortest horizontal distance from the outer sidewall of the driver-side (left) rear tire to the nearest painted white parking-stall line on the floor, in millimeters (mm).",
   "frame": 20,
@@ -262,7 +262,7 @@
  "xiaoliang-s03-q8": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "bottle to bag",
+  "label": "Bottle to Bag Distance",
   "value": "60 mm",
   "definition": "Shortest distance between the paper shopping bag in the trunk and the standing water bottle closest to it, in millimeters (mm).",
   "frame": 135,
@@ -272,7 +272,7 @@
  "xiaoliang-s03-q10": {
   "scene": "xiaoliang-s03",
   "kind": "height_above",
-  "label": "bumper trim height",
+  "label": "Bumper Trim Height",
   "value": "285 mm",
   "definition": "Height above the garage floor of the lowest point of the black lower trim at the bottom of the rear bumper, at the left-right center of the car, in millimeters (mm).",
   "frame": 61,
@@ -282,7 +282,7 @@
  "xiaoliang-s03-q11": {
   "scene": "xiaoliang-s03",
   "kind": "count",
-  "label": "standing bottles",
+  "label": "Standing Bottles Count",
   "value": "5",
   "definition": "Number of unopened water bottles standing upright on the trunk floor. The bottle lying on its side does not count, and nothing outside the trunk counts.",
   "frame": 66,
@@ -292,7 +292,7 @@
  "xiaoliang-s03-q12": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "bottle to left well",
+  "label": "Bottle to Left Well Distance",
   "value": "386 mm",
   "definition": "In the trunk, seen from behind the car, there is a recessed storage well on the left (driver) side. Shortest horizontal distance from the standing water bottle closest to this well to the well's drop-off edge (where the trunk floor falls away into the well), in millimeters (mm).",
   "frame": 141,
@@ -302,7 +302,7 @@
  "xiaoliang-s03-q13": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "bottle to right well",
+  "label": "Bottle to Right Well Distance",
   "value": "230 mm",
   "definition": "In the trunk, seen from behind the car, there is a recessed storage well on the right (passenger) side, where the Fanta bottle lies. Shortest horizontal distance from the standing water bottle closest to this well to the well's drop-off edge, in millimeters (mm).",
   "frame": 141,
@@ -312,7 +312,7 @@
  "xiaoliang-s03-q14": {
   "scene": "xiaoliang-s03",
   "kind": "count",
-  "label": "bags and boxes",
+  "label": "Bags and Boxes Count",
   "value": "3",
   "definition": "Number of shopping bags (paper or cloth) and cardboard boxes in the trunk. The clear zip-top bag of kiwis does not count.",
   "frame": 130,
@@ -322,7 +322,7 @@
  "xiaoliang-s03-q16": {
   "scene": "xiaoliang-s03",
   "kind": "extent",
-  "label": "bag opening width",
+  "label": "Bag Opening Width",
   "value": "249 mm",
   "definition": "Width of the opening of the brown paper shopping bag standing in the trunk: the longer side of its rectangular top opening, measured at the rim from one folded corner of that side to the other, in millimeters (mm).",
   "frame": 114,
@@ -332,7 +332,7 @@
  "xiaoliang-s03-q17": {
   "scene": "xiaoliang-s03",
   "kind": "count",
-  "label": "items in bag",
+  "label": "Bag Items Count",
   "value": "5",
   "definition": "Number of separate items inside the brown paper shopping bag (the bag itself does not count).",
   "frame": 90,
@@ -342,7 +342,7 @@
  "xiaoliang-s03-q18": {
   "scene": "xiaoliang-s03",
   "kind": "mass",
-  "label": "kiwi mass",
+  "label": "Kiwi Mass",
   "value": "474 g",
   "definition": "Total mass of all the kiwis in the clear zip-top bag in the trunk, in grams (g).",
   "frame": 93,
@@ -352,7 +352,7 @@
  "xiaoliang-s03-q19": {
   "scene": "xiaoliang-s03",
   "kind": "mass",
-  "label": "Fanta mass",
+  "label": "Fanta Mass",
   "value": "557 g",
   "definition": "Total mass of the partly drunk orange Fanta bottle lying in the trunk's right storage well, including the remaining drink, the bottle and its cap, in grams (g).",
   "frame": 91,
@@ -362,7 +362,7 @@
  "xiaoliang-s03-q21": {
   "scene": "xiaoliang-s03",
   "kind": "extent",
-  "label": "Fanta length",
+  "label": "Fanta Length",
   "value": "297 mm",
   "definition": "Overall length of the Fanta bottle lying in the trunk's right storage well, from the bottom of the bottle to the top of its cap, in millimeters (mm).",
   "frame": 91,
@@ -372,7 +372,7 @@
  "xiaoliang-s03-q22": {
   "scene": "xiaoliang-s03",
   "kind": "count",
-  "label": "socks",
+  "label": "Socks Count",
   "value": "5",
   "definition": "Number of individual socks (count each sock, not pairs) in the open cardboard box at the back of the trunk. An object that is a pair of socks counts as two.",
   "frame": 105,
@@ -382,7 +382,7 @@
  "xiaoliang-s03-q23": {
   "scene": "xiaoliang-s03",
   "kind": "count",
-  "label": "kiwis",
+  "label": "Kiwis Count",
   "value": "5",
   "definition": "Number of kiwis in the clear zip-top bag in the trunk.",
   "frame": 93,
@@ -392,7 +392,7 @@
  "xiaoliang-s03-q24": {
   "scene": "xiaoliang-s03",
   "kind": "mass",
-  "label": "paper roll mass",
+  "label": "Paper Roll Mass",
   "value": "58 g",
   "definition": "Mass of the partly used paper towel roll standing upright next to the paper bag in the trunk, in grams (g).",
   "frame": 113,
@@ -402,7 +402,7 @@
  "xiaoliang-s03-q25": {
   "scene": "xiaoliang-s03",
   "kind": "extent",
-  "label": "paper roll diameter",
+  "label": "Paper Roll Diameter",
   "value": "64 mm",
   "definition": "Diameter of the partly used paper towel roll standing upright next to the paper bag in the trunk, in millimeters (mm).",
   "frame": 113,
@@ -412,7 +412,7 @@
  "xiaoliang-s04-q1": {
   "scene": "xiaoliang-s04",
   "kind": "height_above",
-  "label": "desk height",
+  "label": "Desk Height",
   "value": "731 mm",
   "definition": "Height above the carpet of the top surface of the desk, at the desk's front edge directly above the desk's height-control keypad (the small panel with up/down buttons mounted under the front edge, on the right part of the desk), in millimeters (mm).",
   "frame": 9,
@@ -422,7 +422,7 @@
  "xiaoliang-s04-q3": {
   "scene": "xiaoliang-s04",
   "kind": "distance",
-  "label": "stand to desk edge",
+  "label": "Stand to Desk Edge Distance",
   "value": "458 mm",
   "definition": "Horizontal distance from the center of the flat base plate of the monitor's stand to the middle point of the desk's curved (inward-bending) front edge, in millimeters (mm).",
   "frame": 64,
@@ -432,7 +432,7 @@
  "xiaoliang-s04-q4": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "leg gap",
+  "label": "Leg Gap",
   "value": "993 mm",
   "definition": "Under the desk there are vertical grey metal leg columns. Seen from the front, take the leftmost one and the middle one (at the corner where the desk turns). Horizontal distance between the faces of these two columns that face each other, 300 mm above the carpet, in millimeters (mm).",
   "frame": 3,
@@ -442,7 +442,7 @@
  "xiaoliang-s04-q5": {
   "scene": "xiaoliang-s04",
   "kind": "count",
-  "label": "plugs",
+  "label": "Plugs Count",
   "value": "2",
   "definition": "Number of plugs standing in the sockets of the white power strip lying on the carpet under the desk (not the power strip on the desktop): count a plug if its long axis is within 30\u00b0 of perpendicular to the strip's top face and its front end is within 10 mm of a socket.",
   "frame": 88,
@@ -452,7 +452,7 @@
  "xiaoliang-s04-q6": {
   "scene": "xiaoliang-s04",
   "kind": "height_above",
-  "label": "monitor bottom height",
+  "label": "Monitor Bottom Height",
   "value": "177 mm",
   "definition": "Height above the desktop of the bottom edge of the monitor's outer frame (bezel), at the monitor's left-right center, in millimeters (mm). Measure from the desk surface, not from the papers or laptop under the monitor stand.",
   "frame": 4,
@@ -462,7 +462,7 @@
  "xiaoliang-s04-q7": {
   "scene": "xiaoliang-s04",
   "kind": "height_above",
-  "label": "monitor top height",
+  "label": "Monitor Top Height",
   "value": "531 mm",
   "definition": "Height above the desktop of the top edge of the monitor's outer frame (bezel), at the monitor's left-right center, in millimeters (mm).",
   "frame": 4,
@@ -472,7 +472,7 @@
  "xiaoliang-s04-q8": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "monitor to partition",
+  "label": "Monitor to Partition Distance",
   "value": "118 mm",
   "definition": "Shortest horizontal distance from the rear vertical edge of the monitor frame's right side (as seen facing the screen; the edge nearest the partition) to the blue fabric partition wall behind the desk, in millimeters (mm).",
   "frame": 5,
@@ -482,7 +482,7 @@
  "xiaoliang-s04-q9": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "monitor to glass",
+  "label": "Monitor to Glass Distance",
   "value": "304 mm",
   "definition": "Behind the monitor, the top of the partition is a row of frosted-glass panels; near the corner two panels meet with a narrow gap between them. Shortest distance from the monitor to the vertical left edge of the right-hand frosted-glass panel (left and right as seen facing the screen), where the two panels meet, in millimeters (mm).",
   "frame": 6,
@@ -492,7 +492,7 @@
  "xiaoliang-s04-q10": {
   "scene": "xiaoliang-s04",
   "kind": "extent",
-  "label": "whiteboard width",
+  "label": "Whiteboard Width",
   "value": "1205 mm",
   "definition": "Width of the whiteboard on the partition to the left of the desk, from the outer side of its left frame to the outer side of its right frame, measured horizontally, in millimeters (mm).",
   "frame": 12,
@@ -502,7 +502,7 @@
  "xiaoliang-s04-q11": {
   "scene": "xiaoliang-s04",
   "kind": "count",
-  "label": "books",
+  "label": "Books Count",
   "value": "5",
   "definition": "Number of books and notebooks in the stack on the left part of the desk.",
   "frame": 17,
@@ -512,7 +512,7 @@
  "xiaoliang-s04-q12": {
   "scene": "xiaoliang-s04",
   "kind": "height_above",
-  "label": "stack height",
+  "label": "Stack Height",
   "value": "87 mm",
   "definition": "Height above the desktop of the top cover of the book stack, at the middle of the stack, in millimeters (mm).",
   "frame": 11,
@@ -522,7 +522,7 @@
  "xiaoliang-s04-q13": {
   "scene": "xiaoliang-s04",
   "kind": "mass",
-  "label": "bottom book mass",
+  "label": "Bottom Book Mass",
   "value": "688 g",
   "definition": "Mass of the book at the bottom of the stack, on its own, in grams (g).",
   "frame": 13,
@@ -532,7 +532,7 @@
  "xiaoliang-s04-q14": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "book to desk edge",
+  "label": "Book to Desk Edge Distance",
   "value": "240 mm",
   "definition": "Shortest horizontal distance from the bottom book of the stack (its nearest corner) to the leftmost edge of the desktop, in millimeters (mm).",
   "frame": 12,
@@ -542,7 +542,7 @@
  "xiaoliang-s04-q15": {
   "scene": "xiaoliang-s04",
   "kind": "extent",
-  "label": "book length",
+  "label": "Book Length",
   "value": "236 mm",
   "definition": "Length of the second book from the top of the stack (the book directly under the top one): the longest side of its minimum-volume bounding box, in millimeters (mm).",
   "frame": 13,
@@ -552,7 +552,7 @@
  "xiaoliang-s04-q16": {
   "scene": "xiaoliang-s04",
   "kind": "count",
-  "label": "pens",
+  "label": "Pens Count",
   "value": "5",
   "definition": "Number of pens on the desktop, markers included.",
   "frame": 19,
@@ -562,7 +562,7 @@
  "xiaoliang-s04-q17": {
   "scene": "xiaoliang-s04",
   "kind": "extent",
-  "label": "marker length",
+  "label": "Marker Length",
   "value": "142 mm",
   "definition": "Overall length of the purple whiteboard marker lying on the desk, from its writing tip to its far end, in millimeters (mm).",
   "frame": 32,
@@ -572,7 +572,7 @@
  "xiaoliang-s04-q18": {
   "scene": "xiaoliang-s04",
   "kind": "count",
-  "label": "sticky notes",
+  "label": "Sticky Notes Count",
   "value": "4",
   "definition": "Number of red sticky notes in the scene: on the desktop, on the frosted glass and on the fabric partition behind the desk.",
   "frame": 12,
@@ -582,7 +582,7 @@
  "xiaoliang-s04-q19": {
   "scene": "xiaoliang-s04",
   "kind": "extent",
-  "label": "cable length",
+  "label": "Cable Length",
   "value": "1855 mm",
   "definition": "Length along the cable of the loose black charging cable lying coiled on the right part of the desk, from the tip of one plug to the tip of the other, in millimeters (mm).",
   "frame": 92,
@@ -592,7 +592,7 @@
  "xiaoliang-s04-q20": {
   "scene": "xiaoliang-s04",
   "kind": "mass",
-  "label": "cable mass",
+  "label": "Cable Mass",
   "value": "76 g",
   "definition": "Mass of the loose black charging cable lying coiled on the right part of the desk, in grams (g).",
   "frame": 92,
@@ -602,7 +602,7 @@
  "xiaoliang-s04-q21": {
   "scene": "xiaoliang-s04",
   "kind": "mass",
-  "label": "bottle mass",
+  "label": "Bottle Mass",
   "value": "205 g",
   "definition": "Total mass of the clear plastic water bottle standing at the right end of the desk, including the water in it and its cap, in grams (g).",
   "frame": 93,
@@ -612,7 +612,7 @@
  "xiaoliang-s04-q22": {
   "scene": "xiaoliang-s04",
   "kind": "height_above",
-  "label": "water level",
+  "label": "Water Level Height",
   "value": "64 mm",
   "definition": "Height above the desktop of the water surface inside the clear plastic water bottle standing at the right end of the desk, in millimeters (mm).",
   "frame": 12,
@@ -622,7 +622,7 @@
  "xiaoliang-s04-q23": {
   "scene": "xiaoliang-s04",
   "kind": "height_above",
-  "label": "tube above desk",
+  "label": "Tube Height",
   "value": "196 mm",
   "definition": "A white cardboard tube stands on the floor and leans against the left end of the desk, with its top end sticking up above the desktop. Because the tube leans, the rim of its top opening is tilted. Height above the plane of the desktop of the point on that top rim nearest the desk (the lowest point of the rim, on the side facing the desk), in millimeters (mm).",
   "frame": 1,
@@ -632,7 +632,7 @@
  "xiaoliang-s04-q25": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "kettle to cup",
+  "label": "Kettle to Cup Distance",
   "value": "91 mm",
   "definition": "Shortest distance between the glass electric kettle and the white cup standing to its left, in millimeters (mm).",
   "frame": 30,
@@ -642,7 +642,7 @@
  "xiaoliang-s06-q1": {
   "scene": "xiaoliang-s06",
   "kind": "count",
-  "label": "items in box",
+  "label": "Box Items Count",
   "value": "6",
   "definition": "Number of separate items standing in the compartments of the light-colored wooden box on the floor against the wall (the box that holds foam rollers and a blue peanut-shaped massage ball). Count every foam roller, ball and cylinder that is in the box; do not count the box itself.",
   "frame": 122,
@@ -652,7 +652,7 @@
  "xiaoliang-s06-q2": {
   "scene": "xiaoliang-s06",
   "kind": "extent",
-  "label": "box length",
+  "label": "Box Length",
   "value": "1239 mm",
   "definition": "Length of the light-colored wooden roller box along its long side, measured on the outside of the side facing away from the wall, from its left end to its right end, in millimeters (mm).",
   "frame": 118,
@@ -662,7 +662,7 @@
  "xiaoliang-s06-q3": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "box wall height",
+  "label": "Box Wall Height",
   "value": "226 mm",
   "definition": "Height above the floor of the top edge of the wooden roller box's front wall (the wall facing away from the room's wall), at the middle of the box's length, in millimeters (mm).",
   "frame": 21,
@@ -672,7 +672,7 @@
  "xiaoliang-s06-q4": {
   "scene": "xiaoliang-s06",
   "kind": "extent",
-  "label": "roller length",
+  "label": "Roller Length",
   "value": "777 mm",
   "definition": "End-to-end length of the black foam roller covered in raised knobs that stands in the wooden box immediately to the left of the blue peanut-shaped massage ball (there is another, dark-navy knobbed roller further right; that one is not meant), in millimeters (mm). It stands in a compartment, so part of it is hidden below the box's top edge.",
   "frame": 21,
@@ -682,7 +682,7 @@
  "xiaoliang-s06-q5": {
   "scene": "xiaoliang-s06",
   "kind": "mass",
-  "label": "ball mass",
+  "label": "Ball Mass",
   "value": "175 g",
   "definition": "Mass of the blue peanut-shaped massage ball (two balls joined together) standing in the wooden roller box, in grams (g).",
   "frame": 122,
@@ -692,7 +692,7 @@
  "xiaoliang-s06-q6": {
   "scene": "xiaoliang-s06",
   "kind": "count",
-  "label": "weights",
+  "label": "Weights Count",
   "value": "11",
   "definition": "Number of black triangle-handle weights (YBELL-style weights with a metal bar inside a triangular handle) that are either held in the tall black weight rack or lying on the black rectangular floor mat. Do not count the weight lying on the bare floor next to the silver trash bin.",
   "frame": 15,
@@ -702,7 +702,7 @@
  "xiaoliang-s06-q7": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "rack height",
+  "label": "Rack Height",
   "value": "1557 mm",
   "definition": "Height above the floor of the highest point of the tall black weight rack's frame itself (not of a weight in it), in millimeters (mm).",
   "frame": 26,
@@ -712,7 +712,7 @@
  "xiaoliang-s06-q8": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "weight height",
+  "label": "Weight Height",
   "value": "193 mm",
   "definition": "Height of the highest point of the black triangle-handle weight that is lying on the black floor mat, above the top surface of the mat, in millimeters (mm).",
   "frame": 39,
@@ -722,7 +722,7 @@
  "xiaoliang-s06-q9": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "bin to rack",
+  "label": "Bin to Rack Distance",
   "value": "434 mm",
   "definition": "Shortest horizontal distance between the outer surface of the silver perforated trash bin body (the lower bin of the two-tier trash stand at the left) and the leftmost part of the black frame of the weight rack, in millimeters (mm).",
   "frame": 21,
@@ -732,7 +732,7 @@
  "xiaoliang-s06-q10": {
   "scene": "xiaoliang-s06",
   "kind": "mass",
-  "label": "weight mass",
+  "label": "Weight Mass",
   "value": "13100 g",
   "definition": "Mass of the black triangle-handle weight lying on the black floor mat, in grams (g).",
   "frame": 11,
@@ -742,7 +742,7 @@
  "xiaoliang-s06-q11": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "bench height",
+  "label": "Bench Height",
   "value": "298 mm",
   "definition": "Height above the floor of the flat top surface of the black vinyl bench whose end faces are trapezoids (narrow at the top, wide at the bottom) and carry a white 'BC Strength' label, in millimeters (mm).",
   "frame": 96,
@@ -752,7 +752,7 @@
  "xiaoliang-s06-q12": {
   "scene": "xiaoliang-s06",
   "kind": "extent",
-  "label": "bench top width",
+  "label": "Bench Top Width",
   "value": "200 mm",
   "definition": "Width of the flat top face of the black trapezoid bench, measured across the bench in the direction of the trapezoid's top edge (from the top edge of one sloped side to the top edge of the other sloped side), in millimeters (mm).",
   "frame": 88,
@@ -762,7 +762,7 @@
  "xiaoliang-s06-q13": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "bench to step",
+  "label": "Bench to Step Distance",
   "value": "313 mm",
   "definition": "Shortest horizontal distance between the black trapezoid bench and the low aerobic step platform lying on the floor next to it, in millimeters (mm).",
   "frame": 94,
@@ -772,7 +772,7 @@
  "xiaoliang-s06-q14": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "mat height",
+  "label": "Mat Height",
   "value": "967 mm",
   "definition": "Height above the floor of the highest point of the large black folded mat that leans against the wall, including the folded flap that sticks up at its top, in millimeters (mm).",
   "frame": 105,
@@ -782,7 +782,7 @@
  "xiaoliang-s06-q15": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "step height",
+  "label": "Step Height",
   "value": "106 mm",
   "definition": "Height above the floor of the top surface of the low aerobic step platform (dark top with grey ends) lying on the floor near the trapezoid bench, in millimeters (mm).",
   "frame": 80,
@@ -792,7 +792,7 @@
  "xiaoliang-s06-q16": {
   "scene": "xiaoliang-s06",
   "kind": "count",
-  "label": "backpack items",
+  "label": "Backpack Items Count",
   "value": "5",
   "definition": "Number of separate objects inside the open navy backpack lying on the floor. Do not count the backpack itself.",
   "frame": 55,
@@ -802,7 +802,7 @@
  "xiaoliang-s06-q17": {
   "scene": "xiaoliang-s06",
   "kind": "count",
-  "label": "pill compartments",
+  "label": "Pill Compartments Count",
   "value": "7",
   "definition": "Number of compartments of the transparent smoky-black rectangular pill organizer inside the navy backpack.",
   "frame": 119,
@@ -812,7 +812,7 @@
  "xiaoliang-s06-q20": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "backpack to box",
+  "label": "Backpack to Box Distance",
   "value": "354 mm",
   "definition": "Shortest horizontal distance between the navy backpack (including its straps) lying on the floor and the wooden roller box, in millimeters (mm).",
   "frame": 30,
@@ -822,7 +822,7 @@
  "xiaoliang-s06-q21": {
   "scene": "xiaoliang-s06",
   "kind": "height_above",
-  "label": "shaker height",
+  "label": "Shaker Height",
   "value": "204 mm",
   "definition": "Height above the floor of the highest point of the translucent shaker cup (with a light lid and a black flip cap) standing in the navy backpack, in millimeters (mm).",
   "frame": 66,
@@ -832,7 +832,7 @@
  "xiaoliang-s06-q22": {
   "scene": "xiaoliang-s06",
   "kind": "volume",
-  "label": "water volume",
+  "label": "Water Volume",
   "value": "300 mL",
   "definition": "Volume of water inside the translucent shaker cup in the navy backpack, in milliliters (mL).",
   "frame": 65,
@@ -842,7 +842,7 @@
  "xiaoliang-s06-q23": {
   "scene": "xiaoliang-s06",
   "kind": "mass",
-  "label": "shaker mass",
+  "label": "Shaker Mass",
   "value": "436 g",
   "definition": "Total mass of the translucent shaker cup including its lid, its cap and the water in it, in grams (g).",
   "frame": 65,
@@ -852,7 +852,7 @@
  "xiaoliang-s06-q24": {
   "scene": "xiaoliang-s06",
   "kind": "extent",
-  "label": "flip cap width",
+  "label": "Flip Cap Width",
   "value": "36 mm",
   "definition": "Width of the black flip cap on the shaker cup's lid, measured across the cap (perpendicular to its long direction, which runs from its hinge to its rounded free end) along the line through the center of the round recess near the cap's free end, in millimeters (mm). Measure the cap, not the recess.",
   "frame": 63,
@@ -862,7 +862,7 @@
  "xiaoliang-s06-q25": {
   "scene": "xiaoliang-s06",
   "kind": "extent",
-  "label": "strap width",
+  "label": "Strap Width",
   "value": "50 mm",
   "definition": "Width of a shoulder strap of the navy backpack (the black padded strap), measured across the strap, in millimeters (mm).",
   "frame": 30,
@@ -872,7 +872,7 @@
  "xiaoliang-s07-q1": {
   "scene": "xiaoliang-s07",
   "kind": "height_above",
-  "label": "table height",
+  "label": "Table Height",
   "value": "740 mm",
   "definition": "Height of the top surface of table A above the ground, measured at the middle of the short end of the table that faces away from the gas grills (the end where the bread and the juice bottle stand), straight down to the sandy ground below that edge, in millimeters (mm). The ground is uneven. Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 5,
@@ -882,7 +882,7 @@
  "xiaoliang-s07-q2": {
   "scene": "xiaoliang-s07",
   "kind": "extent",
-  "label": "slat width",
+  "label": "Slat Width",
   "value": "131 mm",
   "definition": "The seat of each bench of table A has a wide slat along each outer edge and three narrow slats between them. On the bench of table A that is on the side away from the grey bollard light (the side where the ring end of the red tongs overhangs the table edge), give the total width across the three narrow middle slats, from the outer edge of the first narrow slat to the outer edge of the third, including the two gaps between them, measured perpendicular to the slats, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 100,
@@ -892,7 +892,7 @@
  "xiaoliang-s07-q3": {
   "scene": "xiaoliang-s07",
   "kind": "height_above",
-  "label": "bollard height",
+  "label": "Bollard Height",
   "value": "1110 mm",
   "definition": "Height of the lit grey cylindrical bollard light nearest to table A (it stands between table A and table B), from the ground to the top of its cap, including the short concrete footing it stands on, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables). Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 6,
@@ -902,7 +902,7 @@
  "xiaoliang-s07-q4": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "bollard to table",
+  "label": "Bollard to Table Distance",
   "value": "514 mm",
   "definition": "Horizontal distance between the outer surface of the grey bollard light nearest to table A (the one standing between table A and table B) and the nearest edge of table A's top, measured in plan view (the gap between two vertical planes, one touching the light and one at the table edge), in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables). Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 114,
@@ -912,7 +912,7 @@
  "xiaoliang-s07-q5": {
   "scene": "xiaoliang-s07",
   "kind": "height_above",
-  "label": "counter height",
+  "label": "Counter Height",
   "value": "870 mm",
   "definition": "Height of the top surface of the stone (quartz) counter that carries the thin gooseneck lamp (the counter section to the right of the two gas grills when facing them), above the ground in front of it, in millimeters (mm).",
   "frame": 58,
@@ -922,7 +922,7 @@
  "xiaoliang-s07-q6": {
   "scene": "xiaoliang-s07",
   "kind": "extent",
-  "label": "lamp base diameter",
+  "label": "Lamp Base Diameter",
   "value": "114 mm",
   "definition": "Diameter of the round base of the thin gooseneck lamp mounted on the stone counter beside the grills, in millimeters (mm).",
   "frame": 110,
@@ -932,7 +932,7 @@
  "xiaoliang-s07-q8": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "lemons mass",
+  "label": "Lemons Mass",
   "value": "248 g",
   "definition": "Combined mass of the two lemons lying on the cutting board on table A, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 99,
@@ -942,7 +942,7 @@
  "xiaoliang-s07-q9": {
   "scene": "xiaoliang-s07",
   "kind": "extent",
-  "label": "tongs length",
+  "label": "Tongs Length",
   "value": "392 mm",
   "definition": "Overall length of the red-and-steel kitchen tongs lying on table A, measured along the tongs from the top of the red ring at the hinge end to the tip of the red gripping ends, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 91,
@@ -952,7 +952,7 @@
  "xiaoliang-s07-q10": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "tongs to board",
+  "label": "Tongs to Board Distance",
   "value": "82 mm",
   "definition": "Distance from the red gripping tip of the tongs on table A (the end without the ring; use the point of that tip farthest from the ring; if the two tips are apart, the one closer to the cutting board) to the nearest straight edge of the cutting board, measured in the horizontal plane perpendicular to that edge, where the edge is the board's outermost outline seen from above, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 74,
@@ -962,7 +962,7 @@
  "xiaoliang-s07-q11": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "bread mass",
+  "label": "Bread Mass",
   "value": "603 g",
   "definition": "Mass of the bag of sliced bread standing on table A (the bag as it is, with all slices inside), in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 78,
@@ -972,7 +972,7 @@
  "xiaoliang-s07-q12": {
   "scene": "xiaoliang-s07",
   "kind": "count",
-  "label": "bread slices",
+  "label": "Bread Slices Count",
   "value": "12",
   "definition": "Number of bread slices inside the bag of sliced bread on table A, counting every slice including the two end crusts. Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 79,
@@ -982,7 +982,7 @@
  "xiaoliang-s07-q13": {
   "scene": "xiaoliang-s07",
   "kind": "extent",
-  "label": "slice long side",
+  "label": "Slice Length",
   "value": "127 mm",
   "definition": "The bag of sliced bread on table A stands upright on one end of the loaf, so the slice at the top end (the end crust just below the tied neck of the bag) lies horizontally and faces up. Give the length of the longer side of that top slice's upward-facing face, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 78,
@@ -992,7 +992,7 @@
  "xiaoliang-s07-q14": {
   "scene": "xiaoliang-s07",
   "kind": "height_above",
-  "label": "juice level",
+  "label": "Juice Level Height",
   "value": "148 mm",
   "definition": "Height of the liquid surface inside the clear plastic juice bottle (pink-red juice) standing on table A, above the table surface the bottle stands on, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 114,
@@ -1002,7 +1002,7 @@
  "xiaoliang-s07-q15": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "juice bottle mass",
+  "label": "Juice Bottle Mass",
   "value": "1475 g",
   "definition": "Mass of the juice bottle on table A including the bottle, cap and the juice inside, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 104,
@@ -1012,7 +1012,7 @@
  "xiaoliang-s07-q16": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "cabbage mass",
+  "label": "Cabbage Mass",
   "value": "572 g",
   "definition": "Mass of the head of cabbage on table A, in its plastic wrap, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 111,
@@ -1022,7 +1022,7 @@
  "xiaoliang-s07-q17": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "romanesco mass",
+  "label": "Romanesco Mass",
   "value": "840 g",
   "definition": "Mass of the green, spiky romanesco (romanesco broccoli) on table A, in its plastic wrap, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 101,
@@ -1032,7 +1032,7 @@
  "xiaoliang-s07-q18": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "sweet potato mass",
+  "label": "Sweet Potato Mass",
   "value": "627 g",
   "definition": "Mass of the sweet potato on table A, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 99,
@@ -1042,7 +1042,7 @@
  "xiaoliang-s07-q19": {
   "scene": "xiaoliang-s07",
   "kind": "extent",
-  "label": "sweet potato length",
+  "label": "Sweet Potato Length",
   "value": "247 mm",
   "definition": "Straight-line distance between the two ends of the sweet potato on table A, in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 99,
@@ -1052,7 +1052,7 @@
  "xiaoliang-s07-q20": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "banana mass",
+  "label": "Banana Mass",
   "value": "1244 g",
   "definition": "Mass of the whole bunch of bananas on table A, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 83,
@@ -1072,7 +1072,7 @@
  "xiaoliang-s07-q22": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "mandarin bag mass",
+  "label": "Mandarin Bag Mass",
   "value": "684 g",
   "definition": "Mass of the mesh bag of mandarins on table B, bag and fruit together, in grams (g). Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 43,
@@ -1082,7 +1082,7 @@
  "xiaoliang-s07-q23": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "grape bag mass",
+  "label": "Grape Bag Mass",
   "value": "412 g",
   "definition": "Mass of the zip-top bag of green grapes on table B, bag and grapes together, in grams (g). Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 47,
@@ -1092,7 +1092,7 @@
  "xiaoliang-s07-q24": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "bottle to table end",
+  "label": "Bottle to Table End Distance",
   "value": "117 mm",
   "definition": "Distance from the clear water bottle standing on table B to the nearest short end edge of table B's top, measured along the direction of the slats from the point of the bottle's bottom rim closest to that end (not from the center of the bottle's base), in millimeters (mm). Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 8,
@@ -1102,7 +1102,7 @@
  "xiaoliang-s07-q25": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "table gap",
+  "label": "Table Gap",
   "value": "499 mm",
   "definition": "Horizontal distance between the nearest edges of the tops of table A and table B, measured in plan view (the gap between two vertical planes at the two edges), in millimeters (mm). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables). Table B is the other wooden-slat picnic table (the one holding the mesh bag of mandarins, the bag of grapes, the water bottle and a small kitchen scale).",
   "frame": 9,
@@ -1112,7 +1112,7 @@
  "xiaoliang-s08-q1": {
   "scene": "xiaoliang-s08",
   "kind": "count",
-  "label": "fruits",
+  "label": "Fruits Count",
   "value": "6",
   "definition": "Number of separate whole fruits lying on the top of the wooden coffee table. Count every fruit of any kind (citrus fruits and kiwis alike), each fruit once; do not count the bowl or anything that is not a fruit.",
   "frame": 74,
@@ -1122,7 +1122,7 @@
  "xiaoliang-s08-q2": {
   "scene": "xiaoliang-s08",
   "kind": "mass",
-  "label": "bowl mass",
+  "label": "Bowl Mass",
   "value": "369 g",
   "definition": "Total mass of the light-blue bowl standing on the coffee table together with the water inside it, in grams (g).",
   "frame": 59,
@@ -1132,7 +1132,7 @@
  "xiaoliang-s08-q3": {
   "scene": "xiaoliang-s08",
   "kind": "mass",
-  "label": "orange mass",
+  "label": "Orange Mass",
   "value": "86 g",
   "definition": "Mass of the single orange citrus fruit that lies on the coffee table next to the light-blue bowl, apart from the other fruits (the fruit closest to the bowl, not one of the cluster of citrus fruits and kiwis farther along the table), in grams (g).",
   "frame": 89,
@@ -1142,7 +1142,7 @@
  "xiaoliang-s08-q4": {
   "scene": "xiaoliang-s08",
   "kind": "height_above",
-  "label": "table height",
+  "label": "Table Height",
   "value": "450 mm",
   "definition": "Height of the top surface of the wooden coffee table above the carpet, in millimeters (mm).",
   "frame": 48,
@@ -1152,7 +1152,7 @@
  "xiaoliang-s08-q7": {
   "scene": "xiaoliang-s08",
   "kind": "extent",
-  "label": "handle length",
+  "label": "Handle Length",
   "value": "117 mm",
   "definition": "Length of the grip of the air fryer basket's handle (the black bar with a copper-colored strip that a hand wraps around, standing roughly upright in front of the basket), measured along the grip from its top end to its bottom end, in millimeters (mm).",
   "frame": 126,
@@ -1162,7 +1162,7 @@
  "xiaoliang-s08-q8": {
   "scene": "xiaoliang-s08",
   "kind": "height_above",
-  "label": "air fryer height",
+  "label": "Air Fryer Height",
   "value": "329 mm",
   "definition": "Height of the highest point of the air fryer above the coffee-table surface it stands on, in millimeters (mm). The top of the air fryer slopes; its highest point is at the rear part of the top (the side away from the basket handle, towards the wall).",
   "frame": 11,
@@ -1172,7 +1172,7 @@
  "xiaoliang-s08-q9": {
   "scene": "xiaoliang-s08",
   "kind": "mass",
-  "label": "detergent mass",
+  "label": "Detergent Mass",
   "value": "1457 g",
   "definition": "Total mass of the white translucent plastic jug with a handle (laundry-detergent bottle) standing on the coffee table near the wall, including its cap and the liquid left inside it, in grams (g).",
   "frame": 76,
@@ -1182,7 +1182,7 @@
  "xiaoliang-s08-q10": {
   "scene": "xiaoliang-s08",
   "kind": "gap",
-  "label": "fryer to bowl",
+  "label": "Fryer to Bowl Distance",
   "value": "168 mm",
   "definition": "Shortest horizontal distance between the body of the air fryer and the light-blue bowl on the coffee table (between their nearest points, measured in plan view), in millimeters (mm).",
   "frame": 11,
@@ -1192,7 +1192,7 @@
  "xiaoliang-s08-q11": {
   "scene": "xiaoliang-s08",
   "kind": "count",
-  "label": "white pillows",
+  "label": "White Pillows Count",
   "value": "5",
   "definition": "Number of white pillows and cushions piled on the seat of the armchair on the left (count every separate white pillow or cushion, whether it lies flat or leans upright against the backrest; do not count the armchair's own brown cushions or any dark item under the pile). Orientation: stand in the room facing the wall that the coffee table's far end touches (the wall with the electrical outlet and the two floor lamps); the armchair piled with white pillows is then on the left and the long brown sofa with the two patterned cushions is on the right.",
   "frame": 107,
@@ -1202,7 +1202,7 @@
  "xiaoliang-s08-q13": {
   "scene": "xiaoliang-s08",
   "kind": "extent",
-  "label": "pillow thickness",
+  "label": "Pillow Thickness",
   "value": "95 mm",
   "definition": "On top of the pile on the left armchair lies a white contoured memory-foam pillow (lying flat; its upper surface is wavy, with a raised ridge along one long side). Give the thickness of this pillow at its thickest part, the raised ridge on the side nearer the wall, from the pillow's underside to the top of the ridge, uncompressed, in millimeters (mm). This is not the quilted square pillow that leans upright against the backrest. Orientation: stand in the room facing the wall that the coffee table's far end touches (the wall with the electrical outlet and the two floor lamps); the armchair piled with white pillows is then on the left and the long brown sofa with the two patterned cushions is on the right.",
   "frame": 107,
@@ -1212,7 +1212,7 @@
  "xiaoliang-s08-q14": {
   "scene": "xiaoliang-s08",
   "kind": "count",
-  "label": "shoes",
+  "label": "Shoes Count",
   "value": "5",
   "definition": "Number of individual shoes (count each shoe separately, so a pair is two) in the part of the room between the armchair and the sofa: the shoes on the carpet in front of the armchair, under and around the coffee table and next to the open suitcase, plus any shoe lying inside the open suitcase. Do not count the slippers and shoes on the floor at the far end of the sofa (beside and under the sofa's end that is farthest from the coffee-table wall); they are outside the scene. Orientation: stand in the room facing the wall that the coffee table's far end touches (the wall with the electrical outlet and the two floor lamps); the armchair piled with white pillows is then on the left and the long brown sofa with the two patterned cushions is on the right.",
   "frame": 132,
@@ -1222,7 +1222,7 @@
  "xiaoliang-s08-q15": {
   "scene": "xiaoliang-s08",
   "kind": "extent",
-  "label": "sneaker length",
+  "label": "Sneaker Length",
   "value": "306 mm",
   "definition": "Two matching white leather sneakers with a small red oval logo are on the carpet: one stands in front of the armchair and one lies under the coffee table. Give the overall length of the one in front of the armchair (the shoe nearest the vacuum cleaner's floor head, the leftmost shoe in the scene), from the tip of the toe to the back of the heel, in millimeters (mm). Orientation: stand in the room facing the wall that the coffee table's far end touches (the wall with the electrical outlet and the two floor lamps); the armchair piled with white pillows is then on the left and the long brown sofa with the two patterned cushions is on the right.",
   "frame": 24,
@@ -1232,7 +1232,7 @@
  "xiaoliang-s08-q16": {
   "scene": "xiaoliang-s08",
   "kind": "extent",
-  "label": "hose circumference",
+  "label": "Hose Circumference",
   "value": "103 mm",
   "definition": "Outer circumference of the black flexible hose of the blue canister vacuum cleaner (the distance once around the hose, measured around its ribbed outer surface at a point along the middle of the hose), in millimeters (mm).",
   "frame": 118,
@@ -1242,7 +1242,7 @@
  "xiaoliang-s08-q21": {
   "scene": "xiaoliang-s08",
   "kind": "count",
-  "label": "suitcase items",
+  "label": "Suitcase Items Count",
   "value": "6",
   "definition": "Number of separate items lying inside the open dark-blue suitcase, counting both halves (the half with the white sneaker and the half with the mesh divider); count each garment once and each shoe once, and do not count the suitcase itself, its straps or its divider.",
   "frame": 24,
@@ -1252,7 +1252,7 @@
  "xiaoliang-s08-q22": {
   "scene": "xiaoliang-s08",
   "kind": "gap",
-  "label": "suitcase to leg",
+  "label": "Suitcase to Leg Distance",
   "value": "202 mm",
   "definition": "Distance between the open dark-blue suitcase and the coffee-table leg nearest to it: measured from the outer edge of the suitcase that is closest to that leg, at right angles to that edge, to the leg, in millimeters (mm).",
   "frame": 6,
@@ -1262,7 +1262,7 @@
  "xiaoliang-s08-q24": {
   "scene": "xiaoliang-s08",
   "kind": "gap",
-  "label": "suitcase to umbrella",
+  "label": "Suitcase to Umbrella Distance",
   "value": "698 mm",
   "definition": "Distance between the open dark-blue suitcase and the folded black umbrella lying on the carpet in front of the sofa (not the open blue umbrella next to the armchair): measured from the outer edge of the suitcase that faces the umbrella, at right angles to that edge, to the nearest point of the umbrella, in millimeters (mm).",
   "frame": 7,
@@ -1272,7 +1272,7 @@
  "xiaoliang-s08-q25": {
   "scene": "xiaoliang-s08",
   "kind": "extent",
-  "label": "umbrella length",
+  "label": "Umbrella Length",
   "value": "368 mm",
   "definition": "Overall length of the folded black umbrella lying on the carpet in front of the sofa, from the end of its handle to its opposite tip, in millimeters (mm).",
   "frame": 67,
@@ -1282,7 +1282,7 @@
  "yiminwang-s04-q1": {
   "scene": "yiminwang-s04",
   "kind": "count",
-  "label": "bristles",
+  "label": "Bristles Count",
   "value": "100",
   "definition": "Number of bristles (individual pins with ball tips) on the beige vented paddle hairbrush.",
   "frame": 84,
@@ -1292,7 +1292,7 @@
  "yiminwang-s04-q3": {
   "scene": "yiminwang-s04",
   "kind": "mass",
-  "label": "hairbrush mass",
+  "label": "Hairbrush Mass",
   "value": "58 g",
   "definition": "Mass of the beige vented paddle hairbrush, in grams (g).",
   "frame": 79,
@@ -1302,7 +1302,7 @@
  "yiminwang-s04-q5": {
   "scene": "yiminwang-s04",
   "kind": "height_above",
-  "label": "handle above counter",
+  "label": "Handle Height",
   "value": "27 mm",
   "definition": "Height of the highest point of the handle end (the end with the hole) of the beige hairbrush above the countertop surface, with the brush lying as it is, in millimetres (mm).",
   "frame": 83,
@@ -1312,7 +1312,7 @@
  "yiminwang-s04-q11": {
   "scene": "yiminwang-s04",
   "kind": "volume",
-  "label": "tube capacity",
+  "label": "Tube Capacity",
   "value": "40 mL",
   "definition": "Rated capacity of the light-blue sunscreen tube with the orange cap (how much sunscreen it holds when full), in millilitres (mL).",
   "frame": 76,
@@ -1322,7 +1322,7 @@
  "yuanguo-s06-q3": {
   "scene": "yuanguo-s06",
   "kind": "height_above",
-  "label": "lid above skillet",
+  "label": "Lid Height",
   "value": "69.8 mm",
   "definition": "Vertical height of the lower edge of the red enameled Dutch oven's lid (where the lid sits on the pot) above the top of the stainless skillet's rim, with both on the stove, in millimetres (mm).",
   "frame": 42,
@@ -1332,7 +1332,7 @@
  "yuanguo-s06-q7": {
   "scene": "yuanguo-s06",
   "kind": "gap",
-  "label": "cap to cap",
+  "label": "Cap to Cap Distance",
   "value": "177.8 mm",
   "definition": "In the cluster of bottles in the counter corner between the stove and the sink: horizontal distance between the blue screw cap of the large clear plastic vegetable-oil bottle and the gold screw cap of the tall dark glass bottle, measured between the nearest edges of the two caps, in millimetres (mm).",
   "frame": 38,
@@ -1342,7 +1342,7 @@
  "yuanguo-s06-q8": {
   "scene": "yuanguo-s06",
   "kind": "count",
-  "label": "bottles and jars",
+  "label": "Bottles and Jars Count",
   "value": "22",
   "definition": "Number of bottles, jars and shakers in the cluster on the counter corner between the stove and the sink, counting every container standing or lying there.",
   "frame": 37,
@@ -1362,7 +1362,7 @@
  "yuanguo-s06-q10": {
   "scene": "yuanguo-s06",
   "kind": "distance",
-  "label": "jar to counter edge",
+  "label": "Jar to Counter Edge Distance",
   "value": "269.9 mm",
   "definition": "Distance from the front of the small 'Everything but the Bagel' seasoning jar with a white cap, standing on the counter in front of the bottle cluster, straight forward to the front edge of the countertop, in millimetres (mm).",
   "frame": 12,
@@ -1372,7 +1372,7 @@
  "yuanguo-s06-q11": {
   "scene": "yuanguo-s06",
   "kind": "extent",
-  "label": "towel long side",
+  "label": "Towel Long Side Length",
   "value": "325.4 mm",
   "definition": "Length of the longer side of the red-and-white checked dish towel lying folded on the kitchen counter, as it lies, in millimetres (mm).",
   "frame": 23,
@@ -1382,7 +1382,7 @@
  "yuanguo-s06-q12": {
   "scene": "yuanguo-s06",
   "kind": "extent",
-  "label": "towel short side",
+  "label": "Towel Short Side Length",
   "value": "244.5 mm",
   "definition": "Length of the shorter side of the red-and-white checked dish towel lying folded on the kitchen counter, as it lies, in millimetres (mm).",
   "frame": 23,
@@ -1392,7 +1392,7 @@
  "yuanguo-s06-q13": {
   "scene": "yuanguo-s06",
   "kind": "distance",
-  "label": "mug handle gap",
+  "label": "Mug Handle Gap",
   "value": "106.4 mm",
   "definition": "Distance between the handles of the two blue speckled mugs standing upside down side by side in the dish rack, measured from the middle of one handle to the middle of the other, in millimetres (mm).",
   "frame": 27,
@@ -1402,7 +1402,7 @@
  "yuanguo-s06-q15": {
   "scene": "yuanguo-s06",
   "kind": "height_above",
-  "label": "plate top height",
+  "label": "Plate Top Height",
   "value": "258.8 mm",
   "definition": "Height of the top edge of the large cream-colored plate standing upright in the wire dish rack, above the countertop the rack stands on, in millimetres (mm).",
   "frame": 22,
@@ -1412,7 +1412,7 @@
  "yuanguo-s06-q16": {
   "scene": "yuanguo-s06",
   "kind": "height_above",
-  "label": "ledge height",
+  "label": "Ledge Height",
   "value": "195.3 mm",
   "definition": "Height of the top surface of the raised ledge at the back of the counter (where the woven basket and paper-towel roll stand), above the countertop in front of it, in millimetres (mm).",
   "frame": 20,
@@ -1422,7 +1422,7 @@
  "yuanguo-s06-q17": {
   "scene": "yuanguo-s06",
   "kind": "distance",
-  "label": "ledge to glass",
+  "label": "Ledge to Glass Distance",
   "value": "266.7 mm",
   "definition": "Horizontal distance from the front edge of the raised ledge to the centre of the clear drinking glass standing upside down on the counter in front of the rice cooker, measured straight out from the ledge, in millimetres (mm).",
   "frame": 20,
@@ -1432,7 +1432,7 @@
  "yuanguo-s06-q18": {
   "scene": "yuanguo-s06",
   "kind": "height_above",
-  "label": "shelf above counter",
+  "label": "Shelf Height",
   "value": "673.1 mm",
   "definition": "Height of the top surface of the lowest shelf inside the open upper cabinet (the shelf holding a pancake-mix bag, tea and spices), above the countertop below it, in millimetres (mm).",
   "frame": 29,
@@ -1442,7 +1442,7 @@
  "yuanguo-s06-q19": {
   "scene": "yuanguo-s06",
   "kind": "distance",
-  "label": "ledge to carton",
+  "label": "Ledge to Carton Distance",
   "value": "155.6 mm",
   "definition": "Shortest horizontal distance from the front edge of the raised ledge to the nearest point of the light-blue carton of chicken broth on the counter in front of it, measured straight out from the ledge, in millimetres (mm).",
   "frame": 18,
@@ -1452,7 +1452,7 @@
  "yuanguo-s06-q22": {
   "scene": "yuanguo-s06",
   "kind": "distance",
-  "label": "table to wall",
+  "label": "Table to Wall Distance",
   "value": "587.4 mm",
   "definition": "Horizontal distance from the edge of the dining tabletop to the white wall on the kitchen side of the dining area, measured straight across to the wall from the table edge nearest it, in millimetres (mm).",
   "frame": 5,
@@ -1462,7 +1462,7 @@
  "yuanguo-s06-q23": {
   "scene": "yuanguo-s06",
   "kind": "distance",
-  "label": "loveseat to table",
+  "label": "Loveseat to Table Distance",
   "value": "765.2 mm",
   "definition": "Horizontal distance across the carpet from the front of the gray loveseat's base to the nearest leg of the dark two-tier side table in front of it (the table holding a large wrapped pack of paper rolls), in millimetres (mm).",
   "frame": 4,
@@ -1472,7 +1472,7 @@
  "yuanguo-s09-q1": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "handle tip distance",
+  "label": "Handle Tip Distance",
   "value": "263.5 mm",
   "definition": "On the gas range, straight-line distance between the tip of the black handle (with a round hanging hole) of the small dark saucepan and the tip of the hanging loop at the end of the long steel handle of the large stainless skillet, in millimetres (mm).",
   "frame": 9,
@@ -1482,7 +1482,7 @@
  "yuanguo-s09-q4": {
   "scene": "yuanguo-s09",
   "kind": "gap",
-  "label": "pot to skillet",
+  "label": "Pot to Skillet Distance",
   "value": "88.9 mm",
   "definition": "On the gas range, horizontal gap between the red pot with a grey interior and the large stainless skillet in front of it, from the base of the red pot's outer wall to the nearest point of the skillet's rim, in millimetres (mm).",
   "frame": 10,
@@ -1492,7 +1492,7 @@
  "yuanguo-s09-q5": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "fridge to skillet",
+  "label": "Fridge to Skillet Distance",
   "value": "257.2 mm",
   "definition": "Distance from the side panel of the refrigerator next to the range to the nearest point of the rim of the large stainless skillet on the stove, in millimetres (mm).",
   "frame": 10,
@@ -1502,7 +1502,7 @@
  "yuanguo-s09-q7": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "cap to cap",
+  "label": "Cap to Cap Distance",
   "value": "93.7 mm",
   "definition": "On the kitchen counter, two small spice jars with black shaker caps (the only two black-capped jars on the counter) stand side by side: distance between the corresponding edges of their two black caps (the same side of each cap), i.e. the centre-to-centre spacing of the two jars, in millimetres (mm).",
   "frame": 25,
@@ -1512,7 +1512,7 @@
  "yuanguo-s09-q8": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "bottle to trim",
+  "label": "Bottle to Trim Distance",
   "value": "163.5 mm",
   "definition": "Distance from the base of the square green-glass bottle of avocado oil with a black cap, straight across the white counter tiles to where the light-blue trim tiles along the front edge of the counter begin, in millimetres (mm).",
   "frame": 27,
@@ -1522,7 +1522,7 @@
  "yuanguo-s09-q9": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "jar to trim",
+  "label": "Jar to Trim Distance",
   "value": "266.7 mm",
   "definition": "Distance from the front of the jar of sun-dried tomatoes with a gold lid, straight forward to the inner edge of the light-blue trim tiles along the front of the counter (where the white tiles end and the blue trim begins), in millimetres (mm).",
   "frame": 19,
@@ -1532,7 +1532,7 @@
  "yuanguo-s09-q16": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "handle end gap",
+  "label": "Handle End Gap",
   "value": "81 mm",
   "definition": "Two long black utensil handles stick out of the end of the white plastic dish rack that is nearest the sink and hang over the sink: distance between the ends of the two handles, in millimetres (mm).",
   "frame": 6,
@@ -1542,7 +1542,7 @@
  "yuanguo-s09-q17": {
   "scene": "yuanguo-s09",
   "kind": "height_above",
-  "label": "utensil above sink",
+  "label": "Utensil Height",
   "value": "425.4 mm",
   "definition": "Height of the top of the brown wooden utensil handle sticking up from the white utensil caddy that hangs on the dish rack over the sink (the caddy also holds cream-handled scissors and a green peeler), above the bottom of the sink basin below it, in millimetres (mm).",
   "frame": 50,
@@ -1552,7 +1552,7 @@
  "yuanguo-s09-q18": {
   "scene": "yuanguo-s09",
   "kind": "height_above",
-  "label": "board above counter",
+  "label": "Board Height",
   "value": "274.6 mm",
   "definition": "Height of the top surface of the bamboo cutting board that lies across the top of the pressure cooker and the black microwave, above the countertop between them, in millimetres (mm).",
   "frame": 39,
@@ -1562,7 +1562,7 @@
  "yuanguo-s09-q21": {
   "scene": "yuanguo-s09",
   "kind": "gap",
-  "label": "bowl gap",
+  "label": "Bowl Gap",
   "value": "73.8 mm",
   "definition": "Horizontal gap between the rims of the two white bowls standing next to each other on the dark grey mat beside the dish rack, measured between their closest points, in millimetres (mm).",
   "frame": 35,
@@ -1572,7 +1572,7 @@
  "yuanguo-s09-q22": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "box to box",
+  "label": "Box to Box Distance",
   "value": "314.3 mm",
   "definition": "On the lowest shelf of the open white upper cabinet above the microwave, horizontal distance from the green-and-white 365 Sandwich Bags box to the near end of the orange-and-white 365 plastic-wrap box lying on the same shelf, in millimetres (mm).",
   "frame": 22,
@@ -1582,7 +1582,7 @@
  "yuanguo-s09-q25": {
   "scene": "yuanguo-s09",
   "kind": "distance",
-  "label": "pan to cabinet edge",
+  "label": "Pan to Cabinet Edge Distance",
   "value": "88.9 mm",
   "definition": "On the bottom of the lower cabinet below the white perforated panel, distance from the rim of the large dark pan lying upside down (with a long black handle and a steel loop handle), straight forward to the front edge of the cabinet bottom, in millimetres (mm).",
   "frame": 4,
@@ -1592,7 +1592,7 @@
  "yuanguo-s09-q27": {
   "scene": "yuanguo-s09",
   "kind": "height_above",
-  "label": "cabinet above floor",
+  "label": "Cabinet Height",
   "value": "95.2 mm",
   "definition": "Height of the bottom edge of the white lower cabinet body (below the white perforated panel) above the tiled kitchen floor, in millimetres (mm).",
   "frame": 2,
@@ -1602,7 +1602,7 @@
  "yuanguo-s10-q2": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "light globe gap",
+  "label": "Light Globe Gap",
   "value": "412.8 mm",
   "definition": "In the bed next to the teal-painted pot with a golden cactus, two solar garden lights with clear crackled-glass globes stand on stakes in front of the large black pots; straight distance between the centres of the two globes, in millimetres (mm).",
   "frame": 27,
@@ -1612,7 +1612,7 @@
  "yuanguo-s10-q3": {
   "scene": "yuanguo-s10",
   "kind": "height_above",
-  "label": "pot height",
+  "label": "Pot Height",
   "value": "755.6 mm",
   "definition": "Between the black metal handrail of the walkway steps and the three white vertical posts beside it stand three plant pots in a row; in the middle one of these three (a large black plastic pot with rocks on its soil), height of the cut top of the straight brown tree trunk (wrapped with green tape near its top) above the soil surface in that pot, in millimetres (mm).",
   "frame": 38,
@@ -1622,7 +1622,7 @@
  "yuanguo-s10-q5": {
   "scene": "yuanguo-s10",
   "kind": "height_above",
-  "label": "planter above ledge",
+  "label": "Planter Height",
   "value": "309.6 mm",
   "definition": "Height of the highest point of the white plastic bowl planter of succulents that sits on the black wrought-iron plant stand beside the white square porch column, above the top of the brown-painted concrete ledge at the column's base, in millimetres (mm).",
   "frame": 33,
@@ -1632,7 +1632,7 @@
  "yuanguo-s10-q7": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "walkway edge to hose",
+  "label": "Walkway Edge to Hose Distance",
   "value": "323.8 mm",
   "definition": "On the concrete walkway, perpendicular distance from the walkway's edge where it meets the planting soil to the nearest side of the coiled black fabric garden hose lying on the concrete, in millimetres (mm).",
   "frame": 36,
@@ -1642,7 +1642,7 @@
  "yuanguo-s10-q9": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "chair to table",
+  "label": "Chair to Table Distance",
   "value": "101.6 mm",
   "definition": "On the patio, at the square table with a grey slate top that stands beside the black gas grill, take the black wrought-iron chair nearest the entrance door (the chair nearest the white vertical post): horizontal distance from the farthest point of that chair's armrest nearest the table (the curled front end of that arm) to the nearest edge of the table, in millimetres (mm).",
   "frame": 40,
@@ -1652,7 +1652,7 @@
  "yuanguo-s10-q11": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "fence to grill shelf",
+  "label": "Fence to Grill Shelf Distance",
   "value": "287.3 mm",
   "definition": "Shortest horizontal distance, measured perpendicular to the white fence (top rail with X-shaped diagonal braces and wire mesh), from the plane of the fence to the edge of the black side shelf of the black gas grill that is closest to the fence (the nearest point of the shelf to the fence, not its far edge), in millimetres (mm).",
   "frame": 42,
@@ -1662,7 +1662,7 @@
  "yuanguo-s10-q14": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "pot to walkway",
+  "label": "Pot to Walkway Distance",
   "value": "438.1 mm",
   "definition": "In the planting bed of dark soil and white perlite between the palm trunks and the concrete walkway, distance from the base of the small plain teal ceramic pot standing on its own in the bed (no other pot next to it), straight across the bed to the edge of the walkway, in millimetres (mm).",
   "frame": 31,
@@ -1672,7 +1672,7 @@
  "yuanguo-s10-q15": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "chair to chair",
+  "label": "Chair to Chair Distance",
   "value": "381 mm",
   "definition": "On the side lawn by the white wall: straight-line distance between two seat corners \u2014 the front corner of the orange chair's plywood seat that is nearest the wooden ladder-back chair, and the front corner of the wooden ladder-back chair's seat that is nearest the orange chair (the front of a seat is the edge where a sitter's knees are), in millimetres (mm).",
   "frame": 61,
@@ -1682,7 +1682,7 @@
  "yuanguo-s10-q16": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "chair to armchair",
+  "label": "Chair to Armchair Distance",
   "value": "1498.6 mm",
   "definition": "On the side lawn by the white wall: straight-line distance between the front corner of the wooden ladder-back chair's seat that is nearest the pale-yellow upholstered armchair (a small sofa chair with a white pillow with black dots), and the front corner of that armchair that is nearest the wooden chair (the front is the side a sitter faces), in millimetres (mm).",
   "frame": 63,
@@ -1692,7 +1692,7 @@
  "yuanguo-s10-q17": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "wall to chair",
+  "label": "Wall to Chair Distance",
   "value": "827.1 mm",
   "definition": "Horizontal distance from the white stucco wall (at one of the low rectangular mesh vents near the ground) straight out to the nearest edge of the orange plywood chair in front of it, in millimetres (mm).",
   "frame": 60,
@@ -1702,7 +1702,7 @@
  "yuanguo-s10-q18": {
   "scene": "yuanguo-s10",
   "kind": "distance",
-  "label": "wall to chair back",
+  "label": "Wall to Chair Back Distance",
   "value": "358.8 mm",
   "definition": "Horizontal distance from the white stucco wall to the near (wall-side) edge of the top rail of the backrest of the wooden ladder-back chair standing with its back toward the wall, in millimetres (mm).",
   "frame": 61,
@@ -1712,7 +1712,7 @@
  "yuanguo-s11-q2": {
   "scene": "yuanguo-s11",
   "kind": "distance",
-  "label": "pot to stair base",
+  "label": "Pot to Stair Base Distance",
   "value": "282.6 mm",
   "definition": "Distance from the outer rim of the terracotta pot under the jade plant, straight out across the paving parallel to the white stair base, to the end of the white plastered base of the stairs, in millimetres (mm).",
   "frame": 5,
@@ -1722,7 +1722,7 @@
  "yuanguo-s11-q6": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
-  "label": "grip above step",
+  "label": "Grip Height",
   "value": "596.9 mm",
   "definition": "Height of the grey rubber grip at the end of the mountain bicycle's handlebar (the end nearest the black stair railing) above the surface of the step the tape stands on (the step at the foot of the stair railing, next to the bicycle), in millimetres (mm).",
   "frame": 17,
@@ -1732,7 +1732,7 @@
  "yuanguo-s11-q10": {
   "scene": "yuanguo-s11",
   "kind": "distance",
-  "label": "wall to railing",
+  "label": "Wall to Railing Distance",
   "value": "914.4 mm",
   "definition": "On the landing at the top of the steps by the orange tree, distance from the white plastered wall across the landing to the black top rail of the railing with square wire mesh, in millimetres (mm).",
   "frame": 71,
@@ -1742,7 +1742,7 @@
  "yuanguo-s11-q11": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
-  "label": "railing section height",
+  "label": "Railing Section Height",
   "value": "288.9 mm",
   "definition": "On the black wrought-iron railing with square wire mesh on the landing by the orange tree, vertical distance from the top of a horizontal crossbar up to the top of the railing's top rail, in millimetres (mm).",
   "frame": 48,
@@ -1752,7 +1752,7 @@
  "yuanguo-s11-q12": {
   "scene": "yuanguo-s11",
   "kind": "gap",
-  "label": "wall to trellis",
+  "label": "Wall to Trellis Distance",
   "value": "69.8 mm",
   "definition": "Horizontal gap between the white plastered wall and the nearest vertical post of the tall dark wrought-iron trellis panel with scrolls standing against it beside the orange tree, measured near the top of the panel, in millimetres (mm).",
   "frame": 1,
@@ -1762,7 +1762,7 @@
  "yuanguo-s11-q13": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
-  "label": "trellis above step",
+  "label": "Trellis Height",
   "value": "1419.2 mm",
   "definition": "Height of the top of the tall dark wrought-iron trellis panel standing against the white wall beside the orange tree, above the highest of the steps beside it, in millimetres (mm).",
   "frame": 34,
@@ -1772,7 +1772,7 @@
  "yuanguo-s11-q14": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
-  "label": "wall item height",
+  "label": "Wall Lantern Height",
   "value": "1606.5 mm",
   "definition": "On the wall beside the only set of a slatted wooden folding chair with a small slatted wooden table (the set stands next to a large gridded window and an aluminium screen door with a chain-link lower panel): height of the bottom of the glass-paned wall lantern mounted above that set, above the seat of that folding chair, in millimetres (mm).",
   "frame": 52,
@@ -1782,7 +1782,7 @@
  "yuanguo-s11-q15": {
   "scene": "yuanguo-s11",
   "kind": "distance",
-  "label": "chair on step",
+  "label": "Cup to Step Edge Distance",
   "value": "279.4 mm",
   "definition": "On the low concrete step in front of the only set of a slatted wooden folding chair with a small slatted wooden table (next to a large gridded window and an aluminium screen door with a chain-link lower panel): horizontal distance from the white paper cup standing on that step straight out to the rounded front edge of the step, in millimetres (mm).",
   "frame": 50,
@@ -1792,7 +1792,7 @@
  "yuanguo-s11-q17": {
   "scene": "yuanguo-s11",
   "kind": "distance",
-  "label": "post to table",
+  "label": "Post to Table Distance",
   "value": "698.5 mm",
   "definition": "Straight-line distance from the vertical post of the short black metal handrail beside the patio steps (at the top of the post) to the nearest edge of the top of the nearest slatted wooden bistro table, in millimetres (mm).",
   "frame": 52,
@@ -1802,7 +1802,7 @@
  "yuanguo-s11-q19": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
-  "label": "table above seat",
+  "label": "Table Height Above Seat",
   "value": "257.2 mm",
   "definition": "Height of the top of the slatted wooden bistro table that holds a grey ribbed flowerpot, above the seat of the slatted folding chair tucked in front of it, in millimetres (mm).",
   "frame": 52,
@@ -1812,7 +1812,7 @@
  "yuanguo-s11-q21": {
   "scene": "yuanguo-s11",
   "kind": "distance",
-  "label": "pot to slat end",
+  "label": "Pot to Slat End Distance",
   "value": "219.1 mm",
   "definition": "On the same table, distance from the base of the grey ribbed flowerpot straight along a wooden slat to the slat's end at the table edge, in millimetres (mm).",
   "frame": 52,
@@ -1822,7 +1822,7 @@
  "yuanguo-s11-q25": {
   "scene": "yuanguo-s11",
   "kind": "height_above",
-  "label": "sill height",
+  "label": "Sill Height",
   "value": "527 mm",
   "definition": "Height of the top of the rounded white window-sill ledge beside the grey screen door, with potted arrowhead plants on the ground below the window (near the end of the walk), above the paving, in millimetres (mm).",
   "frame": 89,
@@ -1832,7 +1832,7 @@
  "yuanyuan-s05-q2": {
   "scene": "yuanyuan-s05",
   "kind": "diameter",
-  "label": "table diameter",
+  "label": "Table Diameter",
   "value": "56.5 cm",
   "definition": "Measured diameter in cm of round black outdoor patio table (outer metal rim diameter).",
   "frame": 4,
@@ -1842,7 +1842,7 @@
  "yuanyuan-s05-q3": {
   "scene": "yuanyuan-s05",
   "kind": "diameter",
-  "label": "cup base diameter",
+  "label": "Cup Base Diameter",
   "value": "6.4 cm",
   "definition": "Measured diameter in cm of corrugated brown hojicha paper cup (bottom outer diameter).",
   "frame": 13,
@@ -1852,7 +1852,7 @@
  "yuanyuan-s05-q4": {
   "scene": "yuanyuan-s05",
   "kind": "height",
-  "label": "cup height",
+  "label": "Cup Height",
   "value": "12.1 cm",
   "definition": "Measured height in cm of corrugated brown hojicha paper cup with black plastic lid on (from tabletop to top of lid).",
   "frame": 13,
@@ -1862,7 +1862,7 @@
  "yuanyuan-s05-q5": {
   "scene": "yuanyuan-s05",
   "kind": "perimeter",
-  "label": "cup base perimeter",
+  "label": "Cup Base Perimeter",
   "value": "20.8 cm",
   "definition": "Measured perimeter in cm of corrugated brown hojicha paper cup (bottom outer circumference).",
   "frame": 13,
@@ -1872,7 +1872,7 @@
  "yuanyuan-s05-q6": {
   "scene": "yuanyuan-s05",
   "kind": "distance",
-  "label": "cup to cup",
+  "label": "Cup to Cup Distance",
   "value": "16.5 cm",
   "definition": "Measured distance in cm of closest horizontal edge-to-edge distance on the tabletop between the base of the white matcha soft serve cup and the base of the corrugated brown hojicha cup.",
   "frame": 12,
@@ -1882,7 +1882,7 @@
  "yuanyuan-s05-q7": {
   "scene": "yuanyuan-s05",
   "kind": "perimeter",
-  "label": "cup base perimeter",
+  "label": "Cup Base Perimeter",
   "value": "24.3 cm",
   "definition": "Measured perimeter in cm of white Tea Master matcha soft serve paper cup (bottom outer circumference).",
   "frame": 11,
@@ -1892,7 +1892,7 @@
  "yuanyuan-s05-q8": {
   "scene": "yuanyuan-s05",
   "kind": "height",
-  "label": "soft serve height",
+  "label": "Soft Serve Height",
   "value": "11.1 cm",
   "definition": "Measured height in cm of white Tea Master matcha soft serve cup including the green matcha soft serve swirl (from tabletop to peak of swirl).",
   "frame": 11,
@@ -1902,7 +1902,7 @@
  "yuanyuan-s05-q9": {
   "scene": "yuanyuan-s05",
   "kind": "length",
-  "label": "spoon length",
+  "label": "Spoon Length",
   "value": "10.5 cm",
   "definition": "Measured length in cm of wooden ice-cream spoon inserted in the matcha soft serve cup (full tip-to-tip length).",
   "frame": 10,
@@ -1912,7 +1912,7 @@
  "yuanyuan-s05-q10": {
   "scene": "yuanyuan-s05",
   "kind": "width",
-  "label": "spoon handle width",
+  "label": "Spoon Handle Width",
   "value": "1.2 cm",
   "definition": "Measured width in cm of wooden ice-cream spoon handle (narrow handle width).",
   "frame": 10,
@@ -1922,7 +1922,7 @@
  "yuanyuan-s05-q11": {
   "scene": "yuanyuan-s05",
   "kind": "diameter",
-  "label": "stand base diameter",
+  "label": "Stand Base Diameter",
   "value": "5.7 cm",
   "definition": "Measured diameter in cm of silver metal order-number stand 25 (circular metal base outer diameter).",
   "frame": 12,
@@ -1932,7 +1932,7 @@
  "yuanyuan-s05-q12": {
   "scene": "yuanyuan-s05",
   "kind": "perimeter",
-  "label": "stand base perimeter",
+  "label": "Stand Base Perimeter",
   "value": "18.2 cm",
   "definition": "Measured perimeter in cm of silver metal order-number stand 25 (circular metal base outer circumference).",
   "frame": 12,
@@ -1942,7 +1942,7 @@
  "yuanyuan-s05-q13": {
   "scene": "yuanyuan-s05",
   "kind": "height",
-  "label": "stand height",
+  "label": "Stand Height",
   "value": "26.2 cm",
   "definition": "Measured height in cm of silver metal order-number stand 25 including the white '25' card (from tabletop to top edge of card).",
   "frame": 12,
@@ -1952,7 +1952,7 @@
  "yuanyuan-s05-q14": {
   "scene": "yuanyuan-s05",
   "kind": "distance",
-  "label": "cup to stand",
+  "label": "Cup to Stand Distance",
   "value": "14.1 cm",
   "definition": "Measured distance in cm of closest horizontal edge-to-edge distance on the tabletop between the base of the white matcha soft serve cup and the circular silver base of order-number stand 29.",
   "frame": 4,
@@ -1962,7 +1962,7 @@
  "yuanyuan-s05-q15": {
   "scene": "yuanyuan-s05",
   "kind": "distance",
-  "label": "stand to stand",
+  "label": "Stand to Stand Distance",
   "value": "9.5 cm",
   "definition": "Measured distance in cm of closest horizontal edge-to-edge distance on the tabletop between the circular silver bases of order-number stands 29 and 25.",
   "frame": 3,

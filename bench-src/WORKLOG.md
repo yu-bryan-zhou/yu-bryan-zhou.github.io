@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | All captions under 3D and 2D Measurements name what is measured (Bryan: "Bench to step distance", "and fix similar stuff as well"): ... Count, ... Height, ... Distance, ... Patch Colour; every word capitalized like his "Can Height". Edited in the index files here, not in the drawing scripts | bench-src/src/gtx/index.json, bench-src/src/g2d/index.json | done, this commit |
 | 2026-12-31 | h100-claude | 3D Measurements: caption "Can above sink" is now "Can Height" (Bryan) | bench-src/src/gtx/index.json | done, this commit |
 | 2026-12-31 | h100-claude | 3D Measurements: caption "Mandarins" is now "Mandarins Count" (Bryan) | bench-src/src/gtx/index.json | done, this commit |
 | 2026-12-31 | h100-claude | "Benchmark Protocol" is now "Evaluation Protocol" (Bryan) | bench-src/build/build.py | done, this commit |
