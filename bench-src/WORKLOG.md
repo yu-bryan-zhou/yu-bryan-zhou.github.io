@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | 3D Measurements: "Cap to Cap Distance" (yuanguo-s09-q7) replaces "Box to Box Distance", which is now under More examples; marks of both cap pictures redrawn on the caps themselves. 2D captions (Bryan: "Banana Mask Area", "Chair to Chair 2D Distance"): "... Mask Area" and "... 2D Distance" with short object names, all pictures | bench-src/src/gtx, bench-src/src/g2d, bench/img/gtx | done, this commit |
 | 2026-12-31 | h100-claude | All captions under 3D and 2D Measurements name what is measured (Bryan: "Bench to step distance", "and fix similar stuff as well"): ... Count, ... Height, ... Distance, ... Patch Colour; every word capitalized like his "Can Height". Edited in the index files here, not in the drawing scripts | bench-src/src/gtx/index.json, bench-src/src/g2d/index.json | done, this commit |
 | 2026-12-31 | h100-claude | 3D Measurements: caption "Can above sink" is now "Can Height" (Bryan) | bench-src/src/gtx/index.json | done, this commit |
 | 2026-12-31 | h100-claude | 3D Measurements: caption "Mandarins" is now "Mandarins Count" (Bryan) | bench-src/src/gtx/index.json | done, this commit |

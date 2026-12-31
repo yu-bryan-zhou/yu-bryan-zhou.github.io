@@ -2,7 +2,7 @@
  "xiaoliang-s02-area-2": {
   "scene": "xiaoliang-s02",
   "kind": "area",
-  "label": "Toilet Paper Holder Area",
+  "label": "Toilet Paper Holder Mask Area",
   "value": 10464,
   "unit": "px2",
   "frame": 145,
@@ -11,7 +11,7 @@
  "xiaoliang-s02-area-3": {
   "scene": "xiaoliang-s02",
   "kind": "area",
-  "label": "Toilet Paper Roll Area",
+  "label": "Toilet Paper Roll Mask Area",
   "value": 25600,
   "unit": "px2",
   "frame": 145,
@@ -20,7 +20,7 @@
  "xiaoliang-s02-area-4": {
   "scene": "xiaoliang-s02",
   "kind": "area",
-  "label": "Mirror Area",
+  "label": "Mirror Mask Area",
   "value": 35264,
   "unit": "px2",
   "frame": 20,
@@ -29,7 +29,7 @@
  "xiaoliang-s02-gap-2": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "Bottle to Mirror Distance",
+  "label": "Bottle to Mirror 2D Distance",
   "value": 160,
   "unit": "px",
   "frame": 30,
@@ -38,7 +38,7 @@
  "xiaoliang-s02-gap-3": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "Mirror to White Paper Towel Roll Distance",
+  "label": "Mirror to Paper Towel Roll 2D Distance",
   "value": 336,
   "unit": "px",
   "frame": 20,
@@ -47,7 +47,7 @@
  "xiaoliang-s02-gap-4": {
   "scene": "xiaoliang-s02",
   "kind": "gap",
-  "label": "Bottle to White Paper Towel Roll Distance",
+  "label": "Bottle to Paper Towel Roll 2D Distance",
   "value": 261,
   "unit": "px",
   "frame": 14,
@@ -56,7 +56,7 @@
  "xiaoliang-s02-edge-1": {
   "scene": "xiaoliang-s02",
   "kind": "edge",
-  "label": "Toilet to Top Edge Distance",
+  "label": "Toilet to Top Edge 2D Distance",
   "value": 36,
   "unit": "px",
   "frame": 103,
@@ -65,7 +65,7 @@
  "xiaoliang-s02-edge-2": {
   "scene": "xiaoliang-s02",
   "kind": "edge",
-  "label": "White Towel to Top Edge Distance",
+  "label": "Towel to Top Edge 2D Distance",
   "value": 52,
   "unit": "px",
   "frame": 138,
@@ -74,7 +74,7 @@
  "xiaoliang-s02-corner-1": {
   "scene": "xiaoliang-s02",
   "kind": "corner",
-  "label": "White Towel to Top Left Corner Distance",
+  "label": "Towel to Top Left Corner 2D Distance",
   "value": 468,
   "unit": "px",
   "frame": 138,
@@ -109,7 +109,7 @@
  "xiaoliang-s03-area-1": {
   "scene": "xiaoliang-s03",
   "kind": "area",
-  "label": "Paper Towel Roll Area",
+  "label": "Paper Towel Roll Mask Area",
   "value": 83936,
   "unit": "px2",
   "frame": 113,
@@ -118,7 +118,7 @@
  "xiaoliang-s03-area-2": {
   "scene": "xiaoliang-s03",
   "kind": "area",
-  "label": "Cardboard Box Area",
+  "label": "Cardboard Box Mask Area",
   "value": 55792,
   "unit": "px2",
   "frame": 141,
@@ -127,7 +127,7 @@
  "xiaoliang-s03-area-4": {
   "scene": "xiaoliang-s03",
   "kind": "area",
-  "label": "Bottle Area",
+  "label": "Bottle Mask Area",
   "value": 178288,
   "unit": "px2",
   "frame": 91,
@@ -136,7 +136,7 @@
  "xiaoliang-s03-gap-1": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "Cardboard Box to Paper Towel Roll Distance",
+  "label": "Cardboard Box to Paper Towel Roll 2D Distance",
   "value": 164,
   "unit": "px",
   "frame": 141,
@@ -145,7 +145,7 @@
  "xiaoliang-s03-gap-2": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "Water Bottle to Bottle Distance",
+  "label": "Water Bottle to Bottle 2D Distance",
   "value": 375,
   "unit": "px",
   "frame": 84,
@@ -154,7 +154,7 @@
  "xiaoliang-s03-gap-3": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "Paper Towel Roll to Water Bottle Distance",
+  "label": "Paper Towel Roll to Water Bottle 2D Distance",
   "value": 257,
   "unit": "px",
   "frame": 113,
@@ -163,7 +163,7 @@
  "xiaoliang-s03-gap-4": {
   "scene": "xiaoliang-s03",
   "kind": "gap",
-  "label": "Cardboard Box to Water Bottle Distance",
+  "label": "Cardboard Box to Water Bottle 2D Distance",
   "value": 149,
   "unit": "px",
   "frame": 80,
@@ -172,7 +172,7 @@
  "xiaoliang-s03-edge-1": {
   "scene": "xiaoliang-s03",
   "kind": "edge",
-  "label": "Paper Towel Roll to Bottom Edge Distance",
+  "label": "Paper Towel Roll to Bottom Edge 2D Distance",
   "value": 72,
   "unit": "px",
   "frame": 137,
@@ -181,7 +181,7 @@
  "xiaoliang-s03-edge-2": {
   "scene": "xiaoliang-s03",
   "kind": "edge",
-  "label": "Cardboard Box to Right Edge Distance",
+  "label": "Cardboard Box to Right Edge 2D Distance",
   "value": 168,
   "unit": "px",
   "frame": 134,
@@ -190,7 +190,7 @@
  "xiaoliang-s03-corner-1": {
   "scene": "xiaoliang-s03",
   "kind": "corner",
-  "label": "Cardboard Box to Top Right Corner Distance",
+  "label": "Cardboard Box to Top Right Corner 2D Distance",
   "value": 438,
   "unit": "px",
   "frame": 134,
@@ -238,7 +238,7 @@
  "xiaoliang-s04-area-2": {
   "scene": "xiaoliang-s04",
   "kind": "area",
-  "label": "Clear Water Bottle Area",
+  "label": "Water Bottle Mask Area",
   "value": 48000,
   "unit": "px2",
   "frame": 93,
@@ -247,7 +247,7 @@
  "xiaoliang-s04-area-3": {
   "scene": "xiaoliang-s04",
   "kind": "area",
-  "label": "Purple Marker Area",
+  "label": "Marker Mask Area",
   "value": 10720,
   "unit": "px2",
   "frame": 32,
@@ -256,7 +256,7 @@
  "xiaoliang-s04-area-4": {
   "scene": "xiaoliang-s04",
   "kind": "area",
-  "label": "White Cup Area",
+  "label": "Cup Mask Area",
   "value": 31568,
   "unit": "px2",
   "frame": 18,
@@ -265,7 +265,7 @@
  "xiaoliang-s04-gap-1": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "Purple Marker to Red Sticky Note Distance",
+  "label": "Marker to Sticky Note 2D Distance",
   "value": 324,
   "unit": "px",
   "frame": 32,
@@ -274,7 +274,7 @@
  "xiaoliang-s04-gap-2": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "Red Sticky Note to White Power Strip Distance",
+  "label": "Sticky Note to Power Strip 2D Distance",
   "value": 230,
   "unit": "px",
   "frame": 67,
@@ -283,7 +283,7 @@
  "xiaoliang-s04-gap-3": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "Pen to Red Sticky Note Distance",
+  "label": "Pen to Sticky Note 2D Distance",
   "value": 157,
   "unit": "px",
   "frame": 40,
@@ -292,7 +292,7 @@
  "xiaoliang-s04-gap-4": {
   "scene": "xiaoliang-s04",
   "kind": "gap",
-  "label": "Purple Marker to White Power Strip Distance",
+  "label": "Marker to Power Strip 2D Distance",
   "value": 331,
   "unit": "px",
   "frame": 68,
@@ -301,7 +301,7 @@
  "xiaoliang-s04-edge-2": {
   "scene": "xiaoliang-s04",
   "kind": "edge",
-  "label": "Clear Water Bottle to Top Edge Distance",
+  "label": "Water Bottle to Top Edge 2D Distance",
   "value": 64,
   "unit": "px",
   "frame": 93,
@@ -310,7 +310,7 @@
  "xiaoliang-s04-corner-1": {
   "scene": "xiaoliang-s04",
   "kind": "corner",
-  "label": "Clear Water Bottle to Top Right Corner Distance",
+  "label": "Water Bottle to Top Right Corner 2D Distance",
   "value": 446,
   "unit": "px",
   "frame": 94,
@@ -358,7 +358,7 @@
  "xiaoliang-s06-area-1": {
   "scene": "xiaoliang-s06",
   "kind": "area",
-  "label": "Black Weight Area",
+  "label": "Weight Mask Area",
   "value": 76864,
   "unit": "px2",
   "frame": 46,
@@ -367,7 +367,7 @@
  "xiaoliang-s06-area-2": {
   "scene": "xiaoliang-s06",
   "kind": "area",
-  "label": "Wooden Box Area",
+  "label": "Wooden Box Mask Area",
   "value": 134384,
   "unit": "px2",
   "frame": 29,
@@ -376,7 +376,7 @@
  "xiaoliang-s06-area-3": {
   "scene": "xiaoliang-s06",
   "kind": "area",
-  "label": "Wooden Roller Box Area",
+  "label": "Wooden Roller Box Mask Area",
   "value": 145728,
   "unit": "px2",
   "frame": 28,
@@ -385,7 +385,7 @@
  "xiaoliang-s06-area-4": {
   "scene": "xiaoliang-s06",
   "kind": "area",
-  "label": "Navy Backpack Area",
+  "label": "Backpack Mask Area",
   "value": 39248,
   "unit": "px2",
   "frame": 5,
@@ -394,7 +394,7 @@
  "xiaoliang-s06-gap-1": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "Navy Backpack to Wooden Box Distance",
+  "label": "Backpack to Wooden Box 2D Distance",
   "value": 113,
   "unit": "px",
   "frame": 31,
@@ -403,7 +403,7 @@
  "xiaoliang-s06-gap-2": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "Navy Backpack to Silver Trash Bin Distance",
+  "label": "Backpack to Trash Bin 2D Distance",
   "value": 370,
   "unit": "px",
   "frame": 1,
@@ -412,7 +412,7 @@
  "xiaoliang-s06-gap-3": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "Navy Backpack to Wooden Roller Box Distance",
+  "label": "Backpack to Wooden Roller Box 2D Distance",
   "value": 118,
   "unit": "px",
   "frame": 30,
@@ -421,7 +421,7 @@
  "xiaoliang-s06-gap-4": {
   "scene": "xiaoliang-s06",
   "kind": "gap",
-  "label": "Black Weight to Wooden Box Distance",
+  "label": "Weight to Wooden Box 2D Distance",
   "value": 343,
   "unit": "px",
   "frame": 23,
@@ -430,7 +430,7 @@
  "xiaoliang-s06-edge-1": {
   "scene": "xiaoliang-s06",
   "kind": "edge",
-  "label": "Black Weight to Left Edge Distance",
+  "label": "Weight to Left Edge 2D Distance",
   "value": 152,
   "unit": "px",
   "frame": 33,
@@ -439,7 +439,7 @@
  "xiaoliang-s06-edge-2": {
   "scene": "xiaoliang-s06",
   "kind": "edge",
-  "label": "Wooden Box to Bottom Edge Distance",
+  "label": "Wooden Box to Bottom Edge 2D Distance",
   "value": 48,
   "unit": "px",
   "frame": 23,
@@ -448,7 +448,7 @@
  "xiaoliang-s06-corner-1": {
   "scene": "xiaoliang-s06",
   "kind": "corner",
-  "label": "Black Weight to Bottom Left Corner Distance",
+  "label": "Weight to Bottom Left Corner 2D Distance",
   "value": 392,
   "unit": "px",
   "frame": 33,
@@ -509,7 +509,7 @@
  "xiaoliang-s07-area-1": {
   "scene": "xiaoliang-s07",
   "kind": "area",
-  "label": "Wooden Cutting Board Area",
+  "label": "Wooden Cutting Board Mask Area",
   "value": 234096,
   "unit": "px2",
   "frame": 94,
@@ -518,7 +518,7 @@
  "xiaoliang-s07-area-2": {
   "scene": "xiaoliang-s07",
   "kind": "area",
-  "label": "Water Bottle Area",
+  "label": "Water Bottle Mask Area",
   "value": 41024,
   "unit": "px2",
   "frame": 42,
@@ -527,7 +527,7 @@
  "xiaoliang-s07-area-3": {
   "scene": "xiaoliang-s07",
   "kind": "area",
-  "label": "Juice Bottle Area",
+  "label": "Juice Bottle Mask Area",
   "value": 110576,
   "unit": "px2",
   "frame": 104,
@@ -536,7 +536,7 @@
  "xiaoliang-s07-area-4": {
   "scene": "xiaoliang-s07",
   "kind": "area",
-  "label": "Banana Bunch Area",
+  "label": "Banana Mask Area",
   "value": 246832,
   "unit": "px2",
   "frame": 83,
@@ -545,7 +545,7 @@
  "xiaoliang-s07-gap-1": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "Juice Bottle to Wooden Cutting Board Distance",
+  "label": "Juice Bottle to Wooden Cutting Board 2D Distance",
   "value": 85,
   "unit": "px",
   "frame": 108,
@@ -554,7 +554,7 @@
  "xiaoliang-s07-gap-2": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "Banana Bunch to Wooden Cutting Board Distance",
+  "label": "Banana to Wooden Cutting Board 2D Distance",
   "value": 67,
   "unit": "px",
   "frame": 86,
@@ -563,7 +563,7 @@
  "xiaoliang-s07-gap-3": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "Romanesco to Wooden Cutting Board Distance",
+  "label": "Romanesco to Wooden Cutting Board 2D Distance",
   "value": 144,
   "unit": "px",
   "frame": 101,
@@ -572,7 +572,7 @@
  "xiaoliang-s07-gap-4": {
   "scene": "xiaoliang-s07",
   "kind": "gap",
-  "label": "Sweet Potato to Wooden Cutting Board Distance",
+  "label": "Sweet Potato to Wooden Cutting Board 2D Distance",
   "value": 316,
   "unit": "px",
   "frame": 112,
@@ -581,7 +581,7 @@
  "xiaoliang-s07-edge-1": {
   "scene": "xiaoliang-s07",
   "kind": "edge",
-  "label": "Wooden Cutting Board to Bottom Edge Distance",
+  "label": "Wooden Cutting Board to Bottom Edge 2D Distance",
   "value": 108,
   "unit": "px",
   "frame": 94,
@@ -590,7 +590,7 @@
  "xiaoliang-s07-edge-2": {
   "scene": "xiaoliang-s07",
   "kind": "edge",
-  "label": "Water Bottle to Bottom Edge Distance",
+  "label": "Water Bottle to Bottom Edge 2D Distance",
   "value": 192,
   "unit": "px",
   "frame": 43,
@@ -599,7 +599,7 @@
  "xiaoliang-s07-corner-1": {
   "scene": "xiaoliang-s07",
   "kind": "corner",
-  "label": "Water Bottle to Top Left Corner Distance",
+  "label": "Water Bottle to Top Left Corner 2D Distance",
   "value": 413,
   "unit": "px",
   "frame": 34,
@@ -660,7 +660,7 @@
  "xiaoliang-s08-area-1": {
   "scene": "xiaoliang-s08",
   "kind": "area",
-  "label": "Black Air Fryer Area",
+  "label": "Air Fryer Mask Area",
   "value": 299328,
   "unit": "px2",
   "frame": 55,
@@ -669,7 +669,7 @@
  "xiaoliang-s08-area-2": {
   "scene": "xiaoliang-s08",
   "kind": "area",
-  "label": "White Sneaker Area",
+  "label": "Sneaker Mask Area",
   "value": 67232,
   "unit": "px2",
   "frame": 64,
@@ -678,7 +678,7 @@
  "xiaoliang-s08-area-3": {
   "scene": "xiaoliang-s08",
   "kind": "area",
-  "label": "Light-Blue Bowl Area",
+  "label": "Bowl Mask Area",
   "value": 43808,
   "unit": "px2",
   "frame": 59,
@@ -687,7 +687,7 @@
  "xiaoliang-s08-area-4": {
   "scene": "xiaoliang-s08",
   "kind": "area",
-  "label": "Shoe Area",
+  "label": "Shoe Mask Area",
   "value": 81600,
   "unit": "px2",
   "frame": 66,
@@ -696,7 +696,7 @@
  "xiaoliang-s08-gap-3": {
   "scene": "xiaoliang-s08",
   "kind": "gap",
-  "label": "Black Air Fryer to Suitcase Distance",
+  "label": "Air Fryer to Suitcase 2D Distance",
   "value": 222,
   "unit": "px",
   "frame": 2,
@@ -705,7 +705,7 @@
  "xiaoliang-s08-gap-4": {
   "scene": "xiaoliang-s08",
   "kind": "gap",
-  "label": "Light-Blue Bowl to Umbrella Distance",
+  "label": "Bowl to Umbrella 2D Distance",
   "value": 225,
   "unit": "px",
   "frame": 59,
@@ -714,7 +714,7 @@
  "xiaoliang-s08-edge-1": {
   "scene": "xiaoliang-s08",
   "kind": "edge",
-  "label": "Black Air Fryer to Top Edge Distance",
+  "label": "Air Fryer to Top Edge 2D Distance",
   "value": 204,
   "unit": "px",
   "frame": 55,
@@ -723,7 +723,7 @@
  "xiaoliang-s08-edge-2": {
   "scene": "xiaoliang-s08",
   "kind": "edge",
-  "label": "Shoe to Bottom Edge Distance",
+  "label": "Shoe to Bottom Edge 2D Distance",
   "value": 76,
   "unit": "px",
   "frame": 66,
@@ -732,7 +732,7 @@
  "xiaoliang-s08-corner-1": {
   "scene": "xiaoliang-s08",
   "kind": "corner",
-  "label": "Black Air Fryer to Bottom Right Corner Distance",
+  "label": "Air Fryer to Bottom Right Corner 2D Distance",
   "value": 307,
   "unit": "px",
   "frame": 54,
@@ -793,7 +793,7 @@
  "yiminwang-s04-area-1": {
   "scene": "yiminwang-s04",
   "kind": "area",
-  "label": "Beige Hairbrush Area",
+  "label": "Hairbrush Mask Area",
   "value": 101856,
   "unit": "px2",
   "frame": 3,
@@ -802,7 +802,7 @@
  "yiminwang-s04-edge-1": {
   "scene": "yiminwang-s04",
   "kind": "edge",
-  "label": "Beige Hairbrush to Left Edge Distance",
+  "label": "Hairbrush to Left Edge 2D Distance",
   "value": 120,
   "unit": "px",
   "frame": 3,
@@ -811,7 +811,7 @@
  "yiminwang-s04-corner-1": {
   "scene": "yiminwang-s04",
   "kind": "corner",
-  "label": "Beige Hairbrush to Bottom Left Corner Distance",
+  "label": "Hairbrush to Bottom Left Corner 2D Distance",
   "value": 176,
   "unit": "px",
   "frame": 43,
@@ -846,7 +846,7 @@
  "yuanguo-s06-area-1": {
   "scene": "yuanguo-s06",
   "kind": "area",
-  "label": "Package Area",
+  "label": "Package Mask Area",
   "value": 194928,
   "unit": "px2",
   "frame": 1,
@@ -855,7 +855,7 @@
  "yuanguo-s06-area-2": {
   "scene": "yuanguo-s06",
   "kind": "area",
-  "label": "Bottle Area",
+  "label": "Bottle Mask Area",
   "value": 30240,
   "unit": "px2",
   "frame": 19,
@@ -864,7 +864,7 @@
  "yuanguo-s06-area-3": {
   "scene": "yuanguo-s06",
   "kind": "area",
-  "label": "Can Area",
+  "label": "Can Mask Area",
   "value": 59104,
   "unit": "px2",
   "frame": 36,
@@ -873,7 +873,7 @@
  "yuanguo-s06-area-4": {
   "scene": "yuanguo-s06",
   "kind": "area",
-  "label": "Seasoning Jar Area",
+  "label": "Seasoning Jar Mask Area",
   "value": 29808,
   "unit": "px2",
   "frame": 51,
@@ -882,7 +882,7 @@
  "yuanguo-s06-gap-1": {
   "scene": "yuanguo-s06",
   "kind": "gap",
-  "label": "Bottle to Spaghetti Package Distance",
+  "label": "Bottle to Spaghetti Package 2D Distance",
   "value": 93,
   "unit": "px",
   "frame": 19,
@@ -891,7 +891,7 @@
  "yuanguo-s06-gap-2": {
   "scene": "yuanguo-s06",
   "kind": "gap",
-  "label": "Bottle to Seasoning Jar Distance",
+  "label": "Bottle to Seasoning Jar 2D Distance",
   "value": 213,
   "unit": "px",
   "frame": 37,
@@ -900,7 +900,7 @@
  "yuanguo-s06-gap-3": {
   "scene": "yuanguo-s06",
   "kind": "gap",
-  "label": "Seasoning Jar to Package Distance",
+  "label": "Seasoning Jar to Package 2D Distance",
   "value": 33,
   "unit": "px",
   "frame": 30,
@@ -909,7 +909,7 @@
  "yuanguo-s06-edge-1": {
   "scene": "yuanguo-s06",
   "kind": "edge",
-  "label": "Package to Right Edge Distance",
+  "label": "Package to Right Edge 2D Distance",
   "value": 136,
   "unit": "px",
   "frame": 1,
@@ -918,7 +918,7 @@
  "yuanguo-s06-edge-2": {
   "scene": "yuanguo-s06",
   "kind": "edge",
-  "label": "Can to Right Edge Distance",
+  "label": "Can to Right Edge 2D Distance",
   "value": 156,
   "unit": "px",
   "frame": 36,
@@ -979,7 +979,7 @@
  "yuanguo-s09-area-1": {
   "scene": "yuanguo-s09",
   "kind": "area",
-  "label": "Bamboo Cutting Board Area",
+  "label": "Cutting Board Mask Area",
   "value": 69008,
   "unit": "px2",
   "frame": 37,
@@ -988,7 +988,7 @@
  "yuanguo-s09-area-2": {
   "scene": "yuanguo-s09",
   "kind": "area",
-  "label": "Black Saucepan Handle Area",
+  "label": "Saucepan Handle Mask Area",
   "value": 26272,
   "unit": "px2",
   "frame": 68,
@@ -997,7 +997,7 @@
  "yuanguo-s09-gap-3": {
   "scene": "yuanguo-s09",
   "kind": "gap",
-  "label": "Box to Jar Distance",
+  "label": "Box to Jar 2D Distance",
   "value": 75,
   "unit": "px",
   "frame": 26,
@@ -1006,7 +1006,7 @@
  "yuanguo-s09-gap-4": {
   "scene": "yuanguo-s09",
   "kind": "gap",
-  "label": "Bamboo Cutting Board to White Bowl Distance",
+  "label": "Cutting Board to Bowl 2D Distance",
   "value": 339,
   "unit": "px",
   "frame": 35,
@@ -1015,7 +1015,7 @@
  "yuanguo-s09-edge-1": {
   "scene": "yuanguo-s09",
   "kind": "edge",
-  "label": "Bamboo Cutting Board to Left Edge Distance",
+  "label": "Cutting Board to Left Edge 2D Distance",
   "value": 124,
   "unit": "px",
   "frame": 37,
@@ -1024,7 +1024,7 @@
  "yuanguo-s09-edge-2": {
   "scene": "yuanguo-s09",
   "kind": "edge",
-  "label": "Red Pot to Left Edge Distance",
+  "label": "Pot to Left Edge 2D Distance",
   "value": 152,
   "unit": "px",
   "frame": 9,
@@ -1033,7 +1033,7 @@
  "yuanguo-s09-corner-1": {
   "scene": "yuanguo-s09",
   "kind": "corner",
-  "label": "Bamboo Cutting Board to Top Right Corner Distance",
+  "label": "Cutting Board to Top Right Corner 2D Distance",
   "value": 420,
   "unit": "px",
   "frame": 35,
@@ -1081,7 +1081,7 @@
  "yuanguo-s10-area-1": {
   "scene": "yuanguo-s10",
   "kind": "area",
-  "label": "Chair Area",
+  "label": "Chair Mask Area",
   "value": 90464,
   "unit": "px2",
   "frame": 48,
@@ -1090,7 +1090,7 @@
  "yuanguo-s10-area-3": {
   "scene": "yuanguo-s10",
   "kind": "area",
-  "label": "White Bowl Planter Area",
+  "label": "Bowl Planter Mask Area",
   "value": 18464,
   "unit": "px2",
   "frame": 35,
@@ -1099,7 +1099,7 @@
  "yuanguo-s10-area-4": {
   "scene": "yuanguo-s10",
   "kind": "area",
-  "label": "Black Plastic Pot Area",
+  "label": "Plastic Pot Mask Area",
   "value": 55120,
   "unit": "px2",
   "frame": 26,
@@ -1108,7 +1108,7 @@
  "yuanguo-s10-gap-1": {
   "scene": "yuanguo-s10",
   "kind": "gap",
-  "label": "Orange Plywood Chair to Chair Distance",
+  "label": "Chair to Chair 2D Distance",
   "value": 133,
   "unit": "px",
   "frame": 61,
@@ -1117,7 +1117,7 @@
  "yuanguo-s10-gap-3": {
   "scene": "yuanguo-s10",
   "kind": "gap",
-  "label": "Black Iron Chair to Chair Distance",
+  "label": "Chair to Chair 2D Distance",
   "value": 41,
   "unit": "px",
   "frame": 38,
@@ -1126,7 +1126,7 @@
  "yuanguo-s10-gap-4": {
   "scene": "yuanguo-s10",
   "kind": "gap",
-  "label": "White Bowl Planter to Pot Distance",
+  "label": "Bowl Planter to Pot 2D Distance",
   "value": 157,
   "unit": "px",
   "frame": 29,
@@ -1135,7 +1135,7 @@
  "yuanguo-s10-edge-1": {
   "scene": "yuanguo-s10",
   "kind": "edge",
-  "label": "Chair to Left Edge Distance",
+  "label": "Chair to Left Edge 2D Distance",
   "value": 112,
   "unit": "px",
   "frame": 64,
@@ -1144,7 +1144,7 @@
  "yuanguo-s10-edge-2": {
   "scene": "yuanguo-s10",
   "kind": "edge",
-  "label": "White Bowl Planter to Right Edge Distance",
+  "label": "Bowl Planter to Right Edge 2D Distance",
   "value": 200,
   "unit": "px",
   "frame": 29,
@@ -1153,7 +1153,7 @@
  "yuanguo-s10-corner-1": {
   "scene": "yuanguo-s10",
   "kind": "corner",
-  "label": "Chair to Top Right Corner Distance",
+  "label": "Chair to Top Right Corner 2D Distance",
   "value": 430,
   "unit": "px",
   "frame": 39,
@@ -1214,7 +1214,7 @@
  "yuanguo-s11-area-1": {
   "scene": "yuanguo-s11",
   "kind": "area",
-  "label": "Terracotta Pot Area",
+  "label": "Pot Mask Area",
   "value": 27696,
   "unit": "px2",
   "frame": 10,
@@ -1223,7 +1223,7 @@
  "yuanguo-s11-area-2": {
   "scene": "yuanguo-s11",
   "kind": "area",
-  "label": "White Window Sill Area",
+  "label": "Window Sill Mask Area",
   "value": 17792,
   "unit": "px2",
   "frame": 89,
@@ -1232,7 +1232,7 @@
  "yuanguo-s11-edge-1": {
   "scene": "yuanguo-s11",
   "kind": "edge",
-  "label": "Terracotta Pot to Right Edge Distance",
+  "label": "Pot to Right Edge 2D Distance",
   "value": 152,
   "unit": "px",
   "frame": 10,
@@ -1241,7 +1241,7 @@
  "yuanguo-s11-edge-2": {
   "scene": "yuanguo-s11",
   "kind": "edge",
-  "label": "White Window Sill to Left Edge Distance",
+  "label": "Window Sill to Left Edge 2D Distance",
   "value": 100,
   "unit": "px",
   "frame": 89,
@@ -1289,7 +1289,7 @@
  "yuanyuan-s05-area-2": {
   "scene": "yuanyuan-s05",
   "kind": "area",
-  "label": "Cup Area",
+  "label": "Cup Mask Area",
   "value": 16816,
   "unit": "px2",
   "frame": 11,
@@ -1298,7 +1298,7 @@
  "yuanyuan-s05-edge-1": {
   "scene": "yuanyuan-s05",
   "kind": "edge",
-  "label": "Silver Order Stand to Left Edge Distance",
+  "label": "Order Stand to Left Edge 2D Distance",
   "value": 128,
   "unit": "px",
   "frame": 5,
