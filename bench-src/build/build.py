@@ -538,7 +538,7 @@ pipeline = f"""<div class="pipe">
 <figure class="pv"><div class="pl">4 Real-world metric</div><video class="solo" src="media/bench-metric.mp4" poster="media/bench-metric.jpg" muted loop playsinline preload="none" aria-label="The bench outlined in the reconstruction, then measured beside the tape photo at the same scale"></video><figcaption>bench depth: real {fmt_val(heroq["gt"], "mm")}<br>built {fmt_val(heroq["value"], "mm")}, <span class="bad">{sign(heroq["rel"])}</span></figcaption></figure>
 </div>"""
 
-TITLE = "Precise Real Scene Reconstruction"
+TITLE = "Perception’s Final Exam: Precise Real Scene Reconstruction"
 STYLE = (ROOT / "build" / "style.css").read_text() + "\n" + (ROOT / "build" / "theme.css").read_text()   # theme.css = page look B in blue (Bryan, 2026-12-29); it comes last and wins
 SCRIPT = (ROOT / "build" / "gv.js").read_text() + "\n" + (ROOT / "build" / "script.js").read_text()   # gv.js = drawing of the moving verification chart
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
