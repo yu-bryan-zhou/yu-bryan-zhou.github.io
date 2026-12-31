@@ -221,13 +221,13 @@ def _verify_svg(phone=False):
         body += [at("diet", -9, 4, ["Best Diet"], bt, "end"), at("essay", 9, 4, ["Book Worth Reading"], bt), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
                  t(X0 + 6, P["percep"][1] - 84 - lh, ["Existing", "Perception Tasks", "VQA, Grounding, etc."], w=700, k=.88),
                  at("tests", 0, 26, ["Software", "Test Case (TB4.1)"], bt, "middle", k=.95), at("lean", 0, 26, ["Lean", "Verification"], bt, "middle", k=.95),
-                 at("real", -14, -17, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700), at("site", 0, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
+                 at("real", -14, -17, ["Precise Complex Scene", "Reconstruction"], a="end", w=700), at("site", 0, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", -11, 4, ["Best Diet"], bt, "end"), at("essay", -11, 4, ["Book Worth Reading"], bt, "end"),
                  at("math", -13, 4, ["Research Mathematics"], bt, "end"), at("code", -13, 4, ["Agentic Coding"], bt, "end"),
                  t(X0 + 9, P["percep"][1] - 34.5, ["Existing Perception Tasks"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 19, ["VQA, Grounding, etc."], w=700, k=.95),
                  at("tests", 0, 31, ["Software", "Test Case (TB4.1)"], bt, "middle"), at("lean", 0, 31, ["Lean", "Verification"], bt, "middle"),
-                 at("real", -19, -18, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700, k=1.12), at("site", 0, 31, ["Sparse Precise", "Measurement Test Cases"], grn, "middle", 700, 1.04)]
+                 at("real", -19, -18, ["Precise Complex Scene", "Reconstruction"], a="end", w=700, k=1.12), at("site", 0, 31, ["Sparse Precise", "Measurement Test Cases"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception tasks and real-scene reconstruction from video sit on the diagonal; agentic coding and research mathematics sit above it. Test cases, Lean verification and precise '
             'measurement test cases, made with privileged on-site physical access, drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
