@@ -219,13 +219,13 @@ def _verify_svg(phone=False):
     if phone:
         body += [at("diet", 9, 4, ["Best Diet"], bt), at("essay", 9, 4, ["Book Worth Reading"], bt), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
                  t(X0 + 6, P["percep"][1] - 84 - lh, ["Existing", "Perception Tasks", "VQA, Grounding, etc."], w=700, k=.88),
-                 at("tests", 11, 1, ["Test Cases"], bt), at("tests", 11, 15, ["TerminalBench"], bt, k=.95), at("lean", -9, -26, ["Lean", "Verification"], bt, "end"),
+                 at("tests", 0, 21, ["Software", "Test Cases"], bt, "middle", k=.95), at("lean", 0, 21, ["Lean", "Verification"], bt, "middle", k=.95),
                  at("real", -14, -17, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700), at("site", -6, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", 11, 4, ["Best Diet"], bt), at("essay", -11, 4, ["Book Worth Reading"], bt, "end"),
                  at("math", -13, 4, ["Research Mathematics"], bt, "end"), at("code", -13, 4, ["Agentic Coding"], bt, "end"),
                  t(X0 + 9, P["percep"][1] - 34.5, ["Existing Perception Tasks"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 19, ["VQA, Grounding, etc."], w=700, k=.95),
-                 at("tests", 14, 1, ["Test Cases"], bt), at("tests", 14, 17, ["TerminalBench"], bt, k=.95), at("lean", -11, -26, ["Lean", "Verification"], bt, "end"),
+                 at("tests", 0, 22, ["Software", "Test Cases"], bt, "middle"), at("lean", 0, 22, ["Lean", "Verification"], bt, "middle"),
                  at("real", -19, -18, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700, k=1.12), at("site", 0, 32, ["Sparse Precise", "Measurement Test Cases"], grn, "middle", 700, 1.04)]
     return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
             'Existing perception tasks and real-scene reconstruction from video sit on the diagonal; agentic coding and research mathematics sit above it. Test cases, Lean verification and precise '
