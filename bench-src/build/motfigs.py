@@ -172,8 +172,8 @@ def beat_bottleneck():
 # Point positions are read from Bryan's slide 13 (ppt points): axes origin (507.3, 700.9), 416.6 wide, 354.8 tall. The slide's
 # "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
 # harder to verify than to generate. Only "Construct scene from
-# text" is not on the slide; it is placed on the diagonal. Factual essay is moved left and down from (720.3, 429.3) (Bryan, 2026-12-22).
-SLIDE13 = dict(diet=(549.9, 391.8), essay=(686.4, 456.1), code=(655.2, 518.2), math=(772.9, 410.0), tests=(655.2, 656.4), lean=(774.2, 649.6),
+# text" is not on the slide; it is placed on the diagonal. Book worth reading (factual essay on the slide) sits left of agentic coding, which moved right by 22.9 (Bryan, 2026-12-30).
+SLIDE13 = dict(diet=(549.9, 391.8), essay=(611.5, 456.1), code=(678.1, 518.2), math=(772.9, 410.0), tests=(678.1, 656.4), lean=(774.2, 649.6),
                percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 633.3), end=(923.9, 336.2))
 
 
@@ -181,6 +181,8 @@ def _verify_svg(phone=False):
     """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
     X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (22, 336, 658, 324, 682, 360.6, 12)
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
+    if phone:   # no room on the right: agentic coding keeps its place on the slide
+        P["code"], P["tests"], P["essay"] = [(P[k][0] - W * d / 416.6, P[k][1]) for k, d in (("code", 22.9), ("tests", 22.9), ("essay", 9))]
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
     ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
@@ -215,7 +217,7 @@ def _verify_svg(phone=False):
         f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
         f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "On-Site", "Physical Access"] if phone else ["Privileged On-Site", "Physical Access"], grn, "middle", 600, .84 if phone else .94)]
     if phone:
-        body += [at("diet", 9, 4, ["Best Diet"], bt), at("essay", -9, 5, ["Book Worth Reading"], bt, "end"), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
+        body += [at("diet", 9, 4, ["Best Diet"], bt), at("essay", 9, 4, ["Book Worth Reading"], bt), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
                  t(X0 + 6, P["percep"][1] - 84 - lh, ["Existing", "Perception Tasks", "VQA, Grounding, etc."], w=700, k=.88),
                  at("tests", 11, 1, ["Test Cases"], bt), at("tests", 11, 15, ["TerminalBench"], bt, k=.95), at("lean", -9, -26, ["Lean", "Verification"], bt, "end"),
                  at("real", -14, -17, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700), at("site", -6, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
