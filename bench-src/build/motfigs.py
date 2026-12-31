@@ -173,7 +173,7 @@ def beat_bottleneck():
 # "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
 # harder to verify than to generate. Only "Construct scene from
 # text" is not on the slide; it is placed on the diagonal. Book worth reading (factual essay on the slide) sits left of agentic coding, which moved right by 22.9; the three checks share one height; best diet and book worth reading are a bit harder to verify than on the slide (Bryan, 2026-12-30).
-SLIDE13 = dict(diet=(549.9, 372.7), essay=(611.5, 434.8), code=(678.1, 518.2), math=(772.9, 410.0), tests=(678.1, 639.0), lean=(774.2, 639.0),
+SLIDE13 = dict(diet=(549.9, 372.7), essay=(636.4, 404.6), code=(678.1, 518.2), math=(772.9, 410.0), tests=(678.1, 639.0), lean=(774.2, 639.0),
                percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 639.0), end=(923.9, 336.2))
 
 
@@ -183,7 +183,7 @@ def _verify_svg(phone=False):
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
     if phone:   # no room on the right: agentic coding keeps its place on the slide
         P["code"], P["tests"], P["essay"] = [(P[k][0] - W * d / 416.6, P[k][1]) for k, d in (("code", 22.9), ("tests", 22.9), ("essay", 9))]
-        P["diet"] = (P["diet"][0] - 9, P["diet"][1] - 13)      # clear of the second line of our label
+        P["diet"] = (P["diet"][0] - 9, P["diet"][1] - 13); P["essay"] = (P["essay"][0] - 16, P["math"][1] + 24)      # clear of the second line of our label
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
     ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
