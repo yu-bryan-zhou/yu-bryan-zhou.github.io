@@ -580,7 +580,7 @@ body = f"""<title>{TITLE}</title>
 </details>
 
 <details class="sec" id="eval-method" open><summary>Method</summary>
-<details class="sub" id="protocol" open><summary>Eval Protocol</summary>
+<details class="sub" id="protocol" open><summary>Evaluation Protocol</summary>
 <pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
 {protocol_table}
 </details>
