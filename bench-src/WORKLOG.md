@@ -4,7 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
-| 2026-12-30 | h100-claude | Verification chart: "Test Cases TerminalBench" is now "Software Test Case (TB4.1)"; it and "Lean Verification" stand under their check marks; the three checks share one height (Bryan) | motfigs.py | done |
+| 2026-12-30 | h100-claude | Verification chart: "Test Cases TerminalBench" is now "Software Test Case (TB4.1)"; it and "Lean Verification" stand under their check marks; the three checks share one height; Best Diet and Book Worth Reading a bit harder to verify (Bryan) | motfigs.py | done |
 | 2026-12-30 | h100-claude | Verification chart: "Precise Measurement Test Cases" is now "Sparse Precise Measurement Test Cases", "Factual Essay" is now "Book Worth Reading", left of Agentic Coding, which moved right (Bryan) | motfigs.py | done |
 | 2026-12-30 | lab-server | Verification chart and the left charts of the perception part stand on the page without a panel; existing perception tasks and our task share one color, other tasks in grey; label "Existing Perception Tasks / VQA, Grounding, etc." in one color | bench-src/build/motfigs.py, theme.css | done |
 | 2026-12-30 | lab-server | Failure Modes without selectors; captions of 3D metrics, 2D metrics, evidence photos and the tools removed; the list under Ground Truth Measurements removed. The section More examples stays for now and must be removed before release. Real-world measurement tools can be collapsed, evidence photos stand right under it | bench-src/build/build.py, script.js | done |
