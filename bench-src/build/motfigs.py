@@ -173,8 +173,8 @@ def beat_bottleneck():
 # "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
 # harder to verify than to generate. Only "Construct scene from
 # text" is not on the slide; it is placed on the diagonal. Book worth reading (factual essay on the slide) sits left of agentic coding, which moved right by 22.9; the three checks share one height; best diet and book worth reading are a bit harder to verify than on the slide (Bryan, 2026-12-30).
-SLIDE13 = dict(diet=(578.1, 372.7), essay=(636.4, 404.6), code=(678.1, 518.2), math=(772.9, 410.0), tests=(678.1, 639.0), lean=(774.2, 639.0),
-               percep=(576.9, 640.0), real=(875.7, 378.4), site=(876.8, 639.0), end=(923.9, 336.2))
+SLIDE13 = dict(diet=(578.1, 372.7), essay=(636.4, 404.6), code=(678.1, 518.2), math=(772.9, 429.0), tests=(678.1, 639.0), lean=(774.2, 639.0),
+               percep=(576.9, 640.0), real=(859.3, 392.6), site=(859.3, 639.0), end=(923.9, 336.2))
 
 
 def _verify_svg(phone=False):
@@ -183,7 +183,7 @@ def _verify_svg(phone=False):
     P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
     if phone:   # no room on the right: agentic coding keeps its place on the slide
         P["code"], P["tests"], P["essay"] = [(P[k][0] - W * d / 416.6, P[k][1]) for k, d in (("code", 22.9), ("tests", 22.9), ("essay", 9))]
-        P["diet"] = (X0 + 76, P["diet"][1] - 13); P["essay"] = (P["essay"][0] - 16, P["math"][1] + 24)      # clear of the second line of our label
+        P["real"] = (X0 + W * .867, Y0 - H * .891); P["diet"] = (X0 + 76, P["diet"][1] - 13); P["essay"] = (P["essay"][0] - 16, P["math"][1] + 24)      # clear of the second line of our label
     ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
     P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
     ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
@@ -221,7 +221,7 @@ def _verify_svg(phone=False):
         body += [at("diet", -9, 4, ["Best Diet"], bt, "end"), at("essay", 9, 4, ["Book Worth Reading"], bt), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
                  t(X0 + 6, P["percep"][1] - 84 - lh, ["Existing", "Perception Tasks", "VQA, Grounding, etc."], w=700, k=.88),
                  at("tests", 0, 26, ["Software", "Test Case (TB4.1)"], bt, "middle", k=.95), at("lean", 0, 26, ["Lean", "Verification"], bt, "middle", k=.95),
-                 at("real", -14, -17, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700), at("site", -6, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
+                 at("real", -14, -17, ["Precise Complex Scene", "Reconstruction from Real Video"], a="end", w=700), at("site", 0, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
     else:
         body += [at("diet", -11, 4, ["Best Diet"], bt, "end"), at("essay", -11, 4, ["Book Worth Reading"], bt, "end"),
                  at("math", -13, 4, ["Research Mathematics"], bt, "end"), at("code", -13, 4, ["Agentic Coding"], bt, "end"),
