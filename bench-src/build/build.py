@@ -589,10 +589,10 @@ body = f"""<title>{TITLE}</title>
 <details class="sub" open><summary>Evidence photos</summary>
 {evx_html}
 </details>
-<details class="sub" open><summary>3D metrics</summary>
+<details class="sub" open><summary>3D Measurements</summary>
 {gtx_html}
 </details>
-<details class="sub" open><summary>2D metrics</summary>
+<details class="sub" open><summary>2D Measurements</summary>
 {g2d_html}
 </details>
 </details>
@@ -607,10 +607,10 @@ body = f"""<title>{TITLE}</title>
 {fails_section}</details>
 
 <details class="sec" id="more-examples"><summary>More examples</summary>
-<details class="sub"><summary>3D metrics ({n_gtx_rest})</summary>
+<details class="sub"><summary>3D Measurements ({n_gtx_rest})</summary>
 {gtx_rest_html}
 </details>
-<details class="sub"><summary>2D metrics ({n_g2d_rest})</summary>
+<details class="sub"><summary>2D Measurements ({n_g2d_rest})</summary>
 {g2d_rest_html}
 </details>
 <details class="sub"><summary>Evidence photos ({n_evx})</summary>
