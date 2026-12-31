@@ -196,7 +196,7 @@
       "gt_unit": "count",
       "gt_status": "measured",
       "gt_uncertainty": 0,
-      "error_bound": "exact match",
+      "error_bound": "exact",
       "how_measured": "Counted one by one from an overhead photo of the cluster.",
       "evidence": [
         "evidence/yuanguo-s06-q8.jpg"

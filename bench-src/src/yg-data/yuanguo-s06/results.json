@@ -121,7 +121,7 @@
       "query_id": "yuanguo-s06-q8",
       "gt_value": 22,
       "gt_unit": "count",
-      "error_bound": "exact match",
+      "error_bound": "exact",
       "readings": [
         {
           "reconstruction": "recon/claude-fable-5-2__claude-code__max__blender__1",
