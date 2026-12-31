@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | Benchmark Protocol: time is 2 hours per run (was 1 hour; Bryan) | bench-src/build/gt.py | done, this commit |
 | 2026-12-31 | h100-claude | Eval Method has three sections (Bryan): Benchmark Protocol, 3D Measurements, 2D Measurements; Measurement Tools and Evidence photos are inside 3D Measurements; the "Ground Truth Measurements" heading is gone | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | "Photo credits" removed from the end of the page (Bryan); authors and licences stay in src/scenes.json, `photo_credits()` in motfigs.py is kept but unused | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | "3D metrics" and "2D metrics" are now "3D Measurements" and "2D Measurements" (four headings) | bench-src/build/build.py | done, this commit |

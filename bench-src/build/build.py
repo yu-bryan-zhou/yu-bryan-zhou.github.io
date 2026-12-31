@@ -524,7 +524,7 @@ pipeline = f"""<div class="pipe">
 <figure class="pc"><div class="pl">2 Agent writes code</div><pre class="code tree wide">{TREE_WIDE}</pre><pre class="code tree narrow">{TREE_NARROW}</pre><figcaption><ul class="spec">
 <li><b>Task:</b> Harbor, Terminal-Bench format</li>
 <li><b>Sandbox:</b> public Docker image, pinned</li>
-<li><b>Compute:</b> 1 H100, 1 h, 100 GB disk</li>
+<li><b>Compute:</b> 1 H100, 2 h, 100 GB disk</li>
 <li><b>Network:</b> allow-list only</li>
 <li><b>Output:</b> Blender, OpenUSD or glTF</li>
 <li><pre class="code cmd">harbor run \\
