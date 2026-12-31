@@ -584,17 +584,15 @@ body = f"""<title>{TITLE}</title>
 <pre class="code">harbor run -p &lt;task&gt; -a &lt;agent&gt; -m &lt;model&gt;</pre>
 {protocol_table}
 </details>
-<details class="sub gtm" id="ground-truth" open><summary>Ground Truth Measurements</summary>
+<details class="sub gtm" id="ground-truth" open><summary>3D Measurements</summary>
+{gtx_html}
 {gt_tools}
 <details class="sub" open><summary>Evidence photos</summary>
 {evx_html}
 </details>
-<details class="sub" open><summary>3D Measurements</summary>
-{gtx_html}
 </details>
-<details class="sub" open><summary>2D Measurements</summary>
+<details class="sub gtm" open><summary>2D Measurements</summary>
 {g2d_html}
-</details>
 </details>
 </details>
 
