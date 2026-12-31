@@ -356,7 +356,6 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 .mbeat.vsplit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:18px 40px;align-items:center}
 .mbeat.vsplit>h3.mh{grid-column:1/-1;margin:0 0 2px}
 .vtxt p.mp:last-child{margin-bottom:0}
-.vfig{min-width:0}
 .mbeat.mwide{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px 30px;align-items:start}
 .mfig{margin:0;min-width:0}
 .mfig video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--panel)}
@@ -380,9 +379,6 @@ p.mp{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--d-muted)}
 @media (max-width:640px){.b4grid,.btwo{grid-template-columns:minmax(0,1fr)}.btwo>div:last-child{grid-column:auto;grid-row:auto}}
 
 /* Verification chart: same split as the desk video, with its own drawing on phones */
-.vchart .vfig svg{display:block;width:100%;max-width:none;height:auto}
-.vchart .vfig svg.vphone{display:none}
-@media (max-width:600px){.vchart .vfig svg.vwide{display:none}.vchart .vfig svg.vphone{display:block}}
 
 /* Diversity: vertical videos five to a row, horizontal ones three to a row */
 .dgrid.scenes{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
@@ -469,7 +465,7 @@ h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
 }
 /* Failure Modes */
 #failure-modes{scroll-margin-top:60px}
-.fmm{margin-top:14px;margin-bottom:12px}
+.fmt{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}.fmt .hsw{margin:0 0 12px}
 .fmg{min-height:320px}
 .fr{position:relative;display:flex;gap:10px;margin:0 0 10px;cursor:pointer}
 .fr video{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.01;pointer-events:none}

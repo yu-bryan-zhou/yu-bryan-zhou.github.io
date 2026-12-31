@@ -5,7 +5,6 @@
 """
 import io
 import json
-import math
 import os
 from html import escape
 from pathlib import Path
@@ -128,13 +127,17 @@ def _lpips_svg(scene="bbq"):
     return (f'<svg viewBox="0 0 {W} {HH}" class="mdraw native-svg lpx" data-x="{x0},{x1}" role="img" aria-label="LPIPS over 6 hours of work, one dot per perception update. {what}.">' + "".join(p + heads) + "</svg>")
 
 
-# Illustrative chart, no measured data (Bryan, 2026-12-29): error of a stronger and a weaker model; curves in src/strength.json, G1 to G8 = one run, H1 to H8 = median and range.
+# Illustrative chart, no measured data (Bryan, 2026-12-29): error of a stronger and a weaker model; curves in src/strength.json, G1 to G8 = one run, H1 to H8 = median and range, S1 to S6 = steps with one dot per update, the weaker model stops improving.
 # Source of the curves and all other options: bench-v2/illus. script.js plays it (.lpx).
 STRENGTH = Path(__file__).resolve().parent.parent / "src" / "strength.json"
-def _strength_svg(pick="G3"):
+def _strength_svg(pick="S4"):
     d = json.loads(STRENGTH.read_text())[pick]
+    marks = {}
+    for k in "sw":                              # step curves: the value holds from one perception update to the next, one dot each
+        if "p" in d[k]:
+            marks[k] = d[k]["p"]
     W, HH, x0, x1, y0, y1 = 370, 182, 30, 364, 18, 158
-    n = len(d["s"]["l"]) - 1; fx = lambda i: x0 + (.02 + .98 * i / n) * (x1 - x0); fy = lambda v: y1 - v * (y1 - y0)
+    n = len(d["s"].get("l", " " * 301)) - 1; fx = lambda i: x0 + (.02 + .98 * i / n) * (x1 - x0); fy = lambda v: y1 - v * (y1 - y0); DOT = 2.2
     p = ['<g fill="var(--d-muted)" font-size="12"><text x="0" y="10" font-weight="500">Error (%)</text>']
     p += [f'<line x1="{x0}" x2="{x1}" y1="{fy(v / 100):.1f}" y2="{fy(v / 100):.1f}" stroke="var(--track)"/><text x="{x0 - 6}" y="{fy(v / 100) + 4.2:.1f}" text-anchor="end">{v}</text>' for v in (0, 25, 50, 75, 100)]
     p.append(f'<text x="{x1}" y="10" text-anchor="end">Illustrative</text><text x="{(x0 + x1) / 2}" y="{y1 + 18}" text-anchor="middle" font-weight="500">Time / Cost</text></g>'
@@ -142,12 +145,19 @@ def _strength_svg(pick="G3"):
     heads = []
     for k, name, c, tc, w, dn, tw in (("w", "Weaker", "var(--m-weak,#e0a04a)", "var(--m-weak-t,#f0bd76)", 1.9, 0, 50), ("s", "Stronger", "var(--m-strong,#7fb2f0)", "var(--m-strong-t,#a9cdfb)", 2.3, 1, 56)):
         q = d[k]; pt = lambda a: "L".join(f"{fx(i):.1f},{fy(v):.1f}" for i, v in a)
+        if k in marks:                          # x runs over the whole axis; corners stay square
+            P = marks[k]; sx = lambda x: x0 + x * (x1 - x0); c2 = [P[0]] + [r for (x, v), (_, u) in zip(P[1:], P) for r in ((x, u), (x, v))] + [(1, P[-1][1])]
+            p.append(f'<g class="ag" clip-path="url(#lpc)"><path d="M{"L".join(f"{sx(x):.1f},{fy(v):.1f}" for x, v in c2)}" fill="none" stroke="{c}" stroke-width="1.7" stroke-linejoin="round"/>'
+                     f'<g fill="{c}">' + "".join(f'<circle cx="{sx(x):.1f}" cy="{fy(v):.1f}" r="{DOT}"/>' for x, v in P) + "</g></g>")
+            Y = fy(P[-1][1]); fin = Y + 18 if dn else Y - 9
+            heads.append(f'<g class="hd" data-y="{fin:.1f}"><circle cx="{x1}" cy="{Y:.1f}" r="{4 if dn else 3.6}" fill="{c}" stroke="var(--bg)" stroke-width="1.5"/><text x="{x1}" y="{fin:.1f}" text-anchor="end" fill="{tc}" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12.5" font-weight="600">{name}</text></g>')
+            continue
         area = f'<polygon points="{pt(list(enumerate(q["a"])) + list(enumerate(q["b"]))[::-1]).replace("L", " ")}" fill="{c}" fill-opacity=".25"/>' if "a" in q else ""
         p.append(f'<g class="ag" clip-path="url(#lpc)">{area}<path d="M{pt(enumerate(q["l"]))}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/></g>')
         near = [fy(v) for a in (("a", "b") if "a" in q else ("l",)) for i, v in enumerate(q[a]) if fx(i) >= x1 - tw]
         Y, fin = fy(q["l"][-1]), (max(near) + 16 if dn else min(near) - 7)      # the name ends clear of the line, below the stronger model and above the weaker one
         heads.append(f'<g class="hd" data-y="{fin:.1f}"><circle cx="{x1}" cy="{Y:.1f}" r="{4.2 if dn else 3.6}" fill="{c}" stroke="var(--bg)" stroke-width="1.5"/><text x="{x1}" y="{fin:.1f}" text-anchor="end" fill="{tc}" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="12.5" font-weight="600">{name}</text></g>')
-    return (f'<svg viewBox="0 0 {W} {HH}" class="mdraw native-svg lpx" data-x="{x0},{x1}" data-run="9" role="img" aria-label="Illustrative chart of error against time or cost. The stronger model starts with a lower error and improves more; the weaker model improves little.">' + "".join(p + heads) + "</svg>")
+    return (f'<svg viewBox="0 0 {W} {HH}" class="mdraw native-svg lpx" data-x="{x0},{x1}" data-run="9" role="img" aria-label="Illustrative chart of error against time or cost. The stronger model keeps lowering its error; the weaker model stops improving partway.">' + "".join(p + heads) + "</svg>")
 
 
 SIM=dict(ok='sim7',dist='sim7',mass='sim7crack',size='sim7')  # file name prefix per robot clip: a changed video gets a new name
@@ -162,81 +172,28 @@ def beat_bottleneck():
             ("size", "Width off 16 mm", ' class="gate"', "The mug is 98 mm wide, not 82 mm as in the baseline, and its handle is wider too. With the same robot motion, the fingers push against the handle, the mug tips over and the coffee spills."))) + "</div>"
     return f"""<details class="sub mbeat" id="mot-why" open><summary>Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</summary>
   <div class="b4grid">
-    <div class="bcol btwo"><div>{_loop_svg()}</div><div>{_barrel_svg()}</div><div>{_strength_svg(os.environ.get("STRENGTH", "G3"))}</div></div>
+    <div class="bcol btwo"><div>{_loop_svg()}</div><div>{_barrel_svg()}</div><div>{_strength_svg(os.environ.get("STRENGTH", "S4"))}</div></div>
     <div class="bcol">{train_grid}</div>
   </div>
 </details>"""
 
 
-# ------------------------------------------------------------------ Beat 2: Asymmetric verification (prose left, chart right; its own drawing on phones)
-# Point positions are read from Bryan's slide 13 (ppt points): axes origin (507.3, 700.9), 416.6 wide, 354.8 tall. The slide's
-# "Data processing code" is Software & systems here and "Competition math" is Research mathematics, which Bryan wants above the line too (2026-12-22): without tests or Lean, both are
-# harder to verify than to generate. Only "Construct scene from
-# text" is not on the slide; it is placed on the diagonal. Book worth reading (factual essay on the slide) sits left of agentic coding, which moved right by 22.9; the three checks share one height; best diet and book worth reading are a bit harder to verify than on the slide (Bryan, 2026-12-30).
-SLIDE13 = dict(diet=(578.1, 372.7), essay=(636.4, 404.6), code=(678.1, 518.2), math=(772.9, 429.0), tests=(678.1, 639.0), lean=(774.2, 639.0),
-               percep=(576.9, 640.0), real=(859.3, 392.6), site=(859.3, 639.0), end=(923.9, 336.2))
-
-
-def _verify_svg(phone=False):
-    """The verification chart: a ring is a task, a check badge is the same task with its verifier. Wide drawing at 1:1 page pixels, plus a tall one for phones."""
-    X0, Y0, W, H, vw, vh, fs = (28, 416, 366, 366, 400, 440, 12) if phone else (22, 336, 658, 324, 682, 360.6, 12)
-    P = {k: (X0 + W * (x - 507.3) / 416.6, Y0 - H * (700.9 - y) / 354.8) for k, (x, y) in SLIDE13.items()}
-    if phone:   # no room on the right: agentic coding keeps its place on the slide
-        P["code"], P["tests"], P["essay"] = [(P[k][0] - W * d / 416.6, P[k][1]) for k, d in (("code", 22.9), ("tests", 22.9), ("essay", 9))]
-        P["real"] = (X0 + W * .867, Y0 - H * .891); P["diet"] = (X0 + 76, P["diet"][1] - 13); P["essay"] = (P["essay"][0] - 16, P["math"][1] + 24)      # clear of the second line of our label
-    ex, ey = P["end"]; line = lambda x: Y0 - (x - X0) * (Y0 - ey) / (ex - X0)
-    P["site"] = (P["real"][0], P["site"][1]); P["lean"] = (P["math"][0], P["lean"][1])      # 1-2 px apart on the slide: arrows end on their badge
-    ink, mut, grn, mag, pap, i = "var(--d-ink)", "var(--d-muted)", "var(--d-green2)", "var(--d-magenta)", "var(--bg)", "p" if phone else "w"
-    bt, bm = "#87909b", "#5d6671"   # text and marks of the tasks that are not perception: background (Bryan, 2026-12-30)
-    lh, R = fs * 1.22, 4.6 if phone else 5.2
-    def t(x, y, lines, c=ink, a="start", w=500, k=1.):
-        return "".join(f'<text x="{x:.1f}" y="{y + j * lh:.1f}" fill="{c}" font-size="{fs * k:.1f}" font-weight="{w}" text-anchor="{a}">{q}</text>' for j, q in enumerate(lines))
-    at = lambda n, dx, dy, lines, *r, **kw: t(P[n][0] + dx, P[n][1] + dy, lines, *r, **kw)
-    ring = lambda n, c=mut, r=1., sw=2: f'<circle cx="{P[n][0]:.1f}" cy="{P[n][1]:.1f}" r="{R * r:.1f}" fill="{pap}" stroke="{c}" stroke-width="{sw}"/>'
-    dot = lambda n, c=mut, r=.8: f'<circle cx="{P[n][0]:.1f}" cy="{P[n][1]:.1f}" r="{R * r:.1f}" fill="{c}"/>'
-    def check(n, c=mut, r=1.6):
-        x, y = P[n]; q = R * r
-        return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{q:.1f}" fill="{c}"/><path d="M{x - q * .45:.1f},{y + q * .03:.1f} l{q * .32:.1f},{q * .34:.1f} l{q * .56:.1f},{-q * .68:.1f}" fill="none" stroke="{pap}" stroke-width="{q * .24:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
-    def drop(p, q, c=mut, w=1.6, m="g", gap=1.6):
-        x, y1, y2 = P[p][0], P[p][1] + R + 3, P[q][1] - R * gap - 4
-        return f'<line x1="{x:.1f}" y1="{y1:.1f}" x2="{x:.1f}" y2="{y2:.1f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round" marker-end="url(#v{m}-{i})"/>'
-    mark = lambda n, w, c: f'<marker id="v{n}-{i}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="{w}" markerHeight="{w}" orient="auto"><path d="M1,1.5 L8.5,5 L1,8.5" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
-    rx, ry = P["real"]; sx, sy = P["site"]; pw, py = (94, 212) if phone else (130, 150)
-    rot = lambda y, q, a: f'<text transform="translate({X0 - 11} {y:.1f}) rotate(-90)" fill="{mut}" font-size="{fs}" font-weight="600" text-anchor="{a}">{q}</text>'
-    ang = math.degrees(math.atan2(ey - Y0, ex - X0)); mx = X0 + W * (.505 if not phone else .485)
-    body = [
-        f'<defs>{mark("g", 9, bm)}{mark("n", 13, grn)}<radialGradient id="vz-{i}" gradientUnits="userSpaceOnUse" cx="{X0 + W}" cy="{Y0}" r="{W * .8 if not phone else H * .8:.0f}"><stop offset="0" stop-color="{grn}" stop-opacity=".26"/><stop offset=".55" stop-color="{grn}" stop-opacity=".10"/><stop offset="1" stop-color="{grn}" stop-opacity="0"/></radialGradient></defs>',
-        f'<path d="M{X0},{Y0} L{ex:.1f},{ey:.1f} L{X0 + W},{ey:.1f} L{X0 + W},{Y0} z" fill="url(#vz-{i})"/>',
-        f'<path d="M{X0},{ey - 1:.1f} V{Y0} H{X0 + W}" fill="none" stroke="{mut}" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
-        f'<line x1="{X0 + 3}" y1="{line(X0 + 3):.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{mag}" stroke-width="2.2" stroke-dasharray=".1 6.5" stroke-linecap="round"/>',
-        f'<text transform="translate({mx:.1f} {line(mx) + (25 if phone else 22):.1f}) rotate({ang:.2f})" fill="{mag}" font-size="{fs * .96:.1f}" font-weight="600" text-anchor="middle"><tspan x="0">Equally Hard to</tspan><tspan x="0" dy="{fs * 1.2:.1f}">Generate and Verify</tspan></text>',
-        rot(Y0, "Easy to Verify", "start"), rot(ey + 1, "Hard to Verify", "end"),
-        t(X0, Y0 + 20, ["Easy to Generate"], mut, w=600), t(X0 + W, Y0 + 20, ["Hard to Generate"], mut, "end", 600),
-        drop("code", "tests", bm), drop("math", "lean", bm), drop("real", "site", grn, 3.4, "n", 2.5),
-        dot("diet", bm), dot("essay", bm), ring("code", bm), ring("math", bm), check("tests", bm), check("lean", bm), f'<circle cx="{P["percep"][0]:.1f}" cy="{P["percep"][1]:.1f}" r="{R * 2.05:.1f}" fill="{pap}"/>', dot("percep", grn, 1.45),
-        f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="{R * 2.3:.1f}" fill="{grn}" fill-opacity=".2"/>', ring("real", grn, 1.35, 3.2),
-        f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{R * 3.2:.1f}" fill="{grn}" fill-opacity=".2"/>', check("site", grn, 2.3),
-        f'<rect x="{rx - pw / 2:.1f}" y="{py - (28 if phone else 21)}" width="{pw}" height="{57 if phone else 42}" rx="10" fill="{pap}" stroke="{grn}" stroke-width="1.4"/>', t(rx, py - (10.5 if phone else 4), ["Privileged", "On-Site", "Physical Access"] if phone else ["Privileged On-Site", "Physical Access"], grn, "middle", 600, .84 if phone else .94)]
-    if phone:
-        body += [at("diet", -9, 4, ["Best Diet"], bt, "end"), at("essay", 9, 4, ["Book Worth Reading"], bt), at("math", -10, 4, ["Research Mathematics"], bt, "end"), at("code", -10, 4, ["Agentic Coding"], bt, "end"),
-                 t(X0 + 6, P["percep"][1] - 84 - lh, ["Existing", "Perception Tasks", "VQA, Grounding, etc."], w=700, k=.88),
-                 at("tests", 0, 26, ["Software", "Test Case (TB4.1)"], bt, "middle", k=.95), at("lean", 0, 26, ["Lean", "Verification"], bt, "middle", k=.95),
-                 at("real", -14, -17, ["Precise Complex Scene", "Reconstruction"], a="end", w=700), at("site", 0, 26, ["Sparse Precise", "Measurement", "Test Cases"], grn, "middle", 700, .94)]
-    else:
-        body += [at("diet", -11, 4, ["Best Diet"], bt, "end"), at("essay", -11, 4, ["Book Worth Reading"], bt, "end"),
-                 at("math", -13, 4, ["Research Mathematics"], bt, "end"), at("code", -13, 4, ["Agentic Coding"], bt, "end"),
-                 t(X0 + 9, P["percep"][1] - 34.5, ["Existing Perception Tasks"], w=700, k=.95), t(X0 + 9, P["percep"][1] - 19, ["VQA, Grounding, etc."], w=700, k=.95),
-                 at("tests", 0, 31, ["Software", "Test Case (TB4.1)"], bt, "middle"), at("lean", 0, 31, ["Lean", "Verification"], bt, "middle"),
-                 at("real", -19, -18, ["Precise Complex Scene", "Reconstruction"], a="end", w=700, k=1.12), at("site", 0, 31, ["Sparse Precise", "Measurement Test Cases"], grn, "middle", 700, 1.04)]
-    return (f'<svg viewBox="0 {36 if phone else 0} {vw} {vh - (36 if phone else 0)}" class="mdraw native-svg {"vphone" if phone else "vwide"}" role="img" aria-label="Asymmetry of verification chart, how hard a task is to generate against how hard it is to verify. '
-            'Existing perception tasks and real-scene reconstruction from video sit on the diagonal; agentic coding and research mathematics sit above it. Test cases, Lean verification and precise '
-            'measurement test cases, made with privileged on-site physical access, drop these tasks into the easy-to-verify zone">' + "".join(body) + "</svg>")
+# ------------------------------------------------------------------ Beat 2: Asymmetric verification: moving chart (gv.js) beside five photos of complex scenes
+# Chart colors and photos chosen by Bryan on 2026-12-30. Photo files, crop positions and credits: src/scenes.json.
+SCENE_PHOTOS = json.loads((Path(__file__).resolve().parent.parent / "src" / "scenes.json").read_text())
 
 
 def beat_verify():
+    ph = "".join(f'<img src="img/scenes/{p["file"]}" alt="{p["name"]}" loading="lazy" style="object-position:{p["pos"]}">' for p in SCENE_PHOTOS)
     return f"""<details class="sub mbeat vchart" id="mot-verify" open><summary>Leveraging Generation-Verification Asymmetry to Scale Perception Task Difficulty</summary>
-  <div class="vfig">{_verify_svg()}{_verify_svg(True)}</div>
+  <div class="vrow"><div class="gv"></div><div class="vph">{ph}</div></div>
 </details>"""
+
+
+def photo_credits():
+    e = escape
+    return '<details class="pcr"><summary>Photo credits</summary><p>' + "<br>".join(
+        f'{p["name"]}: <a href="{e(p["source"])}">{e(p["author"])}</a>, <a href="{e(p["licence_url"])}">{e(p["licence"])}</a>' for p in SCENE_PHOTOS) + "<br>All cropped, with reduced color and brightness.</p></details>"
 
 
 def beat_holistic():

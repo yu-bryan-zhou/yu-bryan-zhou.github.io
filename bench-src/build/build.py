@@ -540,13 +540,13 @@ pipeline = f"""<div class="pipe">
 
 TITLE = "Precise Real Scene Reconstruction from Video"
 STYLE = (ROOT / "build" / "style.css").read_text() + "\n" + (ROOT / "build" / "theme.css").read_text()   # theme.css = page look B in blue (Bryan, 2026-12-29); it comes last and wins
-SCRIPT = (ROOT / "build" / "script.js").read_text()
+SCRIPT = (ROOT / "build" / "gv.js").read_text() + "\n" + (ROOT / "build" / "script.js").read_text()   # gv.js = drawing of the moving verification chart
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
 # "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section.
 # BEFORE RELEASE: remove the section More examples (id more-examples) entirely (Bryan, 2026-12-30: keep it for now, remove it before the page goes to others).
 SHOW_FAILS = True
-# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py writes src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models; no selectors since 2026-12-30).
+# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py and site2d.py write src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models; no selectors since 2026-12-30).
 _fm = json.loads((ROOT / "src" / "fm.json").read_text())
 _fails_section = f"""<details class="sub" id="failure-modes" open><summary>Failure Modes</summary>
 <div class="fmg"></div>
@@ -625,6 +625,7 @@ body = f"""<title>{TITLE}</title>
 {fails_old_html}
 </details>
 </details>
+{motfigs.photo_credits()}
 </div>
 <div id="lb" hidden><img alt=""></div>
 <script>{SCRIPT}</script>

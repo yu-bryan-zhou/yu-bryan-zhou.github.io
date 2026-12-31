@@ -1,0 +1,47 @@
+[
+ {
+  "file": "kitchen.jpg",
+  "name": "Home kitchen",
+  "pos": "50% 60%",
+  "author": "PattayaPatrol",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DFC_3009_A_cozy_lived-in_home_office_and_kitchen_area_with_a_cluttered_desk_display_shelves_of_dishes_and_ornaments_a_refrigerator_and_stools_scattered_across_a_concrete_floor.jpg"
+ },
+ {
+  "file": "datacenter.jpg",
+  "name": "Data center",
+  "pos": "50% 62%",
+  "author": "Kbh3rd",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Comp_lab_cables_20171121_131906.jpg"
+ },
+ {
+  "file": "market.jpg",
+  "name": "Supermarket",
+  "pos": "50% 60%",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aisle_in_L_Intermarche_supermarket_in_Quebec_City.jpg"
+ },
+ {
+  "file": "lab.jpg",
+  "name": "Scientific lab",
+  "pos": "50% 45%",
+  "author": "Murat Kizaibek",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_laboratory.jpg"
+ },
+ {
+  "file": "factory.jpg",
+  "name": "Car factory",
+  "pos": "50% 45%",
+  "author": "Siyuwj",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Geely_assembly_line_in_Beilun,_Ningbo.JPG"
+ }
+]

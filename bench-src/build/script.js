@@ -290,9 +290,22 @@ document.querySelectorAll(".lpx").forEach(s => {
   s.seek = t => { held = true; run(); T = t; L.forEach(l => { l.y = null; }); draw(1); };
 });
 
+// Verification chart: an endless loop of 18 seconds while it is on screen; a click pauses it. el.at(seconds) freezes it.
+document.querySelectorAll(".vrow .gv").forEach(el => {
+  const phone = matchMedia("(max-width: 720px)"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t = calm ? 14 : 0, on = false, held = calm, raf = 0, last = 0;
+  const draw = () => { el.innerHTML = GV.svg(t, { climb: 1, ring: 1, geo: phone.matches ? "n" : "f" }); };
+  const step = n => { t = (t + (last ? Math.min(0.1, (n - last) / 1000) : 0)) % GV.T; last = n; draw(); raf = requestAnimationFrame(step); };
+  const run = () => { const go = on && !held; if (go && !raf) { last = 0; raf = requestAnimationFrame(step); } if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
+  draw(); phone.addEventListener("change", draw);
+  el.addEventListener("click", () => { held = !held; run(); });
+  new IntersectionObserver(es => { on = es[es.length - 1].isIntersecting; run(); }, { rootMargin: "60px" }).observe(el);
+  el.at = s => { held = true; run(); t = s; draw(); };
+});
+
 // Failure Modes: one row per measurement, the film and the rebuilds as one synchronous strip (media/fm/<key>.mp4), drawn into one canvas per panel.
 // The strip stops at the measured frame, where one line (or outline) per picture shows the measurement: white in the film, red (outside the tolerance) or green (within) in the rebuilds.
-// #failures opens the page here.
+// 3D and 2D measurements take turns. #failures opens the page here.
 (() => {
   const box = document.getElementById("failure-modes"), data = document.getElementById("fm-data"); if (!box || !data) return;
   const X = JSON.parse(data.textContent), NAME = { astra: "GPT-6.3 Astra", opus: "Claude Opus 5.6", carbon: "Gemini 4 Carbon" }, H = 360, NUM = 6, STOP = 3000;
@@ -300,20 +313,21 @@ document.querySelectorAll(".lpx").forEach(s => {
   let shown = NUM, drawn = false, rows = [];
   const pairs = a => a.reduce((r, v, i) => (i % 2 ? r[r.length - 1].push(v) : r.push([v]), r), []), str = L => L.map(p => p.map(v => +v.toFixed(1)).join()).join(" ");
   const two = (el, a, b, w, extra = "") => `<${el} points="${a}" stroke="#000" stroke-opacity=".55" stroke-width="${w * 1.8}"/><${el} points="${a}" stroke="${b}" stroke-width="${w}"${extra}/>`;
-  const marks = (p, i) => {
+  const marks = (p, i, c) => {
     const col = i ? (p.ok ? "#46d36a" : "#ff5a4f") : "#fff"; let s = "";
     for (const q of p.poly || []) s += two("polygon", str(pairs(q)), col, 3);
     if (p.line) {                                                              // one solid line with a small mark across each end
       const [a, b] = pairs(p.line), x = b[0] - a[0], y = b[1] - a[1], n = Math.hypot(x, y) || 1, d = Math.min(7, 3 + n / 10), u = -y / n * d, v = x / n * d, E = [[a, b], ...[a, b].map(q => [[q[0] - u, q[1] - v], [q[0] + u, q[1] + v]])];
       for (const [c, w, o] of [["#000", 5.2, ".55"], [col, 2.8, "1"]]) s += E.map(l => `<polyline points="${str(l)}" stroke="${c}" stroke-opacity="${o}" stroke-width="${w}"/>`).join("");
     }
+    if (p.sw) s += `<rect x="${c.sw[0]}" y="${c.sw[1]}" width="${c.sw[2]}" height="${c.sw[2]}" rx="4" fill="${p.sw}" stroke="#fff" stroke-width="2.5"/>`;      // the measured colour
     return `<svg viewBox="0 0 ${p.w} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linejoin="round">${s}</g></svg>`;
   };
   const html = c => {
     const order = c.p.map((p, i) => i);
-    const text = i => { const p = c.p[i]; return i ? [NAME[p.m], `${p.v}${p.e ? ", " + p.e : ""}`] : [c.l, `Real: ${p.v}`]; };
+    const text = i => { const p = c.p[i]; return i ? [NAME[p.m], `${p.v}${p.e ? ", " + p.e : ""}`] : [c.l, p.v ? `Real: ${p.v}` : "Real"]; };
     return `<div class="fr n${order.length}" data-k="${c.k}" role="img" aria-label="${order.map(i => text(i).join(", ")).join("; ")}"><video muted playsinline preload="none"></video>${order.map(i =>
-      `<figure style="flex-grow:${c.p[i].w};aspect-ratio:${c.p[i].w}/${H}"><canvas width="${c.p[i].w}" height="${H}" data-i="${i}"></canvas>${marks(c.p[i], i)}<figcaption class="${i ? (c.p[i].ok ? "ok" : "bad") : ""}">${text(i).join("<br>")}</figcaption></figure>`).join("")}</div>`;
+      `<figure style="flex-grow:${c.p[i].w};aspect-ratio:${c.p[i].w}/${H}"><canvas width="${c.p[i].w}" height="${H}" data-i="${i}"></canvas>${marks(c.p[i], i, c)}<figcaption class="${i ? (c.p[i].ok ? "ok" : "bad") : ""}">${text(i).join("<br>")}</figcaption></figure>`).join("")}</div>`;
   };
   function Row(el) {
     const c = X.find(q => q.k === el.dataset.k), v = el.querySelector("video"), cv = [...el.querySelectorAll("canvas")].map(a => [a.getContext("2d"), c.p[+a.dataset.i]]), tk = (c.t + 0.5) / c.f;
@@ -339,7 +353,8 @@ document.querySelectorAll(".lpx").forEach(s => {
     return () => { near.disconnect(); see.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); };
   }
   function draw(keep) {
-    const L = X.filter(c => c.p.some(p => p.m && !p.ok)), from = keep ? rows.length : 0;
+    const of = d => X.filter(c => (c.d || 3) === d && c.p.some(p => p.m && !p.ok)), mix = (a, b) => [...a.map((c, i) => [(i + 0.5) / a.length, c]), ...b.map((c, i) => [(i + 0.51) / b.length, c])].sort((p, q) => p[0] - q[0]).map(p => p[1]);
+    const L = mix(of(3), of(2)), from = keep ? rows.length : 0;
     if (!keep) { rows.forEach(f => f()); rows = []; grid.innerHTML = ""; }
     grid.insertAdjacentHTML("beforeend", L.slice(from, shown).map(html).join("")); rows.push(...[...grid.children].slice(from).map(Row)); more.hidden = L.length <= shown;
   }

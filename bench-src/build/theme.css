@@ -64,11 +64,10 @@ html:root .mbeat,html:root #motivation .mbeat{max-width:none;margin:0;padding:0;
 html:root #motivation .mbeat+.mbeat{margin-top:40px}
 html:root #motivation .simset{gap:var(--g);margin:0}
 /* drawings sit on the panel */
-html:root #motivation .btwo>div,html:root .vchart .vfig{background:var(--panel);--bg:var(--panel)}
+html:root #motivation .btwo>div{background:var(--panel);--bg:var(--panel)}
 html:root #motivation .btwo>div:nth-child(1){border-radius:var(--r) var(--r) 0 0;padding:20px 20px 8px;margin:0}
 html:root #motivation .btwo>div:nth-child(2){border-radius:0 0 var(--r) var(--r);padding:0 20px 18px}
 html:root #motivation .btwo>div:nth-child(3){border-radius:var(--r);padding:20px 20px 16px}
-html:root .vchart .vfig{border-radius:var(--r);padding:26px 24px 20px}
 /* flat staves, one water tone taken from the teal */
 html:root .btwo [fill="url(#bg)"]{display:none}
 html:root #bw stop:first-child{stop-color:#8dbbf5;stop-opacity:.38}
@@ -141,7 +140,7 @@ html:root .hsw button:hover{color:#fff;background:var(--block)}
 html:root .hsw button[aria-pressed="true"]{background:var(--blue);color:#fff;font-weight:600}
 html:root .fmore{background:var(--slate);border:0;border-radius:6px;color:#fff;font-size:14px;font-weight:600;padding:9px 18px;margin:0}
 html:root .fmore:hover{background:var(--blue);color:#fff}
-html:root .fmm{margin:0 0 var(--g)}
+html:root .fmt{margin:0 0 var(--g);gap:var(--g)}html:root .fmt .hsw{margin:0;max-width:100%}html:root .fmk{-webkit-mask-image:none;mask-image:none}html:root .fmk button:last-child{margin-right:0}
 html:root .fr{margin-bottom:var(--g)}
 html:root .fr [stroke="#46d36a"]{stroke:var(--good)}
 html:root .fr [stroke="#ff5a4f"]{stroke:var(--bad)}
@@ -157,14 +156,12 @@ html:root p.cap0,html:root .cap0,html:root .cap1{text-wrap:balance}
 html:root #motivation .b4grid{grid-template-columns:40.44% minmax(0,1fr);gap:0 var(--g)}
 html:root #motivation .btwo{gap:0}
 html:root #motivation .btwo>div:nth-child(2){margin-bottom:var(--g);flex:1}
-html:root .vchart .vfig svg.vwide{width:940px;max-width:100%;margin:0 auto}
 html:root .vchart .vwide text{font-size:11px}
 html:root .vchart .vwide text[font-size="13.4"]{font-size:12px}
 html:root #motivation .mtasks{grid-template-columns:31.7% minmax(0,1fr);gap:0 var(--g)}
 html:root #motivation .mlist ol{gap:0 var(--g)}
 }
 @media (max-width:960px){
-html:root .vchart .vfig{padding:18px 14px 14px}
 html:root #motivation .b4grid{gap:var(--g)}
 html:root #motivation .btwo{gap:0 var(--g);align-items:stretch}
 html:root #motivation .btwo>div:nth-child(3){display:grid;align-content:center}
@@ -204,11 +201,6 @@ html:root .dgrid .srow figcaption,html:root .herov figcaption,html:root .pipe .p
 html:root .pipe .pv>figcaption{top:54px}
 html:root .pipe .pv:last-child>figcaption{padding-inline:5px;letter-spacing:-.02em;text-wrap:balance}
 html:root .hsw{box-shadow:none;gap:2px}
-html:root .vchart .vfig{padding:12px 4px 10px}
-html:root .vchart .vphone rect[rx="10"]+text,html:root .vchart .vphone rect[rx="10"]+text+text,html:root .vchart .vphone rect[rx="10"]+text+text+text{font-size:10.2px}
-html:root .vchart .vphone{overflow:visible}
-html:root .vchart .vphone text:not([font-size="11.5"]){font-size:12.8px}
-html:root .vchart .vphone text[font-size="11.4"]:not([font-size="11.5"]){font-size:12px}
 html:root #motivation .btwo>div:nth-child(2){margin-bottom:var(--g)}
 html:root .lv-wrap{padding:8px 8px 14px}
 html:root svg.lv{overflow:visible;margin-bottom:12px}
@@ -287,10 +279,18 @@ html:root #motivation .btwo>div:nth-child(2){border-radius:0;margin-bottom:0;pad
 html:root #motivation .btwo>div:nth-child(3){border-radius:0 0 var(--r) var(--r);padding-top:8px}
 @media (min-width:641px) and (max-width:960px){html:root #motivation .btwo{gap:0}html:root #motivation .btwo>div:nth-child(1){border-radius:var(--r) 0 0 0}html:root #motivation .btwo>div:nth-child(2){border-radius:0 0 0 var(--r)}html:root #motivation .btwo>div:nth-child(3){border-radius:0 var(--r) var(--r) 0;padding-top:20px}}
 /* the verification chart and the left charts of the perception part stand on the page itself, without a panel (Bryan, 2026-12-30) */
-html:root #motivation .btwo>div:nth-child(n),html:root #motivation .vchart .vfig{background:none;--bg:#111316;border-radius:0}
-html:root #motivation .vchart .vfig{padding:6px 0 0}
+html:root #motivation .btwo>div:nth-child(n){background:none;--bg:#111316;border-radius:0}
 html:root #motivation .btwo>div:nth-child(1){padding:4px 18px 8px 0}
 html:root #motivation .btwo>div:nth-child(2){padding:0 18px 10px 0}
 html:root #motivation .btwo>div:nth-child(3){padding:8px 18px 0 0}
 @media (max-width:640px){html:root #motivation .btwo>div:nth-child(n){padding-right:0}}
-html:root .vchart .vphone text[font-size="10.6"]:not([font-size="11.5"]){font-size:11.4px}
+/* verification chart (gv.js) beside five photos; the photo column is as tall as the drawing (Bryan, 2026-12-30) */
+html:root .vrow{display:grid;grid-template-columns:minmax(0,808fr) minmax(0,300fr);gap:12px;padding-top:6px}
+html:root .vrow .gv{min-width:0;cursor:pointer}
+html:root .vrow .gv svg{display:block;width:100%;height:auto;max-width:none;overflow:visible}
+html:root .vph{display:grid;grid-template:repeat(5,minmax(0,1fr))/minmax(0,1fr);gap:10px;min-width:0;min-height:0;contain:size}
+html:root .vph img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:6px;filter:saturate(.75) brightness(.94)}
+@media (max-width:720px){html:root .vrow{grid-template-columns:minmax(0,1fr)}html:root .vph{contain:none;grid-template:none;grid-template-columns:repeat(2,minmax(0,1fr))}html:root .vph img{height:auto;aspect-ratio:3/2}html:root .vph img:last-child{grid-column:span 2;aspect-ratio:350/113.3}}
+html:root .pcr{margin-top:72px;color:var(--d-muted);font-size:13.5px;line-height:1.6}
+html:root .pcr>summary{font-size:13.5px;font-weight:500;width:fit-content;cursor:pointer}
+html:root .pcr p{margin:8px 0 0;font-size:13.5px;color:var(--d-muted)}
