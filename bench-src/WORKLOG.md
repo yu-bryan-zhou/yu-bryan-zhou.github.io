@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | "Photo credits" removed from the end of the page (Bryan); authors and licences stay in src/scenes.json, `photo_credits()` in motfigs.py is kept but unused | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | "3D metrics" and "2D metrics" are now "3D Measurements" and "2D Measurements" (four headings) | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | "Real-world measurement tools" is now "Measurement Tools" | bench-src/build/gt.py | done, this commit |
 | 2026-12-31 | h100-claude | Verification chart: the two top-left labels are now "Design Best Diet" and "Write Good Book"; their dots moved slightly right so the longer label clears the axis | bench-src/build/gv.js | done, this commit |

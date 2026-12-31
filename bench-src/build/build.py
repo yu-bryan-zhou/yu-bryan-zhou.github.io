@@ -625,7 +625,6 @@ body = f"""<title>{TITLE}</title>
 {fails_old_html}
 </details>
 </details>
-{motfigs.photo_credits()}
 </div>
 <div id="lb" hidden><img alt=""></div>
 <script>{SCRIPT}</script>
