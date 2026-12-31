@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-30 | h100-claude | Motivation order: "Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics" is now the last of the four | bench-src/build/motfigs.py | done, this commit |
 | 2026-12-30 | h100-claude | Page title is now "Perception’s Final Exam: Precise Real Scene Reconstruction" (Bryan) | bench-src/build/build.py | live |
 | 2026-12-30 | lab-server | Verification section: moving chart (gv.js, 18 s loop, a click pauses it) beside five photos of complex scenes (src/scenes.json, img/scenes/), Software Test Case (TB4.1) and Lean Verification under their checks, all three checks at one height, photo credits at the end of the page | bench-src/build/gv.js, motfigs.py, script.js, theme.css, style.css, build.py, src/scenes.json, bench/img/scenes/ | live |
 | 2026-12-29 | lab-server | Failure Modes: 19 2D examples take turns with the 3D ones, new clips of the mandarins and the grapes; strength chart: step curve S4 with the weaker model ending at about 78% | bench-src/build/build.py, motfigs.py, style.css, bench-src/src/ (fm.json, strength.json, script.js), bench/media/fm/ | live since 2026-12-30 |
