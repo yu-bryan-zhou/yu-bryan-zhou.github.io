@@ -471,7 +471,7 @@ HERO_SETS = [("r6989", "Lab automation cell", AC + ["opus56h1", "fable52"], Fals
 # runs not directly comparable with the rest of their tab: the note goes in the tile caption
 # Opus 5.6 (H100, max). Cat corner and Parking garage: 2026-12-24 runs with the 6 h limit stated in the prompt (5 h 47 and 5 h 48 used, format_ok 1); no run-time note in their captions (Bryan).
 # Barbecue area, Night courtyard, Sidewalk café, Biology lab: 2026-12-24 runs with the same 6 h limit replace the 27 h runs of 2026-12-21/22 (Bryan). The 5.5 tiles are in git history (up to 5a386c0).
-CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ()}, ("lab1172", "opus56h1"): "unbounded prompt"}   # other IMG_1172 runs: bench top and shelves only (Bryan, 2026-12-18)
+CAPTION_NOTE = {**{(k, "opus56"): "27\u00a0h run" for k in ()}}   # Biology lab: note "unbounded prompt" on Opus removed (Bryan, 2026-12-31); the Astra and Carbon runs there were asked for the bench top and shelves only
 
 
 def hero_set(i, key, models, land):
