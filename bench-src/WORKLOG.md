@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | First Motivation chart: "Design Optimal Diet" is now "Design a Cancer Vaccine" (Bryan); its dot moved slightly right so the longer label clears the axis | bench-src/build/gv.js | done, this commit |
 | 2026-12-31 | h100-claude | First Motivation chart: "Design Best Diet" is now "Design Optimal Diet" (Bryan) | bench-src/build/gv.js | done, this commit |
 | 2026-12-31 | h100-claude | Reconstructions, Biology lab: removed "(unbounded prompt)" from the Claude Opus 5.6 caption (Bryan) | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | Verification chart label of our task is now "Sparsely Annotated Hidden Measurements" (Bryan) | bench-src/build/gv.js | done, this commit |
