@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | Global consistency video: Distance and 2D Distance written on the labels (Bryan: on for both pages; final version for now); mot-desk5 replaces mot-desk4 | bench/media/mot-desk5.*, bench-src/build/motfigs.py | done, this commit |
 | 2026-12-31 | h100-claude | Verification chart label is now "Write a Good Book" (Bryan) | bench-src/build/gv.js | done, this commit |
 | 2026-12-31 | h100-claude | Section title is now "All Perception Skills are Required in One Precise Scene Reconstruction Task" (Bryan) | bench-src/build/motfigs.py | done, this commit |
 | 2026-12-31 | h100-claude | Page title is now "Perception’s Final Exam: Precise Complex Scene Reconstruction" (Bryan) | bench-src/build/build.py | done, this commit |
