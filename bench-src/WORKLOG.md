@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2027-01-01 | h100-claude | From the approved preview (Bryan): ten 3D measurement clips, ten 2D measurement pictures and twelve evidence photos in two rows each; 20 failure examples, one 2D then one 3D, with the All / 2D / 3D selector back; grading rule under the Task figure as three bullets; Reconstructions tabs in two full rows; Measurement Tools and Evidence photos closed by default. More examples stays until the page goes to others | bench-src/build/{build,gt}.py, script.js, theme.css, src/meas.json, src/fm.json, bench/media/meas, bench/img/meas, bench/media/fm | done, this commit |
 | 2026-12-31 | h100-claude | First Motivation chart: "Design a Cancer Vaccine" is now "Design a Cancer Drug" (Bryan) | bench-src/build/gv.js | done, this commit |
 | 2026-12-31 | h100-claude | First Motivation chart: "Design Optimal Diet" is now "Design a Cancer Vaccine" (Bryan); its dot moved slightly right so the longer label clears the axis | bench-src/build/gv.js | done, this commit |
 | 2026-12-31 | h100-claude | First Motivation chart: "Design Best Diet" is now "Design Optimal Diet" (Bryan) | bench-src/build/gv.js | done, this commit |

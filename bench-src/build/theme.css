@@ -36,6 +36,7 @@ html:root .wgrid+.cap0{margin-top:18px}
 html:root p.mp{max-width:820px;text-wrap:pretty}
 html:root ul.gt{font-size:15px;margin:16px 0 0;padding-left:1.25em}
 html:root ul.gt li::marker{color:var(--bluehi)}
+html:root .rule{margin:26px 0 0;font-size:15px;line-height:1.55}html:root .rule p{margin:0;max-width:none;font-size:15px}html:root .rule ul.gt{margin:10px 0 0}html:root .rule li{margin:0 0 6px;max-width:none}html:root .rule li:last-child{margin-bottom:0}html:root .rule b{font-weight:600}
 /* ---- Clips: one frame, one label, one button, one bar ---- */
 html:root .dgrid figure,html:root .herov figure,html:root #motivation .simset figure,html:root #motivation .mfig,html:root .pipe .pv{position:relative}
 html:root .dgrid video,html:root .herov video,html:root .pipe video,html:root .pipe img,html:root #motivation .simset video,html:root #motivation .mfig video,html:root .fr figure,html:root .row video,html:root .hph{border-radius:var(--r)}
@@ -294,3 +295,11 @@ html:root .vph img{display:block;width:100%;height:100%;min-height:0;object-fit:
 html:root .pcr{margin-top:72px;color:var(--d-muted);font-size:13.5px;line-height:1.6}
 html:root .pcr>summary{font-size:13.5px;font-weight:500;width:fit-content;cursor:pointer}
 html:root .pcr p{margin:8px 0 0;font-size:13.5px;color:var(--d-muted)}
+/* chosen measurements: two rows of five, evidence two rows of six */
+html:root .meas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px var(--g)}html:root .meas.ev{grid-template-columns:repeat(6,minmax(0,1fr))}html:root .meas::after{display:none}
+html:root .meas figure{max-width:none}html:root .meas video,html:root .meas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--panel)}html:root .meas.ev img{aspect-ratio:3/4}
+@media (max-width:860px){html:root .meas{grid-template-columns:repeat(2,minmax(0,1fr))}html:root .meas.ev{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){html:root .meas.ev{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){html:root .fmk{padding:4px;gap:2px}html:root .fmk button{font-size:11.5px;padding:6px 2px;flex:1 1 auto}}
+/* scene tabs: two full rows, columns in line; data-t keeps room for the bold state, so nothing shifts when a tab is chosen */
+@media (min-width:861px){html:root .hst{display:grid;grid-template-columns:repeat(var(--n),auto);gap:3px 2px;-webkit-mask-image:none;mask-image:none;overflow:visible}html:root .hst button,html:root .hst button:last-child{margin:0;padding:6px .5em;text-align:center;white-space:nowrap;font-size:clamp(10.5px,calc((100vw - 32px)*.01295),14.5px)}html:root .hst button::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}}

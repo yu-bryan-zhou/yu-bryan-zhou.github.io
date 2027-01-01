@@ -172,6 +172,12 @@ document.querySelectorAll(".dgrid video, .mfig video, .pipe video.solo").forEach
   whileOnScreen(v, () => P, () => st, 0.25);
 });
 
+// Measurement clips: no progress bar on these small ones.
+document.querySelectorAll(".meas video").forEach(v => {
+  const P = player([v]), st = pauseControl(P, true);
+  whileOnScreen(v, () => P, () => st, 0.25);
+});
+
 // Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
 document.querySelectorAll(".mtasks").forEach(box => {
   const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
@@ -305,12 +311,12 @@ document.querySelectorAll(".vrow .gv").forEach(el => {
 
 // Failure Modes: one row per measurement, the film and the rebuilds as one synchronous strip (media/fm/<key>.mp4), drawn into one canvas per panel.
 // The strip stops at the measured frame, where one line (or outline) per picture shows the measurement: white in the film, red (outside the tolerance) or green (within) in the rebuilds.
-// 3D and 2D measurements take turns. #failures opens the page here.
+// The rows come in the order of fm.json (one 2D, one 3D); the buttons show all, only 2D or only 3D. #failures opens the page here.
 (() => {
   const box = document.getElementById("failure-modes"), data = document.getElementById("fm-data"); if (!box || !data) return;
   const X = JSON.parse(data.textContent), NAME = { astra: "GPT-6.3 Astra", opus: "Claude Opus 5.6", carbon: "Gemini 4 Carbon" }, H = 360, NUM = 6, STOP = 3000;
   const grid = box.querySelector(".fmg"), more = box.querySelector(".fmore"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let shown = NUM, drawn = false, rows = [];
+  let shown = NUM, kind = 0, drawn = false, rows = [];
   const pairs = a => a.reduce((r, v, i) => (i % 2 ? r[r.length - 1].push(v) : r.push([v]), r), []), str = L => L.map(p => p.map(v => +v.toFixed(1)).join()).join(" ");
   const two = (el, a, b, w, extra = "") => `<${el} points="${a}" stroke="#000" stroke-opacity=".55" stroke-width="${w * 1.8}"/><${el} points="${a}" stroke="${b}" stroke-width="${w}"${extra}/>`;
   const marks = (p, i, c) => {
@@ -353,13 +359,14 @@ document.querySelectorAll(".vrow .gv").forEach(el => {
     return () => { near.disconnect(); see.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); };
   }
   function draw(keep) {
-    const of = d => X.filter(c => (c.d || 3) === d && c.p.some(p => p.m && !p.ok)), mix = (a, b) => [...a.map((c, i) => [(i + 0.5) / a.length, c]), ...b.map((c, i) => [(i + 0.51) / b.length, c])].sort((p, q) => p[0] - q[0]).map(p => p[1]);
-    const L = mix(of(3), of(2)), from = keep ? rows.length : 0;
+    const L = X.filter(c => !kind || (c.d || 3) === kind), from = keep ? rows.length : 0;
     if (!keep) { rows.forEach(f => f()); rows = []; grid.innerHTML = ""; }
     grid.insertAdjacentHTML("beforeend", L.slice(from, shown).map(html).join("")); rows.push(...[...grid.children].slice(from).map(Row)); more.hidden = L.length <= shown;
   }
   const start = () => { drawn = true; draw(); };
   more.addEventListener("click", () => { shown += NUM; draw(true); });
+  const kinds = [...box.querySelectorAll(".fmk button")];
+  kinds.forEach(b => b.addEventListener("click", () => { kind = +b.dataset.d; shown = NUM; kinds.forEach(q => q.setAttribute("aria-pressed", q === b)); drawn = true; draw(); }));
   const go = () => { if (!/^#failures/.test(location.hash)) return false; for (let d = box; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true; if (!drawn) start(); requestAnimationFrame(() => box.scrollIntoView()); return true; };
   addEventListener("hashchange", go);
   if (!go()) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!drawn) start(); } }, { rootMargin: "900px 0px" }); io.observe(box); }

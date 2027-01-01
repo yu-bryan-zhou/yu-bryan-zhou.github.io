@@ -1,0 +1,168 @@
+{
+"d3": [
+[
+"frylock",
+"Distance",
+"Air fryer basket opening, 56 mm"
+],
+[
+"avo",
+"Mass",
+"Scooped-out avocado half, 13.8 g"
+],
+[
+"monlock",
+"Distance",
+"Monitor to monitor, 22 mm"
+],
+[
+"lap",
+"Angle",
+"Laptop screen opening angle, 124°"
+],
+[
+"jui",
+"Volume",
+"Juice in the bottle, 1227 mL"
+],
+[
+"whl",
+"Diameter",
+"Suitcase wheel, 57 mm"
+],
+[
+"arm32",
+"Angle",
+"Robot arm joint, 32°"
+],
+[
+"cab",
+"Length",
+"Cable, 1855 mm"
+],
+[
+"door",
+"Distance",
+"Doorway, 905 mm"
+],
+[
+"bot",
+"Mass",
+"Water bottle, 205 g"
+]
+],
+"d2": [
+[
+"n6-move-chair.jpg",
+"Movement",
+"Wooden chair, same end in two frames, 324 px"
+],
+[
+"n6-scale-bag.jpg",
+"Size Change",
+"Paper bag in two frames, 12.9 times the area"
+],
+[
+"n6-cchange-cabbage.jpg",
+"Color Change",
+"Cabbage in two frames, ΔE 12"
+],
+[
+"2d-gap-2.jpg",
+"2D Distance",
+"Umbrella to bowl, 229 px"
+],
+[
+"2d-colour-2.jpg",
+"Color in Frame",
+"Massage ball, L 50, a 14, b −62"
+],
+[
+"n12-iou-oranges-helium.jpg",
+"2D Overlap",
+"Bag of oranges, film and model outlines, overlap 0.39"
+],
+[
+"n7-area-kb.jpg",
+"2D Area",
+"Split keyboard, 122,492 px²"
+],
+[
+"n6-time-vase.jpg",
+"Time in View",
+"Smiling vase, 1.6 s"
+],
+[
+"2d-light-3.jpg",
+"Lightness",
+"Kitchen scale, L 87"
+],
+[
+"n7-patch-felt.jpg",
+"Patch Color",
+"Pool table felt, L 69, a −40, b 21"
+]
+],
+"ev": [
+[
+"ev01.jpg",
+"",
+"Lab balance"
+],
+[
+"ev02.jpg",
+"",
+"Lemon under water in a measuring beaker"
+],
+[
+"ev03.jpg",
+"",
+"Digital caliper on a power adapter"
+],
+[
+"ev04.jpg",
+"",
+"Cut eggplant on a kitchen scale"
+],
+[
+"ev05.jpg",
+"",
+"Plant pot and tape measure"
+],
+[
+"ev06.jpg",
+"",
+"Laser distance meter on a cabinet"
+],
+[
+"ev07.jpg",
+"",
+"Graduated bottle"
+],
+[
+"ev08.jpg",
+"",
+"Cup base and tape measure"
+],
+[
+"ev09.jpg",
+"",
+"Bottles and jars"
+],
+[
+"ev10.jpg",
+"",
+"Hairbrush on a kitchen scale"
+],
+[
+"ev11.jpg",
+"",
+"Tape measure around a sign stand"
+],
+[
+"ev12.jpg",
+"",
+"Protractor on a red plate"
+]
+]
+}

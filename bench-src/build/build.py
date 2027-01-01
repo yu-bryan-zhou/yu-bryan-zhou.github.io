@@ -294,19 +294,17 @@ gt_tools = gt.tools_html(IMG)
 gt_kinds = gt.kinds_html(IMG)
 gt_twod = gt.twod_html(IMG)
 _g2d = json.loads((ROOT / "src" / "g2d" / "index.json").read_text())
-_g2d_sel = json.loads((ROOT / "src" / "g2d" / "selected.json").read_text())
-g2d_html = gt.g2d_html(_g2d, SITE, _g2d_sel, cls="xgrid full")
-g2d_rest = [k for k in _g2d if k not in set(_g2d_sel)]
+_meas = json.loads((ROOT / "src" / "meas.json").read_text())
+g2d_html = gt.meas_html(_meas["d2"], "d2")
+g2d_rest = list(_g2d)
 g2d_rest_html = gt.g2d_html(_g2d, SITE, g2d_rest)
 n_g2d_rest = len(g2d_rest)
 _gtx = json.loads((ROOT / "src" / "gtx" / "index.json").read_text())
-_gtx_sel = json.loads((ROOT / "src" / "gtx" / "selected.json").read_text())
-n_gtx, gtx_html = gt.gtx_html(_gtx, SITE, set(_gtx_sel), order=_gtx_sel, cls="xgrid g3f full")   # 3 wide / 2 wide + 3 tall
-n_gtx_rest, gtx_rest_html = gt.gtx_html(_gtx, SITE, set(_gtx) - set(_gtx_sel))
-assert n_gtx == len(_gtx_sel) and n_gtx + n_gtx_rest == len(_gtx)
+gtx_html = gt.meas_html(_meas["d3"], "d3")
+n_gtx_rest, gtx_rest_html = gt.gtx_html(_gtx, SITE, set(_gtx))
+assert n_gtx_rest == len(_gtx)
 _evx = json.loads((ROOT / "src" / "evx.json").read_text())
-_evx_sel = json.loads((ROOT / "src" / "evx_selected.json").read_text())
-evx_html = gt.evx_html(_evx, _evx_sel, cls="xgrid full")
+evx_html = gt.meas_html(_meas["ev"], "ev")
 evx_all_html = gt.evx_html(_evx, list(_evx))
 n_evx = len(_evx)
 hard_html = gt.hard_html(IMG)
@@ -494,8 +492,9 @@ _sc = {k: (t, land) for k, t, _, land in HERO_SETS}
 assert sorted(_sc) == sorted([k for _, r_ in SCENE_ROWS for k in r_] + SCENES_OFF) and all(_sc[k][1] == (c == "l3") for c, r_ in SCENE_ROWS for k in r_)
 grid = "".join(f'<div class="srow {c}">' + "".join(f'''<figure class="dv"><video src="media/{k}-input.mp4" data-poster="media/{k}-input.jpg" muted loop playsinline preload="none"></video>
 <figcaption>{esc(_sc[k][0])}</figcaption></figure>''' for k in r_) + "</div>" for c, r_ in SCENE_ROWS)
-hero_tabs = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))
-hero = f'<div class="hsw" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, m, land) for i, (k, _, m, land) in enumerate(HERO_SETS))
+hero_tabs = "".join(f'<button type="button" data-k="{k}" data-t="{esc(t)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>' for i, (k, t, _, _) in enumerate(HERO_SETS))
+assert len(HERO_SETS) % 2 == 0   # the tabs fill exactly two rows (Bryan, 2027-01-01)
+hero = f'<div class="hsw hst" style="--n:{len(HERO_SETS) // 2}" role="group" aria-label="Scene">{hero_tabs}</div>' + "".join(hero_set(i, k, m, land) for i, (k, _, m, land) in enumerate(HERO_SETS))
 
 # Step 2 shows the output folder every agent must write (the task's instruction.md, "Output"), with GPT-6.3 Astra's
 # actual scene file name. Two layouts: comments beside each entry, or under it where the column is narrow (phones).
@@ -546,9 +545,10 @@ MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path
 # "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section.
 # BEFORE RELEASE: remove the section More examples (id more-examples) entirely (Bryan, 2026-12-30: keep it for now, remove it before the page goes to others).
 SHOW_FAILS = True
-# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py and site2d.py write src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models; no selectors since 2026-12-30).
+# The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py and site2d.py write src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models; selector for all, 2D or 3D back since 2027-01-01; the order of fm.json is the order on the page: one 2D, one 3D).
 _fm = json.loads((ROOT / "src" / "fm.json").read_text())
 _fails_section = f"""<details class="sub" id="failure-modes" open><summary>Failure Modes</summary>
+<div class="fmt"><div class="hsw fmk" role="group" aria-label="Measurements"><button type="button" data-d="0" aria-pressed="true">All Measurements</button><button type="button" data-d="2" aria-pressed="false">2D Measurements</button><button type="button" data-d="3" aria-pressed="false">3D Measurements</button></div></div>
 <div class="fmg"></div>
 <button type="button" class="fmore" hidden>Show More</button>
 <script type="application/json" id="fm-data">{json.dumps(_fm, separators=(",", ":"), ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>
@@ -573,7 +573,14 @@ body = f"""<title>{TITLE}</title>
 
 <details class="sec" id="task" open><summary>Task</summary>
 {pipeline}
-{figs.levels()}
+<div class="rule">
+<p>Each reconstructed scene is graded against physical ground truth at three levels:</p>
+<ul class="gt">
+<li><b>Measurement:</b> correct if within ±10% of the physical ground truth (minimum floor on small gaps).</li>
+<li><b>Object:</b> correct if all measurements involving it are correct.</li>
+<li><b>Scene:</b> correct if all of its selected key objects are correct. Usually 10–20 measurements per scene.</li>
+</ul>
+</div>
 <details class="sub" open><summary>Diversity</summary>
 <div class="dgrid scenes">{grid}</div>
 </details>
@@ -587,7 +594,7 @@ body = f"""<title>{TITLE}</title>
 <details class="sub gtm" id="ground-truth" open><summary>3D Measurements</summary>
 {gtx_html}
 {gt_tools}
-<details class="sub" open><summary>Evidence photos</summary>
+<details class="sub"><summary>Evidence photos</summary>
 {evx_html}
 </details>
 </details>

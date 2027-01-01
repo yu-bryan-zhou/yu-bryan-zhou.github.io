@@ -103,7 +103,7 @@ def _photo(n, img, max_w=400):
 def tools_html(img):
     # Photos only under one plain subtitle (Bryan, 2026-12-18); each tool's name stays as alt text
     tiles = [f'<figure><img src="img/{_photo(n, img)}" alt="{esc(name)}" loading="lazy"></figure>' for n, name, _ in TOOLS]
-    return f'<details class="sub" open><summary>Measurement Tools</summary>\n<div class="tools">{"".join(tiles)}</div>\n</details>'
+    return f'<details class="sub"><summary>Measurement Tools</summary>\n<div class="tools">{"".join(tiles)}</div>\n</details>'
 
 
 # ------------------------------------------------------------------ what is measured (slides 18-23)
@@ -161,7 +161,7 @@ def type_name(v):
         return "Height Difference"
     return {"count": "Exact Count", "mass": "Mass", "gap": "2D Distance" if v.get("unit") else "3D Distance", "distance": "3D Distance",
             "height_above": "Height", "height": "Height", "width": "Width", "length": "Length", "diameter": "Diameter", "perimeter": "Perimeter",
-            "area": "Mask Area", "edge": "2D Distance to Edge", "corner": "2D Distance to Corner", "colour": "Mask Colour", "patch": "Patch Colour"}[k]
+            "area": "2D Area", "edge": "2D Distance to Edge", "corner": "2D Distance to Corner", "colour": "Color in Frame", "patch": "Patch Color"}[k]
 
 
 def gtx_html(index, site, keep=None, order=None, cls="xgrid"):
@@ -307,6 +307,16 @@ def evx_html(items, keys, cls="xgrid"):
         figs.append(f'<figure style="--a:{v["w"] / v["h"]:.4f}"><img src="img/evx/{esc(v["img"])}" alt="{esc(v["caption"] or "Evidence photo")}" '
                     f'loading="lazy"></figure>')
     return f'<div class="{cls}">{"".join(figs)}</div>'
+
+
+# ------------------------------------------------------------------ the chosen measurements (Bryan, 2027-01-01): clips for 3D, pictures for 2D, photos for evidence; made by 3d/bench-site/pick (clips.py, draw2.py, tosite.py)
+def meas_html(items, kind):
+    figs = []
+    for f, cap, alt in items:
+        m = (f'<video src="media/meas/{f}.mp4" poster="media/meas/{f}.jpg" muted loop playsinline preload="none" aria-label="{esc(alt)}"></video>' if kind == "d3"
+             else f'<img src="img/meas/{f}" alt="{esc(alt)}" loading="lazy">')
+        figs.append(f'<figure>{m}' + (f'<figcaption>{esc(cap)}</figcaption>' if cap else '') + '</figure>')
+    return f'<div class="xgrid meas {kind}">{"".join(figs)}</div>'
 
 
 # ------------------------------------------------------------------ 2D metrics (3d/gt-illustrations/draw2d.py; Bryan, 2026-12-18)
