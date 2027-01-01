@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | Global consistency video: labels hold still or glide slowly (Bryan: labels should not move this much and this quickly); mot-desk4 replaces mot-desk3 | bench/media/mot-desk4.*, bench-src/build/motfigs.py | done, this commit |
 | 2026-12-31 | h100-claude | Global consistency: new desk video, 3D and 2D measurements side by side (Bryan: "push everything in the preview"); replaces mot-coupled | bench/media/mot-desk3.*, bench-src/build/motfigs.py, style.css | done, this commit |
 | 2026-12-31 | h100-claude | More examples: "romanesco" is now "cauliflower" in the hover text and image descriptions (Bryan: "just say cauliflower") | bench-src/src/evx.json, gtx/index.json, g2d/index.json | done, this commit |
 | 2026-12-31 | h100-claude | Captions under 3D and 2D Measurements and under More examples show only the type of measurement (Bryan: "Volume Capacity", "Exact Count", "3D Distance", "Diameter"); the object names stay as alt text | bench-src/build/gt.py (type_name) | done, this commit |
