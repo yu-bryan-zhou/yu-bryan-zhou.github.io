@@ -1022,9 +1022,9 @@
  "xiaoliang-s07-q17": {
   "scene": "xiaoliang-s07",
   "kind": "mass",
-  "label": "Romanesco Mass",
+  "label": "Cauliflower Mass",
   "value": "840 g",
-  "definition": "Mass of the green, spiky romanesco (romanesco broccoli) on table A, in its plastic wrap, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
+  "definition": "Mass of the cauliflower on table A, in its plastic wrap, in grams (g). Table A is the wooden-slat picnic table nearest the stainless gas grills (the one holding the bread, juice bottle, bananas, cutting board and vegetables).",
   "frame": 101,
   "t": 50.0,
   "img": "xiaoliang-s07-q17.jpg"
