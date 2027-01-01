@@ -431,7 +431,7 @@ details.sub.gtm{margin-top:30px}
 @media (min-width:761px) and (max-width:960px){.mtasks{grid-template-columns:220px minmax(0,1fr);gap:20px 22px}.mlist button b{font-size:12px}}
 
 h1,h2,h3,h4,summary{font-family:Archivo,Inter,sans-serif}
-.msolo video{aspect-ratio:1740/1024;object-fit:cover}
+.msolo video{aspect-ratio:2240/1146;object-fit:cover}
 @media (max-width:960px){.btwo svg{display:block;width:100%;height:auto;max-width:400px;margin-inline:auto}}
 
 /* Motivation layout (Bryan, 2026-12-23): titles, dividers and figures share one 920 px column; robot clips are 4:5 since 2026-12-28,
