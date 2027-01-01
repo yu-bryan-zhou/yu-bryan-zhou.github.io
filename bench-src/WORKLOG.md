@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2026-12-31 | h100-claude | Section title is now "All Perception Skills are Required in One Precise Scene Reconstruction Task" (Bryan) | bench-src/build/motfigs.py | done, this commit |
 | 2026-12-31 | h100-claude | Page title is now "Perception’s Final Exam: Precise Complex Scene Reconstruction" (Bryan) | bench-src/build/build.py | done, this commit |
 | 2026-12-31 | h100-claude | Global consistency video: labels hold still or glide slowly (Bryan: labels should not move this much and this quickly); mot-desk4 replaces mot-desk3 | bench/media/mot-desk4.*, bench-src/build/motfigs.py | done, this commit |
 | 2026-12-31 | h100-claude | Global consistency: new desk video, 3D and 2D measurements side by side (Bryan: "push everything in the preview"); replaces mot-coupled | bench/media/mot-desk3.*, bench-src/build/motfigs.py, style.css | done, this commit |

@@ -216,7 +216,7 @@ def beat_tasks():
     out = "<ol>" + "".join(
         f'<li><button type="button" data-t="{2 + i * 2.6:g}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="480" height="320" loading="lazy"><b>{k}</b></button></li>'
         for i, k in enumerate(names)) + "</ol>"
-    return f"""<details class="sub mbeat" id="mot-skills" open><summary>All Perception Skills are Required in One Precise Reconstruction Task</summary>
+    return f"""<details class="sub mbeat" id="mot-skills" open><summary>All Perception Skills are Required in One Precise Scene Reconstruction Task</summary>
   <div class="mtasks">
     <figure class="mfig">
       <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="none"></video>
@@ -234,7 +234,7 @@ FULL_TEXT = [
      ['Benchmarks that drive frontier hill-climbing are hard to solve from inputs yet fast and deterministic to verify — like container tests for software or Lean for research mathematics.', 'Pixel-only perception sits stuck on the symmetric diagonal because human labeling costs as much as solving, while text-to-CAD (Blueprint-Bench, BenchCAD) verifies easily only on simpler synthetic inputs. Physical access to the real scene breaks this symmetry: ~$10 on-site tools verify in seconds what is very hard to infer from monocular video.']),
     ('Precise Scene Reconstruction Requires Exact Global Consistency Among All Objects',
      ['Reconstructing a video into one executable scene subsumes isolated perception tasks — requiring every capability below simultaneously — while locking all answers into one shared geometry. Unlike single-query VQA, an agent cannot optimize one measurement in isolation without breaking surrounding clearances (even at 90% accuracy per check, independent errors pass a 5-check object 59% of the time and a 25-check scene 7%).']),
-    ('All Perception Skills are Required in One Precise Reconstruction Task',
+    ('All Perception Skills are Required in One Precise Scene Reconstruction Task',
      ['Today each perception skill has its own benchmark, and a model can do well on one while failing the rest. Here a single submitted scene answers all sixteen, and the answers must agree with each other and with every frame of the video.']),
 ]
 
