@@ -973,7 +973,7 @@ function text(x,y,L,o={}){return `<g opacity="${(o.o??1).toFixed(3)}">`+L.map((q
 function check(x,y,r,c,o=1,s=1){r*=s;return r<=.2?'':`<g opacity="${o.toFixed(3)}"><circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${c}"/><path d="M${n(x-r*.45)},${n(y+r*.03)} l${n(r*.32)},${n(r*.34)} l${n(r*.56)},${n(-r*.68)}" fill="none" stroke="${C.bg}" stroke-width="${n(r*.24)}" stroke-linecap="round" stroke-linejoin="round"/></g>`}
 const pop=u=>u<=0?0:u>=1?1:1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);
 // one drawing per shape: wide (chart over a row of photos), middle (chart beside a column of photos), narrow (small screens)
-function mk(VW,W,H,wide,one=wide){const Y0=H+(H<400?26:32),VH=Y0+38,px=p=>X0+W*p[0],py=p=>Y0-H*p[1],Tt=Y0-H*1.005,dg=x=>Y0-(x-X0)*(Y0-Tt)/W,Q=Object.fromEntries(Object.entries(PT).map(([k,p])=>[k,[px(one||(k!=='code'&&k!=='tests')?p:[.37]),py(p)]]));
+function mk(VW,W,H,wide,one=wide){const Y0=H+(H<400?26:32),VH=Y0+38,px=p=>X0+W*p[0],py=p=>Y0-H*p[1],Tt=Y0-H*1.005,dg=x=>Y0-(x-X0)*(Y0-Tt)/W,Q=Object.fromEntries(Object.entries(PT).map(([k,p])=>[k,[px(one?p:[{code:.37,tests:.37,diet:.27}[k]??p[0]]),py(p)]]));
 function svg(t,o={}){
  const i=o.id||'g',b=[],k=o.fast?KF:K,TP=o.fast?16:T,EN=k.end;t=((t%TP)+TP)%TP;
  const out=1-sg(t,EN,EN+.6),z=(a,d=.45)=>sg(t,a,a+d),done=[k.code[2],k.math[2],k.ours[3]],land=done.map((a,g)=>sg(t,a-.15,a+(g===2?1.5:1))*out);
@@ -994,7 +994,7 @@ function svg(t,o={}){
  b.push(ax(Y0,'Easy to Verify','start'),ax(Tt+1,'Hard to Verify','end'),text(X0,Y0+22.5,['Easy to Generate'],{c:C.mut,w:600,s:16}),text(X0+W,Y0+22.5,['Hard to Generate'],{c:C.mut,w:600,s:16,a:'end'}));
  
  // tasks without a verifier stay hollow and dim
- const c0=z(k.ctx)*out;[['diet','Design Best Diet',-11,'end'],['essay','Write a Good Book',-11,'end']].forEach(([q,s,d,a])=>b.push(`<circle cx="${n(Q[q][0])}" cy="${n(Q[q][1])}" r="4.8" fill="${C.bg}" stroke="${col(0,Q[q][0],Q[q][1],false)}" stroke-width="2" opacity="${c0.toFixed(3)}"/>`,text(Q[q][0]+d,Q[q][1]+4,[s],{c:C.dim,a,o:c0})));
+ const c0=z(k.ctx)*out;[['diet','Design Optimal Diet',-11,'end'],['essay','Write a Good Book',-11,'end']].forEach(([q,s,d,a])=>b.push(`<circle cx="${n(Q[q][0])}" cy="${n(Q[q][1])}" r="4.8" fill="${C.bg}" stroke="${col(0,Q[q][0],Q[q][1],false)}" stroke-width="2" opacity="${c0.toFixed(3)}"/>`,text(Q[q][0]+d,Q[q][1]+4,[s],{c:C.dim,a,o:c0})));
  const drop=(p,q,g,key,id,a)=>{const [r0,s0,e0]=key,[x,y1]=Q[p],y2=Q[q][1],R=g?11:8,rr=g?7:5.2,u=sg(t,s0,e0),A=z(r0)*out,c1=col(g,x,y1,false),c2=col(g,x,y2,true),ln=line(i+'l'+id,g,x,y1,y2,Y0-H*.6),w=g?3.4:1.9,op=act(g);if(A<=0)return;
   const arrow=(ye,head,o1)=>{if(ye-y1-rr-3<3)return;const h=g?7.5:5;b.push(`<g opacity="${(o1*out).toFixed(3)}" fill="none" stroke="${ln}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><line x1="${n(x)}" y1="${n(y1+rr+3)}" x2="${n(x+.01)}" y2="${n(ye)}"/></g>${head?`<path d="M${n(x-h)},${n(ye-h)} L${n(x)},${n(ye)} L${n(x+h)},${n(ye-h)}" fill="none" stroke="${c2}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${(o1*out).toFixed(3)}"/>`:''}`)};
   if(o.travel){const ym=y1+(y2-y1)*u,r=rr+(R-rr)*u,cm=col(g,x,ym,Z.box&&g?ym>Y0-H*.6:u>.5),f=sg(t,s0+.15*(e0-s0),e0);if(u>0){arrow(o.ring?Math.min(ym-r-1,y2-R-(g?11:9)):ym-r-1,0,op*.8);b.push(`<circle cx="${n(x)}" cy="${n(y1)}" r="${rr}" fill="${C.bg}" stroke="${c1}" stroke-width="1.6" stroke-dasharray="2.6 2.6" opacity="${(A*op).toFixed(3)}"/>`)}
