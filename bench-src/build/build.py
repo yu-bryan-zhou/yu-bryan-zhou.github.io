@@ -289,26 +289,12 @@ import sys
 sys.dont_write_bytecode = True   # a quick edit and restore of motfigs.py must not be served from an old .pyc
 import motfigs  # noqa: E402
 deck_motivation = motfigs.build_html(IMG)
-mot_full = motfigs.full_text_html()
 gt_tools = gt.tools_html(IMG)
-gt_kinds = gt.kinds_html(IMG)
-gt_twod = gt.twod_html(IMG)
-_g2d = json.loads((ROOT / "src" / "g2d" / "index.json").read_text())
 _meas = json.loads((ROOT / "src" / "meas.json").read_text())
 g2d_html = gt.meas_html(_meas["d2"], "d2")
-g2d_rest = list(_g2d)
-g2d_rest_html = gt.g2d_html(_g2d, SITE, g2d_rest)
-n_g2d_rest = len(g2d_rest)
-_gtx = json.loads((ROOT / "src" / "gtx" / "index.json").read_text())
 gtx_html = gt.meas_html(_meas["d3"], "d3")
-n_gtx_rest, gtx_rest_html = gt.gtx_html(_gtx, SITE, set(_gtx))
-assert n_gtx_rest == len(_gtx)
-_evx = json.loads((ROOT / "src" / "evx.json").read_text())
 evx_html = gt.meas_html(_meas["ev"], "ev")
-evx_all_html = gt.evx_html(_evx, list(_evx))
-n_evx = len(_evx)
 hard_html = gt.hard_html(IMG)
-fails_old_html = gt.fails_old_html(IMG)
 protocol_table = gt.protocol_html("One phone video, input.mp4: rotation applied, constant frame rate, SDR, audio and metadata removed.")
 
 # one full measurement record
@@ -543,7 +529,7 @@ SCRIPT = (ROOT / "build" / "gv.js").read_text() + "\n" + (ROOT / "build" / "scri
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
 # "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section.
-# BEFORE RELEASE: remove the section More examples (id more-examples) entirely (Bryan, 2026-12-30: keep it for now, remove it before the page goes to others).
+# The section More examples was removed on 2027-01-01 (Bryan); its pictures and lists are in git before that commit.
 SHOW_FAILS = True
 # The examples come from 3d/failure-modes (clips.py cuts the strips, site2.py and site2d.py write src/fm.json and media/fm/); script.js draws them (Bryan, 2026-12-28: only the three strongest models; selector for all, 2D or 3D back since 2027-01-01; the order of fm.json is the order on the page: one 2D, one 3D).
 _fm = json.loads((ROOT / "src" / "fm.json").read_text())
@@ -611,25 +597,6 @@ body = f"""<title>{TITLE}</title>
 </details>
 {fails_section}</details>
 
-<details class="sec" id="more-examples"><summary>More examples</summary>
-<details class="sub"><summary>3D Measurements ({n_gtx_rest})</summary>
-{gtx_rest_html}
-</details>
-<details class="sub"><summary>2D Measurements ({n_g2d_rest})</summary>
-{g2d_rest_html}
-</details>
-<details class="sub"><summary>Evidence photos ({n_evx})</summary>
-{evx_all_html}
-</details>
-<details class="sub"><summary>Motivation, full text</summary>
-{mot_full}
-</details>
-<details class="sub"><summary>Earlier slide examples</summary>
-{gt_kinds}
-{gt_twod}
-{fails_old_html}
-</details>
-</details>
 </div>
 <div id="lb" hidden><img alt=""></div>
 <script>{SCRIPT}</script>
