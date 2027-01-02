@@ -578,7 +578,7 @@ body = f"""<title>{TITLE}</title>
 <ul class="gt">
 <li><b>Measurement:</b> correct if within ±10% of the physical ground truth (minimum floor on small gaps).</li>
 <li><b>Object:</b> correct if all measurements involving it are correct. Usually ~10–20 3D and 2D exact measurements per object.</li>
-<li><b>Scene:</b> correct if all of its selected key objects are correct. Usually 10–20 measurements per scene.</li>
+<li><b>Scene:</b> correct if all of its selected key objects are correct. Usually ~10–20 annotated key objects in each scene.</li>
 </ul>
 </div>
 <details class="sub" open><summary>Diversity</summary>
