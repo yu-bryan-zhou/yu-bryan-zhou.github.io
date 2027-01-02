@@ -178,7 +178,7 @@ document.querySelectorAll(".meas video").forEach(v => {
   whileOnScreen(v, () => P, () => st, 0.25);
 });
 
-// Sixteen-task explorer: the tiles follow the clip; choosing a task jumps to it.
+// Skill explorer: the tiles follow the clip; choosing a task jumps to it.
 document.querySelectorAll(".mtasks").forEach(box => {
   const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
   let cur = -2, raf = 0;

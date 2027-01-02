@@ -204,22 +204,21 @@ def beat_holistic():
 </details>"""
 
 
-# ------------------------------------------------------------------ Beat 4: all perception tasks in one (Bryan, 2026-12-21)
+# ------------------------------------------------------------------ Beat 4: all perception skills in one (Bryan, 2026-12-21; 20 skills since 2027-01-01)
 def beat_tasks():
-    # Sixteen perception tasks (12 of deck slide 14 plus surface normals, amodal completion, optical flow, novel views). The
-    # clip (bench-src/build/tasks16) shows the input for 2 s, then each skill for 2.6 s;
-    # script.js keeps the tiles and the clip in step.
-    names = ["Camera intrinsics", "Camera pose", "Depth", "Surface normals",
-             "Object detection", "Segmentation", "Amodal completion", "Counting",
-             "Metric size", "6-DoF object pose", "Materials", "Contact and support",
-             "Optical flow", "Object tracking", "State over time", "Novel views"]
+    # Twenty perception skills, five per row (Bryan chose Proposal 1, 2027-01-01). The clip (3d/bench-site/skills/clip20)
+    # shows the input for 3 s, then each skill for 116 frames at 30 fps (3.87 s); script.js keeps the tiles and the clip in step.
+    names = ["Camera Calibration", "Depth and Normals", "Metric Scale", "3D Grounding", "Novel Views",
+             "Detection", "Segmentation", "Parts and Articulation", "Tracking", "Amodal Perception",
+             "Light Sources", "Reflection and Shadow", "Refraction / Transparency", "Materials", "Patterns and Text",
+             "Mass and Volume", "Dynamics", "Deformation", "State Changes", "Spatial Reasoning"]
     out = "<ol>" + "".join(
-        f'<li><button type="button" data-t="{2 + i * 2.6:g}"><img src="media/mt-{i + 1:02d}.jpg" alt="" width="480" height="320" loading="lazy"><b>{k}</b></button></li>'
+        f'<li><button type="button" data-t="{3 + i * 116 / 30:.3f}"><img src="media/sk-{i + 1:02d}.jpg" alt="" width="480" height="320" loading="lazy"><b>{k}</b></button></li>'
         for i, k in enumerate(names)) + "</ol>"
     return f"""<details class="sub mbeat" id="mot-skills" open><summary>All Perception Skills are Required in One Precise Scene Reconstruction Task</summary>
   <div class="mtasks">
     <figure class="mfig">
-      <video src="media/mot-tasks.mp4" poster="media/mot-tasks.jpg" muted loop playsinline preload="none"></video>
+      <video src="media/mot-skills.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="none"></video>
     </figure>
     <div class="mlist">{out}</div>
   </div>

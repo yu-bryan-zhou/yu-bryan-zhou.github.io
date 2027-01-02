@@ -289,3 +289,17 @@ html:root .meas figure{max-width:none}html:root .meas video,html:root .meas img{
 @media (max-width:560px){html:root .fmk{padding:4px;gap:2px}html:root .fmk button{font-size:11.5px;padding:6px 2px;flex:1 1 auto}}
 /* scene tabs: two full rows, columns in line; data-t keeps room for the bold state, so nothing shifts when a tab is chosen */
 @media (min-width:861px){html:root .hst{display:grid;grid-template-columns:repeat(var(--n),auto);gap:3px 2px;-webkit-mask-image:none;mask-image:none;overflow:visible}html:root .hst button,html:root .hst button:last-child{margin:0;padding:6px .5em;text-align:center;white-space:nowrap;font-size:clamp(10.5px,calc((100vw - 32px)*.01295),14.5px)}html:root .hst button::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}}
+/* Twenty perception skills: five per row, four rows as tall as the clip (2027-01-01) */
+html:root #motivation .mlist button b{white-space:nowrap}
+@media (min-width:761px){html:root #motivation .mlist ol{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:961px){
+html:root #motivation .mtasks{grid-template-columns:27.7% minmax(0,1fr);gap:0 10px}
+html:root #motivation .mlist ol{gap:0 10px}
+html:root #motivation .mlist button b{font-size:12.5px;letter-spacing:-.015em}
+}
+@media (min-width:961px) and (max-width:1119px){html:root #motivation .mlist button b{font-size:11px;letter-spacing:-.035em}}
+@media (min-width:761px) and (max-width:960px){
+html:root #motivation .mtasks{align-items:start}
+html:root #motivation .mlist ol{grid-template-columns:repeat(4,minmax(0,1fr));height:auto}
+html:root #motivation .mlist button b{font-size:min(11px,1.25vw);letter-spacing:-.03em}
+}

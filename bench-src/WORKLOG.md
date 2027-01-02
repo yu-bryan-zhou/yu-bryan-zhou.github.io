@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2027-01-01 | h100-claude | Perception skills section: 20 skills in four rows of five, new clip with one moving view per skill (3.9 s each), numbered detection with counts, 12 objects in 3D Grounding (Bryan) | bench-src/build/motfigs.py, theme.css, script.js, bench/media/mot-skills.mp4, sk-01 to sk-20 | done, this commit |
 | 2027-01-01 | h100-claude | Grading rule, Object and Scene lines: "~10–20" is now "~10" (Bryan) | bench-src/build/build.py | done, this commit |
 | 2027-01-01 | h100-claude | Removed the section More examples and the pictures only it used (Bryan) | bench-src/build/build.py, theme.css, bench/img | done, this commit |
 | 2027-01-01 | h100-claude | Grading rule, Scene line: now ends with "Usually ~10–20 annotated key objects in each scene." (Bryan) | bench-src/build/build.py | done, this commit |
