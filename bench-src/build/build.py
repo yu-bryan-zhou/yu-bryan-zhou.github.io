@@ -577,7 +577,7 @@ body = f"""<title>{TITLE}</title>
 <p>Each reconstructed scene is graded against physical ground truth at three levels:</p>
 <ul class="gt">
 <li><b>Measurement:</b> correct if within ±10% of the physical ground truth (minimum floor on small gaps).</li>
-<li><b>Object:</b> correct if all measurements involving it are correct.</li>
+<li><b>Object:</b> correct if all measurements involving it are correct. Usually ~10–20 3D and 2D exact measurements per object.</li>
 <li><b>Scene:</b> correct if all of its selected key objects are correct. Usually 10–20 measurements per scene.</li>
 </ul>
 </div>
