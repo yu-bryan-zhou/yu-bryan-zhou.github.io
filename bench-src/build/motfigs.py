@@ -171,7 +171,7 @@ def beat_bottleneck():
             ("mass", "Mass off 222 g", ' class="gate"', "The filled mug weighs 812 g, not 590 g as in the baseline. With the same robot motion, it tips over in the gripper, pours out its coffee, falls on the worktop and cracks."),
             ("size", "Width off 16 mm", ' class="gate"', "The mug is 98 mm wide, not 82 mm as in the baseline, and its handle is wider too. With the same robot motion, the fingers push against the handle, the mug tips over and the coffee spills."))) + "</div>"
     # Two rows since 2027-01-01 (Bryan): why.js draws the loop, the bucket, the corrections and the error chart; why.css lays them out.
-    return f"""<details class="sub mbeat" id="mot-why" open><summary>Precise Perception (through Vision and Code) Improves Visual Programming, Computer Use, and Robotics</summary>
+    return f"""<details class="sub mbeat" id="mot-why" open><summary>Precise Perception (through Vision and Code) Directly Improves Visual Programming, Computer Use, and Robotics</summary>
   <h4 class="f4h">Visual Programming</h4>
   <div class="f41">
     <div class="f4c"><div class="f4l" id="f4lb" role="img" aria-label="Loop: code, render, perceive, update"></div><div class="f4d" id="f4b" role="img" aria-label="Bucket: coding is the tallest stave, perception the shortest, and the shortest stave caps the achievable capability. As perception rises, the achievable capability rises with it"></div></div>
