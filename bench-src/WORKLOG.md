@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2027-01-02 | h100-claude | Global consistency video: the case moves up to 5 cm instead of 4 (Bryan) | bench-src/build/motfigs.py, bench/media/mot-desk6.* | done, this commit |
 | 2027-01-01 | h100-claude | Failure Modes, Water bottle lightness: no color patch (Bryan) | bench-src/src/fm.json | done, this commit |
 | 2027-01-01 | h100-claude | Perception skills clip: new Tracking (boxes, masks, joints, points) and Spatial Reasoning (28 nodes, 42 relations, then the nearest-jar question), both longer; their two small pictures match (Bryan) | bench-src/build/motfigs.py, bench/media/mot-skills2.*, sk-09b.jpg, sk-20b.jpg | done, this commit |
 | 2027-01-01 | h100-claude | Perception skills clip: Segmentation now also covers the wall, the counter and the stove body (Bryan); script.js takes the length of each skill from its start times | bench-src/build/motfigs.py, script.js, bench/media/mot-skills-seg.mp4 | done, this commit |

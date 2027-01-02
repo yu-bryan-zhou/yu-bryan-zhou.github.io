@@ -204,7 +204,7 @@ def photo_credits():
 def beat_holistic():
     return """<details class="sub mbeat" id="mot-consistency" open><summary>Precise Scene Reconstruction Requires Exact Global Consistency Among All Objects</summary>
   <figure class="mfig msolo">
-    <video src="media/mot-desk5.mp4" poster="media/mot-desk5.jpg" muted loop playsinline preload="none"></video>
+    <video src="media/mot-desk6.mp4" poster="media/mot-desk6.jpg" muted loop playsinline preload="none"></video>
   </figure>
 </details>"""
 
