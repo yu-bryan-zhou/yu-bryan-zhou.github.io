@@ -524,8 +524,8 @@ pipeline = f"""<div class="pipe">
 </div>"""
 
 TITLE = "Perception’s Final Exam: Precise Complex Scene Reconstruction"
-STYLE = (ROOT / "build" / "style.css").read_text() + "\n" + (ROOT / "build" / "theme.css").read_text()   # theme.css = page look B in blue (Bryan, 2026-12-29); it comes last and wins
-SCRIPT = (ROOT / "build" / "gv.js").read_text() + "\n" + (ROOT / "build" / "script.js").read_text()   # gv.js = drawing of the moving verification chart
+STYLE = (ROOT / "build" / "style.css").read_text() + "\n" + (ROOT / "build" / "theme.css").read_text() + "\n" + (ROOT / "build" / "why.css").read_text()   # theme.css = page look B in blue (Bryan, 2026-12-29); it comes last and wins
+SCRIPT = (ROOT / "build" / "gv.js").read_text() + "\n" + (ROOT / "build" / "script.js").read_text() + "\n" + (ROOT / "build" / "why.js").read_text()   # gv.js = drawing of the moving verification chart
 MOON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
 
 # "Failure Modes" is in Early Results (Bryan, 2026-12-22); SHOW_FAILS = False hides the section.
@@ -617,7 +617,7 @@ full = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
 if not IN_REPO:
     (SITE / ".nojekyll").write_text("")
 else:   # keep bench/ to what the page uses
-    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?$]+)"', full + _fails_section + _fails_appendix))   # files of the commented-out section stay
+    _refs = set(re.findall(r'(?:src|poster|href)="((?:img|media)/[^"#?$]+)"', full + _fails_section + _fails_appendix)) | set(re.findall(r'"(media/fix-[^"]+)"', full))   # the corrections are named in why.js; files of the commented-out section stay
     _missing = [r for r in _refs if not (SITE / r).exists()]
     assert not _missing, _missing
     for _p in [p for d in ("img", "media") for p in (SITE / d).rglob("*") if p.is_file()]:

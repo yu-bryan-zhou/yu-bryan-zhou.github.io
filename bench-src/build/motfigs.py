@@ -163,18 +163,23 @@ def _strength_svg(pick="S4"):
 SIM=dict(ok='sim7',dist='sim7',mass='sim7crack',size='sim7')  # file name prefix per robot clip: a changed video gets a new name
 def beat_bottleneck():
     # Four simulated clips of one planned motion (Bryan, 2026-12-22): one wrong property each in clips 2 to 4.
-    train_grid = '<div class="pg2 simset">' + "".join(
+    train_grid = '<div class="pg2 simset f4r">' + "".join(
         f'<figure><video src="media/{SIM[k]}-{k}.mp4" poster="media/{SIM[k]}-{k}.jpg" muted playsinline preload="auto" aria-label="{escape(alt)}"></video>'
         f'<figcaption{c}>{lab}</figcaption></figure>' for k, lab, c, alt in (
             ("ok", "Baseline", "", "A robot arm lifts a blue mug of coffee by the handle, carries it past a wine glass and sets it down on a wooden coaster."),
             ("dist", "Distance off 80 mm", ' class="gate"', "The wine glass stands 80 mm closer to the path than in the baseline. With the same robot motion, the mug hits the glass, and the glass falls and breaks."),
             ("mass", "Mass off 222 g", ' class="gate"', "The filled mug weighs 812 g, not 590 g as in the baseline. With the same robot motion, it tips over in the gripper, pours out its coffee, falls on the worktop and cracks."),
             ("size", "Width off 16 mm", ' class="gate"', "The mug is 98 mm wide, not 82 mm as in the baseline, and its handle is wider too. With the same robot motion, the fingers push against the handle, the mug tips over and the coffee spills."))) + "</div>"
-    return f"""<details class="sub mbeat" id="mot-why" open><summary>Precise Perception Capability Bottlenecks both Visual Coding and Agentic Robotics</summary>
-  <div class="b4grid">
-    <div class="bcol btwo"><div>{_loop_svg()}</div><div>{_barrel_svg()}</div><div>{_strength_svg(os.environ.get("STRENGTH", "S4"))}</div></div>
-    <div class="bcol">{train_grid}</div>
+    # Two rows since 2027-01-01 (Bryan): why.js draws the loop, the bucket, the corrections and the error chart; why.css lays them out.
+    return f"""<details class="sub mbeat" id="mot-why" open><summary>Precise Perception (through Vision and Code) Directly Improves Visual Programming, Computer Use, and Robotics</summary>
+  <h4 class="f4h">Visual Programming</h4>
+  <div class="f41">
+    <div class="f4c"><div class="f4l" id="f4lb" role="img" aria-label="Loop: code, render, perceive, update"></div><div class="f4d" id="f4b" role="img" aria-label="Bucket: coding is the tallest stave, perception the shortest, and the shortest stave caps the achievable capability. As perception rises, the achievable capability rises with it"></div></div>
+    <div class="f4c mid"><div class="f4p" id="f4p"><figure><img src="media/fix-la1-f.webp" alt="Real scene" width="640" height="640" loading="lazy"><svg viewBox="0 0 480 640" aria-hidden="true"></svg><figcaption>Real Scene</figcaption></figure><figure><img src="media/fix-la1-b.webp" alt="Reconstruction before the update" width="640" height="640" loading="lazy"><img class="a" src="media/fix-la1-a.webp" alt="Reconstruction after the update" width="640" height="640" loading="lazy"><svg viewBox="0 0 480 640" aria-hidden="true"></svg><figcaption>Reconstruction</figcaption></figure></div></div>
+    <div class="f4c"><div class="f4d" id="f4e" role="img" aria-label="Illustrative chart of reconstruction error against time or cost: stronger perception keeps lowering the error, weaker perception stops improving"></div></div>
   </div>
+  <h4 class="f4h">Robotics Simulation</h4>
+  {train_grid}
 </details>"""
 
 
