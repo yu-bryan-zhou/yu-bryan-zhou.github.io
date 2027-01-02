@@ -4,6 +4,8 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2027-01-01 | h100-claude | Failure Modes, Water bottle lightness: no color patch (Bryan) | bench-src/src/fm.json | done, this commit |
+| 2027-01-01 | h100-claude | Perception skills clip: new Tracking (boxes, masks, joints, points) and Spatial Reasoning (28 nodes, 42 relations, then the nearest-jar question), both longer; their two small pictures match (Bryan) | bench-src/build/motfigs.py, bench/media/mot-skills2.*, sk-09b.jpg, sk-20b.jpg | done, this commit |
 | 2027-01-01 | h100-claude | Perception skills clip: Segmentation now also covers the wall, the counter and the stove body (Bryan); script.js takes the length of each skill from its start times | bench-src/build/motfigs.py, script.js, bench/media/mot-skills-seg.mp4 | done, this commit |
 | 2027-01-01 | h100-claude | Last Motivation section replaced (Bryan): "Precise Perception (through Vision and Code) Directly Improves Visual Programming, Computer Use, and Robotics", two rows (loop + bucket, corrections, error chart; four robot clips). Failure Modes row 1: no color patch | bench-src/build/why.js, why.css, motfigs.py, build.py, bench-src/src/fm.json, bench/media/fix-la* | done, this commit |
 | 2027-01-01 | h100-claude | First chart: label "Design a New Drug" (was "Design a Cancer Drug") (Bryan) | bench-src/build/gv.js | done, this commit |
