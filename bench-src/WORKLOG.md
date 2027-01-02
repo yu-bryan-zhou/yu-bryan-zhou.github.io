@@ -4,6 +4,7 @@ One line per change, newest at the top. Claim before you start (status "in progr
 
 | Date (PT) | Agent | Change | Files | Status |
 |---|---|---|---|---|
+| 2027-01-01 | h100-claude | Perception skills clip: Segmentation now also covers the wall, the counter and the stove body (Bryan); script.js takes the length of each skill from its start times | bench-src/build/motfigs.py, script.js, bench/media/mot-skills-seg.mp4 | done, this commit |
 | 2027-01-01 | h100-claude | Last Motivation section replaced (Bryan): "Precise Perception (through Vision and Code) Directly Improves Visual Programming, Computer Use, and Robotics", two rows (loop + bucket, corrections, error chart; four robot clips). Failure Modes row 1: no color patch | bench-src/build/why.js, why.css, motfigs.py, build.py, bench-src/src/fm.json, bench/media/fix-la* | done, this commit |
 | 2027-01-01 | h100-claude | First chart: label "Design a New Drug" (was "Design a Cancer Drug") (Bryan) | bench-src/build/gv.js | done, this commit |
 | 2027-01-01 | h100-claude | Perception skills section: 20 skills in four rows of five, new clip with one moving view per skill (3.9 s each), numbered detection with counts, 12 objects in 3D Grounding (Bryan) | bench-src/build/motfigs.py, theme.css, script.js, bench/media/mot-skills.mp4, sk-01 to sk-20 | done, this commit |

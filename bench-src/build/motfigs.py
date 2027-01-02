@@ -223,7 +223,7 @@ def beat_tasks():
     return f"""<details class="sub mbeat" id="mot-skills" open><summary>All Perception Skills are Required in One Precise Scene Reconstruction Task</summary>
   <div class="mtasks">
     <figure class="mfig">
-      <video src="media/mot-skills.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="none"></video>
+      <video src="media/mot-skills-seg.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="none"></video>
     </figure>
     <div class="mlist">{out}</div>
   </div>

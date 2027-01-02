@@ -819,7 +819,7 @@ html:root #motivation .f4p .ok{border-color:var(--good)}html:root #motivation .f
 <details class="sub mbeat" id="mot-skills" open><summary>All Perception Skills are Required in One Precise Scene Reconstruction Task</summary>
   <div class="mtasks">
     <figure class="mfig">
-      <video src="media/mot-skills.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="none"></video>
+      <video src="media/mot-skills-seg.mp4" poster="media/mot-skills.jpg" muted loop playsinline preload="none"></video>
     </figure>
     <div class="mlist"><ol><li><button type="button" data-t="3.000"><img src="media/sk-01.jpg" alt="" width="480" height="320" loading="lazy"><b>Camera Calibration</b></button></li><li><button type="button" data-t="6.867"><img src="media/sk-02.jpg" alt="" width="480" height="320" loading="lazy"><b>Depth and Normals</b></button></li><li><button type="button" data-t="10.733"><img src="media/sk-03.jpg" alt="" width="480" height="320" loading="lazy"><b>Metric Scale</b></button></li><li><button type="button" data-t="14.600"><img src="media/sk-04.jpg" alt="" width="480" height="320" loading="lazy"><b>3D Grounding</b></button></li><li><button type="button" data-t="18.467"><img src="media/sk-05.jpg" alt="" width="480" height="320" loading="lazy"><b>Novel Views</b></button></li><li><button type="button" data-t="22.333"><img src="media/sk-06.jpg" alt="" width="480" height="320" loading="lazy"><b>Detection</b></button></li><li><button type="button" data-t="26.200"><img src="media/sk-07.jpg" alt="" width="480" height="320" loading="lazy"><b>Segmentation</b></button></li><li><button type="button" data-t="30.067"><img src="media/sk-08.jpg" alt="" width="480" height="320" loading="lazy"><b>Parts and Articulation</b></button></li><li><button type="button" data-t="33.933"><img src="media/sk-09.jpg" alt="" width="480" height="320" loading="lazy"><b>Tracking</b></button></li><li><button type="button" data-t="37.800"><img src="media/sk-10.jpg" alt="" width="480" height="320" loading="lazy"><b>Amodal Perception</b></button></li><li><button type="button" data-t="41.667"><img src="media/sk-11.jpg" alt="" width="480" height="320" loading="lazy"><b>Light Sources</b></button></li><li><button type="button" data-t="45.533"><img src="media/sk-12.jpg" alt="" width="480" height="320" loading="lazy"><b>Reflection and Shadow</b></button></li><li><button type="button" data-t="49.400"><img src="media/sk-13.jpg" alt="" width="480" height="320" loading="lazy"><b>Refraction / Transparency</b></button></li><li><button type="button" data-t="53.267"><img src="media/sk-14.jpg" alt="" width="480" height="320" loading="lazy"><b>Materials</b></button></li><li><button type="button" data-t="57.133"><img src="media/sk-15.jpg" alt="" width="480" height="320" loading="lazy"><b>Patterns and Text</b></button></li><li><button type="button" data-t="61.000"><img src="media/sk-16.jpg" alt="" width="480" height="320" loading="lazy"><b>Mass and Volume</b></button></li><li><button type="button" data-t="64.867"><img src="media/sk-17.jpg" alt="" width="480" height="320" loading="lazy"><b>Dynamics</b></button></li><li><button type="button" data-t="68.733"><img src="media/sk-18.jpg" alt="" width="480" height="320" loading="lazy"><b>Deformation</b></button></li><li><button type="button" data-t="72.600"><img src="media/sk-19.jpg" alt="" width="480" height="320" loading="lazy"><b>State Changes</b></button></li><li><button type="button" data-t="76.467"><img src="media/sk-20.jpg" alt="" width="480" height="320" loading="lazy"><b>Spatial Reasoning</b></button></li></ol></div>
   </div>
@@ -1185,10 +1185,10 @@ document.querySelectorAll(".meas video").forEach(v => {
 
 // Skill explorer: the tiles follow the clip; choosing a task jumps to it.
 document.querySelectorAll(".mtasks").forEach(box => {
-  const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
+  const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t);
   let cur = -2, raf = 0;
   const paint = () => {
-    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
+    const t = v.currentTime + 0.05, i = t0.filter(x => x <= t).length - 1;
     if (i !== cur) {
       cur = i;
       bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
@@ -1197,7 +1197,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
   ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
-  bs.forEach((b, i) => b.addEventListener("click", () => P.jump(t0[i] + (P.want ? 0.2 : step - 0.2))));   // paused: the finished labels
+  bs.forEach((b, i) => b.addEventListener("click", () => P.jump(P.want ? t0[i] + 0.2 : (t0[i + 1] || v.duration || t0[i] + 3) - 0.2)));   // paused: the finished labels
 });
 
 // Groups that play in step: the pipeline and the four robot clips.

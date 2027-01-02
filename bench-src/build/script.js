@@ -180,10 +180,10 @@ document.querySelectorAll(".meas video").forEach(v => {
 
 // Skill explorer: the tiles follow the clip; choosing a task jumps to it.
 document.querySelectorAll(".mtasks").forEach(box => {
-  const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t), step = t0[1] - t0[0];
+  const v = box.querySelector("video"), P = playerOf.get(v), bs = [...box.querySelectorAll("li button")], t0 = bs.map(b => +b.dataset.t);
   let cur = -2, raf = 0;
   const paint = () => {
-    const t = v.currentTime + 0.05, i = t < t0[0] ? -1 : Math.min(bs.length - 1, Math.floor((t - t0[0]) / step));
+    const t = v.currentTime + 0.05, i = t0.filter(x => x <= t).length - 1;
     if (i !== cur) {
       cur = i;
       bs.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
@@ -192,7 +192,7 @@ document.querySelectorAll(".mtasks").forEach(box => {
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
   ["play", "seeked", "loadedmetadata"].forEach(e => v.addEventListener(e, kick));
-  bs.forEach((b, i) => b.addEventListener("click", () => P.jump(t0[i] + (P.want ? 0.2 : step - 0.2))));   // paused: the finished labels
+  bs.forEach((b, i) => b.addEventListener("click", () => P.jump(P.want ? t0[i] + 0.2 : (t0[i + 1] || v.duration || t0[i] + 3) - 0.2)));   // paused: the finished labels
 });
 
 // Groups that play in step: the pipeline and the four robot clips.
